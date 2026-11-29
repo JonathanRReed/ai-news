@@ -1,5 +1,17 @@
 [
   {
+    "id": "e03a0de9-31fd-5850-a609-f71f91276db5",
+    "company": "Hermes Agent",
+    "title": "Hermes Agent canary canary.20261129T161541Z-v0.23.5",
+    "url": "https://github.com/NousResearch/hermes-agent/releases/tag/canary.20261129T161541Z-v0.23.5",
+    "published_at": "2026-11-29T17:34:01+00:00",
+    "source_type": "rss_official",
+    "summary": "Hermes Agent v0.23.5+canary.20261129T161541Z (canary.20261129T161541Z-v0.23.5) Release Date: November 29, 2026 Downloads Hermes Desktop OS Architecture Download macOS Apple Silicon (M-series) DMG Windows x86 (64-bit) MSIX Windows ARM (arm64 / aarch64) MSIX Native install/chat smoke Download availability is independent of smoke status. Each result covers all native legs in that format group. Linux AppImages and unsigned Store envelopes are not install-smoked. No-upload dry tags have no...",
+    "content": "Hermes Agent v0.23.5+canary.20261129T161541Z (canary.20261129T161541Z-v0.23.5) Release Date: November 29, 2026 Downloads Hermes Desktop OS Architecture Download macOS Apple Silicon (M-series) DMG Windows x86 (64-bit) MSIX Windows ARM (arm64 / aarch64) MSIX Native install/chat smoke Download availability is independent of smoke status. Each result covers all native legs in that format group. Linux AppImages and unsigned Store envelopes are not install-smoked. No-upload dry tags have no download handoff and are not smoke-qualified. Packages Smoke status macOS DMG + ZIP (arm64) Passed Windows MSIX (arm64) Passed Windows MSIX (x64) Passed ✨ Features Catalog): update OpenMail to 0.3.3 for multiple recipients ( e4940b39 ) — @KOnaitis 🐛 Bug Fixes Loop): a stopped or replaced loop drops its queued tick; claim the tick in one compare-and-set write ( e07b5baf ) One cache deadline per viewer, a fresh Desktop clock, and room for the widest countdown ( 05dea0ff ) Expiry): start token lifetimes when acquisition begins ( d9cf4a22 ) Slash): a folded plugin name is access-gated and never read from a stale cache ( 5d15acdd ) Desktop): an off-route credits clear withdraws only its own session's claim on the shared toast ( 6b55c16b ) 🧪 Tests Slack): /hermes heartbeat|hb|proactive stays the retired command on input ( 0e389af6 ) Tui_gateway): drain the fake owner socket continuously ( 438b87c7 ) Tui_gateway): pin the history-less resume through a real socket ( bffb5d3e ) Releases): pin the Linux recorder's own identity refusals ( dfcc6c9e ) — @BearHuddleston 🏗️ Infrastructure Plugin-catalog): bump kiwi-shopping to v1.3.2 (pin @harrylabsj/kiwi@0.12.40) ( 4b886647 ) — @harrylabsj 📦 Other Changes Pin OpenMail 0.3.4 and declare the folder tools ( 2fae79d0 ) — @KOnaitis 👥 Contributors Thank you to everyone who contributed to this release! @KOnaitis (2 commits) @harrylabsj (1 commit) @BearHuddleston (1 commit) Full Changelog : canary.20261129T064533Z-v0.23.5...canary.20261129T161541Z-v0.23.5",
+    "source_url": "https://github.com/NousResearch/hermes-agent/releases.atom",
+    "source_key": "hermes-agent-releases"
+  },
+  {
     "id": "4992481a-6adc-5be7-96b1-a672f549c8b0",
     "company": "Hermes Agent",
     "title": "Hermes Agent canary canary.20261129T064533Z-v0.23.5",
