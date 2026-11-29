@@ -1,5 +1,29 @@
 [
   {
+    "id": "51fe4525-feb3-5017-80c4-150a1651cd90",
+    "company": "OpenClaw",
+    "title": "v2026.12.1-beta.2",
+    "url": "https://github.com/openclaw/openclaw/releases/tag/v2026.12.1-beta.2",
+    "published_at": "2026-11-28T19:32:24+00:00",
+    "source_type": "rss_official",
+    "summary": "OpenClaw 2026.12.1-beta.2",
+    "content": "OpenClaw 2026.12.1-beta.2",
+    "source_url": "https://github.com/openclaw/openclaw/releases.atom",
+    "source_key": "openclaw-releases"
+  },
+  {
+    "id": "2febc177-89e6-542a-95fe-70a87b3268e3",
+    "company": "OpenClaw",
+    "title": "release-publish/9a279493175f-1795893932: fix(ios): distinguish Ultrafast from Fast in chat (#207471)",
+    "url": "https://github.com/openclaw/openclaw/releases/tag/release-publish%2F9a279493175f-1795893932",
+    "published_at": "2026-11-28T18:57:40+00:00",
+    "source_type": "rss_official",
+    "summary": "Co-authored-by: Vyctor H. Brzezowski",
+    "content": "Co-authored-by: Vyctor H. Brzezowski 51521767+vyctorbrzezowski@users.noreply.github.com",
+    "source_url": "https://github.com/openclaw/openclaw/releases.atom",
+    "source_key": "openclaw-releases"
+  },
+  {
     "id": "8a8f97ff-83aa-57e7-809d-98f88feb442a",
     "company": "Hermes Agent",
     "title": "abandoned-rc.1-v0.23.6",
