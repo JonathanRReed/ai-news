@@ -1,5 +1,41 @@
 [
   {
+    "id": "16ecb691-fb23-5212-8017-dceb09932565",
+    "company": "Hugging Face",
+    "title": "Edge AI in wonderland",
+    "url": "https://huggingface.co/blog/Arm/edge-ai-in-wonderland",
+    "published_at": "2026-11-30T11:16:32+00:00",
+    "source_type": "rss_official",
+    "summary": "",
+    "content": "",
+    "source_url": "https://huggingface.co/blog/feed.xml",
+    "source_key": "hugging-face-blog"
+  },
+  {
+    "id": "1bdf8ea8-4ceb-597f-aa27-eec6a8cd154b",
+    "company": "Moonshot AI",
+    "title": "Kimi Code Desktop 1.6.0-canary.20261130105144-1bf92ea",
+    "url": "https://github.com/MoonshotAI/kimi-code/releases/tag/kimi-code-desktop%401.6.0-canary.20261130105144-1bf92ea",
+    "published_at": "2026-11-30T11:00:26+00:00",
+    "source_type": "rss_official",
+    "summary": "目标版本：1.6.0；来源：main @ 1bf92ea 。CDN 需手动发布。",
+    "content": "目标版本：1.6.0；来源：main @ 1bf92ea 。CDN 需手动发布。",
+    "source_url": "https://github.com/MoonshotAI/kimi-code/releases.atom",
+    "source_key": "moonshot-kimi-code-releases"
+  },
+  {
+    "id": "e7d35bfa-f927-509a-ae85-f3dbe13bc4d8",
+    "company": "Hermes Agent",
+    "title": "Hermes Agent canary canary.20261130T065826Z-v0.23.5",
+    "url": "https://github.com/NousResearch/hermes-agent/releases/tag/canary.20261130T065826Z-v0.23.5",
+    "published_at": "2026-11-30T08:28:26+00:00",
+    "source_type": "rss_official",
+    "summary": "Hermes Agent v0.23.5+canary.20261130T065826Z (canary.20261130T065826Z-v0.23.5) Release Date: November 30, 2026 Downloads Hermes Desktop OS Architecture Download macOS Apple Silicon (M-series) DMG Windows x86 (64-bit) MSIX Windows ARM (arm64 / aarch64) MSIX Native install/chat smoke Download availability is independent of smoke status. Each result covers all native legs in that format group. Diagnostic Linux AppImage install/chat smokes run independently of the required table below; unsigned...",
+    "content": "Hermes Agent v0.23.5+canary.20261130T065826Z (canary.20261130T065826Z-v0.23.5) Release Date: November 30, 2026 Downloads Hermes Desktop OS Architecture Download macOS Apple Silicon (M-series) DMG Windows x86 (64-bit) MSIX Windows ARM (arm64 / aarch64) MSIX Native install/chat smoke Download availability is independent of smoke status. Each result covers all native legs in that format group. Diagnostic Linux AppImage install/chat smokes run independently of the required table below; unsigned Store envelopes are not install-smoked. No-upload dry tags have no download handoff and are not smoke-qualified. Packages Smoke status macOS DMG + ZIP (arm64) Passed Windows MSIX (arm64) Passed Windows MSIX (x64) Passed 🐛 Bug Fixes Tools): a plugin tool in a core toolset no longer turns that toolset on ( 14c58b59 ) — @alt-glitch 👥 Contributors Thank you to everyone who contributed to this release! @alt-glitch (1 commit) Full Changelog : canary.20261129T161541Z-v0.23.5...canary.20261130T065826Z-v0.23.5",
+    "source_url": "https://github.com/NousResearch/hermes-agent/releases.atom",
+    "source_key": "hermes-agent-releases"
+  },
+  {
     "id": "cb79982a-58e2-5b76-b584-491f4f7a881f",
     "company": "Moonshot AI",
     "title": "Kimi Code Desktop 1.6.0-canary.20261130032404-c90910b",
