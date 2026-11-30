@@ -1,5 +1,29 @@
 [
   {
+    "id": "cb79982a-58e2-5b76-b584-491f4f7a881f",
+    "company": "Moonshot AI",
+    "title": "Kimi Code Desktop 1.6.0-canary.20261130032404-c90910b",
+    "url": "https://github.com/MoonshotAI/kimi-code/releases/tag/kimi-code-desktop%401.6.0-canary.20261130032404-c90910b",
+    "published_at": "2026-11-30T03:33:33+00:00",
+    "source_type": "rss_official",
+    "summary": "目标版本：1.6.0；来源：main @ c90910b 。CDN 需手动发布。",
+    "content": "目标版本：1.6.0；来源：main @ c90910b 。CDN 需手动发布。",
+    "source_url": "https://github.com/MoonshotAI/kimi-code/releases.atom",
+    "source_key": "moonshot-kimi-code-releases"
+  },
+  {
+    "id": "6c0330d5-f7db-5d83-b2ca-a31353d8e26a",
+    "company": "Moonshot AI",
+    "title": "Kimi Code CLI 2.9.0-canary.20261130020220-c90910b",
+    "url": "https://github.com/MoonshotAI/kimi-code/releases/tag/%40moonshot-ai%2Fkimi-code%402.9.0-canary.20261130020220-c90910b",
+    "published_at": "2026-11-30T02:25:43+00:00",
+    "source_type": "rss_official",
+    "summary": "What's Changed fix(desktop): declare macOS local network usage description by @kimi-agent-bot in #5685 feat(desktop): add wait_for toggle to Lab experimental settings by @wbxl2000 in #5708 Full Changelog : https://github.com/MoonshotAI/kimi-code/compare/kimi-code-desktop@1.6.0-canary.20261129032437-a731006...@moonshot-ai/kimi-code@2.9.0-canary.20261130020220-c90910b",
+    "content": "What's Changed fix(desktop): declare macOS local network usage description by @kimi-agent-bot in #5685 feat(desktop): add wait_for toggle to Lab experimental settings by @wbxl2000 in #5708 Full Changelog : https://github.com/MoonshotAI/kimi-code/compare/kimi-code-desktop@1.6.0-canary.20261129032437-a731006...@moonshot-ai/kimi-code@2.9.0-canary.20261130020220-c90910b",
+    "source_url": "https://github.com/MoonshotAI/kimi-code/releases.atom",
+    "source_key": "moonshot-kimi-code-releases"
+  },
+  {
     "id": "4e5320ad-7737-5a50-a72e-82da27a2e84f",
     "company": "Hermes Agent",
     "title": "abandoned-rc.2-v0.23.6",
