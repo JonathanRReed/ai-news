@@ -1,5 +1,113 @@
 [
   {
+    "id": "b5922fe9-21e8-56f7-b72c-8ce2244d1634",
+    "company": "NVIDIA AI",
+    "title": "NVIDIA and AWS Bring Vera Rubin to General Availability on Amazon EC2, Advancing Agentic and Physical AI",
+    "url": "https://blogs.nvidia.com/blog/aws-vera-rubin-general-availability-amazon-ec2-agentic-physical-ai/",
+    "published_at": "2026-12-01T18:00:22+00:00",
+    "source_type": "rss_official",
+    "summary": "Amazon EC2 P7 UltraServers and instances powered by the NVIDIA Vera Rubin platform, including Vera Rubin NVL72 systems, are now generally available, expanding AWS customers’ access to accelerated computing for model training, inference and agentic AI. The new EC2 P7 UltraServers and instances give customers access to NVIDIA’s latest infrastructure through the AWS services and […]",
+    "content": "Amazon EC2 P7 UltraServers and instances powered by the NVIDIA Vera Rubin platform, including Vera Rubin NVL72 systems, are now generally available, expanding AWS customers’ access to accelerated computing for model training, inference and agentic AI. The new EC2 P7 UltraServers and instances give customers access to NVIDIA’s latest infrastructure through the AWS services and operational tools they already use. In addition, the companies are advancing software integrations for inference, accelerated data processing, enterprise agents and robotics. For customers moving AI into production, these capabilities address connected needs, including compute capacity to train and run models, timely access to data for agents and a robotics development workflow spanning simulation, training and deployment. These announcements from AWS re:Invent build on the companies’ expanded strategic collaboration announced earlier this year, which outlined plans for 2 million additional NVIDIA GPUs to be deployed across AWS infrastructure in 2027-2028, and deepen collaboration across CPUs, networking, open models, data processing and robotics. AWS offers the widest range of GPU-based instances of any cloud provider to power a diverse set of AI and machine learning workloads. Bringing NVIDIA Vera Rubin to AWS Customers Now generally available, Amazon EC2 P7-VeraRubin UltraServers deliver 2.3x the GPU compute of previous-generation P6e-GB300 UltraServers, ideal for serving multitrillion-parameter mixture-of-experts and long-context reasoning models, fine-tuning large models and, at EC2 UltraCluster scale, training and serving the largest frontier models. In addition, Amazon EC2 P7-Rubin instances deliver 2.6x the GPU compute of previous-generation P6-B300 instances. Accelerated by NVIDIA Rubin GPUs, they support medium- to large-scale training and inference, including reasoning and multimodal inference for models of up to approximately 1 trillion parameters, as well as reinforcement learning-based post-training. The instances help customers reduce training time and deliver high-throughput, low-latency inference for larger, more complex AI models. Datadog , a cloud observability and security platform, taps into Vera Rubin to help scale training and inference for its AI models, enabling faster, more affordable investigations into production issues. “Datadog is building AI that helps teams keep production running. Our first-party models make that happen: Toto, our time-series foundation model, spots anomalies and forecasts problems, and Scout, the specialized SRE model behind Bits AI, investigates incidents with frontier-level performance at a fraction of the cost,” said Julien Launay, senior director of cognitive systems at Datadog . “Vera Rubin’s leap in performance and efficiency will help us train and serve these models at greater scale. That means faster, more affordable AI-powered investigations for our customers.” AWS and NVIDIA are also working to bring NVIDIA Vera CPU -based infrastructure to AWS. Agentic systems rely on CPUs to host sandboxes, run agents, tools and code, retrieve and process context, and support testing and training. Vera accelerates these CPU-intensive stages to improve agent responsiveness, task-completion time and the useful output of the overall system. Making AI Infrastructure More Productive The collaboration also extends NVIDIA software into AWS services, helping developers deploy models and run GPU-accelerated applications with less infrastructure management. Last month, Amazon SageMaker HyperPod Inference added support for NVIDIA Dynamo — combining Dynamo’s distributed inference capabilities with HyperPod’s infrastructure management to simplify deploying and serving large models in a managed environment. With Amazon SageMaker HyperPod Inference, customers can serve models across multiple servers, scale the prompt-reading and answer-writing steps separately, and route requests to reuse work already done. These capabilities help teams address the memory and serving demands of large models and long-context applications. “We expect NVIDIA Dynamo’s optimized KV-cache management and disaggregated serving to help us achieve better multi-GPU utilization, while built-in load balancing will keep latency more predictable, even during sudden traffic spikes,” said Richard Chang, software architect at Salesforce. “With support for multiple inference backends out of the box, Salesforce will be able to standardize on a single serving layer for today’s models and whatever comes next, without having to re-architect. NVIDIA open models provide another building block. Nemotron 3.5 Super VL is available through Amazon SageMaker JumpStart , bringing image, video and document understanding to applications such as computer-use agents and enterprise document workflows. The open model collaboration is also expanding with AWS’s own models. At re:Invent, AWS announced Amazon Ergo, a new frontier open weight model built for the speed, low cost and adaptability that software engineering and agentic work demand. At launch, Ergo is supported in open source inference engines like vLLM and SGLang, and can run on NVIDIA GPU-powered instances. Initial benchmarks by NVIDIA show Ergo with a 10x performance increase with high interactivity on Vera Rubin compared with GB300. This expands on AWS and NVIDIA’s joint work bringing open models onto AWS. AWS introduced GPU support for Event Functions on Lambda Managed Instances last month, letting developers run inference, media processing, 3D rendering, scientific computing and financial simulations on supported EC2 G-series instances while Lambda manages GPU drivers, frameworks and scaling. To help customers govern these agentic applications, NVIDIA and AWS are working to integrate Cedar, an open source policy language originally developed by AWS and now part of the Cloud Native Computing Foundation, into OpenShell, a safe, private runtime built by NVIDIA for autonomous AI agents, to help developers define and enforce what AI agents are allowed to access and do. Cedar makes these rules human-readable and supports formal analysis, enabling developers to mathematically verify properties of their authorization policies rather than relying solely on testing. Accelerating the Data Behind AI AI applications also depend on how quickly organizations can prepare, process and retrieve data. NVIDIA CUDA-X libraries bring GPU acceleration to those workloads. NVIDIA cuDF supports accelerated data processing on Amazon EMR, while NVIDIA cuVS powers Blackwell GPU-accelerated vector index building in Amazon OpenSearch Service, a managed retrieval engine for AI. Search and analytics built on OpenSearch builds vector indexes up to 10x faster at one-fourth the indexing cost compared to building without GPUs. In addition, Amazon Catalog uses NVIDIA cuVS on AWS Batch to speed up index builds by 6x and reduce approximate neighbor retrieval costs by 75%. Putting Agentic and Physical AI to Work Customer applications demonstrate how the infrastructure and software come together. Last month, H Company brought its agentic platform to the AWS European Sovereign Cloud , running inference on NVIDIA-powered infrastructure to keep customer data in the EU. The AWS Physical AI Toolchain, introduced in October, connects AWS services with NVIDIA Cosmos and Isaac models and Jetson platforms. Teams can use it to move faster from simulation to deployment. Fauna Robotics uses this workflow for its Sprout platform. Sprout runs on an NVIDIA Jetson AGX Orin, and its Whole-Body Controller was trained in NVIDIA Isaac Lab. Developers who have purchased a Sprout robot receive the same workflow out of the box with the Fauna software development kit. “Our Sprout robot was walking and dancing minutes after unboxing, and running custom motion tracking policies in days,” said Tom Silver, director of the Princeton Robot Planning and Learning Lab. “On other platforms, that takes months, even for experienced engineers.” To help more robotics companies develop and deploy robotic systems, AWS and NVIDIA, together with MassRobotics , have opened applications for the third cohort of the Physical AI Fellowship . This fellowship supports founders and technology leaders building AI-powered robotic systems, helping them bring the next generation of physical AI applications to market faster. At re:Invent, AWS named NVIDIA its Industry Partner of the Year for Auto and Manufacturing, recognizing the companies’ collaboration to give automotive customers a practical path to developing autonomous, software-defined vehicles and modernizing engineering and manufacturing. At GTC Washington, D.C., NVIDIA announced GeoNeMo , an open toolkit for building and deploying autonomous geospatial agents that analyze sensor data aboard satellites. AWS is exploring GeoNeMo deployment options across its cloud technologies. Learn more about Vera Rubin on AWS .",
+    "source_url": "https://blogs.nvidia.com/feed/",
+    "source_key": "nvidia-blog"
+  },
+  {
+    "id": "69bce839-4c13-5002-9f25-5f0a62e779c9",
+    "company": "Codex CLI",
+    "title": "rust-v0.174.0-alpha.16",
+    "url": "https://github.com/openai/codex/releases/tag/rust-v0.174.0-alpha.16",
+    "published_at": "2026-12-01T17:44:40+00:00",
+    "source_type": "rss_official",
+    "summary": "Release 0.174.0-alpha.16",
+    "content": "Release 0.174.0-alpha.16",
+    "source_url": "https://github.com/openai/codex/releases.atom",
+    "source_key": "codex-cli-releases"
+  },
+  {
+    "id": "81b63f1c-e4fc-57b9-924f-09a9164a432c",
+    "company": "Google DeepMind",
+    "title": "CellGemma: Predicting cell responses to help accelerate cancer research",
+    "url": "https://deepmind.google/blog/cellgemma-predicting-cell-responses-to-help-accelerate-cancer-research/",
+    "published_at": "2026-12-01T17:01:46+00:00",
+    "source_type": "rss_official",
+    "summary": "",
+    "content": "",
+    "source_url": "https://deepmind.google/blog/rss.xml",
+    "source_key": "deepmind-blog"
+  },
+  {
+    "id": "40202aa6-aa2a-5dcb-ac11-933ce5a86220",
+    "company": "Google DeepMind",
+    "title": "Accurate scientific data curation and citation verification with Google Antigravity",
+    "url": "https://deepmind.google/blog/scientific-data-curation-citation-verification-with-google-antigravity/",
+    "published_at": "2026-12-01T16:58:29+00:00",
+    "source_type": "rss_official",
+    "summary": "New Scientific Literature customizations to turn papers into datasets and verified manuscripts.",
+    "content": "New Scientific Literature customizations to turn papers into datasets and verified manuscripts.",
+    "source_url": "https://deepmind.google/blog/rss.xml",
+    "source_key": "deepmind-blog"
+  },
+  {
+    "id": "c3a45f0e-f141-5cd4-bb92-8c953aff5142",
+    "company": "OpenAI",
+    "title": "OpenAI and AWS expand partnership at re:Invent",
+    "url": "https://openai.com/index/openai-aws-reinvent-2026",
+    "published_at": "2026-12-01T16:30:00+00:00",
+    "source_type": "rss_official",
+    "summary": "OpenAI and AWS are expanding their partnership to help enterprises strengthen cyber defenses and bring AI into production.",
+    "content": "OpenAI and AWS are expanding their partnership to help enterprises strengthen cyber defenses and bring AI into production.",
+    "source_url": "https://openai.com/news/rss.xml",
+    "source_key": "openai-news"
+  },
+  {
+    "id": "6a2def5b-c699-504d-a26b-eaeb04587993",
+    "company": "Hugging Face",
+    "title": "Introducing DR Tulu 2: An open deep research agent trained in diverse simulated environments",
+    "url": "https://huggingface.co/blog/allenai/dr-tulu2",
+    "published_at": "2026-12-01T15:56:55+00:00",
+    "source_type": "rss_official",
+    "summary": "",
+    "content": "",
+    "source_url": "https://huggingface.co/blog/feed.xml",
+    "source_key": "hugging-face-blog"
+  },
+  {
+    "id": "623d9590-3948-5a8e-ba5c-1060e5b2d759",
+    "company": "Hugging Face",
+    "title": "Harness Engineering Through Configuration: What VAKRA Taught CUGA",
+    "url": "https://huggingface.co/blog/ibm-research/cuga-lessons-from-vakra",
+    "published_at": "2026-12-01T15:50:26+00:00",
+    "source_type": "rss_official",
+    "summary": "",
+    "content": "",
+    "source_url": "https://huggingface.co/blog/feed.xml",
+    "source_key": "hugging-face-blog"
+  },
+  {
+    "id": "9ccc252c-e443-589c-866b-7d8eacbcf1f8",
+    "company": "Anthropic",
+    "title": "Societal Impacts",
+    "url": "https://www.anthropic.com/research/team/societal-impacts",
+    "published_at": "2026-12-01T13:23:46.537+00:00",
+    "source_type": "scraped",
+    "summary": "",
+    "content": "",
+    "source_url": "https://www.anthropic.com/sitemap.xml",
+    "source_key": "anthropic-sitemap"
+  },
+  {
+    "id": "97011e83-2753-511a-962b-10f82d142771",
+    "company": "Mistral AI",
+    "title": "Voxtral Transcribe 3: Under the hood. | Mistral",
+    "url": "https://mistral.ai/news/voxtral-transcribe-3-tech-deep-dive/",
+    "published_at": "2026-12-01T12:00:23+00:00",
+    "source_type": "scraped",
+    "summary": "Voxtral Transcribe 3 achieves state-of-the-art transcription and diarization with support for more than 50 languages. It provides fast, accurate and realtime transcriptions to a global audience.",
+    "content": "Voxtral Transcribe 3 achieves state-of-the-art transcription and diarization with support for more than 50 languages. It provides fast, accurate and realtime transcriptions to a global audience.",
+    "source_url": "https://mistral.ai/sitemap-index.xml",
+    "source_key": "mistral-sitemap"
+  },
+  {
     "id": "2cb3f873-ca15-5692-a57c-0473290cbc10",
     "company": "NVIDIA AI",
     "title": "NVIDIA Advances Wireless Networks as Platforms for Physical AI",
@@ -103,14 +211,14 @@
     "published_at": "2026-12-01T10:00:02+00:00",
     "source_type": "rss_official",
     "summary": "As agents begin to act on a user’s behalf, open source technologies enable users to control what models they run, as well as where and how they run them — including on their local hardware — helping make technological advancements more accessible, affordable and secure. The latest local AI hardware — including NVIDIA RTX Spark, […]",
-    "content": "As agents begin to act on a user’s behalf, open source technologies enable users to control what models they run, as well as where and how they run them — including on their local hardware — helping make technological advancements more accessible, affordable and secure. The latest local AI hardware — including NVIDIA RTX Spark , DGX Spark and DGX Station — lets companies run open models safely and economically, fine-tune them for their needs and retrain using their data. And tools like OpenShell allow users to deploy and run agents safely. At GTC D.C., NVIDIA is bringing new capabilities to every layer of that stack: OpenShell enables agents to run sandboxing under strict security controls. The open, secure agent runtime is coming to Perplexity’s Portable Computer, and ServiceNow’s Arc desktop agent. DGX Spark clusters now scale to eight systems with NVIDIA Sync Cluster Assistant, running large, frontier-class models like Muse Spark Open locally. Experimental Ubuntu and Omarchy support arrives on NVIDIA RTX Spark laptops. New powerful open models empower agents, from NVIDIA Nemotron 4 Super to NVIDIA Nemotron 3.5 Decision, Thinking Machines’ Inkling 2 Mini and Meta’s Muse Spark Open. &nbsp; Read All NVIDIA GTC Washington, D.C., Announcements &nbsp; OpenShell Enables Advanced Security in Local AI Agents Agents can supercharge user productivity by reading files, running tools and writing code. Given those capabilities, it’s important to set clear boundaries on what an agent can do. OpenShell enforces those boundaries by running the agent in a sandbox with user-defined security policies. For example, a developer can let a coding agent freely edit and test in one repository without asking for permission at every step, while keeping the rest of the system off limits. Perplexity’s local agent platform, Portable Computer, is enabling OpenShell in beta on their Windows app, coming later this week. Follow @NVIDIARTXSpark on X for availability updates. ServiceNow built its Arc desktop agent from the ground up on OpenShell, relying on its secure runtime to enforce agent policy on local systems. Arc also taps into NVIDIA NeMo Switchyard model routing, enabling users to direct queries to smaller, cheaper models and escalate to larger models when needed. Learn more about NVIDIA’s work advancing agent safety . DGX Spark Clusters Enable Frontier Intelligence Deskside The most capable open models span hundreds of billions of parameters, which is more than a single system can hold in local memory, requiring cloud or data center resources to run them. Clustering DGX Spark systems together enables systems to pool memory to run these large models, keeping data local and eliminating per-token fees. The NVIDIA Sync app simplifies creating DGX Spark clusters. The app has been updated to support clustering of up to eight DGX Spark systems. With a cluster of eight DGX Spark systems, users can run ultralarge models such as Muse Spark Open for a completely local, frontier-class experience. DGX Spark clusters provide benefits beyond serving, delivering AI compute performance of up to 1 petaflop per system for pretraining workloads. An eight DGX Spark node cluster delivers an over 7x speedup over a single DGX Spark for pretraining a nanochat model with 896.5 million parameters, 20 transformer layers, and 1,280 and 2,048 token sequences — making DGX Spark clusters an ideal local platform for training small models from scratch. Clustering on DGX Spark is accelerated by the ultrafast NVIDIA ConnectX-7 interconnect. Users can connect up to four DGX Spark systems directly to each other using the ConnectX-7 cables, known as QSFP cables. Clustering eight DGX Spark systems requires connecting the systems using a network switch. Playbooks for multi-system cluster setups are available on build.nvidia.com/spark . Linux Experimental Distributions Now Available on NVIDIA RTX Spark Systems NVIDIA has collaborated with the open source community to enable Linux support in RTX Spark. The first experimental distributions are available for feedback: Canonical’s Ubuntu , and Omarchy’s agentic-first OS. The experience today is experimental, and compatibility may vary by device and workload. To get started: Check hardware compatibility . For Ubuntu, check the setup guide for the list of compatible devices. Omarchy currently works with ASUS and Dell systems, with additional manufacturer support coming shortly. Update Firmware. Go to Settings → Windows Update, install all available updates and restart. For users with ASUS laptops, complete the extra firmware update, and see the firmware instructions . Install Linux. Create a bootable USB drive and follow the distro setup guide. To keep Windows, follow the dual-boot setup steps for Ubuntu , Omarchy or Omarchy . Once Linux is installed, the recommended playbooks are available to inspire the next project: Run models and create content: Try ComfyUI , Open WebUI with Ollama or llama.cpp on DGX Spark . Build agents and set up compute: Get started with a command-line coding agent , try example NVIDIA NemoClaw agents or register AI compute with Brev . Fine-tune and optimize models: Explore LLaMA Factory , NVIDIA NeMo , Unsloth , vision language model fine-tuning or NVFP4 quantization with NVIDIA Model Optimizer . Developers are encouraged to share their experience with these experimental Linux builds with the Canonical Ubuntu and Omarchy teams, and the NVIDIA developer forums using the RTX-Spark-Linux tag. User feedback helps improve Linux support on NVIDIA RTX Spark. New Open Models for On-Device Agents NVIDIA Nemotron is a family of open models built for long-running agentic AI that developers can post-train on their own data and run on infrastructure they choose. Nemotron 4 Super , announced at GTC Washington, D.C. , today, is the first model in the new NVIDIA Nemotron 4 family. It’s designed for long-running coding and enterprise knowledge work agents and is expected to be available early next year. Nemotron 3.5 Decision is NVIDIA’s first decision model. The 8-billion-parameter open model helps agents classify requests, select tools or escalate complex cases to a person or larger model, and runs locally with vLLM on NVIDIA DGX Spark, DGX Station and RTX PRO 6000. NVIDIA plans to release Nemotron 3.5 Decision later this month. Thinking Machines ’ Inkling 2 Mini is a 26.4-billion-parameter open weight model that features a new looped transformer architecture that improves reasoning and agentic capabilities while maintaining a small memory footprint. With Unsloth’s recently released 3-bit quantization, people are successfully running it in as little as 16GB VRAM, enabling users to run agents in consumer-grade hardware such as NVIDIA RTX Spark 32GB Windows laptops. Download the original model weights from Hugging Face or Unsloth’s 3-bit checkpoint . Meta’s Muse Spark Open , an 816-billion-parameter model for coding, image reasoning and multistep tool use, now has optimized NVIDIA inference recipes to run with vLLM on one DGX Station , two DGX Station systems or eight DGX Spark systems . What to See at GTC Washington, D.C. To dive deeper into the latest developments, GTC Washington, D.C. attendees can tune into sessions on agents and on-device AI , with replays available on NVIDIA On-Demand after the event. Through Thursday, Dec. 3, at Supplyhouse D.C., attendees can also explore live agent demos, build a local AI agent with help from NVIDIA engineers at the Builder Bar and get resources to keep building at home. Attendees can purchase NVIDIA RTX Spark, DGX Spark and Jetson developer kits at the on-site Spark Store. Plus, ServiceNow is demoing its Arc desktop agent on RTX Spark — built from the ground up on OpenShell, and now with local model routing powered by NeMo Switchyard and Nemotron open models — for cost-efficient inference and data security. Check out the demo at GTC D.C. booth H965. #ICYMI: Recent Updates From NVIDIA Local AI NVIDIA PAIR 1.1. The latest release delivers vLLM support, expanding model downloads and improving routing, startup and reliability across paired devices. Download NVIDIA PAIR . Scaling Local AI With DGX Spark : Check out the latest NVIDIA technical blog on how clustering up to eight DGX Spark systems to run multi-model orchestration, enabling queries to be routed to small models for quick answers or to up to 1-trillion-parameter models to get access to frontier intelligence. Follow NVIDIA RTX Spark on X , Instagram , TikTok and Facebook — and stay informed by subscribing to the NVIDIA Local AI newsletter . Follow NVIDIA Workstation on LinkedIn and X . See notice regarding software product information. Livestream the NVIDIA GTC Washington, D.C., spotlight sessions from NVIDIA leaders and explore sessions . &nbsp; Read All NVIDIA GTC Washington, D.C., Announcements",
+    "content": "As agents begin to act on a user’s behalf, open source technologies enable users to control what models they run, as well as where and how they run them — including on their local hardware — helping make technological advancements more accessible, affordable and secure. The latest local AI hardware — including NVIDIA RTX Spark , DGX Spark and DGX Station — lets companies run open models safely and economically, fine-tune them for their needs and retrain using their data. And tools like OpenShell allow users to deploy and run agents safely. At GTC D.C., NVIDIA is bringing new capabilities to every layer of that stack: OpenShell enables agents to run sandboxing under strict security controls. The open, secure agent runtime is coming to Perplexity’s Portable Computer, and ServiceNow’s Arc desktop agent. DGX Spark clusters now scale to eight systems with NVIDIA Sync Cluster Assistant, running large, frontier-class models like Muse Spark Open locally. Experimental Ubuntu and Omarchy support arrives on NVIDIA RTX Spark laptops. New powerful open models empower agents, from NVIDIA Nemotron 4 Super to NVIDIA Nemotron 3.5 Decision, Thinking Machines’ Inkling 2 Mini and Meta’s Muse Spark Open. &nbsp; Read All NVIDIA GTC Washington, D.C., Announcements &nbsp; OpenShell Enables Advanced Security in Local AI Agents Agents can supercharge user productivity by reading files, running tools and writing code. Given those capabilities, it’s important to set clear boundaries on what an agent can do. OpenShell enforces those boundaries by running the agent in a sandbox with user-defined security policies. For example, a developer can let a coding agent freely edit and test in one repository without asking for permission at every step, while keeping the rest of the system off limits. Perplexity’s local agent platform, Portable Computer, is enabling OpenShell in beta on their Windows app, coming later this week. Follow @NVIDIARTXSpark on X for availability updates. ServiceNow built its Arc desktop agent from the ground up on OpenShell, relying on its secure runtime to enforce agent policy on local systems. Arc also taps into NVIDIA NeMo Switchyard model routing, enabling users to direct queries to smaller, cheaper models and escalate to larger models when needed. Learn more about NVIDIA’s work advancing agent safety . DGX Spark Clusters Enable Frontier Intelligence Deskside The most capable open models span hundreds of billions of parameters, which is more than a single system can hold in local memory, requiring cloud or data center resources to run them. Clustering DGX Spark systems together enables systems to pool memory to run these large models, keeping data local and eliminating per-token fees. The NVIDIA Sync app simplifies creating DGX Spark clusters. The app has been updated to support clustering of up to eight DGX Spark systems. With a cluster of eight DGX Spark systems, users can run ultralarge models such as Muse Spark Open for a completely local, frontier-class experience. DGX Spark clusters provide benefits beyond serving, delivering AI compute performance of up to 1 petaflop per system for pretraining workloads. An eight DGX Spark node cluster delivers an over 7x speedup over a single DGX Spark for pretraining a nanochat model with 896.5 million parameters, 20 transformer layers, and 1,280 and 2,048 token sequences — making DGX Spark clusters an ideal local platform for training small models from scratch. Clustering on DGX Spark is accelerated by the ultrafast NVIDIA ConnectX-7 interconnect. Users can connect up to four DGX Spark systems directly to each other using the ConnectX-7 cables, known as QSFP cables. Clustering eight DGX Spark systems requires connecting the systems using a network switch. Playbooks for multi-system cluster setups are available on build.nvidia.com/spark . Linux Experimental Distributions Now Available on NVIDIA RTX Spark Systems NVIDIA has collaborated with the open source community to enable Linux support in RTX Spark. The first experimental distributions are available for feedback: Canonical’s Ubuntu , and Omarchy’s agentic-first OS. The experience today is experimental, and compatibility may vary by device and workload. To get started: Check hardware compatibility . For Ubuntu, check the setup guide for the list of compatible devices. Omarchy currently works with ASUS and Dell systems, with additional manufacturer support coming shortly. Update Firmware. Go to Settings → Windows Update, install all available updates and restart. For users with ASUS laptops, complete the extra firmware update, and see the firmware instructions . Install Linux. Create a bootable USB drive and follow the distro setup guide. To keep Windows, follow the setup steps for Ubuntu install guide, Omarchy dual-boot setup guide or Omarchy install guide. Once Linux is installed, the recommended playbooks are available to inspire the next project: Run models and create content: Try ComfyUI , Open WebUI with Ollama or llama.cpp on DGX Spark . Build agents and set up compute: Get started with a command-line coding agent , try example NVIDIA NemoClaw agents or register AI compute with Brev . Fine-tune and optimize models: Explore LLaMA Factory , NVIDIA NeMo , Unsloth , vision language model fine-tuning or NVFP4 quantization with NVIDIA Model Optimizer . Developers are encouraged to share their experience with these experimental Linux builds with the Canonical Ubuntu and Omarchy teams, and the NVIDIA developer forums using the RTX-Spark-Linux tag. User feedback helps improve Linux support on NVIDIA RTX Spark. New Open Models for On-Device Agents NVIDIA Nemotron is a family of open models built for long-running agentic AI that developers can post-train on their own data and run on infrastructure they choose. Nemotron 4 Super , announced at GTC Washington, D.C. , today, is the first model in the new NVIDIA Nemotron 4 family. It’s designed for long-running coding and enterprise knowledge work agents and is expected to be available early next year. Nemotron 3.5 Decision is NVIDIA’s first decision model. The 8-billion-parameter open model helps agents classify requests, select tools or escalate complex cases to a person or larger model, and runs locally with vLLM on NVIDIA DGX Spark, DGX Station and RTX PRO 6000. NVIDIA plans to release Nemotron 3.5 Decision later this month. Thinking Machines ’ Inkling 2 Mini is a 26.4-billion-parameter open weight model that features a new looped transformer architecture that improves reasoning and agentic capabilities while maintaining a small memory footprint. With Unsloth’s recently released 3-bit quantization, people are successfully running it in as little as 16GB VRAM, enabling users to run agents in consumer-grade hardware such as NVIDIA RTX Spark 32GB Windows laptops. Download the original model weights from Hugging Face or Unsloth’s 3-bit checkpoint . Meta’s Muse Spark Open , an 816-billion-parameter model for coding, image reasoning and multistep tool use, now has optimized NVIDIA inference recipes to run with vLLM on one DGX Station , two DGX Station systems or eight DGX Spark systems . What to See at GTC Washington, D.C. To dive deeper into the latest developments, GTC Washington, D.C. attendees can tune into sessions on agents and on-device AI , with replays available on NVIDIA On-Demand after the event. Through Thursday, Dec. 3, at Supplyhouse D.C., attendees can also explore live agent demos, build a local AI agent with help from NVIDIA engineers at the Builder Bar and get resources to keep building at home. Attendees can purchase NVIDIA RTX Spark, DGX Spark and Jetson developer kits at the on-site Spark Store. Plus, ServiceNow is demoing its Arc desktop agent on RTX Spark — built from the ground up on OpenShell, and now with local model routing powered by NeMo Switchyard and Nemotron open models — for cost-efficient inference and data security. Check out the demo at GTC D.C. booth H965. #ICYMI: Recent Updates From NVIDIA Local AI NVIDIA PAIR 1.1. The latest release delivers vLLM support, expanding model downloads and improving routing, startup and reliability across paired devices. Download NVIDIA PAIR . Scaling Local AI With DGX Spark : Check out the latest NVIDIA technical blog on how clustering up to eight DGX Spark systems to run multi-model orchestration, enabling queries to be routed to small models for quick answers or to up to 1-trillion-parameter models to get access to frontier intelligence. Follow NVIDIA RTX Spark on X , Instagram , TikTok and Facebook — and stay informed by subscribing to the NVIDIA Local AI newsletter . Follow NVIDIA Workstation on LinkedIn and X . See notice regarding software product information. Livestream the NVIDIA GTC Washington, D.C., spotlight sessions from NVIDIA leaders and explore sessions . &nbsp; Read All NVIDIA GTC Washington, D.C., Announcements",
     "source_url": "https://blogs.nvidia.com/feed/",
     "source_key": "nvidia-blog"
   },
   {
     "id": "8cae3a1a-d758-5b66-b98f-45d408cdc8f1",
     "company": "Codex CLI",
-    "title": "rust-v0.174.0-alpha.15",
+    "title": "0.174.0-alpha.15",
     "url": "https://github.com/openai/codex/releases/tag/rust-v0.174.0-alpha.15",
     "published_at": "2026-12-01T08:33:01+00:00",
     "source_type": "rss_official",
@@ -178,6 +286,18 @@
     "content": "Release 0.174.0-alpha.14",
     "source_url": "https://github.com/openai/codex/releases.atom",
     "source_key": "codex-cli-releases"
+  },
+  {
+    "id": "bba8d500-6b7c-52ce-96c7-f494e5dbb9d4",
+    "company": "IBM Research",
+    "title": "What Anthropic’s new research means for PQC",
+    "url": "https://research.ibm.com/blog/anthropic-pqc-security",
+    "published_at": "2026-12-01T06:00:00+00:00",
+    "source_type": "rss_official",
+    "summary": "New research from Anthropic has identified a novel approach to attacking ML-KEM and ML-DSA.",
+    "content": "New research from Anthropic has identified a novel approach to attacking ML-KEM and ML-DSA.",
+    "source_url": "https://research.ibm.com/rss",
+    "source_key": "ibm-research"
   },
   {
     "id": "67a2e5f5-f7b4-512d-9acf-199d7daf53d3",
@@ -254,7 +374,7 @@
   {
     "id": "8ced7f4b-05d9-55e2-9a9e-2243702bcbe7",
     "company": "Codex CLI",
-    "title": "rust-v0.173.0-alpha.4.1",
+    "title": "0.173.0-alpha.4.1",
     "url": "https://github.com/openai/codex/releases/tag/rust-v0.173.0-alpha.4.1",
     "published_at": "2026-12-01T01:51:10+00:00",
     "source_type": "rss_official",
@@ -346,6 +466,18 @@
     "content": "Release 0.174.0-alpha.10",
     "source_url": "https://github.com/openai/codex/releases.atom",
     "source_key": "codex-cli-releases"
+  },
+  {
+    "id": "8b22b086-3471-5f02-bc09-b5ecd63367fc",
+    "company": "IBM Research",
+    "title": "Ponder This Challenge - December 2026 - Big Fish",
+    "url": "https://research.ibm.com/blog/ponder-this-december-2026",
+    "published_at": "2026-11-30T23:00:00+00:00",
+    "source_type": "rss_official",
+    "summary": "",
+    "content": "",
+    "source_url": "https://research.ibm.com/rss",
+    "source_key": "ibm-research"
   },
   {
     "id": "df1bfaab-d5b1-584a-befb-6f5f64832ca6",
@@ -27014,12 +27146,12 @@
   {
     "id": "f9dbec0e-732d-57d9-8a92-2ad933b95df0",
     "company": "Anthropic",
-    "title": "Anthropic Economic Index: AI's impact on software development",
+    "title": "Economic Index: AI's impact on software development",
     "url": "https://www.anthropic.com/research/impact-software-development",
     "published_at": "2025-04-28T00:00:00.000Z",
     "source_type": "scraped",
-    "summary": "Data on how software developers are using Claude",
-    "content": "Data on how software developers are using Claude",
+    "summary": "Data from the Anthropic Economic Index on how software developers are using Claude.",
+    "content": "Data from the Anthropic Economic Index on how software developers are using Claude.",
     "source_url": "https://www.anthropic.com/sitemap.xml",
     "source_key": "anthropic-sitemap"
   },
@@ -38914,6 +39046,18 @@
     "content": "OpenAI introduces three Academy courses that help people build practical AI skills, create repeatable workflows, and apply agents in everyday work.",
     "source_url": "https://openai.com/news/rss.xml",
     "source_key": "openai-news"
+  },
+  {
+    "id": "b7ba1dfe-d4bb-5113-9963-bcee0df7c206",
+    "company": "Anthropic",
+    "title": "Results from first Anthropic Public Record",
+    "url": "https://www.anthropic.com/research/anthropic-public-record",
+    "published_at": "2026-06-12T00:00:00+00:00",
+    "source_type": "scraped",
+    "summary": "Anthropic Public Record is a national survey of attitudes and opinions towards AI.",
+    "content": "Anthropic Public Record is a national survey of attitudes and opinions towards AI.",
+    "source_url": "https://www.anthropic.com/sitemap.xml",
+    "source_key": "anthropic-sitemap"
   },
   {
     "id": "763bf928-27e8-4c61-bd60-ab05f9fc77c1",
@@ -55582,6 +55726,18 @@
     "content": "",
     "source_url": "https://huggingface.co/blog/feed.xml",
     "source_key": "hugging-face-blog"
+  },
+  {
+    "id": "30d503b5-3ecb-58ba-ab55-4baaae1909ae",
+    "company": "Anthropic",
+    "title": "Anthropic Education Report: How University Students Use Claude",
+    "url": "https://www.anthropic.com/research/anthropic-education-report-how-university-students-use-claude",
+    "published_at": "2025-04-08T00:00:00+00:00",
+    "source_type": "scraped",
+    "summary": "AI systems are no longer just specialized research tools: they’re everyday academic companions. As AIs integrate more deeply into educational environments, we need to consider important questions about learning, assessment, and skill development. Until now, most discussions have relied on surveys and controlled experiments rather than direct evidence of how students naturally integrate AI into their academic work in real settings.",
+    "content": "AI systems are no longer just specialized research tools: they’re everyday academic companions. As AIs integrate more deeply into educational environments, we need to consider important questions about learning, assessment, and skill development. Until now, most discussions have relied on surveys and controlled experiments rather than direct evidence of how students naturally integrate AI into their academic work in real settings.",
+    "source_url": "https://www.anthropic.com/sitemap.xml",
+    "source_key": "anthropic-sitemap"
   },
   {
     "id": "62880f23-1114-462d-94b3-87d22d4d8849",
