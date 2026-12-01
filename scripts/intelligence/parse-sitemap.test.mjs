@@ -126,3 +126,100 @@ test('publication date fallback preserves priority and rejects all-invalid dates
   expect(parse(html.replace('2025-02-01', 'invalid').replace('2025-01-01', 'invalid'))).toBe('2026-10-15T00:00:00.000Z');
   expect(parsePageMetadata(source, '<title>Missing dates</title>', 'https://example.com/news/model-release', { lastModified: 'invalid' })).toBeNull();
 });
+
+describe('bounded sitemap paths', () => {
+  const urlset = (paths) => `<?xml version="1.0"?><urlset>${paths.map((path) => (
+    `<url><loc>https://example.com${path}</loc><lastmod>2026-11-20</lastmod></url>`
+  )).join('')}</urlset>`;
+  const paths = (currentSource, entries) => parseSitemap(currentSource, urlset(entries))
+    .map(({ url }) => new URL(url).pathname);
+
+  test('a section prefix admits pages inside the section but not the section index', () => {
+    const blogSource = { ...source, includePaths: ['/en/blog/model/'] };
+    expect(paths(blogSource, [
+      '/en/blog/model/',
+      '/en/blog/model',
+      '/en/blog/model/GLM-5.4/',
+      '/en/blog/tutorial/M11W5A/',
+    ])).toEqual(['/en/blog/model/GLM-5.4/']);
+  });
+
+  test('a root slug prefix admits single root-level pages only', () => {
+    const launchSource = { ...source, includePaths: ['/claude-'] };
+    expect(paths(launchSource, [
+      '/claude-fable-and-mythos-5-2',
+      '/claude-corps',
+      '/claude-corps/fellow',
+      '/claude-',
+      '/news/claude-opus-5-5',
+      '/careers',
+    ]).sort()).toEqual(['/claude-corps', '/claude-fable-and-mythos-5-2']);
+  });
+});
+
+describe('root-level launch pages date themselves', () => {
+  const launchSource = {
+    sourceKey: 'example-launch-pages',
+    officialUrl: 'https://example.com/news',
+    endpointUrl: 'https://example.com/sitemap.xml',
+    includePaths: ['/claude-'],
+  };
+  const launchPage = (body) => `<html><head>
+    <link rel="canonical" href="https://example.com/claude-example-5-2"/>
+    <meta property="og:title" content="Introducing Claude Example 5.2"/>
+    </head><body>${body}</body></html>`;
+  const parse = (body) => parsePageMetadata(
+    launchSource,
+    launchPage(body),
+    'https://example.com/claude-example-5-2',
+    { lastModified: '2026-11-11T18:10:20.077Z' },
+  );
+
+  test('uses the page time element, not sitemap lastmod', () => {
+    expect(parse('<time dateTime="2026-11-09">November 9, 2026</time>')).toMatchObject({
+      title: 'Introducing Claude Example 5.2',
+      url: 'https://example.com/claude-example-5-2',
+      published_at: '2026-11-09T00:00:00.000Z',
+    });
+  });
+
+  test('skips a page without its own date instead of falling back to lastmod', () => {
+    expect(parse('<p>Program details</p>')).toBeNull();
+  });
+
+  test('skips a page whose time elements disagree', () => {
+    expect(parse('<time dateTime="2026-11-09"></time><time datetime="2026-10-01"></time>')).toBeNull();
+  });
+
+  test('section pages keep their existing date rules', () => {
+    const sectionPage = launchPage('<time dateTime="2026-11-09"></time>')
+      .replace('https://example.com/claude-example-5-2', 'https://example.com/news/example');
+    expect(parsePageMetadata(source, sectionPage, 'https://example.com/news/example', {
+      lastModified: '2026-11-11T00:00:00.000Z',
+    })?.published_at).toBe('2026-11-11T00:00:00.000Z');
+  });
+});
+
+test('Z.AI model blog pages date from the page and drop the site title suffix', () => {
+  const zSource = {
+    sourceKey: 'z-ai-model-blog',
+    officialUrl: 'https://autoclaw.z.ai/en/blog/model/',
+    endpointUrl: 'https://autoclaw.z.ai/sitemap.xml',
+    includePaths: ['/en/blog/model/'],
+  };
+  const post = `<html><head>
+    <link rel="canonical" href="https://autoclaw.z.ai/en/blog/model/GLM-5.4/">
+    <meta property="og:title" content="Meet GLM-5.4 in AutoClaw. | AutoClaw Blog">
+    <meta property="article:published_time" content="2026-11-23T09:39:22.000Z">
+    </head></html>`;
+  const index = `<html><head>
+    <link rel="canonical" href="https://autoclaw.z.ai/en/blog/model/">
+    <meta property="og:title" content="AutoClaw Models | GLM-5.4 and AI Agent Model Capabilities">
+    </head></html>`;
+  expect(parsePageMetadata(zSource, post, 'https://autoclaw.z.ai/en/blog/model/GLM-5.4/', {
+    lastModified: '2026-11-30T00:00:00.000Z',
+  })).toMatchObject({ title: 'Meet GLM-5.4 in AutoClaw.', published_at: '2026-11-23T09:39:22.000Z' });
+  expect(parsePageMetadata(zSource, index, 'https://autoclaw.z.ai/en/blog/model/', {
+    lastModified: '2026-11-23T00:00:00.000Z',
+  })).toBeNull();
+});

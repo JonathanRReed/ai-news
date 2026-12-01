@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'bun:test';
-import { manifestRows, runIngestion } from './ingest.mjs';
+import { manifestRows, runIngestion, runSummary, sanitizedLogError } from './ingest.mjs';
 
 const manifest = {
   entities: [
@@ -453,4 +453,67 @@ test('same-source stored and incoming GUID conflicts fail before silently discar
       items: [{...validItem, external_id: 'H'}]})});
   expect(receipt.sources[0].error).toBe('conflicting source item identities');
   expect(client.calls.upserts.some(({table}) => table === 'content_items')).toBeFalse();
+});
+
+describe('runSummary', () => {
+  test('names each failed source with its HTTP status and a sanitized error', async () => {
+    const receipt = await runIngestion({
+      manifest,
+      client: fakeClient(),
+      now: '2026-08-30T13:00:00.000Z',
+      fetchSourceImpl: async (source) => (
+        source.required
+          ? {
+            status: 'success',
+            items: [validItem],
+            httpStatus: 200,
+            fetchedAt: '2026-08-30T13:00:00.000Z',
+            etag: null,
+            lastModified: null,
+            error: null,
+          }
+          : {
+            status: 'failed',
+            items: [],
+            httpStatus: 403,
+            fetchedAt: '2026-08-30T13:00:00.000Z',
+            etag: null,
+            lastModified: null,
+            error: 'HTTP 403',
+          }
+      ),
+    });
+    const failedKeys = manifest.sources
+      .filter(({ active, required }) => active && !required)
+      .map(({ sourceKey }) => sourceKey);
+    const summary = runSummary(receipt, 'docs/operations/receipts/example.json');
+
+    expect(failedKeys.length).toBeGreaterThan(0);
+    expect(summary.counts.failed).toBe(failedKeys.length);
+    expect(summary.failures).toEqual(failedKeys.map((sourceKey) => ({
+      sourceKey,
+      httpStatus: 403,
+      error: 'HTTP 403',
+    })));
+    expect(summary.receipt).toBe('docs/operations/receipts/example.json');
+    expect(summary).not.toHaveProperty('sources');
+  });
+
+  test('reports no failures for a clean run', () => {
+    const summary = runSummary({
+      status: 'success',
+      counts: { sources: 1, succeeded: 1, failed: 0, items: 2 },
+      requiredFailures: [],
+      sources: [{ sourceKey: 'a', status: 'success', httpStatus: 200, error: null }],
+    }, null);
+    expect(summary.failures).toEqual([]);
+  });
+
+  test('strips URLs and bounds error length', () => {
+    expect(sanitizedLogError('fetch https://example.com/feed?token=abc failed'))
+      .toBe('fetch [url] failed');
+    expect(sanitizedLogError('x'.repeat(500))).toHaveLength(160);
+    expect(sanitizedLogError(null)).toBeNull();
+    expect(sanitizedLogError('  ')).toBeNull();
+  });
 });

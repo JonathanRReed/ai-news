@@ -19,8 +19,22 @@ function webUrl(source, value) {
   }
 }
 
+// A prefix ending in "/" admits pages inside that section, never the section index itself.
+// A prefix without a trailing slash, such as "/claude-", admits only single root-level pages
+// (e.g. /claude-opus-5-5), never their subpages, and those pages must date themselves.
+function pathRule(prefix, pathname) {
+  if (!pathname.startsWith(prefix)) return null;
+  const rest = pathname.slice(prefix.length);
+  if (prefix.endsWith('/')) return rest.replace(/\/$/, '') ? 'section' : null;
+  return /^[^/]+\/?$/.test(rest) ? 'root' : null;
+}
+
 function includedPath(source, pathname) {
-  return !source.includePaths?.length || source.includePaths.some((prefix) => pathname.startsWith(prefix));
+  return !source.includePaths?.length || source.includePaths.some((prefix) => pathRule(prefix, pathname));
+}
+
+function rootLevelPage(source, pathname) {
+  return (source.includePaths ?? []).some((prefix) => pathRule(prefix, pathname) === 'root');
 }
 
 export function parseSitemap(source, xml) {
@@ -48,10 +62,11 @@ export function parseSitemap(source, xml) {
 const TITLE_SUFFIXES = new Map([
   ['xai-news-sitemap', [' | SpaceXSI', ' | xAI']],
   ['deepseek-api-news', [' | DeepSeek API Docs']],
+  ['z-ai-model-blog', [' | AutoClaw Blog', ' | AutoClaw']],
 ]);
 const CHANGELOG_SUMMARY_LENGTH = 280;
 // Sitemap lastmod tracks edits, not publication. These sources must date from the page or be skipped.
-const PAGE_DATED_SOURCES = new Set(['xai-news-sitemap', 'deepseek-api-news']);
+const PAGE_DATED_SOURCES = new Set(['xai-news-sitemap', 'deepseek-api-news', 'z-ai-model-blog']);
 
 function utcDate(year, month, day) {
   const date = new Date(Date.UTC(year, month - 1, day));
@@ -105,6 +120,17 @@ function metaContent(html, key) {
   return matching ? attribute(matching, 'content') : '';
 }
 
+// Root-level launch pages show their date in a <time dateTime> element. Only a page whose
+// <time> elements all name one date is dated; anything ambiguous is skipped.
+function singleTimeElementDate(html) {
+  const dates = new Set();
+  for (const [tag] of html.matchAll(/<time\b[^>]*>/gi)) {
+    const date = normalizeDate(attribute(tag, 'datetime'));
+    if (date) dates.add(date);
+  }
+  return dates.size === 1 ? [...dates][0] : null;
+}
+
 function canonicalLink(html) {
   const tags = [...html.matchAll(/<link\b[^>]*>/gi)].map((match) => match[0]);
   const canonical = tags.find((tag) => attribute(tag, 'rel').toLowerCase() === 'canonical');
@@ -155,11 +181,13 @@ export function parsePageMetadata(source, html, requestUrl, options = {}) {
     metaContent(html, 'og:description') || metaContent(html, 'description'),
   );
   const summary = isSourceBoilerplate(source.sourceKey, extractedSummary) ? '' : extractedSummary;
+  const rootPage = rootLevelPage(source, canonical.pathname);
   const publishedAt = normalizeDate(metaContent(html, 'article:published_time')) ||
     normalizeDate(metaContent(html, 'datePublished')) ||
     structuredPublicationDate(source, html, canonical) ||
     sourcePageDate(source, html, canonical) ||
-    (PAGE_DATED_SOURCES.has(source.sourceKey) ? null : normalizeDate(options.lastModified));
+    (rootPage ? singleTimeElementDate(html) : null) ||
+    (PAGE_DATED_SOURCES.has(source.sourceKey) || rootPage ? null : normalizeDate(options.lastModified));
   if (!title || !publishedAt) return null;
 
   return {

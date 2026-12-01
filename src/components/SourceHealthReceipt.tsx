@@ -1,6 +1,6 @@
 /* global AbortController */
 import React, { useEffect, useMemo, useState } from "react";
-import { displayedSourceHealth } from "../lib/source-health.js";
+import { displayedSourceHealth, newestItemDate, receiptStatus, type ReceiptStatus } from "../lib/source-health.js";
 import { cn } from "../lib/utils.js";
 import { supabaseConfigured } from "../lib/supabaseClient.js";
 import { fetchSourceHealth } from "../lib/fetchSourceHealth.js";
@@ -65,19 +65,30 @@ function dateTime(value: string | null): string {
 
 // The same written labels the overview panel uses, so one source never reads
 // "healthy" here and "Checked recently" there.
-function statusLabel(health: SourceHealth["health"]): string {
-  switch (health) {
+function statusLabel(status: ReceiptStatus): string {
+  switch (status) {
     case "healthy": return "Checked recently";
     case "stale": return "Delayed";
     case "inactive": return "Not active";
+    case "check_failed": return "Last check failed";
     default: return "Unavailable";
   }
 }
 
-function statusClass(health: SourceHealth["health"]): string {
-  if (health === "healthy") return "border-ok/45 text-ok";
-  if (health === "failing") return "border-brand/70 text-brand-hover";
+function statusClass(status: ReceiptStatus): string {
+  if (status === "healthy") return "border-ok/45 text-ok";
+  if (status === "failing") return "border-brand/70 text-brand-hover";
   return "border-warn/45 text-warn";
+}
+
+export function SourceStatus({ health }: { health: Pick<SourceHealth, "health" | "consecutive_failures" | "last_item_at"> }) {
+  const status = receiptStatus(health.health, health.consecutive_failures);
+  return (
+    <span className="flex flex-wrap items-center gap-2">
+      <span className="micro-label text-text-2">Newest item {newestItemDate(health.last_item_at)}</span>
+      <span className={cn("micro-label border px-2 py-1", statusClass(status))}>{statusLabel(status)}</span>
+    </span>
+  );
 }
 
 export default function SourceHealthReceipt({
@@ -129,9 +140,11 @@ export default function SourceHealthReceipt({
           <article key={source.sourceKey} className="p-5">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <h3 className="font-bold text-white">{source.name}</h3>
-              <span className={cn("micro-label border px-2 py-1", health ? statusClass(health.health) : "border-white/20 text-text-2")}>
-                {health ? statusLabel(health.health) : state === "loading" ? "Checking" : source.active ? "Tracked" : "Not active"}
-              </span>
+              {health ? <SourceStatus health={health} /> : (
+                <span className="micro-label border border-white/20 px-2 py-1 text-text-2">
+                  {state === "loading" ? "Checking" : source.active ? "Tracked" : "Not active"}
+                </span>
+              )}
             </div>
             {source.description && <p className="micro-label mt-3 text-text-2">{source.description}</p>}
             {health ? (

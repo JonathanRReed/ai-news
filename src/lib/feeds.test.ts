@@ -1,0 +1,37 @@
+import { expect, test } from "bun:test";
+import { buildJsonFeed } from "./feeds.js";
+
+test("every JSON Feed 1.1 item carries content_text from its excerpt", () => {
+  const feed = JSON.parse(buildJsonFeed({
+    title: "AI News Hub - Example",
+    description: "Primary-source updates from Example.",
+    feedPath: "/feed/entity/example.json",
+    buildDate: "Mon, 30 Nov 2026 12:00:00 GMT",
+    items: [
+      {
+        id: "example-1",
+        company: "Example",
+        title: "Example model release",
+        url: "https://example.com/news/model",
+        published_at: "2026-11-30T10:00:00Z",
+        summary: "A first-party description of what changed.",
+      },
+      {
+        id: "example-2",
+        company: "Example",
+        title: "Untitled update",
+        url: "https://example.com/news/update",
+        published_at: "2026-11-29T10:00:00Z",
+      },
+    ],
+  }));
+
+  expect(feed.version).toBe("https://jsonfeed.org/version/1.1");
+  expect(feed.items).toHaveLength(2);
+  expect(feed.items[0].content_text).toBe("A first-party description of what changed.");
+  expect(feed.items[0].summary).toBe(feed.items[0].content_text);
+  // A record with no publisher excerpt still needs real text: an empty string
+  // satisfies the type but not the spec's intent.
+  expect(feed.items[1].content_text).toBe("Untitled update");
+  for (const item of feed.items) expect(item.content_text.length).toBeGreaterThan(0);
+});

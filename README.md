@@ -59,8 +59,8 @@ All feeds are public and need no key.
 
 | Path | Contents |
 | --- | --- |
-| `/feed.xml`, `/articles.json` | Complete public cache |
-| `/feed/major.xml` | Major Updates with selection reasons |
+| `/feed.xml`, `/articles.json` | Latest 50 RSS items and latest 300 JSON records from the public cache |
+| `/feed/major.xml` | Major Updates |
 | `/feed/labs.xml`, `/feed/harnesses.xml` | Section feeds |
 | `/feed/entity/{slug}.xml`, `/feed/entity/{slug}.json` | Per-entity records |
 | `/feed/topic/{slug}.xml` | Topic records |

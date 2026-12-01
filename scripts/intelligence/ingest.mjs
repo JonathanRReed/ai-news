@@ -377,6 +377,37 @@ export async function runIngestion({
   return receipt;
 }
 
+const MAX_LOGGED_ERROR_LENGTH = 160;
+
+// Collector errors are short fixed strings, but the CI log is public: keep it to one
+// bounded line with no URLs, query strings, or response bodies.
+export function sanitizedLogError(value) {
+  if (typeof value !== 'string' || !value.trim()) return null;
+  const cleaned = value
+    .replace(/[a-z][a-z0-9+.-]*:\/\/\S+/gi, '[url]')
+    .replace(/\s+/g, ' ')
+    .trim();
+  return cleaned.length > MAX_LOGGED_ERROR_LENGTH
+    ? `${cleaned.slice(0, MAX_LOGGED_ERROR_LENGTH - 1)}…`
+    : cleaned;
+}
+
+export function runSummary(receipt, storedReceipt) {
+  return {
+    status: receipt.status,
+    counts: receipt.counts,
+    requiredFailures: receipt.requiredFailures,
+    failures: receipt.sources
+      .filter(({ status }) => status === 'failed')
+      .map(({ sourceKey, httpStatus, error }) => ({
+        sourceKey,
+        httpStatus: httpStatus ?? null,
+        error: sanitizedLogError(error),
+      })),
+    receipt: storedReceipt,
+  };
+}
+
 if (import.meta.main) {
   const url = globalThis.process.env.SUPABASE_URL;
   const serviceRoleKey = globalThis.process.env.SUPABASE_SERVICE_ROLE_KEY;
@@ -385,6 +416,6 @@ if (import.meta.main) {
   const timestamp = receipt.completedAt.replaceAll(':', '-');
   const path = `docs/operations/receipts/ingestion-${timestamp}.json`;
   const stored = await writeReceipt(receipt, path);
-  globalThis.console.log(JSON.stringify({ status: receipt.status, counts: receipt.counts, requiredFailures: receipt.requiredFailures, receipt: stored }));
+  globalThis.console.log(JSON.stringify(runSummary(receipt, stored)));
   if (receipt.status === 'failed') globalThis.process.exitCode = 1;
 }
