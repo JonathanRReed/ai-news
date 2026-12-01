@@ -76,17 +76,22 @@ export function buildJsonFeed({ title, description, feedPath, items, buildDate, 
     feed_url: `${SITE_URL}${feedPath}`,
     description,
     date_modified: new Date(buildDate).toISOString(),
-    items: items.slice(0, limit).map((article) => ({
-      id: article.id,
-      url: article.url,
-      external_url: article.url,
-      title: article.title,
-      summary: articleExcerpt(article),
-      date_published: article.published_at,
-      authors: [{ name: article.company }],
-      tags: [article.company],
-      _ai_news_permalink: `${SITE_URL}/article/${article.id}/`,
-    })),
+    items: items.slice(0, limit).map((article) => {
+      const excerpt = articleExcerpt(article);
+      return {
+        id: article.id,
+        url: article.url,
+        external_url: article.url,
+        title: article.title,
+        // JSON Feed 1.1 requires content_text or content_html on every item.
+        content_text: excerpt,
+        summary: excerpt,
+        date_published: article.published_at,
+        authors: [{ name: article.company }],
+        tags: [article.company],
+        _ai_news_permalink: `${SITE_URL}/article/${article.id}/`,
+      };
+    }),
   }, null, 2);
 }
 

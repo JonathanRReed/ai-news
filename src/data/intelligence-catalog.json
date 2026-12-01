@@ -149,7 +149,7 @@
       "slug": "microsoft-ai",
       "name": "Microsoft AI",
       "entityType": "provider",
-      "status": "watchlist",
+      "status": "active",
       "homepageUrl": "https://www.microsoft.ai",
       "summary": ""
     },
@@ -375,7 +375,7 @@
       "sourceKey": "deepseek-api-news",
       "entitySlug": "deepseek",
       "name": "DeepSeek API News",
-      "officialUrl": "https://api-docs.deepseek.com/news/",
+      "officialUrl": "https://api-docs.deepseek.com/updates/",
       "endpointUrl": "https://api-docs.deepseek.com/sitemap.xml",
       "transportType": "sitemap",
       "sourceRole": "newsroom",
@@ -494,7 +494,7 @@
       "itemType": "other",
       "active": true,
       "archiveOnly": false,
-      "required": true,
+      "required": false,
       "verifiedAt": "2026-08-30",
       "includePaths": [],
       "allowedHosts": []
@@ -517,6 +517,26 @@
       "includePaths": [
         "/news/",
         "/research/"
+      ],
+      "allowedHosts": []
+    },
+    {
+      "sourceKey": "anthropic-launch-pages",
+      "entitySlug": "anthropic",
+      "name": "Anthropic Launch Pages",
+      "officialUrl": "https://www.anthropic.com/news",
+      "endpointUrl": "https://www.anthropic.com/sitemap.xml",
+      "transportType": "sitemap",
+      "sourceRole": "newsroom",
+      "parserKey": "sitemap",
+      "sourceType": "scraped",
+      "itemType": "other",
+      "active": true,
+      "archiveOnly": false,
+      "required": false,
+      "verifiedAt": "2026-11-30",
+      "includePaths": [
+        "/claude-"
       ],
       "allowedHosts": []
     },
@@ -597,6 +617,24 @@
       "allowedHosts": []
     },
     {
+      "sourceKey": "xai-sdk-python-releases",
+      "entitySlug": "xai",
+      "name": "xAI Python SDK Releases",
+      "officialUrl": "https://github.com/xai-org/xai-sdk-python",
+      "endpointUrl": "https://github.com/xai-org/xai-sdk-python/releases.atom",
+      "transportType": "atom",
+      "sourceRole": "releases",
+      "parserKey": "atom",
+      "sourceType": "rss_official",
+      "itemType": "other",
+      "active": true,
+      "archiveOnly": false,
+      "required": false,
+      "verifiedAt": "2026-11-30",
+      "includePaths": [],
+      "allowedHosts": []
+    },
+    {
       "sourceKey": "mistral-sitemap",
       "entitySlug": "mistral-ai",
       "name": "Mistral AI News",
@@ -633,6 +671,26 @@
       "verifiedAt": "2026-10-16",
       "includePaths": [
         "/release-notes/"
+      ],
+      "allowedHosts": []
+    },
+    {
+      "sourceKey": "z-ai-model-blog",
+      "entitySlug": "z-ai",
+      "name": "Z.AI Model Blog",
+      "officialUrl": "https://autoclaw.z.ai/en/blog/model/",
+      "endpointUrl": "https://autoclaw.z.ai/sitemap.xml",
+      "transportType": "sitemap",
+      "sourceRole": "newsroom",
+      "parserKey": "sitemap",
+      "sourceType": "scraped",
+      "itemType": "model_release",
+      "active": true,
+      "archiveOnly": false,
+      "required": false,
+      "verifiedAt": "2026-11-30",
+      "includePaths": [
+        "/en/blog/model/"
       ],
       "allowedHosts": []
     },
@@ -826,6 +884,24 @@
       "includePaths": [
         "/ai/"
       ],
+      "allowedHosts": []
+    },
+    {
+      "sourceKey": "microsoft-ai-announcements",
+      "entitySlug": "microsoft-ai",
+      "name": "Microsoft AI Announcements",
+      "officialUrl": "https://microsoft.ai/news-categories/announcements/",
+      "endpointUrl": "https://microsoft.ai/news-categories/announcements/feed/",
+      "transportType": "rss",
+      "sourceRole": "newsroom",
+      "parserKey": "rss",
+      "sourceType": "rss_official",
+      "itemType": "other",
+      "active": true,
+      "archiveOnly": false,
+      "required": false,
+      "verifiedAt": "2026-11-30",
+      "includePaths": [],
       "allowedHosts": []
     },
     {
@@ -1025,7 +1101,7 @@
       "parserKey": "atom",
       "sourceType": "rss_official",
       "itemType": "harness_release",
-      "active": true,
+      "active": false,
       "archiveOnly": false,
       "required": false,
       "verifiedAt": "2026-08-30",

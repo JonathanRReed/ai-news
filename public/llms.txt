@@ -34,7 +34,7 @@
 - Latest is chronological.
 - Major Updates has no prestige, engagement, or hidden model score.
 - Source records are immutable and existing public routes are preserved.
-- Supabase is the live read path. The checked-in verified cache is the degraded fallback.
+- Only the interactive Latest view and source checks read Supabase live. Entity article lists, digests, and machine feeds use the checked-in verified cache, which is also the fallback when Supabase is unavailable.
 
 ## Use policy
 

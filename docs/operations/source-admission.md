@@ -73,14 +73,36 @@ existing provider set plus:
 Tencent Hunyuan, StepFun, and the MiniMax M2 repository are represented as
 entities, but their checked release feeds contained no valid entries during the
 verification pass. Those feeds remain inactive until a future direct check
-produces a release. Microsoft AI remains a watchlist entity because its broad
-sitemap needs a narrower, proven path filter.
+produces a release. Microsoft AI's broad blog sitemap stays inactive because it
+needs a narrower, proven path filter.
 
 `https://ai.meta.com/sitemap.xml` returned HTTP 404, so Meta coverage uses the
 official `meta-llama/llama-models` release feed instead. `https://x.ai/news` and
 `https://x.ai/sitemap.xml` returned HTTP 403 to the bounded verifier. xAI remains
 an inactive first-party watchlist source so historical records retain honest
 provenance without pretending refreshes are healthy.
+
+The 2026-11-30 direct verification pass added:
+
+- Microsoft AI announcements RSS (`microsoft.ai/news-categories/announcements/feed/`);
+- Z.AI model blog posts under `/en/blog/model/` on `autoclaw.z.ai`, dated from
+  each page's `article:published_time`;
+- Anthropic root-level launch pages under `/claude-`, kept only when the page
+  states its own date;
+- xAI Python SDK releases from the official `xai-org` GitHub organization.
+
+A sitemap prefix ending in `/` admits pages inside that section, never the
+section index itself. A prefix without a trailing slash, such as `/claude-`,
+admits only single root-level pages, and those pages must carry their own
+publication date; sitemap `lastmod` is never used for them.
+
+The same pass found that `x.ai/sitemap.xml` now lists only `spacexsi.com` URLs
+and `x.ai` redirects there, so the xAI news sitemap parses no admitted pages.
+It stays unchanged until a host change can keep existing `x.ai` records from
+being duplicated. The Qwen blog feed is reachable but its newest entry is from
+2025-09, so it is no longer required. The Qwen Cloud model changelog was not
+admitted: its sitemap is empty and its dated sections mix in third-party
+models. The Roo Code repository is archived, so its release feed is inactive.
 
 ## Adding or changing a source
 

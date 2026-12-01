@@ -1,5 +1,5 @@
 import { expect, test } from "bun:test";
-import { displayedSourceHealth } from "./source-health.js";
+import { displayedSourceHealth, newestItemDate, receiptStatus } from "./source-health.js";
 
 const now = Date.parse("2026-09-02T16:00:00Z");
 
@@ -17,4 +17,20 @@ test("source status never upgrades failures or treats missing and future receipt
   for (const timestamp of [null, "invalid", "2026-09-03T16:00:00Z"]) {
     expect(displayedSourceHealth("healthy", timestamp, now)).toBe("pending");
   }
+});
+
+test("a source card shows one failed check before the database calls the source failing", () => {
+  expect(receiptStatus("healthy", 0)).toBe("healthy");
+  expect(receiptStatus("healthy", 1)).toBe("check_failed");
+  expect(receiptStatus("stale", 2)).toBe("check_failed");
+  expect(receiptStatus("pending", 1)).toBe("check_failed");
+  expect(receiptStatus("failing", 3)).toBe("failing");
+  expect(receiptStatus("inactive", 4)).toBe("inactive");
+});
+
+test("the newest item date is a plain UTC calendar date", () => {
+  expect(newestItemDate("2025-09-22T20:00:00Z")).toBe("Sep 22, 2025");
+  expect(newestItemDate("2026-11-30T23:30:00-05:00")).toBe("Dec 1, 2026");
+  expect(newestItemDate(null)).toBe("not recorded");
+  expect(newestItemDate("invalid")).toBe("not recorded");
 });
