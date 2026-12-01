@@ -30,5 +30,8 @@ test("every JSON Feed 1.1 item carries content_text from its excerpt", () => {
   expect(feed.items).toHaveLength(2);
   expect(feed.items[0].content_text).toBe("A first-party description of what changed.");
   expect(feed.items[0].summary).toBe(feed.items[0].content_text);
-  for (const item of feed.items) expect(typeof item.content_text).toBe("string");
+  // A record with no publisher excerpt still needs real text: an empty string
+  // satisfies the type but not the spec's intent.
+  expect(feed.items[1].content_text).toBe("Untitled update");
+  for (const item of feed.items) expect(item.content_text.length).toBeGreaterThan(0);
 });

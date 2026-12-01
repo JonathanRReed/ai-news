@@ -84,7 +84,8 @@ export function buildJsonFeed({ title, description, feedPath, items, buildDate, 
         external_url: article.url,
         title: article.title,
         // JSON Feed 1.1 requires content_text or content_html on every item.
-        content_text: excerpt,
+        // Some records have no publisher excerpt, so the title stands in.
+        content_text: excerpt || article.title,
         summary: excerpt,
         date_published: article.published_at,
         authors: [{ name: article.company }],
