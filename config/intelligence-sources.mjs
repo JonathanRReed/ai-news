@@ -276,16 +276,6 @@ export const sources = [
     verifiedAt: '2026-10-16',
   }),
   source({
-    sourceKey: 'xai-sdk-python-releases',
-    entitySlug: 'xai',
-    name: 'xAI Python SDK Releases',
-    officialUrl: 'https://github.com/xai-org/xai-sdk-python',
-    endpointUrl: 'https://github.com/xai-org/xai-sdk-python/releases.atom',
-    transportType: 'atom',
-    sourceRole: 'releases',
-    verifiedAt: '2026-11-30',
-  }),
-  source({
     sourceKey: 'mistral-sitemap',
     entitySlug: 'mistral-ai',
     name: 'Mistral AI News',

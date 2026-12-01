@@ -21,7 +21,7 @@ describe("intelligence catalog", () => {
     expect(entitySources("stepfun").filter((source) => source.active)).toHaveLength(0);
     expect(activeEntities.some((entity) => entity.slug === "z-ai")).toBe(true);
     expect(activeEntities.some((entity) => entity.slug === "xai")).toBe(true);
-    expect(entitySources("xai").filter((source) => source.active).map((source) => source.sourceKey)).toEqual(["xai-news-sitemap", "xai-sdk-python-releases"]);
+    expect(entitySources("xai").filter((source) => source.active).map((source) => source.sourceKey)).toEqual(["xai-news-sitemap"]);
     expect(entitySources("xai").some((source) => source.archiveOnly)).toBeTrue();
   });
 

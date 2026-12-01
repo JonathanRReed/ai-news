@@ -88,8 +88,7 @@ The 2026-11-30 direct verification pass added:
 - Z.AI model blog posts under `/en/blog/model/` on `autoclaw.z.ai`, dated from
   each page's `article:published_time`;
 - Anthropic root-level launch pages under `/claude-`, kept only when the page
-  states its own date;
-- xAI Python SDK releases from the official `xai-org` GitHub organization.
+  states its own date.
 
 A sitemap prefix ending in `/` admits pages inside that section, never the
 section index itself. A prefix without a trailing slash, such as `/claude-`,
