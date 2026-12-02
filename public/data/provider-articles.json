@@ -1,5 +1,221 @@
 [
   {
+    "id": "d7a6fa6f-e6c4-5589-a062-85c38a6fbf28",
+    "company": "Codex CLI",
+    "title": "rust-v0.175.0-alpha.2",
+    "url": "https://github.com/openai/codex/releases/tag/rust-v0.175.0-alpha.2",
+    "published_at": "2026-12-02T06:41:48+00:00",
+    "source_type": "rss_official",
+    "summary": "Release 0.175.0-alpha.2",
+    "content": "Release 0.175.0-alpha.2",
+    "source_url": "https://github.com/openai/codex/releases.atom",
+    "source_key": "codex-cli-releases"
+  },
+  {
+    "id": "d2238dac-1d9b-5bd7-b5b6-5cafcf983135",
+    "company": "Codex CLI",
+    "title": "0.175.0-alpha.1",
+    "url": "https://github.com/openai/codex/releases/tag/rust-v0.175.0-alpha.1",
+    "published_at": "2026-12-02T06:26:49+00:00",
+    "source_type": "rss_official",
+    "summary": "Release 0.175.0-alpha.1",
+    "content": "Release 0.175.0-alpha.1",
+    "source_url": "https://github.com/openai/codex/releases.atom",
+    "source_key": "codex-cli-releases"
+  },
+  {
+    "id": "4be6bf46-bbf4-52de-a3e6-b4b511fdc45c",
+    "company": "OpenClaw",
+    "title": "openclaw 2026.12.1",
+    "url": "https://github.com/openclaw/openclaw/releases/tag/v2026.12.1",
+    "published_at": "2026-12-02T06:24:47+00:00",
+    "source_type": "rss_official",
+    "summary": "OpenClaw v2026.12.1 3,466 commits · 3,184 pull requests · 180 contributors Changes included in this release The release notes and changelog contain the same content, presented in two formats: Release notes — formatted for people. Changelog — plain Markdown for AI agents and tools. Thanks @1052326311 @555aaditya @aatreya @ai-zen-future @alfredjbclaw @Alix-007 @alkor2000 @amittell @anmol0b @Anurag-5ingh @arcabotai @ArcueidMP @arifrhm @Avi974 @ayaangazali @AyhamJo7 @Ayushdevo @Baumus @bdjben...",
+    "content": "OpenClaw v2026.12.1 3,466 commits · 3,184 pull requests · 180 contributors Changes included in this release The release notes and changelog contain the same content, presented in two formats: Release notes — formatted for people. Changelog — plain Markdown for AI agents and tools. Thanks @1052326311 @555aaditya @aatreya @ai-zen-future @alfredjbclaw @Alix-007 @alkor2000 @amittell @anmol0b @Anurag-5ingh @arcabotai @ArcueidMP @arifrhm @Avi974 @ayaangazali @AyhamJo7 @Ayushdevo @Baumus @bdjben @beru-ant-king @bkudiess @Blooshoo @brandon-julio-t @brettdaman @brianmcguire @ceckert @chaeyn @chelsealong @chessing234 @Chr0mium24 @clawSean @coletebou @Companion @Copilot @DanCanadian @daniel-lxs @dankarization @DasX @davelutztx @deepujain @DonnieFi @drobison00 @e-jung @ederign @ElanHasson @ElNeMeR70 @EnesKartal @ensignwesley @ericcaiwx-star @ericcurtin @erusev @erywim @etzelm @fede-kamel @fonchaves @freeqaz @freeqaz-openai @fuller-stack-dev @Fuma2013 @galiniliev @garrytan @gitprogam @GoatInAHat @gouyu-hou @GrahamMcBain @hannesrudolph @hannnnn-l @harjothkhara @hartmark @he-yufeng @hehuang139 @HEOJUNFO @HerbertHuerto @holgergruenhagen @indra622 @Israel-Kli @jacobtomlinson @jalehman @jason-allen-oneal @JayPokale @jayzhou2309 @jesse-merhi @JGSphaela @jipeng6036-del @jjjhenriksen @Jo2234 @johan-eilertsen @jondihaynes @jorge-monalee @joshavant @jredbeard @kaguranananana @khensthoth @Kimiyu-186 @kitiyeung @kramerc @kybrcore @labishbardiya @leapdragon @leggetter @Leon-SK668 @lhy-dcf @li-y-w @Linux2010 @LinzeShi @LiuwqGit @LolPanda2004 @lonexreb @machine3at @markmcd @martins-oss @Marvinthebored @MasterSwords1 @Mathieu2301 @MertBasar0 @miguelbranco80 @mikengyn @mmaps @MoerAI @montrellcruse @moonbow0407 @n1hility @ngutman @obviyus @Oldrich333 @omerough @Patrick-Erichsen @pgondhi987 @PollyBot13 @potterdigital @pxpy @qijiale1 @qingminglong @qodelicious @RaphLorr @RileyJJY @RomneyDa @ruel225 @saariuslystoned @sallyom @sasan1200 @Satoshi-Kusumoto @SebTardif @Shizoqua @shu-chen-dot-ca @Solvely-Colin @Staruy @stealthybear @steipete @stevenlee-oai @sukhdeepjohar @sunlit-deng @SunnyShu0925 @TheAngryPit @thejesh23 @TheRealUnknownSoldier @Tosko4 @VACInc @Vaibhav2824 @vaibhav375 @valkyriweb @vincentkoc @VIOLETee0 @vishnusenthil-16 @volodymyrkatkalov @vsgik @vyctorbrzezowski @wangmiao0668000666 @websirnik @whoisaldo @woodmanlegion @wr-web @xilopaint @YK-03 @yousan @Yuaneen @yy19971996 @zeroaltitude @zhangguiping-xydt @zsicheng0214 Release verification npm package: https://www.npmjs.com/package/openclaw/v/2026.12.1 registry tarball: https://registry.npmjs.org/openclaw/-/openclaw-2026.12.1.tgz integrity: sha512-Q7cZpHrc9cpDloKHQBMS05Lia0I6q3ZRn8QmFyOoDjs8oGCfb7apeFe8bMiR9U9Kwl+IHP52dSH+49V6QjJSeA== release SHA: 6a27c358fd6ccffdaa274b0760eb99085835b588 full release CI report: https://github.com/openclaw/releases/blob/main/evidence/2026.12.1/release-evidence.md release publish: https://github.com/openclaw/openclaw/actions/runs/46816169777 npm preflight: https://github.com/openclaw/openclaw/actions/runs/46771973671 full release validation: https://github.com/openclaw/openclaw/actions/runs/46793557762 plugin npm publish: https://github.com/openclaw/openclaw/actions/runs/46818795780 ClawHub registry update: independent publication; see the release publish run summary for its status. OpenClaw npm publish: https://github.com/openclaw/openclaw/actions/runs/46807767769/attempts/1 npm Telegram beta E2E: not supplied Android APK: skipped — Android releases are independent of Gateway releases.",
+    "source_url": "https://github.com/openclaw/openclaw/releases.atom",
+    "source_key": "openclaw-releases"
+  },
+  {
+    "id": "4ae36d86-11dc-5b91-acb5-6241f39f6bb5",
+    "company": "Gemini CLI",
+    "title": "Release v0.72.0",
+    "url": "https://github.com/google-gemini/gemini-cli/releases/tag/v0.72.0",
+    "published_at": "2026-12-02T05:40:47+00:00",
+    "source_type": "rss_official",
+    "summary": "What's Changed Changelog for v0.70.0 by @gemini-cli-robot in #30380 fix(core): handle nested .gitignore negations under dir/** patterns by @urielefrenvirtusa in #30370 fix(cli): expand Windows home-relative paths using tilde and backslash by @urielefrenvirtusa in #30376 fix(cli): resume most recently active session instead of most recently started by @urielefrenvirtusa in #30389 fix(a2a-server): enforce bearer token authentication and request input validation by @diegogodinezr in #30420...",
+    "content": "What's Changed Changelog for v0.70.0 by @gemini-cli-robot in #30380 fix(core): handle nested .gitignore negations under dir/** patterns by @urielefrenvirtusa in #30370 fix(cli): expand Windows home-relative paths using tilde and backslash by @urielefrenvirtusa in #30376 fix(cli): resume most recently active session instead of most recently started by @urielefrenvirtusa in #30389 fix(a2a-server): enforce bearer token authentication and request input validation by @diegogodinezr in #30420 fix(patch): cherry-pick 14459de to release/v0.72.0-preview.0-pr-30390 to patch version v0.72.0-preview.0 and create version 0.72.0-preview.1 by @gemini-cli-robot in #30565 Full Changelog : v0.71.1...v0.72.0",
+    "source_url": "https://github.com/google-gemini/gemini-cli/releases.atom",
+    "source_key": "gemini-cli-releases"
+  },
+  {
+    "id": "e96085c1-ef03-5e1c-8572-deb9359cf21b",
+    "company": "Hermes Agent",
+    "title": "Hermes Agent v0.23.6",
+    "url": "https://github.com/NousResearch/hermes-agent/releases/tag/v0.23.6",
+    "published_at": "2026-12-02T05:35:59+00:00",
+    "source_type": "rss_official",
+    "summary": "Hermes Agent v0.23.6 Release Date: December 1, 2026 Patch release. This tag rolls up the ~586 PRs merged since v0.23.5 into a stable release for the GitHub release (CLI and installers), the Microsoft Store app, Docker and Hermes Cloud. Full curated notes for this window ship with v0.24.0. What this patch changes for some setups: Feishu / Lark, QQ Bot, DingTalk and Weixin now run as plugins instead of in core. Existing homes that use them get the plugin installed automatically; Feishu is...",
+    "content": "Hermes Agent v0.23.6 Release Date: December 1, 2026 Patch release. This tag rolls up the ~586 PRs merged since v0.23.5 into a stable release for the GitHub release (CLI and installers), the Microsoft Store app, Docker and Hermes Cloud. Full curated notes for this window ship with v0.24.0. What this patch changes for some setups: Feishu / Lark, QQ Bot, DingTalk and Weixin now run as plugins instead of in core. Existing homes that use them get the plugin installed automatically; Feishu is installed by default and stays idle until configured. The ByteRover and RetainDB memory providers are removed. About this release Measured at commit a6d60eda2aa6 , the window since v0.23.5 contains 2,533 non-merge commits across 4,998 changed files (+165,466 / −103,936), 586 merged PRs and 974 closed issues . Also in the window, undocumented here on purpose: a cron Inbox for scheduled-job results in Desktop and Web that you can continue in place, /loop --forever and --later , /mute as a per-chat toggle, status bars and /usage showing whether the prompt cache is live or cold (with time left), home-channel warnings before a Nous Portal sign-in expires, opt-in Matrix catch-up of messages sent while the gateway was down, agent-CLI providers pooling several logins per profile, cost multipliers in window-plan model pickers, the WhatsApp Web build pinned in config.yaml, a slash-command consolidation ( /verbose as the one detail command; several commands folded into their parents), an opt-in typed-graph mode for the llm-wiki skill, faster plugin and package-manager passes, and a large batch of new plugin-catalog entries. Full curated release notes for this window ship with v0.24.0 , which will document everything from v0.23.0 onward — highlights, feature areas, and complete contributor credits. Nothing in this window is skipped. Updating Microsoft Store app: updates through the Store. Desktop app installed from the installer (.exe / .dmg): no change in this release; it updates with the next bundled release. CLI: hermes update , or re-run the installer one-liner. Docker / Hermes Cloud: nousresearch/hermes-agent:stable (or :latest ). Full Changelog : v0.23.5...v0.23.6",
+    "source_url": "https://github.com/NousResearch/hermes-agent/releases.atom",
+    "source_key": "hermes-agent-releases"
+  },
+  {
+    "id": "81056903-c175-508a-b5d9-844520f41f7c",
+    "company": "Gemini CLI",
+    "title": "Release v0.73.0-preview.2",
+    "url": "https://github.com/google-gemini/gemini-cli/releases/tag/v0.73.0-preview.2",
+    "published_at": "2026-12-02T05:25:42+00:00",
+    "source_type": "rss_official",
+    "summary": "What's Changed Changelog for v0.71.0 by @gemini-cli-robot in #30426 chore(release): bump version to 0.73.0-nightly.20261123.gaafdfdfb5 by @gemini-cli-robot in #30428 fix(core): quote IDE CLI command path on Windows for cmd.exe by @urielefrenvirtusa in #30390 fix(core): normalize hook command names with leading environment variable assignments by @jesussamuel-byte in #30448 fix(core): inspect shell wrapper variants for command substitution and policy checks by @duvanka-prasad in #30451...",
+    "content": "What's Changed Changelog for v0.71.0 by @gemini-cli-robot in #30426 chore(release): bump version to 0.73.0-nightly.20261123.gaafdfdfb5 by @gemini-cli-robot in #30428 fix(core): quote IDE CLI command path on Windows for cmd.exe by @urielefrenvirtusa in #30390 fix(core): normalize hook command names with leading environment variable assignments by @jesussamuel-byte in #30448 fix(core): inspect shell wrapper variants for command substitution and policy checks by @duvanka-prasad in #30451 fix(cli): cover all extension content in install and update consent by @luisfelipe-alt in #30441 fix(core): enforce origin consistency and display endpoint origin in MCP OAuth flow by @jvargassanchez-dot in #30454 fix(core,cli): consistently support GOOGLE_CLOUD_PROJECT_ID fallback by @azarmajd in #30493 fix(acp): implement session/close and advertise capability by @urielefrenvirtusa in #30568 New Contributors @azarmajd made their first contribution in #30493 Full Changelog : v0.72.0-preview.1...v0.73.0-preview.2",
+    "source_url": "https://github.com/google-gemini/gemini-cli/releases.atom",
+    "source_key": "gemini-cli-releases"
+  },
+  {
+    "id": "0b4fd0a8-0890-54a6-8a9a-6e31d26bee5a",
+    "company": "Hermes Agent",
+    "title": "rc.5-v0.23.6",
+    "url": "https://github.com/NousResearch/hermes-agent/releases/tag/rc.5-v0.23.6",
+    "published_at": "2026-12-02T04:25:15+00:00",
+    "source_type": "rss_official",
+    "summary": "{\"attempt\":5,\"autopublish\":false,\"claimEpoch\":1796185515,\"commit\":\"a6…",
+    "content": "{\"attempt\":5,\"autopublish\":false,\"claimEpoch\":1796185515,\"commit\":\"a6…",
+    "source_url": "https://github.com/NousResearch/hermes-agent/releases.atom",
+    "source_key": "hermes-agent-releases"
+  },
+  {
+    "id": "b780cfae-e8da-577d-89b6-a5f17dcd1bac",
+    "company": "Hermes Agent",
+    "title": "abandoned-rc.4-v0.23.6",
+    "url": "https://github.com/NousResearch/hermes-agent/releases/tag/abandoned-rc.4-v0.23.6",
+    "published_at": "2026-12-02T04:24:34+00:00",
+    "source_type": "rss_official",
+    "summary": "{\"attempt\":4,\"attemptRef\":\"rc.4-v0.23.6\",\"schema\":1,\"version\":\"0.23.6\"}",
+    "content": "{\"attempt\":4,\"attemptRef\":\"rc.4-v0.23.6\",\"schema\":1,\"version\":\"0.23.6\"}",
+    "source_url": "https://github.com/NousResearch/hermes-agent/releases.atom",
+    "source_key": "hermes-agent-releases"
+  },
+  {
+    "id": "85eb2b41-1399-581c-82b8-f1627c4befe0",
+    "company": "Hermes Agent",
+    "title": "rc.4-v0.23.6",
+    "url": "https://github.com/NousResearch/hermes-agent/releases/tag/rc.4-v0.23.6",
+    "published_at": "2026-12-02T04:21:07+00:00",
+    "source_type": "rss_official",
+    "summary": "{\"attempt\":4,\"autopublish\":false,\"claimEpoch\":1796185267,\"commit\":\"fb…",
+    "content": "{\"attempt\":4,\"autopublish\":false,\"claimEpoch\":1796185267,\"commit\":\"fb…",
+    "source_url": "https://github.com/NousResearch/hermes-agent/releases.atom",
+    "source_key": "hermes-agent-releases"
+  },
+  {
+    "id": "5677a073-5258-5951-93b1-e9e675fcc2c3",
+    "company": "Hermes Agent",
+    "title": "abandoned-rc.3-v0.23.6",
+    "url": "https://github.com/NousResearch/hermes-agent/releases/tag/abandoned-rc.3-v0.23.6",
+    "published_at": "2026-12-02T04:20:27+00:00",
+    "source_type": "rss_official",
+    "summary": "{\"attempt\":3,\"attemptRef\":\"rc.3-v0.23.6\",\"schema\":1,\"version\":\"0.23.6\"}",
+    "content": "{\"attempt\":3,\"attemptRef\":\"rc.3-v0.23.6\",\"schema\":1,\"version\":\"0.23.6\"}",
+    "source_url": "https://github.com/NousResearch/hermes-agent/releases.atom",
+    "source_key": "hermes-agent-releases"
+  },
+  {
+    "id": "ae47061b-ea68-5374-af67-befbaeaf12cd",
+    "company": "Moonshot AI",
+    "title": "Kimi Code Desktop 1.6.0-canary.20261202032409-075e848",
+    "url": "https://github.com/MoonshotAI/kimi-code/releases/tag/kimi-code-desktop%401.6.0-canary.20261202032409-075e848",
+    "published_at": "2026-12-02T03:44:19+00:00",
+    "source_type": "rss_official",
+    "summary": "目标版本：1.6.0；来源：main @ 075e848 。CDN 需手动发布。 Windows Bash 源码",
+    "content": "目标版本：1.6.0；来源：main @ 075e848 。CDN 需手动发布。 Windows Bash 源码",
+    "source_url": "https://github.com/MoonshotAI/kimi-code/releases.atom",
+    "source_key": "moonshot-kimi-code-releases"
+  },
+  {
+    "id": "013cc8b1-bf97-5fed-8eab-f0e39654dc78",
+    "company": "OpenClaw",
+    "title": "release-publish/6bed9a78a91b-1796180796",
+    "url": "https://github.com/openclaw/openclaw/releases/tag/release-publish%2F6bed9a78a91b-1796180796",
+    "published_at": "2026-12-02T03:05:58+00:00",
+    "source_type": "rss_official",
+    "summary": "fix(release): accept baseline exclusions proven by tag history or bet…",
+    "content": "fix(release): accept baseline exclusions proven by tag history or bet…",
+    "source_url": "https://github.com/openclaw/openclaw/releases.atom",
+    "source_key": "openclaw-releases"
+  },
+  {
+    "id": "9f10aae1-be9b-59c9-b197-0326a19d9f22",
+    "company": "Moonshot AI",
+    "title": "Kimi Code CLI 2.9.0-canary.20261202020306-8bf8ba3",
+    "url": "https://github.com/MoonshotAI/kimi-code/releases/tag/%40moonshot-ai%2Fkimi-code%402.9.0-canary.20261202020306-8bf8ba3",
+    "published_at": "2026-12-02T02:24:45+00:00",
+    "source_type": "rss_official",
+    "summary": "What's Changed test(e2e): wait for server receipt in steerQueued by @liruifengv in #5765 fix(app-core): deliver ui_preferences events to the client by @wbxl2000 in #5767 fix(desktop): open pull request links in the system browser by @liruifengv in #5771 feat(app): open referenced sessions from session mentions by @wbxl2000 in #5774 fix(desktop): stop panel and header transition jumps when switching sessions by @liruifengv in #5777 fix(desktop): preserve image aspect ratio in media preview...",
+    "content": "What's Changed test(e2e): wait for server receipt in steerQueued by @liruifengv in #5765 fix(app-core): deliver ui_preferences events to the client by @wbxl2000 in #5767 fix(desktop): open pull request links in the system browser by @liruifengv in #5771 feat(app): open referenced sessions from session mentions by @wbxl2000 in #5774 fix(desktop): stop panel and header transition jumps when switching sessions by @liruifengv in #5777 fix(desktop): preserve image aspect ratio in media preview lightbox by @kimi-agent-bot in #5780 feat(agent-core-v2): allow overriding local URL fetchers by @pvzheroes125 in #5779 fix(agent-core-v2): await plugin agent profile reloads by @pvzheroes125 in #5778 feat(agent-core-v2): add session_mode to request metadata by @7Sageer in #5782 Full Changelog : https://github.com/MoonshotAI/kimi-code/compare/@moonshot-ai/kimi-code@2.9.0-canary.20261201075753-fae5dad...@moonshot-ai/kimi-code@2.9.0-canary.20261202020306-8bf8ba3",
+    "source_url": "https://github.com/MoonshotAI/kimi-code/releases.atom",
+    "source_key": "moonshot-kimi-code-releases"
+  },
+  {
+    "id": "7ebded99-5258-56ea-98e8-01d82d09fc31",
+    "company": "Codex CLI",
+    "title": "0.173.0",
+    "url": "https://github.com/openai/codex/releases/tag/rust-v0.173.0",
+    "published_at": "2026-12-02T02:19:06+00:00",
+    "source_type": "rss_official",
+    "summary": "New Features Custom status lines can align items left, center, or right, or spread them across the terminal width. ( #62569 , #62637 ) Terminal Markdown now renders multiline labels on Mermaid flowchart arrows, labeled underbraces in display equations, and \\widetilde over a single character. ( #62550 , #62554 , #62577 ) Codex shares MCP connections by default and supports older local servers that require initialize as their first request. ( #62552 ) Supported synchronous command and MCP tool...",
+    "content": "New Features Custom status lines can align items left, center, or right, or spread them across the terminal width. ( #62569 , #62637 ) Terminal Markdown now renders multiline labels on Mermaid flowchart arrows, labeled underbraces in display equations, and \\widetilde over a single character. ( #62550 , #62554 , #62577 ) Codex shares MCP connections by default and supports older local servers that require initialize as their first request. ( #62552 ) Supported synchronous command and MCP tool hooks can set onFailure to block . A failed PreToolUse check then prevents the tool from running. ( #62831 ) Administrators can block both scheduled and manual daemon updates by setting features.daemon_updates = false in managed requirements.toml or local MDM policy. ( #62690 ) Codex automatically discovers OAuth endpoints published by a config server when config_server.oauth is omitted. ( #62824 ) Bug Fixes Open sidebar previews refresh when files change on disk, even when an editor replaces the file on save. ( #62583 ) Pasting an image path creates a private copy, so the attachment survives moving or deleting the original before sending. ( #62687 ) The Agents overview refreshes Cloud thread names, status, and unread indicators when another client makes changes. ( #62858 ) The task mention picker now fuzzy-matches the titles you see and keeps recent threads in the results. ( #62691 ) Running threads pick up updated approval requirements and Guardian policies when you reload configuration, sign in, or sign out. ( #62585 , #62614 ) Codex can report why the server rejected a WebSocket request, including when it was too large, even if the upload stalls or fails. ( #62749 , #62771 ) Documentation The TUI style guide shows how to pair a keyboard shortcut with its action and style hints such as esc close . ( #62560 ) Chores Smaller npm packages reduce the download size when installing or updating Codex. ( #62643 ) Changelog Full Changelog: rust-v0.172.0...rust-v0.173.0 #62525 Reuse the parsed bundled model catalog @jif-oai #62532 Avoid cloning the PostToolUse hook payload @jif-oai #62534 Add built-in namespace guidance and budget tool description prefixes @tz-openai #62537 Respect app-server turn admission for agent mailbox wakes @jif-oai #62540 Borrow user input in extension turn contexts @jif-oai #62547 Prevent remote app-server shutdown from hanging on a full queue @jif-oai #62550 Render multiline Mermaid flowchart edge labels @etraut-openai #62552 Enable MCP connection sharing by default @charliemarsh-oai #62554 Render \\widetilde in terminal Markdown math @etraut-openai #62557 Preserve process state across concurrent unified exec updates @jif-oai #62558 Stage ICU data for mksnapshot in rusty_v8 builds @charliemarsh-oai #62559 Reject overflowing rollout budget charges before posting @tz-openai #62560 Document how to render TUI shortcut labels @fcoury-oai #62564 Fix timing races in core integration tests @dylan-hurd-oai #62566 Remove the real-time wait from the OTLP headers helper timeout test @dylan-hurd-oai #62567 Add OpenTelemetry for subagent lifecycles @bryanashley #62568 Box the managed credential loading future @charliemarsh-oai #62569 Add justification to custom statusline rows @joesavona #62571 Keep async Guardian scoring active for serving probes @jif-oai #62573 Use the cloud emoji for cloud thread labels @bc-openai #62577 Render LaTeX underbraces in TUI display math @etraut-openai #62582 Allow macOS installer cleanup despite unrelated mount warnings @etraut-openai #62583 Refresh open sidebar file previews when files change @fcoury-oai #62585 Enforce refreshed Guardian policy on running threads @ioanbudea-OAI #62587 Centralize schema selection for config diagnostics @charliemarsh-oai #62588 Support a host-selected inference provider for Guardian @XMLIU-oai #62589 Remove cumulative MCP attribution from requests and rollouts @owenlin0 #62593 Explain Windows sandbox logon policy failures @zm-oai #62599 Stream app-server fs/readFile responses over stdio @charliemarsh-oai #62601 Retry transient exec-server connection failures @richardopenai #62602 Apply additional context when turn input is delivered @dylan-hurd-oai #62604 Expose current turn admission state on CodexThread @keitht-openai #62607 Enable Guardian V2 scoring with an explicit Guardian provider @XMLIU-oai #62609 Apply backpressure to app-server request replay on thread resume @ztanner-oai #62610 Refresh plugin recommendations after installed state changes @zamoshchin-openai #62614 Refresh Guardian policy on config reload and account changes @rreichel3-oai #62615 Split in-memory execution policy rules into a separate crate @charliemarsh-oai #62621 Handle rollout budget decisions in each accounting path @tz-openai #62624 Share slash command argument range mapping in the TUI @imac-oai #62627 Retry Guardian model discovery in the background @XMLIU-oai #62633 Centralize thread context ID allocation @euroelessar #62635 Centralize request and prefix ID handling in ThreadContextIds @euroelessar #62636 Reduce rollout scanning overhead when listing threads @dkovalenko-oai #62637 Add center and end alignment to status line rows @joesavona #62639 Defer queue-only mail after a retained final answer @pash-openai #62640 Reuse executor Discovery V2 inventories across turns @TAFOYA-OAI #62641 Release persisted MCP tool results from active-turn memory @btraut-openai #62642 Hide the warning navigation hint for a single warning @imac-oai #62643 Shrink npm release tarballs with libdeflate @imac-oai #62644 Pass inherited history visibility to the thread store @owenlin0 #62648 Fix standalone release pruning on macOS with GNU coreutils @fcoury-oai #62653 Return file sizes from fs/getMetadata @fcoury-oai #62654 Add thread and child retention policies for injected items @vivi #62674 Prewarm executor capability discovery during remote startup @TAFOYA-OAI #62675 Force executor capability rescans after V2 cache invalidation @TAFOYA-OAI #62677 Keep explicitly pinned history outside the carryover token budget @vivi #62679 Retry executor discovery V2 failures with backoff @TAFOYA-OAI #62684 Allow hosts to route selected analytics events @ding-oai #62687 Copy pasted image files into temporary TUI attachments @etraut-openai #62690 Let administrators disable Codex daemon updates @etraut-openai #62691 Match TUI task mentions by displayed title @etraut-openai #62709 Link agent tool calls to delivered messages in rollout traces @cassirer-openai #62742 Flush idle Responses WebSocket pongs under backpressure @charliemarsh-oai #62749 Recover server replies after Responses WebSocket write failures @charliemarsh-oai #62771 Read Responses WebSocket messages during blocked uploads @charliemarsh-oai #62807 Reset TUI thread-switch state on reconnect @fcoury-oai #62808 Remove model-selected Search MCP routing @yitaoh-oai #62810 Include native USD in ChatGPT turn cost telemetry @jfoo-oai #62820 Upgrade Bazel to 9.3.3 @ioanbudea-OAI #62824 Enable OAuth discovery by default for config servers @vishnu-oai #62827 Persist Guardian retention limits in thread settings @ioanbudea-OAI #62828 Honor Guardian retention settings for assistant messages @ioanbudea-OAI #62829 Apply elastic Guardian budgets to retained user and sender evidence @ioanbudea-OAI #62831 Let required hooks block continuation on failure @rtaylor-oai #62833 Record MCP tool call outcomes in traces @tigrantsat-openai #62837 Load managed cloud config for plugin add and list @mpc-oai #62840 Reuse one syntax highlighter when building TUI Markdown styles @charliemarsh-oai #62842 Tag all multi-agent role instructions consistently @rhan-oai #62846 Return an assessment for explicit Guardian reviews @swastik-oai #62849 Reduce allocations when preparing tool schemas and catalogs @dkovalenko-oai #62852 Limit guardian response resampling to one retry @charliemarsh-oai #62854 Specialize OpenTelemetry providers for HTTP traces and metrics @charliemarsh-oai #62857 Defer built-in Default mode instructions until after Plan mode @dylan-hurd-oai #62858 Keep Cloud threads current in the Agents overview @bc-openai #62859 Define the startup OAuth protocol for config servers @arnavpatidar-OAI",
+    "source_url": "https://github.com/openai/codex/releases.atom",
+    "source_key": "codex-cli-releases"
+  },
+  {
+    "id": "1fb76742-df5f-599c-895d-a517abf7a724",
+    "company": "OpenClaw",
+    "title": "release-publish/0fa028a8e3da-1796178882",
+    "url": "https://github.com/openclaw/openclaw/releases/tag/release-publish%2F0fa028a8e3da-1796178882",
+    "published_at": "2026-12-02T02:12:11+00:00",
+    "source_type": "rss_official",
+    "summary": "chore(tests): simplify Crabbox wrapper fixtures ( #210359 )",
+    "content": "chore(tests): simplify Crabbox wrapper fixtures ( #210359 )",
+    "source_url": "https://github.com/openclaw/openclaw/releases.atom",
+    "source_key": "openclaw-releases"
+  },
+  {
+    "id": "c97c49a6-8c0f-54cb-92e3-9ff97b2e8ba5",
+    "company": "Gemini CLI",
+    "title": "Release v0.73.0-nightly.20261202.ge98c23e8a",
+    "url": "https://github.com/google-gemini/gemini-cli/releases/tag/v0.73.0-nightly.20261202.ge98c23e8a",
+    "published_at": "2026-12-02T01:28:24+00:00",
+    "source_type": "rss_official",
+    "summary": "What's Changed fix(core,cli): consistently support GOOGLE_CLOUD_PROJECT_ID fallback by @azarmajd in #30493 fix(acp): implement session/close and advertise capability by @urielefrenvirtusa in #30568 New Contributors @azarmajd made their first contribution in #30493 Full Changelog : v0.73.0-nightly.20261201.g60f8082b1...v0.73.0-nightly.20261202.ge98c23e8a",
+    "content": "What's Changed fix(core,cli): consistently support GOOGLE_CLOUD_PROJECT_ID fallback by @azarmajd in #30493 fix(acp): implement session/close and advertise capability by @urielefrenvirtusa in #30568 New Contributors @azarmajd made their first contribution in #30493 Full Changelog : v0.73.0-nightly.20261201.g60f8082b1...v0.73.0-nightly.20261202.ge98c23e8a",
+    "source_url": "https://github.com/google-gemini/gemini-cli/releases.atom",
+    "source_key": "gemini-cli-releases"
+  },
+  {
+    "id": "db8cf111-2222-569a-b225-14cec0e5830c",
+    "company": "NVIDIA AI",
+    "title": "NVIDIA’s Rev Lebaredian: America’s Factory Comeback Pairs Humans With Machines",
+    "url": "https://blogs.nvidia.com/blog/gtc-washington-dc-rev-lebaredian/",
+    "published_at": "2026-12-02T01:19:00+00:00",
+    "source_type": "rss_official",
+    "summary": "The last few technology waves were digital. The next one is physical, Rev Lebaredian, vice president of physical AI simulation at NVIDIA, said Tuesday at GTC Washington, D.C., where he announced new open models for humanoid robots and navigation, a safety-certified robot chip and a research humanoid built with Agile Robots. “We have to actually […]",
+    "content": "The last few technology waves were digital. The next one is physical, Rev Lebaredian, vice president of physical AI simulation at NVIDIA, said Tuesday at GTC Washington, D.C., where he announced new open models for humanoid robots and navigation, a safety-certified robot chip and a research humanoid built with Agile Robots. “We have to actually build physical things inside the physical world to power it,” Lebaredian said. Super intelligence (SI) runs on energy, and producing it at scale requires a massive infrastructure buildout , one that creates jobs and opens up growth across industries, he explained. &nbsp; Read All NVIDIA GTC Washington, D.C., Announcements &nbsp; More than $600 billion has been invested in U.S. SI infrastructure over the past year, accounting for 25% of U.S. GDP growth in 2025, and the buildout supports 5.5 million new American jobs. This also expands what can be built, he said, as SI moves from knowledge work to the factory floor and helps reimagine industries. “This one is probably the most profound technology ever introduced to humankind, and we’re just starting to understand all of the new capabilities and all the new ways in which we can use it,” Lebaredian said. A New Wave of US Manufacturing Lebaredian said three kinds of factories work together to build the infrastructure that runs SI, and all three are being built in the U.S. The first is the semiconductor fab. Chip production has largely been abroad, but some of NVIDIA’s most advanced chips are now made in Arizona. The second makes components and assembles them, along with the chips, into systems that power the infrastructure. The third is the factories that help design and operate the other two — and run the automation and robots inside them. Lebaredian said the buildout of these factories is creating 300,000 manufacturing jobs. “This is creating jobs and prosperity, and it’s a flywheel that’s going to create more and more,” he explained. Bringing Computing’s Gains to the Factory Floor But these factories can’t be built the old way, Lebaredian said. “The future is all about using the humans that we have, along with machines, in the most efficient manner,” he said. Until now, computing’s productivity gains have gone mostly to knowledge workers, Lebaredian said. Robots could carry those gains into physical industries worth about $100 trillion. Pairing humans and machines also helps address a pressing shortage, he said: 3.8 million unfilled manufacturing jobs and 300,000 open construction jobs. Robots are already moving containers in warehouses, helping build cars and handling appliances in U.S. factories. And agentic assistants are guiding operators of heavy equipment. The NVIDIA Technologies Making It Possible NVIDIA has spent more than 20 years building the stack for physical AI, Lebaredian said: open libraries including NVIDIA CUDA-X, Omniverse and Isaac, open models including Nemotron, Cosmos and GR00T, and open data. The stack also includes three kinds of computers built on one architecture: one to train a robot’s intelligence, one to simulate virtual worlds that test it before deployment and one inside the robot to run it. Supporting this, NVIDIA GR00T 2 is an open model that reaches a 95% success rate on a task after five demonstrations, and Alpamayo 2 Edge model is a navigation model for robots and vehicles. The NVIDIA IGX Thor robot chip is now safety certified by TÜV Rheinland, and the Agile ONE SN research humanoid, built with Agile Robots, will arrive in early 2027. “We are pioneering how to build this kind of infrastructure. We’re ahead of the rest of the world on this, and we’re going to keep that going,” Lebaredian said. Watch the livestreamed NVIDIA GTC Washington, D.C., spotlight sessions from NVIDIA leaders and explore sessions . &nbsp; Read All NVIDIA GTC Washington, D.C., Announcements",
+    "source_url": "https://blogs.nvidia.com/feed/",
+    "source_key": "nvidia-blog"
+  },
+  {
+    "id": "e0155c74-cd6d-5e71-bef9-b812c611efd5",
+    "company": "Hermes Agent",
+    "title": "rc.3-v0.23.6",
+    "url": "https://github.com/NousResearch/hermes-agent/releases/tag/rc.3-v0.23.6",
+    "published_at": "2026-12-02T00:56:07+00:00",
+    "source_type": "rss_official",
+    "summary": "{\"attempt\":3,\"autopublish\":false,\"claimEpoch\":1796172967,\"commit\":\"2e…",
+    "content": "{\"attempt\":3,\"autopublish\":false,\"claimEpoch\":1796172967,\"commit\":\"2e…",
+    "source_url": "https://github.com/NousResearch/hermes-agent/releases.atom",
+    "source_key": "hermes-agent-releases"
+  },
+  {
     "id": "bd9b4784-0611-5eb9-8344-76e97eac832b",
     "company": "NVIDIA AI",
     "title": "NVIDIA’s Kari Briski: Open Models Are Driving a ‘Fundamental Shift in Developing and Building Software’",
@@ -32682,8 +32898,8 @@
     "url": "https://www.anthropic.com/news/healthcare-life-sciences",
     "published_at": "2026-01-11T00:00:00.000Z",
     "source_type": "scraped",
-    "summary": "Introducing Claude for Healthcare with HIPAA-ready infrastructure, plus expanded Life Sciences tools for clinical trials and regulatory submissions. New connectors to CMS, Medidata, and ClinicalTrials.gov.",
-    "content": "Introducing Claude for Healthcare with HIPAA-ready infrastructure, plus expanded Life Sciences tools for clinical trials and regulatory submissions. New connectors to CMS, Medidata, and ClinicalTrials.gov.",
+    "summary": "Claude for Healthcare brings HIPAA-ready infrastructure, plus new life sciences tools and connectors to CMS, Medidata, and ClinicalTrials.gov.",
+    "content": "Claude for Healthcare brings HIPAA-ready infrastructure, plus new life sciences tools and connectors to CMS, Medidata, and ClinicalTrials.gov.",
     "source_url": "https://www.anthropic.com/sitemap.xml",
     "source_key": "anthropic-sitemap"
   },
@@ -36588,6 +36804,18 @@
     "source_key": "goose-releases"
   },
   {
+    "id": "f87865fb-8d17-5677-b0b5-c4c464c4fabb",
+    "company": "Anthropic",
+    "title": "Introducing Claude Opus 5",
+    "url": "https://www.anthropic.com/news/claude-opus-5",
+    "published_at": "2026-07-24T00:00:00+00:00",
+    "source_type": "scraped",
+    "summary": "Opus 5 is a step change improvement for the Opus tier powering long-running agents while delivering improvements in coding and professional work.",
+    "content": "Opus 5 is a step change improvement for the Opus tier powering long-running agents while delivering improvements in coding and professional work.",
+    "source_url": "https://www.anthropic.com/sitemap.xml",
+    "source_key": "anthropic-sitemap"
+  },
+  {
     "id": "provider-78fe3514d071cc2c55",
     "company": "NVIDIA AI",
     "title": "Start Customizing NVIDIA Nemotron 3 Nano with Prime Intellect Lab in Minutes",
@@ -38230,6 +38458,18 @@
     "content": "OpenAI engineers used large-scale core dump analysis to debug rare infrastructure crashes, uncovering both a hardware fault and a long-standing software bug.",
     "source_url": "https://openai.com/news/rss.xml",
     "source_key": "openai-news"
+  },
+  {
+    "id": "21633445-663c-53ba-a5a6-c93e91a0b3e0",
+    "company": "Anthropic",
+    "title": "Introducing Claude Sonnet 5",
+    "url": "https://www.anthropic.com/news/claude-sonnet-5",
+    "published_at": "2026-06-30T00:00:00+00:00",
+    "source_type": "scraped",
+    "summary": "Our most agentic Sonnet yet, with top-tier intelligence for coding and everyday professional work.",
+    "content": "Our most agentic Sonnet yet, with top-tier intelligence for coding and everyday professional work.",
+    "source_url": "https://www.anthropic.com/sitemap.xml",
+    "source_key": "anthropic-sitemap"
   },
   {
     "id": "e4cd1bda-72fa-494c-9d5a-0563ad5efacc",
@@ -42180,6 +42420,18 @@
     "source_key": "openai-news"
   },
   {
+    "id": "cbbfd21b-35ca-5270-a6ba-7b385130b545",
+    "company": "Anthropic",
+    "title": "Agents for financial services",
+    "url": "https://www.anthropic.com/news/finance-agents",
+    "published_at": "2026-05-05T00:00:00+00:00",
+    "source_type": "scraped",
+    "summary": "Ten new Cowork and Claude Code plugins, Microsoft 365 integrations, new connectors, and an MCP app for financial services and insurance.",
+    "content": "Ten new Cowork and Claude Code plugins, Microsoft 365 integrations, new connectors, and an MCP app for financial services and insurance.",
+    "source_url": "https://www.anthropic.com/sitemap.xml",
+    "source_key": "anthropic-sitemap"
+  },
+  {
     "id": "037d90d2-04c4-4e1a-8803-23368a275a4c",
     "company": "OpenAI",
     "title": "New ways to buy ChatGPT ads",
@@ -42972,6 +43224,18 @@
     "source_key": "hugging-face-blog"
   },
   {
+    "id": "40c9e47d-7ff8-5e61-9280-f7d2ff482678",
+    "company": "Anthropic",
+    "title": "Introducing Claude Design by Anthropic Labs",
+    "url": "https://www.anthropic.com/news/claude-design-anthropic-labs",
+    "published_at": "2026-04-17T00:00:00+00:00",
+    "source_type": "scraped",
+    "summary": "Claude Design lets you collaborate with Claude to create polished visual work like designs, prototypes, slides, and one-pagers.",
+    "content": "Claude Design lets you collaborate with Claude to create polished visual work like designs, prototypes, slides, and one-pagers.",
+    "source_url": "https://www.anthropic.com/sitemap.xml",
+    "source_key": "anthropic-sitemap"
+  },
+  {
     "id": "e15635da-2bae-4fca-bc62-553ecad88add",
     "company": "OpenAI",
     "title": "Codex for (almost) everything",
@@ -43042,6 +43306,18 @@
     "content": "",
     "source_url": "https://huggingface.co/blog/feed.xml",
     "source_key": "hugging-face-blog"
+  },
+  {
+    "id": "4ffaac83-64e6-5903-b8c8-435df8a46ee7",
+    "company": "Anthropic",
+    "title": "Introducing Claude Opus 4.7",
+    "url": "https://www.anthropic.com/news/claude-opus-4-7",
+    "published_at": "2026-04-16T00:00:00+00:00",
+    "source_type": "scraped",
+    "summary": "Claude Opus 4.7 is now generally available, with notable gains over Opus 4.6 in advanced software engineering and the most difficult tasks.",
+    "content": "Claude Opus 4.7 is now generally available, with notable gains over Opus 4.6 in advanced software engineering and the most difficult tasks.",
+    "source_url": "https://www.anthropic.com/sitemap.xml",
+    "source_key": "anthropic-sitemap"
   },
   {
     "id": "2ac36b04-3b37-431c-bdf3-ad91443d0639",
@@ -45514,6 +45790,18 @@
     "content": "Cohere Labs launches Tiny Aya, a compact open multilingual model that brings capable AI to 70+ languages on modest hardware.",
     "source_url": "https://cohere.com/sitemap.xml",
     "source_key": "cohere-sitemap"
+  },
+  {
+    "id": "95a8b222-103c-52c9-b883-c55f878c3bb8",
+    "company": "Anthropic",
+    "title": "Introducing Sonnet 4.6",
+    "url": "https://www.anthropic.com/news/claude-sonnet-4-6",
+    "published_at": "2026-02-17T00:00:00+00:00",
+    "source_type": "scraped",
+    "summary": "Claude Sonnet 4.6 is a full upgrade of the model’s skills across coding, computer use, long-reasoning, agent planning, knowledge work, and design.",
+    "content": "Claude Sonnet 4.6 is a full upgrade of the model’s skills across coding, computer use, long-reasoning, agent planning, knowledge work, and design.",
+    "source_url": "https://www.anthropic.com/sitemap.xml",
+    "source_key": "anthropic-sitemap"
   },
   {
     "id": "7f3bf97f-1afb-4de7-977d-77045367040b",
@@ -48204,6 +48492,18 @@
     "source_key": "hugging-face-blog"
   },
   {
+    "id": "9aa485c0-b579-526e-9c82-a0155e51bd59",
+    "company": "Anthropic",
+    "title": "Introducing Claude for Nonprofits",
+    "url": "https://www.anthropic.com/news/claude-for-nonprofits",
+    "published_at": "2025-12-02T00:00:00+00:00",
+    "source_type": "scraped",
+    "summary": "Anthropic launches Claude for Nonprofits to help organizations maximize their impact, featuring free AI training and discounted rates for nonprofits.",
+    "content": "Anthropic launches Claude for Nonprofits to help organizations maximize their impact, featuring free AI training and discounted rates for nonprofits.",
+    "source_url": "https://www.anthropic.com/sitemap.xml",
+    "source_key": "anthropic-sitemap"
+  },
+  {
     "id": "8db72bee-d8e3-4b17-a3c0-330b5ce7e6cd",
     "company": "OpenAI",
     "title": "Inside Mirakl's agentic commerce vision",
@@ -50328,6 +50628,18 @@
     "source_key": "hugging-face-blog"
   },
   {
+    "id": "4824092f-bdbf-51b7-aeac-f3141e2c6bc1",
+    "company": "Anthropic",
+    "title": "Introducing Claude Haiku 4.5",
+    "url": "https://www.anthropic.com/news/claude-haiku-4-5",
+    "published_at": "2025-10-15T00:00:00+00:00",
+    "source_type": "scraped",
+    "summary": "Claude Haiku 4.5, our latest small model, is available today to all users.",
+    "content": "Claude Haiku 4.5, our latest small model, is available today to all users.",
+    "source_url": "https://www.anthropic.com/sitemap.xml",
+    "source_key": "anthropic-sitemap"
+  },
+  {
     "id": "38586d7a-64d5-4d9b-9bfe-0eb3b4ba15bc",
     "company": "OpenAI",
     "title": "Expert Council on Well-Being and AI",
@@ -50962,6 +51274,18 @@
     "content": "",
     "source_url": "https://huggingface.co/blog/feed.xml",
     "source_key": "hugging-face-blog"
+  },
+  {
+    "id": "3b8c0cdb-330a-5187-9605-119f51388d48",
+    "company": "Anthropic",
+    "title": "Introducing Claude Sonnet 4.5",
+    "url": "https://www.anthropic.com/news/claude-sonnet-4-5",
+    "published_at": "2025-09-29T00:00:00+00:00",
+    "source_type": "scraped",
+    "summary": "Claude Sonnet 4.5 is the best coding model in the world, strongest model for building complex agents, and best model at using computers.",
+    "content": "Claude Sonnet 4.5 is the best coding model in the world, strongest model for building complex agents, and best model at using computers.",
+    "source_url": "https://www.anthropic.com/sitemap.xml",
+    "source_key": "anthropic-sitemap"
   },
   {
     "id": "39fc5a5b-c390-56a0-aaa2-59af9ee54d9c",
