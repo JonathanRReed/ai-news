@@ -141,7 +141,7 @@ function resolveSourceItems(items, source, sourceId, byUrl, byExternalId) {
   for (const rawItem of items) {
     // Enrich same-URL duplicates before lookup so null/GUID copies resolve to
     // one historical target, even when the publisher changed that URL.
-    const item = rawItem.external_id ? rawItem : {
+    let item = rawItem.external_id ? rawItem : {
       ...rawItem, external_id: batchUrls.get(rawItem.canonical_url) ?? null,
     };
     const byCanonical = byUrl.get(item.canonical_url);
@@ -158,6 +158,9 @@ function resolveSourceItems(items, source, sourceId, byUrl, byExternalId) {
       if (batchExternalIds.has(externalIdentityKey(sourceId, byCanonical.external_id)))
         throw new SourceIdentityConflictError();
       reissuedItems += 1;
+      // The event is dated and slugged from this item, so give it the stored date.
+      // Otherwise the reissue's new pubDate would move an event that already exists.
+      item = { ...item, published_at: byCanonical.published_at };
     }
     const existing = byCanonical ?? byGuid;
     const canonical = existing && existing.canonical_url !== item.canonical_url

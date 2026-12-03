@@ -473,6 +473,11 @@ test('a post reissued at the same URL under a new GUID stays one record and does
   // Identity and dates are the stored ones. The new pubDate does not move the article.
   expect(reissued).toMatchObject({id: 'historical', external_id: storedGuid,
     published_at: '2026-11-13T17:00:00.000Z', first_seen_at: '2026-11-13T18:22:00.000Z'});
+  // The event follows the article, so it keeps the stored date and its dated slug.
+  const event = client.calls.upserts.find(({table}) => table === 'events').rows
+    .find((row) => row.anchor_item_id === 'historical');
+  expect(event.occurred_at).toBe('2026-11-13T17:00:00.000Z');
+  expect(event.slug).toContain('-2026-11-13-');
   expect(runSummary(receipt, null).reissued).toEqual([{sourceKey: 'example-lab-news', items: 1}]);
 });
 
