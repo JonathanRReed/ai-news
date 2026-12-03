@@ -1,11 +1,11 @@
 import type { APIRoute } from "astro";
-import { allArticles, JSON_HEADERS, SITE_URL } from "../lib/feeds.js";
+import { allArticles, ARTICLES_JSON_LIMIT, JSON_HEADERS, SITE_URL } from "../lib/feeds.js";
 import { deriveTopics } from "../lib/articleTags.js";
 import { articleExcerpt } from "../lib/articleExcerpt.js";
 
 export const GET: APIRoute = () => {
   const articles = allArticles()
-    .slice(0, 300)
+    .slice(0, ARTICLES_JSON_LIMIT)
     .map((a) => ({
       id: a.id,
       company: a.company,

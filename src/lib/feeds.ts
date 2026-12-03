@@ -5,6 +5,10 @@ import type { Article } from "../types/article.js";
 
 export const SITE_URL = "https://ai-news.helloworldfirm.com";
 
+// Feeds are rolling windows, not archives. Pages that link to them state these numbers.
+export const FEED_ITEM_LIMIT = 50;
+export const ARTICLES_JSON_LIMIT = 300;
+
 export function companySlug(name: string): string {
   return name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
 }
@@ -36,7 +40,7 @@ interface RssOptions {
   limit?: number;
 }
 
-export function buildRss({ title, description, feedPath, items, buildDate, limit = 50 }: RssOptions): string {
+export function buildRss({ title, description, feedPath, items, buildDate, limit = FEED_ITEM_LIMIT }: RssOptions): string {
   const entries = items
     .slice(0, limit)
     .map((article) => {
@@ -68,7 +72,7 @@ ${entries}
 `;
 }
 
-export function buildJsonFeed({ title, description, feedPath, items, buildDate, limit = 50 }: RssOptions): string {
+export function buildJsonFeed({ title, description, feedPath, items, buildDate, limit = FEED_ITEM_LIMIT }: RssOptions): string {
   return JSON.stringify({
     version: "https://jsonfeed.org/version/1.1",
     title,

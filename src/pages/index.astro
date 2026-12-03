@@ -5,6 +5,7 @@ import ArticlesIslandWrapper from "../components/ArticlesIslandWrapper.tsx";
 import SourceHealthOverview from "../components/SourceHealthOverview.tsx";
 import PublisherText from "../components/PublisherText.astro";
 import providerArticles from "../../public/data/provider-articles.json";
+import { FEED_ITEM_LIMIT } from "../lib/feeds.js";
 import { utcDayKey, UNDATED_DAY } from "../lib/feedRows.js";
 import { admittedArticles } from "../lib/articleAdmission.js";
 import { articleExcerpt } from "../lib/articleExcerpt.js";
@@ -154,7 +155,7 @@ const collectionStructuredData = {
               ))}
             </ol>
             <p class="rail-note">
-              Launches announced by their own makers, picked by a <a href="/major-updates/" class="focus-industrial">published rule</a>. Feeds: <a href="/feed/major.xml" class="focus-industrial">major updates</a>, <a href="/feed.xml" class="focus-industrial">everything</a>, <a href="/feeds/" class="focus-industrial">by publisher or topic</a>.
+              Launches announced by their own makers, picked by a <a href="/major-updates/" class="focus-industrial">published rule</a>. Feeds: <a href="/feed/major.xml" class="focus-industrial">major updates</a>, <a href="/feed.xml" class="focus-industrial">the latest {FEED_ITEM_LIMIT} stories</a>, <a href="/feeds/" class="focus-industrial">by publisher or topic</a>.
             </p>
           </div>
         </aside>
