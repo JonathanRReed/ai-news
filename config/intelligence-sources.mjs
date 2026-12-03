@@ -211,6 +211,16 @@ export const sources = [
     sourceRole: 'newsroom',
   }),
   source({
+    sourceKey: 'qwen-research',
+    entitySlug: 'alibaba-qwen',
+    name: 'Qwen Research',
+    officialUrl: 'https://qwen.ai/research',
+    endpointUrl: 'https://qwen.ai/research/rss',
+    transportType: 'rss',
+    sourceRole: 'newsroom',
+    verifiedAt: '2026-12-03',
+  }),
+  source({
     sourceKey: 'anthropic-sitemap',
     entitySlug: 'anthropic',
     name: 'Anthropic News and Research',
