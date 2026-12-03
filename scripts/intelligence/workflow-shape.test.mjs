@@ -41,6 +41,20 @@ describe('refresh workflow', () => {
     expect(exportCache).toBeLessThan(routeVerification);
     expect(routeVerification).toBeLessThan(commit);
   });
+
+  test('publishes what worked when a required source fails, then fails the job', () => {
+    // Nothing is exported unless the ingestion run itself finished.
+    const stop = position(refresh, "if: steps.ingest.outputs.completed != 'true'");
+    const exportCache = position(refresh, 'bun run cache:export');
+    const commit = position(refresh, 'Commit refreshed cache');
+    // The non-zero exit is kept and reported after the commit, never swallowed.
+    const report = position(refresh, "if: steps.ingest.outputs.exit_code != '0'");
+    expect(position(refresh, 'bun run ingest || exit_code=$?')).toBeLessThan(stop);
+    expect(stop).toBeLessThan(exportCache);
+    expect(commit).toBeLessThan(report);
+    expect(refresh.slice(report)).toContain('exit 1');
+    expect(refresh.slice(stop, exportCache)).toContain('exit 1');
+  });
 });
 
 describe('verification workflow', () => {

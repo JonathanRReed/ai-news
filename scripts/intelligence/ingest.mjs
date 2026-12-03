@@ -1,3 +1,4 @@
+import { appendFileSync } from 'node:fs';
 import { entities, sources } from '../../config/intelligence-sources.mjs';
 import { fetchSource } from './fetch-source.mjs';
 import { eventBundleForItems } from './events.mjs';
@@ -136,6 +137,7 @@ function resolveSourceItems(items, source, sourceId, byUrl, byExternalId) {
     if (externalKey) batchExternalIds.set(externalKey, item.canonical_url);
   }
   const resolved = new Map();
+  let reissuedItems = 0;
   for (const rawItem of items) {
     // Enrich same-URL duplicates before lookup so null/GUID copies resolve to
     // one historical target, even when the publisher changed that URL.
@@ -147,7 +149,16 @@ function resolveSourceItems(items, source, sourceId, byUrl, byExternalId) {
     if (byCanonical && byGuid && byCanonical.id !== byGuid.id)
       throw new SourceIdentityConflictError();
     if (byCanonical?.source_id === sourceId && byCanonical.external_id && item.external_id
-      && byCanonical.external_id !== item.external_id) throw new SourceIdentityConflictError();
+      && byCanonical.external_id !== item.external_id) {
+      // A publisher can reissue a post at the same URL under a new GUID (a new
+      // WordPress post ID, for example). That is still one article, so the stored
+      // record and its identity stay. It is only a conflict when the stored GUID is
+      // also in this feed on another URL: then two posts claim one record. A new
+      // GUID that already belongs to another stored record was refused just above.
+      if (batchExternalIds.has(externalIdentityKey(sourceId, byCanonical.external_id)))
+        throw new SourceIdentityConflictError();
+      reissuedItems += 1;
+    }
     const existing = byCanonical ?? byGuid;
     const canonical = existing && existing.canonical_url !== item.canonical_url
       ? {
@@ -168,7 +179,7 @@ function resolveSourceItems(items, source, sourceId, byUrl, byExternalId) {
     else if (!prior.external_id && canonical.external_id)
       resolved.set(canonical.canonical_url, { ...prior, external_id: canonical.external_id });
   }
-  return [...resolved.values()];
+  return { items: [...resolved.values()], reissuedItems };
 }
 
 function statusFromResults(results) {
@@ -245,12 +256,15 @@ export async function runIngestion({
     }
 
     let normalizedItems = [];
+    let reissuedItems = 0;
     if (fetchResult.status === 'success') {
       try {
-        const canonicalItems = resolveSourceItems(fetchResult.items.map((item) => normalizeItem(item, {
+        const resolvedSource = resolveSourceItems(fetchResult.items.map((item) => normalizeItem(item, {
           ...source,
           entityName: entity.name,
         }, { now: startedAt })), source, sourceRow.id, existingContentByUrl, existingContentByExternalId);
+        const canonicalItems = resolvedSource.items;
+        reissuedItems = resolvedSource.reissuedItems;
         normalizedItems = canonicalItems.map((item) => preserveExistingIdentity(
           item,
           existingContentByUrl.get(item.canonical_url),
@@ -302,6 +316,7 @@ export async function runIngestion({
         fetchResult = { ...fetchResult, status: 'failed', error: error instanceof SourceIdentityConflictError
           ? error.message : 'item normalization or write failed' };
         normalizedItems = [];
+        reissuedItems = 0;
       }
     }
 
@@ -313,6 +328,7 @@ export async function runIngestion({
       status,
       httpStatus: fetchResult.httpStatus ?? null,
       itemCount: normalizedItems.length,
+      reissuedItems,
       error: fetchResult.error ?? null,
     };
     results.push(sourceResult);
@@ -404,6 +420,10 @@ export function runSummary(receipt, storedReceipt) {
         httpStatus: httpStatus ?? null,
         error: sanitizedLogError(error),
       })),
+    // Accepted, but worth seeing: posts a publisher reissued at a known URL under a new GUID.
+    reissued: receipt.sources
+      .filter(({ reissuedItems }) => reissuedItems > 0)
+      .map(({ sourceKey, reissuedItems }) => ({ sourceKey, items: reissuedItems })),
     receipt: storedReceipt,
   };
 }
@@ -417,5 +437,9 @@ if (import.meta.main) {
   const path = `docs/operations/receipts/ingestion-${timestamp}.json`;
   const stored = await writeReceipt(receipt, path);
   globalThis.console.log(JSON.stringify(runSummary(receipt, stored)));
+  // The run finished and every source that worked is already written. The workflow
+  // uses this to publish those records even when a required source failed.
+  const outputPath = globalThis.process.env.GITHUB_OUTPUT;
+  if (outputPath) appendFileSync(outputPath, `completed=true\nstatus=${receipt.status}\n`);
   if (receipt.status === 'failed') globalThis.process.exitCode = 1;
 }
