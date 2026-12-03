@@ -443,14 +443,65 @@ for (const guidFirst of [false, true]) {
   });
 }
 
-test('same-source stored and incoming GUID conflicts fail before silently discarding identity', async () => {
+// NVIDIA's developer blog did this on 2026-12-02: the post at
+// .../post-training-nvidia-nemotron-to-increase-accuracy-in-your-scientific-domain/
+// came back in the feed under a new WordPress post ID (?p=126046, stored as ?p=125036)
+// with a new pubDate. One URL, one article: the stored record and its dates stay.
+const reissuedUrl = 'https://example.com/news/post-training-nvidia-nemotron-to-increase-accuracy-in-your-scientific-domain/';
+const storedGuid = 'https://example.com/news/?p=125036';
+const reissuedGuid = 'https://example.com/news/?p=126046';
+
+function storedReissueRecord(sourceRows) {
+  return {id: 'historical', source_id: sourceRows[0].id, canonical_url: reissuedUrl,
+    external_id: storedGuid, published_at: '2026-11-13T17:00:00.000Z',
+    first_seen_at: '2026-11-13T18:22:00.000Z'};
+}
+
+test('a post reissued at the same URL under a new GUID stays one record and does not fail its source', async () => {
   const { sourceRows } = manifestRows(manifest);
-  const client = fakeClient({existingContentItems: [{id: 'historical', source_id: sourceRows[0].id,
-    canonical_url: validItem.url, external_id: 'G', published_at: validItem.published_at,
-    first_seen_at: validItem.published_at}]});
+  const client = fakeClient({existingContentItems: [storedReissueRecord(sourceRows)]});
   const receipt = await runIngestion({manifest: {...manifest, sources: [manifest.sources[0]]}, client,
-    fetchSourceImpl: async () => ({status: 'success', httpStatus: 200,
-      items: [{...validItem, external_id: 'H'}]})});
+    fetchSourceImpl: async () => ({status: 'success', httpStatus: 200, items: [
+      {...validItem, url: reissuedUrl, external_id: reissuedGuid, published_at: '2026-12-02T17:00:00.000Z'},
+      {...validItem, external_id: 'https://example.com/news/?p=125849'},
+    ]})});
+  expect(receipt.status).toBe('success');
+  expect(receipt.sources[0]).toMatchObject({status: 'success', error: null, itemCount: 2, reissuedItems: 1});
+  const rows = client.calls.upserts.find(({table}) => table === 'content_items').rows;
+  expect(rows).toHaveLength(2);
+  const reissued = rows.find((row) => row.canonical_url === reissuedUrl);
+  // Identity and dates are the stored ones. The new pubDate does not move the article.
+  expect(reissued).toMatchObject({id: 'historical', external_id: storedGuid,
+    published_at: '2026-11-13T17:00:00.000Z', first_seen_at: '2026-11-13T18:22:00.000Z'});
+  // The event follows the article, so it keeps the stored date and its dated slug.
+  const event = client.calls.upserts.find(({table}) => table === 'events').rows
+    .find((row) => row.anchor_item_id === 'historical');
+  expect(event.occurred_at).toBe('2026-11-13T17:00:00.000Z');
+  expect(event.slug).toContain('-2026-11-13-');
+  expect(runSummary(receipt, null).reissued).toEqual([{sourceKey: 'example-lab-news', items: 1}]);
+});
+
+test('a reissue is still a conflict when the stored GUID is in the same feed on another URL', async () => {
+  const { sourceRows } = manifestRows(manifest);
+  const client = fakeClient({existingContentItems: [storedReissueRecord(sourceRows)]});
+  const receipt = await runIngestion({manifest: {...manifest, sources: [manifest.sources[0]]}, client,
+    fetchSourceImpl: async () => ({status: 'success', httpStatus: 200, items: [
+      {...validItem, url: reissuedUrl, external_id: reissuedGuid},
+      {...validItem, url: `${reissuedUrl}moved/`, external_id: storedGuid},
+    ]})});
+  expect(receipt.sources[0].error).toBe('conflicting source item identities');
+  expect(client.calls.upserts.some(({table}) => table === 'content_items')).toBeFalse();
+});
+
+test('a reissue is still a conflict when the new GUID already belongs to another stored article', async () => {
+  const { sourceRows } = manifestRows(manifest);
+  const client = fakeClient({existingContentItems: [storedReissueRecord(sourceRows),
+    {id: 'other', source_id: sourceRows[0].id, canonical_url: 'https://example.com/news/other/',
+      external_id: reissuedGuid, published_at: '2026-11-20T17:00:00.000Z', first_seen_at: '2026-11-20T18:00:00.000Z'}]});
+  const receipt = await runIngestion({manifest: {...manifest, sources: [manifest.sources[0]]}, client,
+    fetchSourceImpl: async () => ({status: 'success', httpStatus: 200, items: [
+      {...validItem, url: reissuedUrl, external_id: reissuedGuid},
+    ]})});
   expect(receipt.sources[0].error).toBe('conflicting source item identities');
   expect(client.calls.upserts.some(({table}) => table === 'content_items')).toBeFalse();
 });

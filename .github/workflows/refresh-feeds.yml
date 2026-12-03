@@ -41,11 +41,24 @@ jobs:
           test -n "$SUPABASE_URL" || { echo "::error::Missing SUPABASE_URL repository secret"; exit 1; }
           test -n "$SUPABASE_SERVICE_ROLE_KEY" || { echo "::error::Missing SUPABASE_SERVICE_ROLE_KEY repository secret"; exit 1; }
 
+      # A failed required source makes ingestion exit non-zero, but every source that
+      # worked is already written. When the run completed, the cache is still exported
+      # and committed, and the last step turns the job red so the failure is seen.
       - name: Ingest official sources
+        id: ingest
         env:
           SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
           SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
-        run: bun run ingest
+        run: |
+          exit_code=0
+          bun run ingest || exit_code=$?
+          echo "exit_code=$exit_code" >> "$GITHUB_OUTPUT"
+
+      - name: Stop when ingestion did not complete
+        if: steps.ingest.outputs.completed != 'true'
+        run: |
+          echo "::error::Ingestion stopped before it finished. Nothing was exported."
+          exit 1
 
       - name: Export canonical cache and aliases
         env:
@@ -67,3 +80,9 @@ jobs:
           else
             echo "No intelligence cache changes."
           fi
+
+      - name: Report a failed required source
+        if: steps.ingest.outputs.exit_code != '0'
+        run: |
+          echo "::error::A required source failed. Records from the sources that worked were published; see the ingest step for the source name."
+          exit 1
