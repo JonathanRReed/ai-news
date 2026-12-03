@@ -103,6 +103,17 @@ being duplicated. The Qwen blog feed is reachable but its newest entry is from
 admitted: its sitemap is empty and its dated sections mix in third-party
 models. The Roo Code repository is archived, so its release feed is inactive.
 
+The 2026-12-03 direct verification pass added the Qwen Research feed at
+`qwen.ai/research/rss`. The Qwen GitHub organization names `qwen.ai` as its
+site, and the site advertises the feed itself. A direct fetch returned RSS with
+30 dated entries from 2026-01-28 to 2026-11-16, each linking to `qwen.ai`. It
+starts optional. The older Qwen blog feed stays active for its history.
+
+Alibaba Cloud Model Studio's "Model releases and updates" page was checked in
+the same pass and not admitted. It is a single documentation page with no feed,
+the sitemap named in `robots.txt` returns HTTP 404, and its dated rows mix
+Qwen models with models from other makers.
+
 ## Adding or changing a source
 
 1. Verify the organization and canonical endpoint through its first-party site

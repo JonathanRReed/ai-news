@@ -23,6 +23,7 @@ describe("intelligence catalog", () => {
     expect(activeEntities.some((entity) => entity.slug === "xai")).toBe(true);
     expect(entitySources("xai").filter((source) => source.active).map((source) => source.sourceKey)).toEqual(["xai-news-sitemap"]);
     expect(entitySources("xai").some((source) => source.archiveOnly)).toBeTrue();
+    expect(entitySources("alibaba-qwen").filter((source) => source.active).map((source) => source.sourceKey)).toEqual(["qwen-blog", "qwen-research"]);
   });
 
   test("groups harnesses separately from labs and providers", () => {

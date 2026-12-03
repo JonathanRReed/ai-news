@@ -3,6 +3,7 @@ import { readFile } from 'node:fs/promises';
 import { URL } from 'node:url';
 import { sources } from '../../config/intelligence-sources.mjs';
 import { fetchSource } from './fetch-source.mjs';
+import { normalizeItem } from './normalize.mjs';
 import { parseChangelogSections, parsePageMetadata } from './parse-sitemap.mjs';
 
 const fixture = (name) => readFile(new URL(`./fixtures/${name}`, import.meta.url), 'utf8');
@@ -137,5 +138,33 @@ describe('DeepSeek API news sitemap', () => {
 
     expect(dated.published_at).toBe('2026-09-10T00:00:00.000Z');
     expect(ambiguous).toBeNull();
+  });
+});
+
+describe('Qwen Research feed', () => {
+  const source = sourceFor('qwen-research');
+
+  // Every post lives at /blog?id=<slug>. The query string is the only thing
+  // that tells two posts apart, so it has to survive into the stored URL and id.
+  test('keeps one record per post when the post is named by a query string', async () => {
+    const result = await fetchSource(source, {
+      fetchImpl: siteFetch({ 'https://qwen.ai/research/rss': await fixture('qwen-research-rss.xml') }),
+      now: '2026-12-03T00:00:00.000Z',
+    });
+    expect(result.status).toBe('success');
+
+    const items = result.items.map((item) => normalizeItem(item, { ...source, entityName: 'Alibaba Qwen' }));
+    expect(items.map(({ canonical_url }) => canonical_url)).toEqual([
+      'https://qwen.ai/blog?id=qwen4-max',
+      'https://qwen.ai/blog?id=qwen-image-2.1',
+      'https://qwen.ai/blog?id=qwen3asr',
+    ]);
+    expect(new Set(items.map(({ id }) => id)).size).toBe(3);
+    expect(items[0]).toMatchObject({
+      title: 'Qwen4-Max: Your New Teammate Has Arrived',
+      published_at: '2026-11-16T02:00:00.000Z',
+      source_url: 'https://qwen.ai/research/rss',
+    });
+    expect(items[2].title).toBe('Qwen3-ASR & Qwen3-ForcedAligner is Now Open Sourced');
   });
 });

@@ -17,8 +17,8 @@
 
 ## Machine feeds
 
-- [RSS, all updates](/feed.xml)
-- [JSON, all updates](/articles.json)
+- [RSS, latest 50 stories](/feed.xml)
+- [JSON, latest 300 stories](/articles.json)
 - [RSS, Major Updates](/feed/major.xml)
 - [RSS, labs and providers](/feed/labs.xml)
 - [RSS, harnesses](/feed/harnesses.xml)

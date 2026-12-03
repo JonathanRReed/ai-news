@@ -2,7 +2,7 @@
 import Layout from "../layouts/Layout.astro";
 import FeedBuilderIsland from "../components/FeedBuilderIsland.tsx";
 import { activeEntities } from "../lib/intelligenceCatalog.js";
-import { SITE_URL } from "../lib/feeds.js";
+import { ARTICLES_JSON_LIMIT, FEED_ITEM_LIMIT, SITE_URL } from "../lib/feeds.js";
 
 const description = "Free RSS and JSON feeds for AI news, individual labs, agent tools, topics, and major updates. No API key or account required.";
 ---
@@ -12,13 +12,13 @@ const description = "Free RSS and JSON feeds for AI news, individual labs, agent
     <section class="industrial-container py-10 md:py-14">
       <div class="max-w-5xl">
         <h1 class="macro-heading">Use AI News in your reader.</h1>
-        <p class="mt-6 max-w-3xl text-lg leading-relaxed text-text-2">Every feed is public, needs no API key, and contains the same collected stories as the site.</p>
+        <p class="mt-6 max-w-3xl text-lg leading-relaxed text-text-2">Every feed is public and needs no API key. Each one carries its newest {FEED_ITEM_LIMIT} stories, and the JSON export carries the newest {ARTICLES_JSON_LIMIT}.</p>
       </div>
     </section>
     <section class="industrial-container pb-10">
       <div class="industrial-grid">
-        <a href="/feed.xml" class="col-span-12 p-5 text-xl font-bold text-white underline decoration-brand decoration-2 underline-offset-4 hover:text-brand-hover md:col-span-4">Everything · RSS</a>
-        <a href="/articles.json" class="col-span-12 p-5 text-xl font-bold text-white underline decoration-brand decoration-2 underline-offset-4 hover:text-brand-hover md:col-span-4">Everything · JSON</a>
+        <a href="/feed.xml" class="col-span-12 p-5 text-xl font-bold text-white underline decoration-brand decoration-2 underline-offset-4 hover:text-brand-hover md:col-span-4">Latest {FEED_ITEM_LIMIT} stories · RSS</a>
+        <a href="/articles.json" class="col-span-12 p-5 text-xl font-bold text-white underline decoration-brand decoration-2 underline-offset-4 hover:text-brand-hover md:col-span-4">Latest {ARTICLES_JSON_LIMIT} stories · JSON</a>
         <a href="/feed/major.xml" class="col-span-12 p-5 text-xl font-bold text-white underline decoration-brand decoration-2 underline-offset-4 hover:text-brand-hover md:col-span-4">Major updates · RSS</a>
         <a href="/feed/labs.xml" class="col-span-12 p-5 text-xl font-bold text-white underline decoration-brand decoration-2 underline-offset-4 hover:text-brand-hover md:col-span-6">Labs and providers · RSS</a>
         <a href="/feed/harnesses.xml" class="col-span-12 p-5 text-xl font-bold text-white underline decoration-brand decoration-2 underline-offset-4 hover:text-brand-hover md:col-span-6">Agent tools · RSS</a>

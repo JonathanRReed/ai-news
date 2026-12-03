@@ -500,6 +500,24 @@
       "allowedHosts": []
     },
     {
+      "sourceKey": "qwen-research",
+      "entitySlug": "alibaba-qwen",
+      "name": "Qwen Research",
+      "officialUrl": "https://qwen.ai/research",
+      "endpointUrl": "https://qwen.ai/research/rss",
+      "transportType": "rss",
+      "sourceRole": "newsroom",
+      "parserKey": "rss",
+      "sourceType": "rss_official",
+      "itemType": "other",
+      "active": true,
+      "archiveOnly": false,
+      "required": false,
+      "verifiedAt": "2026-12-03",
+      "includePaths": [],
+      "allowedHosts": []
+    },
+    {
       "sourceKey": "anthropic-sitemap",
       "entitySlug": "anthropic",
       "name": "Anthropic News and Research",
