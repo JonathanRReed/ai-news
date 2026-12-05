@@ -1,5 +1,41 @@
 [
   {
+    "id": "ebf9722a-10fe-5c79-9f72-068ef87233b2",
+    "company": "Codex CLI",
+    "title": "0.176.0-alpha.17",
+    "url": "https://github.com/openai/codex/releases/tag/rust-v0.176.0-alpha.17",
+    "published_at": "2026-12-05T12:18:34+00:00",
+    "source_type": "rss_official",
+    "summary": "Release 0.176.0-alpha.17",
+    "content": "Release 0.176.0-alpha.17",
+    "source_url": "https://github.com/openai/codex/releases.atom",
+    "source_key": "codex-cli-releases"
+  },
+  {
+    "id": "26d77ec2-1c90-55cb-9905-fd672e3888d2",
+    "company": "MiniMax",
+    "title": "MiniMax Research: Finance Last Exam — Can Frontier AI Survive an MD’s Final Sign-Off? - MiniMax Research",
+    "url": "https://www.minimax.io/blog/finance-last-exam",
+    "published_at": "2026-12-05T12:00:00+00:00",
+    "source_type": "scraped",
+    "summary": "Co-created with ~40 senior financial practitioners, Finance Last Exam (FLE) v1.0 evaluates 8 frontier models across 5 institutional verticals, 28 long-horizon workflows, 1,335 atomic checks, and 89 hard red-line gates.",
+    "content": "Co-created with ~40 senior financial practitioners, Finance Last Exam (FLE) v1.0 evaluates 8 frontier models across 5 institutional verticals, 28 long-horizon workflows, 1,335 atomic checks, and 89 hard red-line gates.",
+    "source_url": "https://www.minimax.io/sitemap.xml",
+    "source_key": "minimax-sitemap"
+  },
+  {
+    "id": "23728d99-46fe-5b00-a8c9-c479e8ecff9c",
+    "company": "Hermes Agent",
+    "title": "canary.20261205T064525Z-v0.23.6",
+    "url": "https://github.com/NousResearch/hermes-agent/releases/tag/canary.20261205T064525Z-v0.23.6",
+    "published_at": "2026-12-05T06:45:27+00:00",
+    "source_type": "rss_official",
+    "summary": "{\"commit\":\"c3b68572a62ba8173ea554d791de0bf8dbbd3735\",\"kind\":\"canary\",…",
+    "content": "{\"commit\":\"c3b68572a62ba8173ea554d791de0bf8dbbd3735\",\"kind\":\"canary\",…",
+    "source_url": "https://github.com/NousResearch/hermes-agent/releases.atom",
+    "source_key": "hermes-agent-releases"
+  },
+  {
     "id": "11b0c414-9c50-5c0a-aaed-25565de74023",
     "company": "Codex CLI",
     "title": "0.176.0-alpha.16",
