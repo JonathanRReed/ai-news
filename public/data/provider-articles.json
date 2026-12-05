@@ -1,5 +1,41 @@
 [
   {
+    "id": "8d50ceb4-d08a-5766-a95b-1893ce9bbbb4",
+    "company": "Codex CLI",
+    "title": "0.176.0-alpha.20",
+    "url": "https://github.com/openai/codex/releases/tag/rust-v0.176.0-alpha.20",
+    "published_at": "2026-12-05T17:39:46+00:00",
+    "source_type": "rss_official",
+    "summary": "Release 0.176.0-alpha.20",
+    "content": "Release 0.176.0-alpha.20",
+    "source_url": "https://github.com/openai/codex/releases.atom",
+    "source_key": "codex-cli-releases"
+  },
+  {
+    "id": "bfd67a44-7811-5d97-9da7-73f0ddea7dfe",
+    "company": "Codex CLI",
+    "title": "0.176.0-alpha.19",
+    "url": "https://github.com/openai/codex/releases/tag/rust-v0.176.0-alpha.19",
+    "published_at": "2026-12-05T17:13:05+00:00",
+    "source_type": "rss_official",
+    "summary": "Release 0.176.0-alpha.19",
+    "content": "Release 0.176.0-alpha.19",
+    "source_url": "https://github.com/openai/codex/releases.atom",
+    "source_key": "codex-cli-releases"
+  },
+  {
+    "id": "a85784ee-e097-5f90-8654-49b19864ec98",
+    "company": "Codex CLI",
+    "title": "0.176.0-alpha.18",
+    "url": "https://github.com/openai/codex/releases/tag/rust-v0.176.0-alpha.18",
+    "published_at": "2026-12-05T14:34:07+00:00",
+    "source_type": "rss_official",
+    "summary": "Release 0.176.0-alpha.18",
+    "content": "Release 0.176.0-alpha.18",
+    "source_url": "https://github.com/openai/codex/releases.atom",
+    "source_key": "codex-cli-releases"
+  },
+  {
     "id": "ebf9722a-10fe-5c79-9f72-068ef87233b2",
     "company": "Codex CLI",
     "title": "0.176.0-alpha.17",
@@ -22,6 +58,18 @@
     "content": "Co-created with ~40 senior financial practitioners, Finance Last Exam (FLE) v1.0 evaluates 8 frontier models across 5 institutional verticals, 28 long-horizon workflows, 1,335 atomic checks, and 89 hard red-line gates.",
     "source_url": "https://www.minimax.io/sitemap.xml",
     "source_key": "minimax-sitemap"
+  },
+  {
+    "id": "21c433d6-39e1-507b-89b6-973fb46c08fd",
+    "company": "OpenAI",
+    "title": "Joint statement from OpenAI and Anthropic on recent advances in cryptography",
+    "url": "https://openai.com/index/joint-statement-recent-advances-cryptography",
+    "published_at": "2026-12-05T09:00:00+00:00",
+    "source_type": "rss_official",
+    "summary": "OpenAI and Anthropic report weaknesses in some cryptography used online and support faster adoption of NIST’s post-quantum standards, which are unaffected.",
+    "content": "OpenAI and Anthropic report weaknesses in some cryptography used online and support faster adoption of NIST’s post-quantum standards, which are unaffected.",
+    "source_url": "https://openai.com/news/rss.xml",
+    "source_key": "openai-news"
   },
   {
     "id": "23728d99-46fe-5b00-a8c9-c479e8ecff9c",
@@ -142,6 +190,18 @@
     "content": "Release 0.176.0-alpha.13",
     "source_url": "https://github.com/openai/codex/releases.atom",
     "source_key": "codex-cli-releases"
+  },
+  {
+    "id": "4455dd85-3b1a-5721-a010-166a12a17dcc",
+    "company": "Anthropic",
+    "title": "Joint statement from Anthropic and OpenAI on recent advances in cryptography",
+    "url": "https://www.anthropic.com/news/joint-statement-cryptography",
+    "published_at": "2026-12-05T00:00:00+00:00",
+    "source_type": "scraped",
+    "summary": "",
+    "content": "",
+    "source_url": "https://www.anthropic.com/sitemap.xml",
+    "source_key": "anthropic-sitemap"
   },
   {
     "id": "2276319f-3e34-50a8-8df5-111eb992a08c",
