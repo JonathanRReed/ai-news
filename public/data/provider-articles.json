@@ -1,5 +1,41 @@
 [
   {
+    "id": "7e60ec9b-61a2-5aad-8fb6-166488976250",
+    "company": "Codex CLI",
+    "title": "rust-v0.176.0-alpha.26",
+    "url": "https://github.com/openai/codex/releases/tag/rust-v0.176.0-alpha.26",
+    "published_at": "2026-12-06T17:28:20+00:00",
+    "source_type": "rss_official",
+    "summary": "Release 0.176.0-alpha.26",
+    "content": "Release 0.176.0-alpha.26",
+    "source_url": "https://github.com/openai/codex/releases.atom",
+    "source_key": "codex-cli-releases"
+  },
+  {
+    "id": "60b682ef-145f-5883-b6d0-08eabdb07bef",
+    "company": "OpenClaw",
+    "title": "v2026.12.6-beta.2",
+    "url": "https://github.com/openclaw/openclaw/releases/tag/v2026.12.6-beta.2",
+    "published_at": "2026-12-06T12:44:27+00:00",
+    "source_type": "rss_official",
+    "summary": "OpenClaw v2026.12.6-beta.2",
+    "content": "OpenClaw v2026.12.6-beta.2",
+    "source_url": "https://github.com/openclaw/openclaw/releases.atom",
+    "source_key": "openclaw-releases"
+  },
+  {
+    "id": "deffba41-7c6f-5aec-aa95-f553aa00288d",
+    "company": "OpenClaw",
+    "title": "release-publish/c9dc7423ccfe-1796561047: fix: let shell upgrades finish after Gateway startup maintenance",
+    "url": "https://github.com/openclaw/openclaw/releases/tag/release-publish%2Fc9dc7423ccfe-1796561047",
+    "published_at": "2026-12-06T12:06:46+00:00",
+    "source_type": "rss_official",
+    "summary": "Co-authored-by: daniel-lxs",
+    "content": "Co-authored-by: daniel-lxs 57051444+daniel-lxs@users.noreply.github.com",
+    "source_url": "https://github.com/openclaw/openclaw/releases.atom",
+    "source_key": "openclaw-releases"
+  },
+  {
     "id": "7d83f67c-4b61-55d5-b633-47d067d60696",
     "company": "Hermes Agent",
     "title": "canary.20261206T064525Z-v0.23.6",
@@ -5534,7 +5570,7 @@
   {
     "id": "9d9ed0df-e6a4-5769-8765-7cdf5e242b74",
     "company": "Anthropic",
-    "title": "Anthropic announces closing of initial public offering, including full exercise of underwriters’ option to purchase additional shares, and closing of concurrent private placement",
+    "title": "Anthropic announces closing of initial public offering",
     "url": "https://www.anthropic.com/news/ipo-close",
     "published_at": "2026-11-20T00:00:00+00:00",
     "source_type": "scraped",
