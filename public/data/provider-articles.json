@@ -1,8 +1,20 @@
 [
   {
+    "id": "7d83f67c-4b61-55d5-b633-47d067d60696",
+    "company": "Hermes Agent",
+    "title": "canary.20261206T064525Z-v0.23.6",
+    "url": "https://github.com/NousResearch/hermes-agent/releases/tag/canary.20261206T064525Z-v0.23.6",
+    "published_at": "2026-12-06T06:45:26+00:00",
+    "source_type": "rss_official",
+    "summary": "{\"commit\":\"6a6e16830e8a94f5e965b2b63c997ce463f8c369\",\"kind\":\"canary\",…",
+    "content": "{\"commit\":\"6a6e16830e8a94f5e965b2b63c997ce463f8c369\",\"kind\":\"canary\",…",
+    "source_url": "https://github.com/NousResearch/hermes-agent/releases.atom",
+    "source_key": "hermes-agent-releases"
+  },
+  {
     "id": "7195cdc0-c6b0-5502-9489-703cc844723f",
     "company": "Codex CLI",
-    "title": "rust-v0.176.0-alpha.25",
+    "title": "0.176.0-alpha.25",
     "url": "https://github.com/openai/codex/releases/tag/rust-v0.176.0-alpha.25",
     "published_at": "2026-12-06T05:47:35+00:00",
     "source_type": "rss_official",
