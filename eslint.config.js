@@ -25,10 +25,8 @@ export default [
     ]
   },
 
-  // Base config for all files
   eslint.configs.recommended,
 
-  // TypeScript and React files
   {
     files: ['**/*.{js,mjs,cjs,jsx,ts,tsx}'],
     plugins: {
@@ -46,7 +44,6 @@ export default [
         }
       },
       globals: {
-        // Browser globals
         window: 'readonly',
         document: 'readonly',
         navigator: 'readonly',
@@ -75,7 +72,6 @@ export default [
         setInterval: 'readonly',
         clearTimeout: 'readonly',
         clearInterval: 'readonly',
-        // Node globals
         process: 'readonly',
         Buffer: 'readonly',
         __dirname: 'readonly',
@@ -95,9 +91,7 @@ export default [
       ...tseslint.configs.recommended.rules,
       ...reactPlugin.configs.recommended.rules,
       ...reactHooksPlugin.configs.recommended.rules,
-      // Common React-in-Vite/Astro rule
       'react/react-in-jsx-scope': 'off',
-      // Allow unused vars/args when prefixed with underscore
       '@typescript-eslint/no-unused-vars': ['error', { 
         argsIgnorePattern: '^_', 
         varsIgnorePattern: '^_' 
@@ -112,7 +106,6 @@ export default [
   // The standalone eslint-plugin-react-compiler was removed: it is superseded by the compiler
   // rules in eslint-plugin-react-hooks (configured above) and pinned an unpatched zod 3.
 
-  // Astro files
   {
     files: ['**/*.astro'],
     plugins: {
@@ -125,7 +118,6 @@ export default [
         extraFileExtensions: ['.astro']
       },
       globals: {
-        // Browser globals for Astro
         window: 'readonly',
         document: 'readonly',
         console: 'readonly'
@@ -133,7 +125,6 @@ export default [
     },
     rules: {
       ...astroPlugin.configs.recommended.rules,
-      // Disable React-specific rules for Astro templates
       'react/no-unknown-property': 'off',
       'react/jsx-key': 'off',
       // Variables in frontmatter are often used in JSX expressions
