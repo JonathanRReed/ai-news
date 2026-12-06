@@ -25,9 +25,7 @@ module.exports = {
     'plugin:astro/recommended'
   ],
   rules: {
-    // Common React-in-Vite/Astro rule
     'react/react-in-jsx-scope': 'off',
-    // Allow unused vars/args when prefixed with underscore
     '@typescript-eslint/no-unused-vars': ['error', { argsIgnorePattern: '^_', varsIgnorePattern: '^_' }]
   },
   overrides: [
