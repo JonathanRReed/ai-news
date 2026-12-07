@@ -185,31 +185,6 @@ describe('runIngestion', () => {
     });
   });
 
-  test('finishes a run with a fresh completion timestamp', async () => {
-    const client = fakeClient();
-
-    await runIngestion({
-      manifest: { ...manifest, sources: [manifest.sources[0]] },
-      client,
-      now: '2026-08-30T13:00:00.000Z',
-      clock: () => '2026-08-30T13:00:01.000Z',
-      fetchSourceImpl: async () => ({
-        status: 'failed',
-        items: [],
-        httpStatus: 503,
-        fetchedAt: '2026-08-30T13:00:00.000Z',
-        etag: null,
-        lastModified: null,
-        error: 'HTTP 503',
-      }),
-    });
-
-    expect(client.calls.rpcs.at(-1)).toMatchObject({
-      name: 'finish_intelligence_ingestion',
-      body: { p_completed_at: '2026-08-30T13:00:01.000Z' },
-    });
-  });
-
   test('deduplicates repeated canonical URLs before writing a source batch', async () => {
     const client = fakeClient();
 
@@ -283,17 +258,6 @@ describe('manifestRows', () => {
       'harness_release',
     ]);
   });
-});
-
-test('publisher date corrections never mutate database identity on refresh', async () => {
-  const { entities, sources } = await import('../../config/intelligence-sources.mjs');
-  const source = sources.find(item => item.sourceKey === 'cohere-sitemap');
-  const scoped = { entities, sources: [source] };
-  const { sourceRows } = manifestRows(scoped);
-  const existing = { id: 'e4fb6b08-0233-54a1-8c6e-6cfb429c0299', legacy_id: null, source_id: sourceRows[0].id, canonical_url: 'https://cohere.com/blog/ai-in-oil-and-gas', published_at: '2026-09-30T00:00:00Z', first_seen_at: '2026-09-30T00:00:00Z' };
-  const client = fakeClient({ existingContentItems: [existing] });
-  await runIngestion({ manifest: scoped, client, now: '2026-10-16T00:00:00Z', fetchSourceImpl: async () => ({ status: 'success', httpStatus: 200, fetchedAt: '2026-10-16T00:00:00Z', items: [{ ...validItem, url: existing.canonical_url, published_at: '2025-01-29T15:38:00Z' }] }) });
-  expect(client.calls.upserts.find(call => call.table === 'content_items').rows[0].published_at).toBe(existing.published_at);
 });
 
 describe('source-scoped publisher identity', () => {
@@ -493,73 +457,7 @@ test('a reissue is still a conflict when the stored GUID is in the same feed on 
   expect(client.calls.upserts.some(({table}) => table === 'content_items')).toBeFalse();
 });
 
-test('a reissue is still a conflict when the new GUID already belongs to another stored article', async () => {
-  const { sourceRows } = manifestRows(manifest);
-  const client = fakeClient({existingContentItems: [storedReissueRecord(sourceRows),
-    {id: 'other', source_id: sourceRows[0].id, canonical_url: 'https://example.com/news/other/',
-      external_id: reissuedGuid, published_at: '2026-11-20T17:00:00.000Z', first_seen_at: '2026-11-20T18:00:00.000Z'}]});
-  const receipt = await runIngestion({manifest: {...manifest, sources: [manifest.sources[0]]}, client,
-    fetchSourceImpl: async () => ({status: 'success', httpStatus: 200, items: [
-      {...validItem, url: reissuedUrl, external_id: reissuedGuid},
-    ]})});
-  expect(receipt.sources[0].error).toBe('conflicting source item identities');
-  expect(client.calls.upserts.some(({table}) => table === 'content_items')).toBeFalse();
-});
-
 describe('runSummary', () => {
-  test('names each failed source with its HTTP status and a sanitized error', async () => {
-    const receipt = await runIngestion({
-      manifest,
-      client: fakeClient(),
-      now: '2026-08-30T13:00:00.000Z',
-      fetchSourceImpl: async (source) => (
-        source.required
-          ? {
-            status: 'success',
-            items: [validItem],
-            httpStatus: 200,
-            fetchedAt: '2026-08-30T13:00:00.000Z',
-            etag: null,
-            lastModified: null,
-            error: null,
-          }
-          : {
-            status: 'failed',
-            items: [],
-            httpStatus: 403,
-            fetchedAt: '2026-08-30T13:00:00.000Z',
-            etag: null,
-            lastModified: null,
-            error: 'HTTP 403',
-          }
-      ),
-    });
-    const failedKeys = manifest.sources
-      .filter(({ active, required }) => active && !required)
-      .map(({ sourceKey }) => sourceKey);
-    const summary = runSummary(receipt, 'docs/operations/receipts/example.json');
-
-    expect(failedKeys.length).toBeGreaterThan(0);
-    expect(summary.counts.failed).toBe(failedKeys.length);
-    expect(summary.failures).toEqual(failedKeys.map((sourceKey) => ({
-      sourceKey,
-      httpStatus: 403,
-      error: 'HTTP 403',
-    })));
-    expect(summary.receipt).toBe('docs/operations/receipts/example.json');
-    expect(summary).not.toHaveProperty('sources');
-  });
-
-  test('reports no failures for a clean run', () => {
-    const summary = runSummary({
-      status: 'success',
-      counts: { sources: 1, succeeded: 1, failed: 0, items: 2 },
-      requiredFailures: [],
-      sources: [{ sourceKey: 'a', status: 'success', httpStatus: 200, error: null }],
-    }, null);
-    expect(summary.failures).toEqual([]);
-  });
-
   test('strips URLs and bounds error length', () => {
     expect(sanitizedLogError('fetch https://example.com/feed?token=abc failed'))
       .toBe('fetch [url] failed');

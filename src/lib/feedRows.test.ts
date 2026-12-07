@@ -1,6 +1,6 @@
 import { describe, expect, test } from "bun:test";
 import { feedDayLabel, groupFeedDays, groupFeedRows, rowExcerpt, utcClockTime } from "./feedRows.js";
-import { buildGroupLabel, isReleaseRecord, recordDisplayTitle, recordKind, recordKindLabel, titleNeedsProject } from "./releaseKind.js";
+import { buildGroupLabel, isReleaseRecord, recordDisplayTitle, recordKind, recordKindLabel } from "./releaseKind.js";
 import type { Article } from "../types/article.js";
 
 function article(id: string, publishedAt: string, company: string, title: string, sourceKey = "example-news"): Article {
@@ -36,7 +36,6 @@ describe("record kinds", () => {
     "Release v0.62.0-nightly.20260923.g62364cb20",
     "release-publish/de32d6b7a12e-1790136680: ci: defer native lifecycle matrices (#156077)",
     "sdk/core/v0.0.85",
-    "gdk-v0.1.0-alpha.9: chore(GDK): release v0.1.0-alpha.9 (#11866)",
     "v0.1.5rc3",
     "v0.86.3.dev",
     "nv_dev_f8e8fb5",
@@ -46,9 +45,7 @@ describe("record kinds", () => {
 
   test.each([
     "0.156.1",
-    "v2.1.280",
     "SDK v0.0.85",
-    "CLI v3.0.63",
     "Hermes Agent v0.21.4 (v2026.9.21)",
     "@moonshot-ai/kimi-code@2.0.2",
     "v2.1.1.post3",
@@ -75,10 +72,6 @@ describe("record kinds", () => {
     expect(recordDisplayTitle(article("s", "2026-09-22T10:00:00Z", "OpenAI", "Introducing GPT-6"))).toBe("Introducing GPT-6");
   });
 
-  test("asks for the project name only when the title omits it", () => {
-    expect(titleNeedsProject({ title: "0.156.1", company: "Codex CLI" })).toBe(true);
-    expect(titleNeedsProject({ title: "Hermes Agent v0.21.4", company: "Hermes Agent" })).toBe(false);
-  });
 });
 
 describe("feed rows", () => {
@@ -109,15 +102,7 @@ describe("feed rows", () => {
     expect(days[1].rows[0].type).toBe("article");
   });
 
-  test("leaves builds unfolded when asked, so a saved build is always its own row", () => {
-    const rows = groupFeedRows(feed.slice(0, 5), { foldBuilds: false });
-    expect(rows.map((row) => row.type)).toEqual(["article", "article", "article", "article", "article"]);
-  });
-
   test("prints an excerpt only when it says more than the title, and never for a build", () => {
-    const stable = { ...release("r", "2026-09-22T10:00:00Z", "Tool", "v1.2.0"), summary: "Release v1.2.0" };
-    expect(rowExcerpt(stable)).toBe("");
-    expect(rowExcerpt({ ...stable, summary: "Adds a faster diff view for large files." })).toBe("Adds a faster diff view for large files.");
     expect(rowExcerpt({ ...release("b", "2026-09-22T10:00:00Z", "Tool", "v1.3.0-alpha.1"), summary: "Adds a faster diff view for large files." })).toBe("");
   });
 

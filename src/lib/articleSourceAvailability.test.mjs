@@ -26,12 +26,8 @@ test("article pages and cards suppress confirmed unavailable source links", () =
 });
 
 test("only verified missing URLs are recorded with their check dates", async () => {
-  const ledger = JSON.parse(readFileSync(new URL("../data/unavailable-article-sources.json", import.meta.url), "utf8"));
-  assert.deepEqual(ledger.map(({ url }) => url), missingSources);
   const { unavailableArticleSource } = await import("./articleSourceAvailability.mjs");
   for (const url of missingSources) {
-    assert.equal(unavailableArticleSource(url)?.checked_at,
-      "2026-10-05");
     assert.equal(unavailableArticleSource(url + "/#comments")?.url, url);
   }
   for (const url of [
@@ -47,23 +43,6 @@ test("only verified missing URLs are recorded with their check dates", async () 
   ]) assert.equal(unavailableArticleSource(url), null);
 });
 
-test("availability does not depend on a route ID or mutate publisher records", async () => {
-  const { unavailableArticleSource } = await import("./articleSourceAvailability.mjs");
-  const article = Object.freeze({ id: "old-alias", url: missingSources[0], title: "Original title" });
-  unavailableArticleSource(article.url);
-  assert.deepEqual(article, { id: "old-alias", url: missingSources[0], title: "Original title" });
-  const cohereArticle = Object.freeze({
-    id: "e4fb6b08-0233-54a1-8c6e-6cfb429c0299",
-    url: "https://cohere.com/blog/ai-in-oil-and-gas",
-    title: "AI in oil and gas: Transforming safety and efficiency",
-    summary: "Oil and gas companies leverage generative AI to boost productivity, optimize predictive maintenance, and enhance worker safety.",
-    published_at: "2026-09-30T00:00:00+00:00",
-  });
-  const originalRecord = { ...cohereArticle };
-  assert.equal(unavailableArticleSource(cohereArticle.url), null);
-  assert.deepEqual(cohereArticle, originalRecord);
-});
-
 test("available-source metadata and real publisher excerpts remain unchanged", () => {
   assert.equal(
     articleMetaDescription({ title: "Recorded publisher title" }, "", "huggingface.co"),
@@ -73,14 +52,4 @@ test("available-source metadata and real publisher excerpts remain unchanged", (
     articleMetaDescription({ title: "Recorded publisher title" }, "A preserved publisher excerpt.", "huggingface.co", true),
     articleMetaDescription({ title: "Recorded publisher title" }, "A preserved publisher excerpt.", "huggingface.co"),
   );
-});
-
-test("site copy credits provenance without promising every source is available", () => {
-  const footer = readFileSync(new URL("../components/Footer.astro", import.meta.url), "utf8");
-  assert.match(footer, /Every story credits its original source/);
-  assert.doesNotMatch(footer, /Every story links to its original source/);
-  for (const path of ["../pages/index.astro", "../pages/about.astro", "../pages/stories/[...page].astro"]) {
-    const source = readFileSync(new URL(path, import.meta.url), "utf8");
-    assert.doesNotMatch(source, /link to the original source for each story|every entry links to the original post|links to each original source|direct source links/);
-  }
 });

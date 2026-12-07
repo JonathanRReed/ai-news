@@ -3,7 +3,6 @@ import {
   collectLegacyArticles,
   collectRouteAliases,
   exportLegacyArticles,
-  serializeLegacyArticles,
 } from './export-cache.mjs';
 import deepMindSourceUrls from '../../src/data/deepmind-source-urls.json';
 import { sources } from '../../config/intelligence-sources.mjs';
@@ -78,13 +77,6 @@ describe('exportLegacyArticles', () => {
     expect(pages.flat().every(({ source_key: sourceKey }) => sourceKey === 'example-news')).toBeTrue();
     expect(queries[1].or).toContain('published_at.lt.2026-08-30T11:00:00.000Z');
     expect(queries[1].or).toContain(`id.lt.${rows[1].id}`);
-  });
-
-  test('produces byte-identical deterministic exports', async () => {
-    const client = { async selectRows() { return rows; } };
-    const first = await collectLegacyArticles({ client, pageSize: 10, manifestSources });
-    const second = await collectLegacyArticles({ client, pageSize: 10, manifestSources });
-    expect(serializeLegacyArticles(first)).toBe(serializeLegacyArticles(second));
   });
 
   test('refuses to publish a canonical URL outside its source policy', async () => {

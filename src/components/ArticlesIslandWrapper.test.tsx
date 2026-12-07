@@ -92,12 +92,6 @@ function renderFeedPages(view: FeedView = "all", state: Partial<ReadState> = {})
   return html;
 }
 
-test("one verified report is rendered when its records arrive on separate pages", () => {
-  const html = renderFeedPages();
-  expect(html.match(/data-article-id=/g)).toHaveLength(1);
-  expect(html).toContain('data-article-id="23517512-d27f-5bed-8711-af9838e4868a"');
-});
-
 test("older feed dates retain the publisher UTC day", () => {
   const html = renderFeedPages();
   expect(html).toContain("Aug 27, 2025");

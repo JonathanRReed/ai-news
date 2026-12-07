@@ -32,4 +32,4 @@ The classifier does not fully parse arbitrary prose. These pre-existing edge cas
 
 The sparse numbered-caption fallback can also admit analysis wording without independent release evidence. These are precision and recall limits, not evidence that every selected artifact has launched or is AI-powered.
 
-Frozen publisher fixtures and general boundary tests cover the selection rules. Browser tests verify the same selections in the timeline and producer cards, including retained community source labels.
+Frozen publisher fixtures and general boundary tests cover the selection rules. Browser tests verify the same selections in the timeline and producer cards.

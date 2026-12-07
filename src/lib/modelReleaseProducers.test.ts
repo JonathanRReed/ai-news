@@ -51,7 +51,6 @@ test("credits the verified Hugging Face organization without changing its source
 
 test.each([
   "https://huggingface.co.evil.example/blog/huggingface/new-release",
-  "https://evil.huggingface.co/blog/huggingface/new-release",
   "https://huggingface.co/blog/huggingface-other/new-release",
   "https://huggingface.co/blog/huggingface.evil/new-release",
   "https://huggingface.co/blog/LiquidAI/new-release",

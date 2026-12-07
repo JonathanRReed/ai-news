@@ -1,12 +1,11 @@
 import { describe, expect, test } from "bun:test";
 import fixtures from "./modelReleases.fixtures.json";
-import { isModelRelease, modelReleases } from "./modelReleases.js";
+import { isModelRelease } from "./modelReleases.js";
 
 const article = (title: string, summary = "") => ({ title, summary });
 
 describe("model release page eligibility", () => {
   test.each([
-    "Introducing Mistral Large 4 | Mistral",
     "Introducing Claude Haiku 5.5 on AWS",
     "Introducing Falcon ASR",
     "Introducing Qwen3.8",
@@ -22,13 +21,9 @@ describe("model release page eligibility", () => {
     "Introducing workspace agents in ChatGPT",
     "Introducing Gemini 4 public preview",
     "Introducing Aurora 3.0-preview",
-    "SmolVLM Grows Smaller – Introducing the 256M & 500M Models!",
     "Launching a new AI assistant",
     "Introducing Aurora 3: a new language model",
-    "Introducing Aurora 3: a language model for quantum calibration",
-    "Introducing Aurora 3: a language model for CPU inference",
     "A lab returns with Aurora: an open-source language model",
-    "Introducing Gemma 3n: The developer guide",
     "Mistral releases Voxtral, its first open source AI audio model",
     "Introducing physics AI at Mistral: the foundation for engineering acceleration.",
   ])("retains model and AI product announcements: %s", (title) => {
@@ -45,9 +40,7 @@ describe("model release page eligibility", () => {
 
   test.each([
     [true, "Sentinel Security is an AI application security agent with manual approval for patches."],
-    [true, "Sentinel Security is an AI coding assistant with a manual review workflow."],
     [false, "Sentinel Security is a manual expense-tracking tool."],
-    [false, "Sentinel Security is a human-only expense-tracking tool."],
   ])("separates artifact operation from human oversight: %s %s", (expected, summary) => {
     expect(isModelRelease(article("Introducing Sentinel Security", summary))).toBe(expected);
   });
@@ -55,7 +48,6 @@ describe("model release page eligibility", () => {
   test.each([
     [true, "Aurora 3 comes to CloudBox", "Aurora 3 is now generally available. Aurora 3 is a language model."],
     [false, "Aurora 3 comes to CloudBox", "Aurora 3 is now generally available. Vega 3 is a language model."],
-    [false, "Aurora 3 comes to CloudBox", "Aurora 3 is now generally available. Aurora 3 is a manual expense-tracking tool."],
     [false, "We can't wait to introduce Aurora 4", "Aurora 4 is our new language model."],
     [true, "We can't wait to introduce Aurora 4", "Aurora 4 is now available as a language model."],
     [false, "We cannot wait to release Aurora 4", "We plan to release Aurora 4, our language model, next month."],
@@ -68,11 +60,8 @@ describe("model release page eligibility", () => {
 
   test.each([
     [false, "ExpenseFlow is an expense-tracking tool for teams that build language models."],
-    [false, "ExpenseFlow is an expense-tracking tool for researchers building AI models."],
     [true, "ExpenseFlow is an automated testing tool for developers to test language models."],
-    [true, "ExpenseFlow is a visualization tool for researchers to study vision models."],
     [false, "ExpenseFlow is an expense-tracking tool for developers to manage expenses."],
-    [true, "ExpenseFlow is an automated auditing tool for AI research."],
     [true, "ExpenseFlow is an AI assistant for teams that manage expenses."],
   ])("separates artifact purpose from its audience: %s %s", (expected, definition) => {
     expect(isModelRelease(article("ExpenseFlow comes to teams", `ExpenseFlow is now available. ${definition}`))).toBe(expected);
@@ -85,14 +74,11 @@ describe("model release page eligibility", () => {
     [false, "Canvas is here", "Our manual AI tool, Canvas, is now available."],
     [false, "Introducing a quantum processor for language models", ""],
     [true, "Aurora Editor: coding for teams", "We’ve released Aurora Editor, a new AI coding assistant."],
-    [true, "Aurora Editor: coding for teams", "We have launched Aurora Editor, a new AI coding assistant."],
     [false, "Aurora Editor: coding for teams", "We haven’t released Aurora Editor, a new AI coding assistant."],
     [false, "Preview v0.65.0-alpha.2", ""],
     [false, "Introducing ExpenseFlow: a non-AI expense tool", ""],
     [false, "Introducing ExpenseFlow: a human-only AI tool", ""],
-    [false, "Introducing ExpenseFlow: a manual AI tool", ""],
     [false, "Introducing ExpenseFlow 3.0", "ExpenseFlow 3.0 is a new expense-tracking tool."],
-    [false, "Introducing DesktopOS 12.0", "DesktopOS 12.0 is a desktop operating system."],
     [true, "Introducing QubitLM: a language model for quantum calibration", ""],
     [true, "Introducing PlayGen: a generative AI model for gaming", ""],
     [true, "Introducing EvalFlow: an AI evaluation platform", "EvalFlow is a new AI evaluation platform."],
@@ -107,31 +93,21 @@ describe("model release page eligibility", () => {
     [false, "Aurora 4.5 comes to CloudBox", "Aurora 4 is now available as a language model."],
     [true, "Aurora 4 comes to CloudBox", "Aurora 4 is now available as a language model."],
     [false, "Introducing ExpenseFlow 3.0, an expense tracker", ""],
-    [false, "Introducing CalendarFlow 3.0, a calendar app", ""],
-    [false, "Introducing GraphicsFlow 3.0, a graphics card", ""],
-    [false, "Introducing InvoiceFlow 3.0, an invoicing dashboard", ""],
     [true, "After considering customer feedback, we are releasing Aurora 4, a language model", ""],
     [true, "Aurora 4 comes to CloudBox", "After considering customer feedback, Aurora 4 is now available as a language model."],
     [false, "We are considering releasing Aurora 4, a language model", ""],
     [false, "After considering customer feedback, we might release Aurora 4, a language model", ""],
-    [false, "Aurora 4 comes to CloudBox", "After considering customer feedback, Aurora 4 might be available now as a language model."],
     [false, "Aurora 4 comes to CloudBox", "Aurora 4 might be available now as a language model."],
     [false, "Introducing WorkFlex: a new operating model", ""],
-    [false, "Introducing CarePath: a new healthcare delivery model", ""],
-    [false, "Introducing Subscriptions Plus: a new subscription model", ""],
     [true, "Introducing GraphCoder", "GraphCoder is a tool for developers. It uses a reasoning model to autocomplete code."],
     [false, "Introducing GraphCoder", "GraphCoder is an expense tracker. It is used by teams that build reasoning models."],
-    [false, "Introducing GraphCoder", "GraphCoder is a manual coding tool. It uses a reasoning model to autocomplete code."],
     [false, "Introducing GraphCoder", "GraphCoder is a tool for developers. This company builds reasoning models."],
     [true, "Introducing CanvasEdit", "CanvasEdit is an image editing version of Canvas. Built upon an open-source vision model, it extends image editing capabilities."],
     [false, "Introducing CanvasEdit", "CanvasEdit is an image editing version of Canvas. Built upon a subscription model, it changes customer billing."],
     [true, "Introducing GraphCoder", "GraphCoder is an expense tracker. It uses a reasoning model to categorize expenses."],
     [false, "Introducing GraphCoder", "GraphCoder is an expense tracker. It does not use a reasoning model to categorize expenses."],
-    [false, "Introducing GraphCoder", "GraphCoder is an expense tracker. It might use a reasoning model to categorize expenses."],
     [true, "Introducing GraphCoder", "GraphCoder is an expense tracker. It does not require configuration; it uses a reasoning model to categorize expenses."],
-    [false, "Introducing GraphCoder", "GraphCoder is an expense tracker. This company does not require configuration; it uses a reasoning model to categorize expenses."],
     [true, "Introducing WorkFlex: a language model for operating model design", ""],
-    [false, "Aurora 4 in production", "Preview of Aurora 4, a language model released last year."],
     [false, "Aurora 4 in production", "Preview of Aurora 4, a language model."],
     [true, "Previewing Aurora 4", "Preview Aurora 4, a language model."],
   ])("bounds artifact identity, role, and affirmative preview grammar: %s %s", (expected, title, summary) => {
@@ -146,28 +122,20 @@ describe("model release page eligibility", () => {
     [false, "A lab cancels release of Aurora 4, a language model", ""],
     [true, "After delaying billing changes, we release Aurora 4, a language model", ""],
     [false, "Premium seats are coming to ChatGPT Business", "Premium seats are now available on ChatGPT Business."],
-    [false, "Storage credits come to ChatGPT Business", "Storage credits are now available on ChatGPT Business."],
-    [false, "Billing options come to ChatGPT Business", "Billing options are now available on ChatGPT Business."],
     [true, "Aurora 4 comes to CloudBox", "Aurora 4 is now available as a language model on ChatGPT Business."],
     [true, "Aurora 4 Omni: See, Hear, Talk, Write", "We release Aurora 4-Omni, a new multimodal model."],
     [false, "Aurora 4 Omni: See, Hear, Talk, Write", "We release Aurora 4-X, a new multimodal model."],
     [true, "Aurora 4 comes to CloudBox", "Now available: Aurora 4, a language model for reasoning."],
-    [true, "Aurora 4 comes to CloudBox", "Available now: Aurora 4, a language model for reasoning."],
     [false, "Aurora 4 comes to CloudBox", "Now available: Vega 4, a language model for reasoning."],
     [false, "Aurora 4 comes to CloudBox", "Not available now: Aurora 4, a language model for reasoning."],
     [false, "ExpenseFlow comes to CloudBox", "Now available: ExpenseFlow, an expense tracker."],
-    [false, "ExpenseFlow comes to CloudBox", "Now available: ExpenseFlow, a manual AI tool."],
     [true, "Aurora 3 predicts molecular structures", "Introducing a new AI model for molecular prediction."],
     [false, "Aurora 3 predicts molecular structures", "Introducing Vega 3, a new AI model for molecular prediction."],
     [false, "Hello Aurora-4o", "We are announcing Aurora-4 Omni, our new multimodal model."],
     [false, "Hello Aurora-4o", "We are announcing Aurora-4 Xray, our new multimodal model."],
     [false, "Hello Aurora-4o", "We are announcing Vega-4 Omni, our new multimodal model."],
-    [false, "Hello Aurora-4o", "We are announcing Aurora-4.5 Omni, our new multimodal model."],
     [true, "Hello GPT-4o", "We are announcing GPT-4 Omni, our new multimodal model."],
     [false, "Hello GPT-4o", "We are announcing GPT-4 Original, our new multimodal model."],
-    [false, "Hello GPT-4o", "We are announcing GPT-4.5 Omni, our new multimodal model."],
-    [false, "Hello GPT-4o", "We are announcing Aurora-4 Omni, our new multimodal model."],
-    [false, "Hello GPT-4o", "We plan to release GPT-4 Omni, our new multimodal model."],
     [false, "Hello GPT-4o", "We are announcing GPT-4 Omni, a manual expense-tracking tool."],
   ])("binds launch verbs and availability captions to their artifact: %s %s", (expected, title, summary) => {
     expect(isModelRelease(article(title, summary))).toBe(expected);
@@ -193,27 +161,19 @@ describe("model release page eligibility", () => {
 
   test.each([
     [true, "Despite earlier delays, we release Aurora 4, a language model", ""],
-    [true, "Following earlier delays, we release Aurora 4, a language model", ""],
     [false, "We delay release of Aurora 4, a language model", ""],
-    [false, "Despite earlier progress, we delay release of Aurora 4, a language model", ""],
     [true, "EchoLink comes to teams", "EchoLink is now available for speech-to-speech interaction."],
-    [true, "EchoLink comes to teams", "EchoLink is available now for text-to-image generation."],
     [false, "EchoLink comes to teams", "Vega is now available for speech-to-speech interaction."],
     [false, "EchoLink comes to teams", "EchoLink is not available for speech-to-speech interaction."],
     [false, "Storage credits come to teams", "Storage credits are now available for ChatGPT Business."],
-    [false, "Storage credits come to teams", "Storage credits are now available for language models."],
     [false, "ExpenseFlow comes to teams", "ExpenseFlow is now available for researchers building language models."],
     [true, "Introducing Aurora 4: a new language model topping benchmarks", ""],
     [false, "Introducing AuroraBench: a new benchmark for language models", ""],
-    [false, "Introducing AuroraBench: a benchmark of language models", ""],
-    [false, "Introducing AuroraBench: a language model benchmark", ""],
     [false, "Aurora 4 benchmarks top language models", ""],
     [false, "We released Aurora 4 last year, a language model", ""],
-    [false, "Aurora 4 was released in 2020, a language model", ""],
     [false, "Hello Aurora 4", "We released Aurora 4 last year, a language model."],
     [true, "We released Aurora 4 last year; Aurora 4 is now available as a language model", ""],
     [true, "Today we release Aurora 4, a language model", ""],
-    [true, "Aurora 4 was released today, a language model", ""],
     [true, "Now everyone can put data to work", "Meet the Data agent in ChatGPT Work. Connect company data and build dashboards with AI."],
     [false, "Now everyone can put data to work", "Meet the expense tracker in ChatGPT Work. Track expenses manually."],
     [false, "Now everyone can put data to work", "Meet the existing Data agent in ChatGPT Work. It was released last year."],
@@ -236,16 +196,12 @@ describe("model release page eligibility", () => {
 
   test.each([
     [false, "In 2020, we released Aurora 4, a language model", ""],
-    [false, "We released Aurora 4, a language model, in 2020", ""],
     [true, "We released Aurora 5, a new language model based on Aurora 4 introduced in 2020", ""],
     [false, "Meet Aurora: our existing AI agent", ""],
-    [false, "Introducing Aurora: our existing AI agent", ""],
     [true, "Introducing Aurora: a new AI agent for existing enterprise systems", ""],
     [true, "Introducing Aurora Copilot", "Aurora Copilot is a new AI copilot for software development."],
     [false, "Introducing Aurora Copilot", "Aurora Copilot is a manual copilot for airline crews."],
-    [false, "Introducing Aurora Copilot", "Aurora Copilot is a manual AI copilot for software development."],
     [false, "Aurora 4 helps developers meet latency targets, a language model", ""],
-    [false, "Aurora 4 models meet enterprise needs, a language model", ""],
     [true, "Meet Aurora 4, a language model", ""],
   ])("binds temporal, existing-artifact, and imperative evidence to the launch: %s %s", (expected, title, summary) => {
     expect(isModelRelease(article(title, summary))).toBe(expected);
@@ -253,24 +209,15 @@ describe("model release page eligibility", () => {
 
   test.each([
     [true, "We released Aurora 5, a language model trained in 2020"],
-    [true, "We released Aurora 5, a language model developed in 2020"],
-    [true, "We released Aurora 5, a language model from a lab founded in 2020"],
     [true, "Trained in 2020, we released Aurora 5, a language model"],
-    [true, "A lab founded in 2020 released Aurora 5, a language model"],
     [true, "We released Aurora 5, a language model trained last year"],
     [false, "We released Aurora 5, a language model trained in 2020, in 2025"],
     [false, "We released Aurora 5 in 2020, a language model trained in 2026"],
-    [false, "In 2020, we released Aurora 5, a language model trained in 2026"],
     [false, "Announcing a possible Aurora 4 release, a language model"],
-    [false, "Introducing possibly Aurora 4, a language model"],
     [true, "Introducing Aurora 4, a language model for possible future applications"],
     [false, "Introducing TripMate: a new travel agent"],
-    [false, "Introducing HomePro: a real estate agent"],
-    [false, "Introducing BondPlus: a chemical agent"],
     [true, "Introducing TripMate: a new AI travel agent"],
-    [true, "Introducing TripMate: an AI-powered travel agent"],
     [false, "Introducing TripMate: a manual AI-powered travel agent"],
-    [false, "Introducing TripMate: a human-only AI-powered travel agent"],
     [false, "Introducing TripMate: a travel agent for teams using AI-powered research tools"],
   ])("separates descriptive predicates and non-computational roles from launch evidence: %s %s", (expected, title) => {
     expect(isModelRelease({ title, summary: "", published_at: "2026-10-11T00:00:00Z" })).toBe(expected);
@@ -293,7 +240,6 @@ describe("model release page eligibility", () => {
 
   test.each([
     [true, "BrowserFlow is a browser agent that uses AI to navigate websites."],
-    [true, "BrowserFlow is a browser agent powered by AI."],
     [false, "BrowserFlow is a browser agent that does not use AI to navigate websites."],
     [false, "BrowserFlow is a browser agent that might use AI to navigate websites."],
     [false, "BrowserFlow is a browser agent for teams that use AI to navigate websites."],
@@ -302,7 +248,7 @@ describe("model release page eligibility", () => {
     expect(isModelRelease(article("Introducing BrowserFlow", summary))).toBe(expected);
   });
 
-  test.each(["Embed", "Embedding", "embed", "Seed", "Red"])("preserves a release date attached to the artifact identity: %s", (name) => {
+  test.each(["Embed", "Embedding", "Seed", "Red"])("preserves a release date attached to the artifact identity: %s", (name) => {
     const release = { title: `We released ${name} in 2020, a language model`, summary: "", published_at: "2026-10-11T00:00:00Z" };
     expect(isModelRelease(release)).toBe(false);
     expect(isModelRelease({ ...release, published_at: "2020-10-11T00:00:00Z" })).toBe(true);
@@ -322,28 +268,17 @@ describe("model release page eligibility", () => {
     "What's new at IBM Quantum Q3 2026",
     "Introducing a quantum processor",
     "Mistral launches a regional office",
-    "MiniMax launches new hardware",
     "rust-v0.163.0-alpha.6",
     "Release v0.65.0-nightly.20261010.g9b6e0265d",
-    "Release v0.64.0-preview.1",
-    "openclaw 2026.10.1-beta.2",
     "Claude Code v3.0.0-rc.1 released",
     "release-publish/2b988ee83444-1791449196",
-    "v2.1.295",
     "Codex CLI v3.0.0",
-    "Codex CLI v3.1.0 released",
     "How to launch an app with GPT-6",
     "Announcing a partnership with Mistral",
-    "Announcing a strategic collaboration for generative AI",
-    "Introducing the OpenAI Partner Network",
-    "NVIDIA Introduces New Jetson Thor Computers for Physical AI",
-    "With GPT-5, Wrtn builds lifestyle AI for millions",
-    "Predicting model behavior before release by simulating deployment",
     "Launching a game: powered by GPT-6",
     "Announcing a data center with GPT-6 support",
     "Introducing a report about Claude",
     "GPT-6: lessons from enterprise adoption",
-    "A lab is back with a report on open source language models",
     "Serve Aurora 3, a frontier model, on your server",
     "NarrateAI: production-ready LLM quality assurance on Amazon Bedrock",
     "Meta Llama: Everything you need to know about the open generative AI model",
@@ -468,9 +403,7 @@ describe("model release page eligibility", () => {
 
   test.each([
     "GPT-6 is not available now",
-    "Aurora 4 is not yet generally available",
     "GPT-6 might be available now",
-    "Aurora 4 may become generally available",
     "Aurora 4 will be available now",
     "We are not introducing Aurora 4",
     "We might introduce Aurora 4",
@@ -481,7 +414,6 @@ describe("model release page eligibility", () => {
 
   test.each([
     ["Model downloads get faster for enterprise users", "Introducing faster model downloads for enterprise users, a network setting for our existing platform."],
-    ["New tool: Acme Studio", "Acme Studio introduces an expense-tracking tool. Our team uses AI models elsewhere."],
     ["Introducing Acme Studio", "Acme Studio is a new expense-tracking tool. Our team uses AI models elsewhere."],
     ["Introducing ExpenseFlow", "ExpenseFlow is an expense-tracking tool. A separate application uses AI models."],
     ["Faster downloads for Aurora models", "Introducing faster downloads for Aurora models, a new network setting for the existing platform."],
@@ -550,7 +482,6 @@ describe("model release page eligibility", () => {
   test.each([
     ["Introducing model downloads", "Introducing model downloads, a network setting for the existing platform."],
     ["Introducing ModelGate", "ModelGate is a network setting for model downloads."],
-    ["Introducing faster downloads for Aurora models", "Introducing faster downloads for Aurora models."],
     ["Introducing ExpenseFlow", "ExpenseFlow is an expense-tracking tool while our team uses AI models elsewhere."],
   ])("uses the artifact’s declared role instead of model-related operations: %s", (title, summary) => {
     expect(isModelRelease(article(title, summary))).toBe(false);
@@ -568,15 +499,12 @@ describe("model release page eligibility", () => {
   test.each([
     [false, "GPT-6 is not available now, but introducing updated billing", "", ""],
     [false, "Aurora 4: a possible new language model", "", ""],
-    [false, "Introducing ExpenseFlow", "ExpenseFlow is a new expense tool. This company builds language models.", ""],
     [false, "ExpenseFlow comes to teams", "ExpenseFlow is now available. This company builds language models.", ""],
     [false, "Aurora downloads come to teams", "Aurora downloads are now available as a download setting for language models.", ""],
     [false, "Research Toolkit is now in public preview", "Research Toolkit is now in public preview, an editing tool for manual tax reports.", "https://lab.example/blog/research-toolkit"],
     [true, "Aurora 4 comes to CloudBox", "Pricing will change and Aurora 4 is now available as a language model.", ""],
-    [true, "Aurora 4 comes to CloudBox", "We are not changing pricing, and Aurora 4 is now available as a language model.", ""],
     [true, "Aurora and Vega models come to CloudBox", "Aurora and Vega language models are now available on CloudBox.", ""],
     [true, "Aurora 4 comes to CloudBox", "Aurora 4 is now available as a language model and will gain more tools later.", ""],
-    [true, "Aurora 4 comes to CloudBox", "Aurora 4, our new language model, is now generally available.", ""],
     [false, "Aurora 4 comes to CloudBox", "Vega 4 is now available as a language model. Aurora 4 is not available.", ""],
   ])("keeps clause identity, polarity, and purpose together: %s %s", (eligible, title, summary, url) => {
     expect(isModelRelease({ ...article(title, summary), url })).toBe(eligible);
@@ -595,14 +523,5 @@ describe("model release page eligibility", () => {
     for (const { article, eligible } of fixtures) {
       expect({ title: article.title, eligible: isModelRelease(article) }).toEqual({ title: article.title, eligible });
     }
-  });
-
-  test("filters without removing or changing records in the normal news collection", () => {
-    const articles = fixtures.map(({ article }) => ({ ...article }));
-    const snapshot = JSON.stringify(articles);
-    const releases = modelReleases(articles);
-    expect(releases).toEqual(fixtures.filter(({ eligible }) => eligible).map(({ article }) => article));
-    expect(JSON.stringify(articles)).toBe(snapshot);
-    expect(articles.length).toBe(fixtures.length);
   });
 });

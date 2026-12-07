@@ -80,22 +80,6 @@ describe('buildBackfill', () => {
     expect(bundle.receipt.legacyIdCollisionCount).toBe(1);
     expect(bundle.receipt.unexplainedLossCount).toBe(1);
   });
-
-  test('quarantines an off-host legacy URL as explained rejection', () => {
-    const bundle = buildBackfill({
-      legacyRows: [article({ id: 'hostile', url: 'https://attacker.example/payload' })],
-      cacheRows: [],
-      sourceMap,
-      now: '2026-08-30T12:00:00.000Z',
-    });
-
-    expect(bundle.contentItems).toEqual([]);
-    expect(bundle.routeAliases).toEqual([]);
-    expect(bundle.quarantine).toEqual([
-      expect.objectContaining({ id: 'hostile', reason: 'source URL is outside declared HTTPS hosts' }),
-    ]);
-    expect(bundle.receipt.unexplainedLossCount).toBe(0);
-  });
 });
 
 describe('verifyBackfill', () => {

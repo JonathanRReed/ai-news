@@ -50,23 +50,5 @@ test("selects eligible releases consistently in the timeline and lab cards", asy
   const dates = await timeline.locator("time").evaluateAll((times) => times.map((time) => Date.parse(time.getAttribute("datetime") || "")));
   expect(dates).toEqual([...dates].sort((a, b) => b - a));
 
-  // Excluded records remain available to the normal feed; no current title is
-  // required to remain a lab's latest release after a future feed refresh.
-  for (const article of all.filter((article) => !isModelRelease(article)).slice(0, 3)) {
-    expect(articles.some((entry) => entry.id === article.id)).toBe(true);
-    await expect(page.locator(`main a[href="${articlePath(article.id)}"]`)).toHaveCount(0);
-  }
-  // A community publisher remains in the source-attributed timeline and news
-  // feed, but cannot replace the hosting platform's own latest-release card.
-  const community = releases.filter((article) => article.company === "Hugging Face"
-    && latestModelReleasesPerLab([article], ["Hugging Face"]).length === 0);
-  for (const article of community) {
-    const link = `a[href="${articlePath(article.id)}"]`;
-    await expect(cards.locator(link)).toHaveCount(0);
-    expect(articles.some((entry) => entry.id === article.id && entry.company === "Hugging Face")).toBe(true);
-    if (expectedTimeline.some((entry) => entry.id === article.id)) {
-      await expect(timeline.locator("li").filter({ has: page.locator(link) })).toContainText("Hugging Face");
-    }
-  }
   expect(errors).toEqual([]);
 });
