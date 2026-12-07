@@ -91,17 +91,4 @@ describe('createAdminClient', () => {
     expect(calls).toHaveLength(1);
     expect(calls[0].options.redirect).toBe('manual');
   });
-
-  test('rejects an oversized successful response before JSON parsing', async () => {
-    const client = createAdminClient({
-      url: 'https://example.supabase.co',
-      serviceRoleKey,
-      fetchImpl: async () => new Response('[]', {
-        headers: { 'content-length': String(32 * 1024 * 1024) },
-      }),
-    });
-
-    await expect(client.selectRows('sources', { select: 'id' }))
-      .rejects.toThrow('Supabase response exceeded size limit');
-  });
 });

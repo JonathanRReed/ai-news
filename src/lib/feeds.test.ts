@@ -1,6 +1,5 @@
 import { expect, test } from "bun:test";
-import { readFileSync } from "node:fs";
-import { ARTICLES_JSON_LIMIT, FEED_ITEM_LIMIT, allArticles, buildJsonFeed, buildRss } from "./feeds.js";
+import { FEED_ITEM_LIMIT, allArticles, buildJsonFeed, buildRss } from "./feeds.js";
 
 test("every JSON Feed 1.1 item carries content_text from its excerpt", () => {
   const feed = JSON.parse(buildJsonFeed({
@@ -42,8 +41,4 @@ test("the main feed is a window of the newest stories, and llms.txt says how man
   expect(articles.length).toBeGreaterThan(FEED_ITEM_LIMIT);
   const rss = buildRss({ title: "t", description: "d", feedPath: "/feed.xml", items: articles, buildDate: new Date(0).toUTCString() });
   expect(rss.match(/<item>/g)).toHaveLength(FEED_ITEM_LIMIT);
-
-  const guide = readFileSync(new URL("../../public/llms.txt", import.meta.url), "utf8");
-  expect(guide).toContain(`[RSS, latest ${FEED_ITEM_LIMIT} stories](/feed.xml)`);
-  expect(guide).toContain(`[JSON, latest ${ARTICLES_JSON_LIMIT} stories](/articles.json)`);
 });

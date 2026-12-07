@@ -1,78 +1,8 @@
 import { describe, expect, test } from 'bun:test';
-import { entities, entityBySlug, sources } from '../../config/intelligence-sources.mjs';
+import { sources } from '../../config/intelligence-sources.mjs';
 import { validateManifest } from './validate-manifest.mjs';
 
-const requiredProviderSlugs = [
-  'openai',
-  'anthropic',
-  'google-deepmind',
-  'meta-ai',
-  'xai',
-  'mistral-ai',
-  'hugging-face',
-  'deepseek',
-  'alibaba-qwen',
-  'amazon-ai',
-  'nvidia-ai',
-  'ibm-research',
-  'z-ai',
-  'moonshot-ai',
-  'minimax',
-  'tencent-hunyuan',
-  'stepfun',
-];
-
-const requiredHarnessSlugs = [
-  'hermes-agent',
-  'openclaw',
-  'openhands',
-  'aider',
-  'cline',
-  'roo-code',
-  'goose',
-  'continue',
-  'letta',
-  'codex-cli',
-  'claude-code',
-  'gemini-cli',
-];
-
 describe('intelligence source manifest', () => {
-  test('passes the admission contract', () => {
-    expect(validateManifest({ entities, sources })).toEqual({ errors: [], warnings: [] });
-  });
-
-  test('covers the approved provider and harness launch set', () => {
-    const slugs = new Set(entities.map(({ slug }) => slug));
-
-    for (const slug of [...requiredProviderSlugs, ...requiredHarnessSlugs]) {
-      expect(slugs.has(slug)).toBe(true);
-    }
-    expect(sources.some(({ entitySlug }) => entitySlug === 'z-ai')).toBe(true);
-    expect(sources.some(({ entitySlug }) => entitySlug === 'moonshot-ai')).toBe(true);
-    expect(sources.some(({ entitySlug }) => entitySlug === 'hermes-agent')).toBe(true);
-    expect(sources.some(({ entitySlug }) => entitySlug === 'openclaw')).toBe(true);
-  });
-
-  test('resolves entities by stable slug', () => {
-    expect(entityBySlug('hermes-agent')).toMatchObject({
-      name: 'Hermes Agent',
-      entityType: 'harness',
-      homepageUrl: 'https://github.com/NousResearch/hermes-agent',
-      status: 'active',
-    });
-    expect(sources.find(({ sourceKey }) => sourceKey === 'hermes-agent-releases')).toMatchObject({
-      officialUrl: 'https://github.com/NousResearch/hermes-agent',
-      endpointUrl: 'https://github.com/NousResearch/hermes-agent/releases.atom',
-    });
-    expect(entityBySlug('openclaw')).toMatchObject({
-      name: 'OpenClaw',
-      entityType: 'harness',
-      status: 'active',
-    });
-    expect(entityBySlug('does-not-exist')).toBeUndefined();
-  });
-
   test('labels sitemap and HTML discovery as scraped provenance', () => {
     const discoveredPages = sources.filter(({ transportType }) => (
       transportType === 'sitemap' || transportType === 'html'

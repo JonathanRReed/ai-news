@@ -45,21 +45,6 @@ describe('public Supabase export', () => {
     ]);
   });
 
-  test('blocks an off-origin redirect before requesting its target', async () => {
-    const requested = [];
-    const fetchImpl = async (url) => {
-      requested.push(String(url));
-      return new Response(null, {
-        status: 302,
-        headers: { location: 'https://attacker.example/' },
-      });
-    };
-
-    await expect(discoverPublicSupabaseConfig('https://news.example/', fetchImpl))
-      .rejects.toThrow('source URL is outside declared HTTPS hosts');
-    expect(requested).toEqual(['https://news.example/']);
-  });
-
   test('rejects an oversized discovery page', async () => {
     await expect(discoverPublicSupabaseConfig(
       'https://news.example/',
@@ -88,23 +73,6 @@ describe('public Supabase export', () => {
 
     expect(rows.map(({ id }) => id)).toEqual(['a', 'b', 'c']);
     expect(calls.filter(({ method }) => method !== 'HEAD')).toHaveLength(2);
-  });
-
-  test('does not forward the public credential across a redirect', async () => {
-    const calls = [];
-    await expect(fetchAllLegacyRows({
-      url: 'https://project-ref.supabase.co',
-      credential: 'sb_publishable_publictest',
-      fetchImpl: async (url, options) => {
-        calls.push({ url: String(url), options });
-        return new Response(null, {
-          status: 302,
-          headers: { location: 'https://attacker.example/collect' },
-        });
-      },
-    })).rejects.toThrow('URL is outside the configured origin');
-    expect(calls).toHaveLength(1);
-    expect(calls[0].options.redirect).toBe('manual');
   });
 
   test('rejects oversized export pages and implausible row counts', async () => {

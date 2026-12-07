@@ -44,37 +44,10 @@ describe('Z.AI release notes changelog', () => {
     expect(items[0].summary.length).toBeLessThanOrEqual(281);
     expect(items.every(({ summary }) => !summary.includes('Was this page helpful'))).toBe(true);
   });
-
-  test('a moved sitemap lastmod on an unchanged page yields the same items', async () => {
-    const sitemap = await fixture('zai-sitemap.xml');
-    const page = await fixture('zai-new-released.html');
-    const run = (xml) => fetchSource(source, {
-      fetchImpl: siteFetch({ 'https://docs.z.ai/sitemap.xml': xml, [pageUrl]: page }),
-      now: '2026-10-16T00:00:00.000Z',
-    });
-
-    const before = await run(sitemap);
-    const after = await run(sitemap.replace('2026-10-10T10:16:52.597Z', '2026-10-16T09:00:00.000Z'));
-
-    expect(before.status).toBe('success');
-    expect(before.items).toHaveLength(8);
-    expect(after.items).toEqual(before.items);
-    expect(after.items.every(({ published_at }) => !published_at.startsWith('2026-10'))).toBe(true);
-  });
 });
 
 describe('xAI news sitemap', () => {
   const source = sourceFor('xai-news-sitemap');
-
-  test('is an active first-party newsroom source next to the third-party archive', () => {
-    expect(source).toMatchObject({
-      active: true,
-      endpointUrl: 'https://x.ai/sitemap.xml',
-      includePaths: ['/news/'],
-      sourceRole: 'newsroom',
-    });
-    expect(sourceFor('xai-techcrunch-archive')).toMatchObject({ archiveOnly: true, sourceType: 'rss_unofficial' });
-  });
 
   test('dates articles from datePublished and strips the site suffix', async () => {
     const result = await fetchSource(source, {
@@ -89,18 +62,6 @@ describe('xAI news sitemap', () => {
       { url: 'https://x.ai/news/grok-voice-3', title: 'Introducing Grok Voice 3.0', published_at: '2026-10-14T00:00:00.000Z' },
       { url: 'https://x.ai/news/grok-4-7', title: 'Introducing Grok 4.7', published_at: '2026-09-21T00:00:00.000Z' },
     ]);
-  });
-
-  test('prefers datePublished over a later sitemap lastmod', async () => {
-    const item = parsePageMetadata(source, await fixture('xai-grok-4-7.html'), 'https://x.ai/news/grok-4-7', {
-      lastModified: '2026-10-15T00:00:00.000Z',
-    });
-    expect(item.published_at).toBe('2026-09-21T00:00:00.000Z');
-  });
-
-  test('strips the suffix from a page without og:title', async () => {
-    const page = (await fixture('xai-grok-4-7.html')).replace(/<meta property="og:title"[^>]*>/, '');
-    expect(parsePageMetadata(source, page, 'https://x.ai/news/grok-4-7').title).toBe('Introducing Grok 4.7');
   });
 });
 

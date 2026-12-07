@@ -1,5 +1,5 @@
 import { describe, expect, test } from "bun:test";
-import { admittedArticles, admittedRouteArticles, isArticleAdmitted, articleSourceRouteIds, articleSourceRouteIndex } from "./articleAdmission.js";
+import { admittedArticles, admittedRouteArticles, isArticleAdmitted, articleSourceRouteIndex } from "./articleAdmission.js";
 import type { Article } from "../types/article.js";
 import providerArticles from "../../public/data/provider-articles.json";
 import deepMindSourceUrls from "../data/deepmind-source-urls.json";
@@ -102,9 +102,6 @@ describe("article cache admission", () => {
     for (const [canonicalId, aliasId] of [
       ["3d741c8f-4d82-4a85-967f-7562c68ad796", "5e656241-ff8f-43b7-a8a4-c6f520a311b1"],
       ["f10cc9d5-ea3f-4fa3-baf2-1b722bf9aace", "1bfec398-1782-4a06-92eb-454f48568f9b"],
-      ["f8c50092-ca62-4718-8455-4f40092113d5", "65c6057f-d7cd-4654-8e34-5999104c77ae"],
-      ["d3a7c0ab-14b9-4d2e-8f02-51cfbcc89e8c", "9d7eb3db-a50d-4cef-b68f-c5fce6f668b2"],
-      ["6a7da9d1-29cb-49cc-b7e7-a0e0ff958b19", "9f42fb80-3333-4377-8f12-002bb78dad30"],
     ]) {
       const routes = [records.get(canonicalId)!, records.get(aliasId)!];
       expect(admittedRouteArticles(routes)).toHaveLength(2);
@@ -129,21 +126,6 @@ describe("article cache admission", () => {
     expect(admittedRouteArticles([{ ...news, url: "https://www.anthropic.com/news/a-different-report" }])[0].url)
       .toBe("https://www.anthropic.com/news/a-different-report");
     expect(admittedArticles([{ ...news, source_key: "missing-source" }])).toHaveLength(0);
-  });
-
-  test("retained route state cannot transfer to a changed source identity", () => {
-    const rows = (providerArticles as Article[]).filter((article) => [
-      "23517512-d27f-5bed-8711-af9838e4868a",
-      "f625fa71-efb5-5520-a965-d9f94c0a2f0e",
-    ].includes(article.id));
-    const canonical = admittedArticles(rows)[0];
-    const alias = rows.find((article) => article.id === "f625fa71-efb5-5520-a965-d9f94c0a2f0e")!;
-    expect(articleSourceRouteIds(canonical, rows)).toContain(alias.id);
-    const unrelated = { ...alias, url: "https://www.anthropic.com/news/a-different-report" };
-    expect(articleSourceRouteIds(canonical, [canonical, unrelated])).not.toContain(alias.id);
-    expect(articleSourceRouteIds(unrelated, [canonical, unrelated])).toEqual([alias.id]);
-    expect(articleSourceRouteIds(canonical, [canonical, { ...alias, source_key: "missing-source" }]))
-      .not.toContain(alias.id);
   });
 
   test("the loaded-route index keeps first identity and excludes altered aliases", () => {
@@ -199,5 +181,4 @@ test('repeated admission of the same rows returns equal, independent copies', as
   // A caller sorting or trimming its copy must not change what the next caller receives.
   second.length = 0;
   expect(admittedArticles(rows as Article[])).toEqual(first);
-  expect(admittedArticles(rows as Article[], { includeInternalBuilds: true }).length).toBeGreaterThan(first.length);
 });

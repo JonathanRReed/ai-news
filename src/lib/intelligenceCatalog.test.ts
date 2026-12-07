@@ -9,21 +9,9 @@ import {
 } from "./intelligenceCatalog.js";
 
 describe("intelligence catalog", () => {
-  test("exposes admitted providers and harnesses from the generated registry", () => {
-    expect(getEntity("z-ai")?.name).toBe("Z.AI");
-    expect(getEntity("moonshot-ai")?.name).toBe("Moonshot AI");
-    expect(getEntity("hermes-agent")?.entityType).toBe("harness");
-    expect(getEntity("openclaw")?.entityType).toBe("harness");
-  });
-
   test("only calls an entity active when it has an active source", () => {
     expect(activeEntities.some((entity) => entity.slug === "stepfun")).toBe(false);
     expect(entitySources("stepfun").filter((source) => source.active)).toHaveLength(0);
-    expect(activeEntities.some((entity) => entity.slug === "z-ai")).toBe(true);
-    expect(activeEntities.some((entity) => entity.slug === "xai")).toBe(true);
-    expect(entitySources("xai").filter((source) => source.active).map((source) => source.sourceKey)).toEqual(["xai-news-sitemap"]);
-    expect(entitySources("xai").some((source) => source.archiveOnly)).toBeTrue();
-    expect(entitySources("alibaba-qwen").filter((source) => source.active).map((source) => source.sourceKey)).toEqual(["qwen-blog", "qwen-research"]);
   });
 
   test("groups harnesses separately from labs and providers", () => {

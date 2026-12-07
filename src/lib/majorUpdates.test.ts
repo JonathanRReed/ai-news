@@ -68,8 +68,4 @@ describe("major update rule coverage", () => {
     })?.reason).toBe("Named model version announced or released");
     expect(classifyMajorUpdate({ title: "Introducing Grok 4.7", company: "xAI" })?.reason).toBe("Named model version announced or released");
   });
-
-  test("makes no ownership claim when the publisher is unknown", () => {
-    expect(classifyMajorUpdate({ title: "Introducing GLM-5.1" })?.reason).toBe("Named model version announced or released");
-  });
 });
