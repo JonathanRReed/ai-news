@@ -1,5 +1,101 @@
 [
   {
+    "id": "015f0205-1bf1-5046-b649-0c548bf2e044",
+    "company": "Codex CLI",
+    "title": "rust-v0.176.0-alpha.44",
+    "url": "https://github.com/openai/codex/releases/tag/rust-v0.176.0-alpha.44",
+    "published_at": "2026-12-08T17:37:44+00:00",
+    "source_type": "rss_official",
+    "summary": "Release 0.176.0-alpha.44",
+    "content": "Release 0.176.0-alpha.44",
+    "source_url": "https://github.com/openai/codex/releases.atom",
+    "source_key": "codex-cli-releases"
+  },
+  {
+    "id": "11e0c2ff-a1bf-5406-be96-fe45eede3465",
+    "company": "Codex CLI",
+    "title": "0.176.0-alpha.43",
+    "url": "https://github.com/openai/codex/releases/tag/rust-v0.176.0-alpha.43",
+    "published_at": "2026-12-08T16:52:53+00:00",
+    "source_type": "rss_official",
+    "summary": "Release 0.176.0-alpha.43",
+    "content": "Release 0.176.0-alpha.43",
+    "source_url": "https://github.com/openai/codex/releases.atom",
+    "source_key": "codex-cli-releases"
+  },
+  {
+    "id": "ce7f88a3-632a-5e42-8ed3-e6a051310ed1",
+    "company": "NVIDIA AI",
+    "title": "Perplexity Computer Runs on NVIDIA Accelerated Computing, Speeding Productivity at NVIDIA",
+    "url": "https://blogs.nvidia.com/blog/perplexity-computer-accelerated-computing-productivity/",
+    "published_at": "2026-12-08T16:12:03+00:00",
+    "source_type": "rss_official",
+    "summary": "Perplexity is extending agents from the cloud to users’ local machines with Perplexity Computer, running NVIDIA accelerated computing and NVIDIA Nemotron open models. Inside NVIDIA, Perplexity’s agent platform helps teams work faster and more accurately by connecting internal knowledge with outside research, from field operations and executive strategy to cookie compliance and operations automation. Following […]",
+    "content": "Perplexity is extending agents from the cloud to users’ local machines with Perplexity Computer, running NVIDIA accelerated computing and NVIDIA Nemotron open models. Inside NVIDIA, Perplexity’s agent platform helps teams work faster and more accurately by connecting internal knowledge with outside research, from field operations and executive strategy to cookie compliance and operations automation. Following global internal availability, NVIDIA hosted a hybrid kickoff event that brought employees together to share workflows, best practices and live demos, driving thousands of sign-ups within four days. Perplexity’s agents run on NVIDIA GPUs in the cloud and, through Portable Computer, locally on NVIDIA DGX Spark, RTX Spark PCs and RTX GPUs, with NVIDIA Nemotron powering multi-model orchestration and the on-device agent. For enterprises, each layer handles a distinct part of the job: generating answers, choosing where work runs and controlling what an agent can access. Running Agents in the Cloud and on Device Orchestrating and running models at scale requires high-throughput, low-latency infrastructure across both the data center and the desktop. Perplexity uses NVIDIA technology for each: Accelerated Cloud Inference: Perplexity’s core search engine, live web index and Perplexity API Platform run on NVIDIA GPUs in the cloud and are optimized with NVIDIA Dynamo, NVIDIA FlashInfer and custom NVIDIA CuTeDSL kernels. These software and silicon optimizations deliver the token throughput and cost efficiency needed to route complex enterprise queries across multiple models simultaneously. Local-First Agents on NVIDIA: For teams running sensitive workloads on premises, Perplexity Portable Computer runs directly on DGX Spark and RTX Spark. Running Portable Computer locally enables zero-marginal-cost inference and keeps data fully private, while letting users enable hybrid escalation from local to cloud models when broader research is required. Open Models and Controls for Agent Access NVIDIA Nemotron powers key capabilities across Perplexity’s stack: Multi-Model Orchestration: Nemotron open models including Nemotron 3.5 Super VL and Nemotron 3 Ultra are integrated into Perplexity Search — delivering advanced reasoning, efficient inference, and dynamic routing to the right model for each task. Powering Local Agents: On NVIDIA DGX Spark, Portable Computer supports Nemotron 3.5 Bolt for local agent orchestration alongside the NVIDIA Nemotron 3.5 ASR model, allowing users to dictate prompts over private codebases and documents without data ever leaving the device. Perplexity is a member of the Nemotron Coalition and a contributor to the upcoming NVIDIA Nemotron 4 model family , announced at NVIDIA GTC Washington, D.C. Also announced at the event, Perplexity is harnessing OpenShell secure runtime to enforce isolated sandbox execution and policy governance for Perplexity Portable Computer on Windows. OpenShell establishes strict boundaries around file-system and network access, ensuring agent interactions with enterprise systems remain secure, auditable and compliant. NVIDIA Teams Put Perplexity Computer to Work Following an internal pilot, which ran more than two million sessions averaging 15 agent actions each, teams across worldwide field operations, GeForce business planning, autonomous vehicle engineering and IT are using Perplexity Computer to turn multi-step research and reporting into automated workflows: Field and Executive Strategy: Teams connect internal context with external research to compress weekly strategic reporting from over an hour to minutes, while raising the accuracy of matching retail product listings from 95% to 99%. Compliance and Operations Automation: Teams are using Perplexity Computer to automate cookie compliance checks, draft annual reviews, complete expense reports offline and create all-hands videos and presentations from existing materials. Together, NVIDIA and Perplexity are advancing the Perplexity Computer — from Nemotron open models and the OpenShell secure runtime to running agents at scale on the NVIDIA accelerated computing platform. Read Perplexity’s customer story on how NVIDIA teams use Perplexity Enterprise, and explore OpenShell and NVIDIA Nemotron to build secure enterprise agents.",
+    "source_url": "https://blogs.nvidia.com/feed/",
+    "source_key": "nvidia-blog"
+  },
+  {
+    "id": "4c180d88-f345-5387-8a4c-56ecb8197d40",
+    "company": "OpenHands",
+    "title": "v1.51.0",
+    "url": "https://github.com/OpenHands/OpenHands/releases/tag/v1.51.0",
+    "published_at": "2026-12-08T14:55:37+00:00",
+    "source_type": "rss_official",
+    "summary": "1.51.0 (2026-12-08) What's Changed Features feat(projects): turn a conversation into a project by @enyst in #20407 feat(projects): start a new project from an existing conversation by @enyst in #20408 Bug Fixes fix: checklist server persistence by @parkermerritt05 in #20211 fix(canvas): advance Debian snapshot for OpenSSL fixes by @neubig in #20434 fix(chat): link ACP auth errors to Cloud agent settings when locked to Cloud by @neubig in #20052 fix(events): take event source and execution...",
+    "content": "1.51.0 (2026-12-08) What's Changed Features feat(projects): turn a conversation into a project by @enyst in #20407 feat(projects): start a new project from an existing conversation by @enyst in #20408 Bug Fixes fix: checklist server persistence by @parkermerritt05 in #20211 fix(canvas): advance Debian snapshot for OpenSSL fixes by @neubig in #20434 fix(chat): link ACP auth errors to Cloud agent settings when locked to Cloud by @neubig in #20052 fix(events): take event source and execution status from the typescript-client by @enyst in #20442 fix(docker): require patched filelock in the Canvas image by @neubig in #19878 fix(command-menu): keep focus when opened over the mobile drawer by @VascoSch92 in #20176 fix(projects): fit the New and Edit project dialogs on a phone by @enyst in #20450 Maintenance ci: run pr, PR Artifacts and release ready on pull_request by @enyst in #20411 chore(deps): bump @tanstack/react-virtual from 3.14.29 to 3.14.31 in the tanstack group by @dependabot [bot] in #20439 chore(deps): bump tailwind-merge from 3.7.1 to 3.7.2 in the tailwind group by @dependabot [bot] in #20438 chore(deps): bump posthog-js from 1.455.4 to 1.456.2 by @dependabot [bot] in #20441 chore(deps): bump isbot from 5.2.4 to 5.2.5 in the react-router group by @dependabot [bot] in #20440 chore: bump agent-server to 1.67.0, automation to 1.39.1, extensions to 0.45.0 by @openhands-release-bot[bot] in #20454 Other Changes chore(deps): bump @tanstack/react-virtual from 3.14.28 to 3.14.29 in the tanstack group across 1 directory by @dependabot [bot] in #20413 chore(deps): bump lucide-react from 1.83.0 to 1.84.0 by @dependabot [bot] in #20414 fix(projects): scope creation to its backend and recover failed loads by @enyst in #20387 Fix cloud conversation secret selection by @malhotra5 in #20249 docs(verify-openhands): map maintenance 2026-12-05 by @enyst in #20314 fix(home): keep pinned automations beyond the 20 newest on the dashboard by @enyst in #20313 New Contributors @parkermerritt05 made their first contribution in #20211 Full Changelog : v1.50.0...v1.51.0 This PR was generated with Release Please . See documentation . macOS install note The app isn't signed with an Apple Developer ID yet, so macOS may call a downloaded build \"damaged\" — it's Gatekeeper quarantine, not a bad file. After moving the app to Applications, clear the flag once, then open normally: xattr -dr com.apple.quarantine \" /Applications/OpenHands Agent Canvas.app \" Signing + notarization is tracked in #16774 .",
+    "source_url": "https://github.com/OpenHands/OpenHands/releases.atom",
+    "source_key": "openhands-releases"
+  },
+  {
+    "id": "dbe10d9d-bf95-5577-aa5b-6394cdffc739",
+    "company": "Google DeepMind",
+    "title": "Nano Banana 3 brings precise creative control to your images",
+    "url": "https://deepmind.google/blog/nano-banana-3-brings-precise-creative-control-to-your-images/",
+    "published_at": "2026-12-08T14:20:38+00:00",
+    "source_type": "rss_official",
+    "summary": "",
+    "content": "",
+    "source_url": "https://deepmind.google/blog/rss.xml",
+    "source_key": "deepmind-blog"
+  },
+  {
+    "id": "4ab29fb0-57af-5fe6-b1d9-d58b1a48dc17",
+    "company": "Moonshot AI",
+    "title": "Kimi Code Desktop 1.7.0-canary.20261208135902-08327d6",
+    "url": "https://github.com/MoonshotAI/kimi-code/releases/tag/kimi-code-desktop%401.7.0-canary.20261208135902-08327d6",
+    "published_at": "2026-12-08T14:20:18+00:00",
+    "source_type": "rss_official",
+    "summary": "目标版本：1.7.0；来源：release/2026-12-09 @ 08327d6 。CDN 需手动发布。 Windows Bash 源码",
+    "content": "目标版本：1.7.0；来源：release/2026-12-09 @ 08327d6 。CDN 需手动发布。 Windows Bash 源码",
+    "source_url": "https://github.com/MoonshotAI/kimi-code/releases.atom",
+    "source_key": "moonshot-kimi-code-releases"
+  },
+  {
+    "id": "fb23eb25-fa67-5b88-95a6-c6a8e32c66f5",
+    "company": "Codex CLI",
+    "title": "0.176.0-alpha.42",
+    "url": "https://github.com/openai/codex/releases/tag/rust-v0.176.0-alpha.42",
+    "published_at": "2026-12-08T14:06:13+00:00",
+    "source_type": "rss_official",
+    "summary": "Release 0.176.0-alpha.42",
+    "content": "Release 0.176.0-alpha.42",
+    "source_url": "https://github.com/openai/codex/releases.atom",
+    "source_key": "codex-cli-releases"
+  },
+  {
+    "id": "79be9f5f-a0c3-5156-9c06-5f8c5212e8fd",
+    "company": "IBM Research",
+    "title": "Making 3D nanostack transistors the future of chip scaling",
+    "url": "https://research.ibm.com/blog/making-3-d-nanostack-transistors-the-future-of-chip-scaling",
+    "published_at": "2026-12-08T13:00:00+00:00",
+    "source_type": "rss_official",
+    "summary": "IBM’s nanostack transistor architecture builds chips up, not out. We and our strategic partners are circumventing Moore’s law for next-gen silicon.",
+    "content": "IBM’s nanostack transistor architecture builds chips up, not out. We and our strategic partners are circumventing Moore’s law for next-gen silicon.",
+    "source_url": "https://research.ibm.com/rss",
+    "source_key": "ibm-research"
+  },
+  {
     "id": "96aa97c0-3180-5a4e-b701-ec7771efa2a9",
     "company": "Hermes Agent",
     "title": "Hermes Agent v1.0.0 — The Olympus Release",
@@ -168,6 +264,18 @@
     "source_key": "openclaw-releases"
   },
   {
+    "id": "e480a218-941a-56a8-a1c1-dfc54906661f",
+    "company": "OpenAI",
+    "title": "Millennium expands access to OpenAI models and expertise",
+    "url": "https://openai.com/index/millennium-expands-openai-access",
+    "published_at": "2026-12-08T05:00:00+00:00",
+    "source_type": "rss_official",
+    "summary": "Millennium is expanding access to ChatGPT and Codex under a multiyear agreement. OpenAI engineers will continue working with the investment firm’s teams.",
+    "content": "Millennium is expanding access to ChatGPT and Codex under a multiyear agreement. OpenAI engineers will continue working with the investment firm’s teams.",
+    "source_url": "https://openai.com/news/rss.xml",
+    "source_key": "openai-news"
+  },
+  {
     "id": "d8b12313-ad12-5be0-a771-4030b3746ca3",
     "company": "OpenClaw",
     "title": "release-publish/938519407ec4-1796712258: fix: make legacy refusal tests wait for the child (#215416)",
@@ -264,6 +372,18 @@
     "source_key": "hugging-face-blog"
   },
   {
+    "id": "0bdca816-a6f3-5491-9a2d-a105e3e9ce92",
+    "company": "Meta AI",
+    "title": "Muse Ember 1.1: Pushing the Intelligence-Efficiency Frontier",
+    "url": "https://research.meta.ai/blog/muse-ember-1-1",
+    "published_at": "2026-12-08T00:00:00+00:00",
+    "source_type": "scraped",
+    "summary": "Muse Ember 1.1 pushes the intelligence-efficiency frontier further: it’s smarter across agents, coding, and multimodal work",
+    "content": "Muse Ember 1.1 pushes the intelligence-efficiency frontier further: it’s smarter across agents, coding, and multimodal work",
+    "source_url": "https://research.meta.ai/sitemap.xml",
+    "source_key": "meta-research-sitemap"
+  },
+  {
     "id": "8f0e1e58-1547-5fd5-b874-bf2f7d37824b",
     "company": "Hermes Agent",
     "title": "canary.20261207T235023Z-v0.23.6",
@@ -322,6 +442,18 @@
     "content": "Researchers are best equipped to solve the problems that have long stumped their fields. At NeurIPS, one of the world’s top machine learning conferences, NVIDIA is equipping researchers with open models they can own and adapt to tackle those challenges. The conference takes place through Saturday, Dec. 12, in Sydney, with satellite events in Atlanta and Paris. NVIDIA is hosting events showcasing new models and tools for agents. The first live demonstration of NVIDIA Nemotron-Labs-Sigma reveals a new approach to text generation that unlocks speed for agents, while a workshop on NeMo User Sim features new ways to test them. And NVIDIA researchers won an award for best paper at NeurIPS for Nemotron-Cascade , a family of open reasoning models. In physical AI , NVIDIA is presenting tools and datasets that tackle one of the field’s most stubborn problems: a shortage of real-world training data. At the same time, open models give researchers a foundation to advance navigation, manipulation and safety testing. Researchers will also present STRATA , an open model that lets scientists simulate the planet’s atmosphere with unprecedented energy efficiency. Beyond these highlights, NVIDIA researchers are presenting more than 150 papers, talks and workshops at the conference, featuring projects that span medical research, efficient reasoning, 3D vision and world models. Faster, Safer Agents The award-winning Nemotron-Cascade paper demonstrates a new way of training models one domain at a time, rather than blending all domains together in a single run, which make tuning harder. The research showed models rarely lost skills from earlier stages and could even improve on them using a cascading approach. The 14-billion-parameter model outperforms its teacher, DeepSeek-R1-0528, on coding benchmarks and reached silver-medal performance at the 2025 International Olympiad in Informatics. The models and training data are openly available on Hugging Face. Existing language models write one word at a time, and each word has to wait for the one before it. Nemotron-Labs-Sigma takes a different approach. It writes a block of text at once, starting from noise and sharpening it into text, the way image generators make a picture. It’s the first model in the 8-billion-parameter range built on Nemotron models , datasets and tools and openly released on Hugging Face . Writing in blocks translates into real speed. Sigma writes more than 16 tokens, or word pieces, per pass on math reasoning and coding. This pace changes the game for agentic assistants, which run long loops of thinking, coding and tool calls, with every step waiting on the model. Faster generation shortens every step, allowing agents to finish tasks sooner, explore more solutions to solve harder problems and serve more users or longer tasks on the same hardware. Researchers have downloaded the model family more than 40,000 times in the two weeks since its release. Agents, however fast, are only as good as their testing. NVIDIA is also hosting a workshop at NeurIPS Paris on NeMo User Sim , an open source framework built on the open Nemotron-Personas collection that tests agents on simulated users to improve safety and efficiency by catching mistakes before real users do. NVIDIA Models and Tools Bring Autonomy to the Real World A critical part of machine learning research is physical AI, and researchers at NeurIPS are probing the cutting edge of teaching robots, machines and vehicles to see, reason and act on their own. NVIDIA is meeting them there: At least 288 physical AI papers at the conference report using NVIDIA technologies, including GPUs. But key hurdles remain. Advancing physical AI requires building systems that understand their surroundings, predict plausible outcomes and operate safely before real-world deployment, yet gathering enough real-world training data presents a challenge. To help solve these problems, researchers are building on NVIDIA Cosmos , a platform of open world foundation models that simulate the physical world, with PhyProbe , which tests whether generated videos obey the laws of physics and scores each clip in close agreement with human judgment. While Cosmos foundation models tackle physical AI data challenges with large-scale synthetic data generation, this research helps identify which generated videos depict physics worth learning from. Long simulations pose another challenge for physical AI training: Video world models can forget what a place looked like after it’s been out of view, so the same room or street may look different when the camera returns. WorldTrace , a training-free memory framework, helps video world models remember scenes they’ve already generated, so a place looks the same when the camera returns to it. Posters on Physical AI Smart Spaces , a benchmark for tracking objects in 3D across cameras in warehouses and hospitals, and TAR and TAR-Bench , a dataset for training models to explain traffic incidents, highlight how Cosmos supports synthetic data augmentation and evaluation of physical-world reasoning. NVIDIA also supports researchers with open world foundation models and tools for development and evaluation, alongside specialized models for navigation and manipulation: NVIDIA Alpamayo 2 Edge for robotics : A 2-billion-parameter vision language action model that brings reasoning-based navigation to industrial vehicles, humanoids, mobile robots and quadrupeds. It ranks first on INSIGHT-Bench for visual reasoning, VSI-Bench for visual spatial reasoning and VLNVerse for navigation using language instructions. NVIDIA GR00T 2 : An open world action model that advances multistep humanoid manipulation and adapts across different robot bodies. It currently ranks first on RoboDojo for dexterity, RoboCasa365 for household task success and G1 Factory for factory work success. NVIDIA Halos SAFE autonomous vehicle safety evaluation tools: Halos Scenario Transfer recreates near misses, Halos Safety Reasoner explains unsafe maneuvers and Halos Data Science estimates driving risk. Alpamayo, Halos SAFE and Cosmos are openly available on Hugging Face, with recipes and training tools on GitHub. GR00T 2 will join them soon. STRATA Advances Storm Simulation Using Less Energy STRATA, presented at NeurIPS, is an open model built to imitate a supercomputer simulation of the entire planet’s atmosphere down to individual storms. The first of its kind, the model was developed in collaboration with Lawrence Berkeley National Laboratory and Pacific Northwest National Laboratory. Storms shape extreme rainfall, tropical weather patterns and cloud behavior. How these elements change as the planet warms is one of the biggest open questions in climate science. Scientists have run individual global simulations that span decades using physics models to probe this question, but the cost of iteratively developing such models over multiple runs remains prohibitive. STRATA produces stable 24-hour global simulations at about 5-kilometer resolution using about 50x less energy. It learns from small tiles of the planet and blends them into a global picture. STRATA is also a step toward efficient climate simulation at kilometer scale as it can generate large ensembles of climate runs that account for uncertainty in climate projections. The code , model weights and three training datasets — sdecadal , sdy1 and sdy2 — are publicly available. Learn more by joining NVIDIA at NeurIPS .",
     "source_url": "https://blogs.nvidia.com/feed/",
     "source_key": "nvidia-blog"
+  },
+  {
+    "id": "52cc8808-317e-5e30-947f-77978f0fb460",
+    "company": "Cohere",
+    "title": "How Cohere’s open models help Lemy support frontline workers",
+    "url": "https://cohere.com/blog/how-coheres-ai-helps-lemy-support-frontline-workers",
+    "published_at": "2026-12-07T21:57:00+00:00",
+    "source_type": "scraped",
+    "summary": "Discover how Lemmy pairs Cohere’s open models, Embed, and Rerank to help frontline caseworkers find trusted community resources in seconds.",
+    "content": "Discover how Lemmy pairs Cohere’s open models, Embed, and Rerank to help frontline caseworkers find trusted community resources in seconds.",
+    "source_url": "https://cohere.com/sitemap.xml",
+    "source_key": "cohere-sitemap"
   },
   {
     "id": "96465ee3-361c-5f01-9a46-095db02528a8",
@@ -646,6 +778,18 @@
     "content": "Release 0.176.0-alpha.35",
     "source_url": "https://github.com/openai/codex/releases.atom",
     "source_key": "codex-cli-releases"
+  },
+  {
+    "id": "a129668a-da85-58da-b38a-74a8f554269b",
+    "company": "Cohere",
+    "title": "Cohere Transcribe 2: Open-Weight Speech Recognition | Cohere",
+    "url": "https://cohere.com/blog/transcribe-2",
+    "published_at": "2026-12-07T14:00:59.654+00:00",
+    "source_type": "scraped",
+    "summary": "Cohere Transcribe 2 has the lowest English word error rate of any open-weight model as of December 2026. It now comes with a 450M Nano model and word-level timestamps.",
+    "content": "Cohere Transcribe 2 has the lowest English word error rate of any open-weight model as of December 2026. It now comes with a 450M Nano model and word-level timestamps.",
+    "source_url": "https://cohere.com/sitemap.xml",
+    "source_key": "cohere-sitemap"
   },
   {
     "id": "3a405ad6-9ccd-5cdd-b396-5a098f2de885",
@@ -48276,6 +48420,18 @@
     "source_key": "hugging-face-blog"
   },
   {
+    "id": "bd418550-6a23-5688-8d50-e7e402e13bbb",
+    "company": "Cohere",
+    "title": "Advantage of AI in Business: How Enterprises Win | Cohere",
+    "url": "https://cohere.com/blog/advantage-of-ai-in-business",
+    "published_at": "2026-03-03T16:37:13+00:00",
+    "source_type": "scraped",
+    "summary": "Discover the key advantages of AI in business for enterprise leaders—from boosting productivity to driving competitive growth. A guide for the C-suite.",
+    "content": "Discover the key advantages of AI in business for enterprise leaders—from boosting productivity to driving competitive growth. A guide for the C-suite.",
+    "source_url": "https://cohere.com/sitemap.xml",
+    "source_key": "cohere-sitemap"
+  },
+  {
     "id": "3570973d-5515-4ea3-ba7b-020acd559980",
     "company": "Google DeepMind",
     "title": "Gemini 3.1 Flash-Lite: Built for intelligence at scale",
@@ -55104,6 +55260,18 @@
     "source_key": "hugging-face-blog"
   },
   {
+    "id": "e6f74d73-6353-50c5-b2db-ee0e424109ac",
+    "company": "Cohere",
+    "title": "AI Adoption for National Security | Cohere",
+    "url": "https://cohere.com/blog/ai-for-national-security",
+    "published_at": "2025-09-09T13:40:28+00:00",
+    "source_type": "scraped",
+    "summary": "Second Front’s chief data scientist sees data security and AI explainability as fundamental to overcoming government caution over AI adoption.",
+    "content": "Second Front’s chief data scientist sees data security and AI explainability as fundamental to overcoming government caution over AI adoption.",
+    "source_url": "https://cohere.com/sitemap.xml",
+    "source_key": "cohere-sitemap"
+  },
+  {
     "id": "1bfec398-1782-4a06-92eb-454f48568f9b",
     "company": "Mistral AI",
     "title": "What is Mistral AI? Everything to know about the OpenAI competitor",
@@ -57792,6 +57960,18 @@
     "source_key": "hugging-face-blog"
   },
   {
+    "id": "46540652-153a-58ec-ba2d-c16b73959deb",
+    "company": "Cohere",
+    "title": "AI for Financial Institutions: Watch the webinar",
+    "url": "https://cohere.com/blog/ai-for-financial-institutions-webinar",
+    "published_at": "2025-06-03T10:48:50+00:00",
+    "source_type": "scraped",
+    "summary": "Discover how AI can drive innovation, efficiency, and value creation in your financial institution.",
+    "content": "Discover how AI can drive innovation, efficiency, and value creation in your financial institution.",
+    "source_url": "https://cohere.com/sitemap.xml",
+    "source_key": "cohere-sitemap"
+  },
+  {
     "id": "e2d9b14a-be15-465e-a81a-25f9cd9633bb",
     "company": "Hugging Face",
     "title": "SmolVLA: Efficient Vision-Language-Action Model trained on Lerobot Community Data",
@@ -57814,6 +57994,18 @@
     "content": "",
     "source_url": "https://huggingface.co/blog/feed.xml",
     "source_key": "hugging-face-blog"
+  },
+  {
+    "id": "1860dc36-dd15-5354-8245-abb15dc3852a",
+    "company": "Cohere",
+    "title": "AI Customer Experience: Shaping Engagement With Businesses",
+    "url": "https://cohere.com/blog/ai-customer-experience",
+    "published_at": "2025-06-02T10:13:00+00:00",
+    "source_type": "scraped",
+    "summary": "Discover how different AI solutions help enhance customer interactions by improving personalization, automation, and proactive services.",
+    "content": "Discover how different AI solutions help enhance customer interactions by improving personalization, automation, and proactive services.",
+    "source_url": "https://cohere.com/sitemap.xml",
+    "source_key": "cohere-sitemap"
   },
   {
     "id": "f3d6d969-bbe6-4c60-8e61-1e3f8e561258",
@@ -57982,6 +58174,18 @@
     "content": "🚀 DeepSeek-R1-0528 is here!",
     "source_url": "https://api-docs.deepseek.com/sitemap.xml",
     "source_key": "deepseek-api-news"
+  },
+  {
+    "id": "d2dcef49-4f03-50db-af16-a193d1d34eaf",
+    "company": "Cohere",
+    "title": "The AI Efficiency Paradigm",
+    "url": "https://cohere.com/blog/ai-efficiency",
+    "published_at": "2025-05-27T09:31:58+00:00",
+    "source_type": "scraped",
+    "summary": "Smarter, more efficient models will shape the future of AI, easing the path for adoption and broadening access to the technology globally.",
+    "content": "Smarter, more efficient models will shape the future of AI, easing the path for adoption and broadening access to the technology globally.",
+    "source_url": "https://cohere.com/sitemap.xml",
+    "source_key": "cohere-sitemap"
   },
   {
     "id": "cae97220-ca22-45cc-aa82-739450dabd41",
@@ -58548,6 +58752,18 @@
     "source_key": "hugging-face-blog"
   },
   {
+    "id": "ecaeb5f8-e6c6-58a5-bbc6-ab4b33f3ff6b",
+    "company": "Cohere",
+    "title": "Why Your Business Needs an AI Scheduling Assistant",
+    "url": "https://cohere.com/blog/ai-scheduling-assistant",
+    "published_at": "2025-05-09T11:13:00+00:00",
+    "source_type": "scraped",
+    "summary": "Explore how an AI scheduling assistant can handle the back-and-forth, so your team can focus on the real work.",
+    "content": "Explore how an AI scheduling assistant can handle the back-and-forth, so your team can focus on the real work.",
+    "source_url": "https://cohere.com/sitemap.xml",
+    "source_key": "cohere-sitemap"
+  },
+  {
     "id": "0f3db4c7-e900-4251-86f9-afbffb95eaab",
     "company": "OpenAI",
     "title": "OpenAI Expands Leadership with Fidji Simo",
@@ -58788,6 +59004,18 @@
     "source_key": "openai-news"
   },
   {
+    "id": "1df8ebb3-df15-5e82-9e97-974f4914f2d2",
+    "company": "Cohere",
+    "title": "What is AI Governance? A Guide for Enterprises | Cohere",
+    "url": "https://cohere.com/blog/ai-governance",
+    "published_at": "2025-04-29T10:38:00+00:00",
+    "source_type": "scraped",
+    "summary": "Master AI governance for your business. Learn how to implement monitoring, define key responsibilities, and build a program that balances innovation with risk.",
+    "content": "Master AI governance for your business. Learn how to implement monitoring, define key responsibilities, and build a program that balances innovation with risk.",
+    "source_url": "https://cohere.com/sitemap.xml",
+    "source_key": "cohere-sitemap"
+  },
+  {
     "id": "3ab29561-204a-41e5-830e-09aef4e9cdf1",
     "company": "Hugging Face",
     "title": "Welcoming Llama Guard 4 on Hugging Face Hub",
@@ -58824,6 +59052,18 @@
     "source_key": "qwen-blog"
   },
   {
+    "id": "ce63c5a6-80fd-5d2b-a508-f4615a5ffb4a",
+    "company": "Cohere",
+    "title": "From GraphRAG to agentic search: Boost AI retrieval",
+    "url": "https://cohere.com/blog/ai-retrieval-graphrag-and-agentic-search",
+    "published_at": "2025-04-28T11:24:54+00:00",
+    "source_type": "scraped",
+    "summary": "GraphRAG and agentic search can improve both the performance and reliability of RAG solutions and AI retrieval.",
+    "content": "GraphRAG and agentic search can improve both the performance and reliability of RAG solutions and AI retrieval.",
+    "source_url": "https://cohere.com/sitemap.xml",
+    "source_key": "cohere-sitemap"
+  },
+  {
     "id": "b8f5c9ab-3549-4850-8024-1080bf8b11bd",
     "company": "Hugging Face",
     "title": "PipelineRL",
@@ -58834,6 +59074,18 @@
     "content": "",
     "source_url": "https://huggingface.co/blog/feed.xml",
     "source_key": "hugging-face-blog"
+  },
+  {
+    "id": "4bbe7560-3aa9-5ff5-bc00-504cce422dd2",
+    "company": "Cohere",
+    "title": "AI In Banking: Transforming Finance For The Digital Age",
+    "url": "https://cohere.com/blog/ai-in-banking",
+    "published_at": "2025-04-25T12:59:00+00:00",
+    "source_type": "scraped",
+    "summary": "Discover how AI is transforming the banking sector through automation, enhanced customer service, and improved risk management.",
+    "content": "Discover how AI is transforming the banking sector through automation, enhanced customer service, and improved risk management.",
+    "source_url": "https://cohere.com/sitemap.xml",
+    "source_key": "cohere-sitemap"
   },
   {
     "id": "be1fc5b0-5d10-49cd-9e63-38c06f404df4",
@@ -59242,6 +59494,18 @@
     "content": "",
     "source_url": "https://huggingface.co/blog/feed.xml",
     "source_key": "hugging-face-blog"
+  },
+  {
+    "id": "973862be-7577-503e-98dd-88855cf8d1b6",
+    "company": "Cohere",
+    "title": "AI Strategy for Business: A Template & Step-by-Step Guide | Cohere",
+    "url": "https://cohere.com/blog/ai-strategy",
+    "published_at": "2025-04-10T10:09:00+00:00",
+    "source_type": "scraped",
+    "summary": "Learn how to develop an enterprise AI strategy with our step-by-step template and choose the best AI approach for your company.",
+    "content": "Learn how to develop an enterprise AI strategy with our step-by-step template and choose the best AI approach for your company.",
+    "source_url": "https://cohere.com/sitemap.xml",
+    "source_key": "cohere-sitemap"
   },
   {
     "id": "7843573e-63d6-43a7-9f63-0a938faf9d49",
@@ -59760,6 +60024,18 @@
     "source_key": "qwen-blog"
   },
   {
+    "id": "f39a31e8-09ea-5145-887b-958d7e5e215a",
+    "company": "Cohere",
+    "title": "What Are AI Agents? How They Work and Examples | Cohere",
+    "url": "https://cohere.com/blog/ai-agents",
+    "published_at": "2025-03-21T11:40:00+00:00",
+    "source_type": "scraped",
+    "summary": "Learn what AI agents are, how they work, how enterprises use them, and the main benefits, challenges, and controls involved in deployment.",
+    "content": "Learn what AI agents are, how they work, how enterprises use them, and the main benefits, challenges, and controls involved in deployment.",
+    "source_url": "https://cohere.com/sitemap.xml",
+    "source_key": "cohere-sitemap"
+  },
+  {
     "id": "c4942cb8-adee-44ae-ac21-e9993f9b4f45",
     "company": "OpenAI",
     "title": "Early methods for studying affective use and emotional well-being on ChatGPT",
@@ -59878,6 +60154,18 @@
     "content": "",
     "source_url": "https://huggingface.co/blog/feed.xml",
     "source_key": "hugging-face-blog"
+  },
+  {
+    "id": "96277c43-2a79-5642-b544-0c83b8cbf5d9",
+    "company": "Cohere",
+    "title": "AI Infrastructure: Key Components for Building Your AI Stack | Cohere",
+    "url": "https://cohere.com/blog/ai-infrastructure",
+    "published_at": "2025-03-17T10:54:00+00:00",
+    "source_type": "scraped",
+    "summary": "AI infrastructure is the hardware, software, and networking ecosystem needed for artificial intelligence. Learn the key components for building an AI stack.",
+    "content": "AI infrastructure is the hardware, software, and networking ecosystem needed for artificial intelligence. Learn the key components for building an AI stack.",
+    "source_url": "https://cohere.com/sitemap.xml",
+    "source_key": "cohere-sitemap"
   },
   {
     "id": "f0d9d7a8-bbcb-4fc4-84dc-8b4d8803bb01",
@@ -60120,6 +60408,18 @@
     "source_key": "hugging-face-blog"
   },
   {
+    "id": "e7d1a86a-11c0-5e8a-8ce7-6b13de972bc4",
+    "company": "Cohere",
+    "title": "Agentic Workflows | Cohere",
+    "url": "https://cohere.com/blog/agentic-workflows",
+    "published_at": "2025-03-06T13:01:00+00:00",
+    "source_type": "scraped",
+    "summary": "Learn what agentic workflows are, how they move work from request to outcome, and how enterprises can use them to automate complex processes with control, oversight, and security.",
+    "content": "Learn what agentic workflows are, how they move work from request to outcome, and how enterprises can use them to automate complex processes with control, oversight, and security.",
+    "source_url": "https://cohere.com/sitemap.xml",
+    "source_key": "cohere-sitemap"
+  },
+  {
     "id": "030acb54-0a53-5d7b-b380-d3156f538277",
     "company": "AI21 Labs",
     "title": "AI21’s Jamba 1.6: The Best Open Model for Private Enterprise Deployment | AI21",
@@ -60156,6 +60456,18 @@
     "source_key": "qwen-blog"
   },
   {
+    "id": "5c9a74f5-3ecc-5b44-9544-b834537c6fc7",
+    "company": "Cohere",
+    "title": "AI and Cybersecurity: Building True Cyber Resilience | Cohere",
+    "url": "https://cohere.com/blog/ai-and-cybersecurity",
+    "published_at": "2025-03-05T14:35:00+00:00",
+    "source_type": "scraped",
+    "summary": "Explore how AI is reshaping cybersecurity threats, defensive workflows, security tools, and enterprise cyber resilience.",
+    "content": "Explore how AI is reshaping cybersecurity threats, defensive workflows, security tools, and enterprise cyber resilience.",
+    "source_url": "https://cohere.com/sitemap.xml",
+    "source_key": "cohere-sitemap"
+  },
+  {
     "id": "0eab4fef-8491-438d-aef0-c80ad3f668d6",
     "company": "OpenAI",
     "title": "LaunchDarkly's approach to AI-powered product management",
@@ -60178,6 +60490,18 @@
     "content": "OpenAI commits $50M in funding and tools to leading institutions.",
     "source_url": "https://openai.com/news/rss.xml",
     "source_key": "openai-news"
+  },
+  {
+    "id": "5e591d60-60a0-5cc6-9075-6c697e52f9d7",
+    "company": "Cohere",
+    "title": "Aya Vision: a Multilingual Multimodal AI Model | Cohere",
+    "url": "https://cohere.com/blog/aya-vision",
+    "published_at": "2025-03-04T01:43:33+00:00",
+    "source_type": "scraped",
+    "summary": "Introducing a state-of-the-art open-weights vision model, Aya Vision from Cohere Labs.",
+    "content": "Introducing a state-of-the-art open-weights vision model, Aya Vision from Cohere Labs.",
+    "source_url": "https://cohere.com/sitemap.xml",
+    "source_key": "cohere-sitemap"
   },
   {
     "id": "6e6eea45-17d1-451f-b71b-f6b9b87d3816",
@@ -60384,6 +60708,18 @@
     "source_key": "deepmind-blog"
   },
   {
+    "id": "89282547-c378-5f2f-a633-5469e5605d8e",
+    "company": "Cohere",
+    "title": "AI Customer Service: Everything You Need to Know",
+    "url": "https://cohere.com/blog/ai-customer-service",
+    "published_at": "2025-02-25T11:26:00+00:00",
+    "source_type": "scraped",
+    "summary": "AI customer service is the use of artificial intelligence technology for better customer experience. Learn about its business benefits, and more",
+    "content": "AI customer service is the use of artificial intelligence technology for better customer experience. Learn about its business benefits, and more",
+    "source_url": "https://cohere.com/sitemap.xml",
+    "source_key": "cohere-sitemap"
+  },
+  {
     "id": "6d5c435a-3ace-4929-a0fe-c8d545d94f8e",
     "company": "OpenAI",
     "title": "Deep research System Card",
@@ -60466,6 +60802,18 @@
     "content": "Release version 0.1.4.dev3",
     "source_url": "https://github.com/meta-llama/llama-models/releases.atom",
     "source_key": "meta-llama-models-releases"
+  },
+  {
+    "id": "c453c583-8cf9-502d-a511-b7e7c4c9d32b",
+    "company": "Cohere",
+    "title": "AI Applications for Modern Businesses: Use Cases to Inspire",
+    "url": "https://cohere.com/blog/ai-application",
+    "published_at": "2025-02-24T11:19:00+00:00",
+    "source_type": "scraped",
+    "summary": "AI applications are many and varied. Learn how businesses across industries are using AI for greater productivity, cost savings, and more.",
+    "content": "AI applications are many and varied. Learn how businesses across industries are using AI for greater productivity, cost savings, and more.",
+    "source_url": "https://cohere.com/sitemap.xml",
+    "source_key": "cohere-sitemap"
   },
   {
     "id": "638f3629-1dcd-5665-984f-b4bff691aeb5",
@@ -61246,6 +61594,18 @@
     "content": "QWEN CHAT GITHUB HUGGING FACE MODELSCOPE DISCORD We release Qwen2.5-VL, the new flagship vision-language model of Qwen and also a significant leap from the previous Qwen2-VL. To try the latest model, feel free to visit Qwen Chat and choose Qwen2.5-VL-72B-Instruct. Also, we open both base and instruct models in 3 sizes, including 3B, 7B, and 72B, in both Hugging Face and ModelScope. The key features include: Understand things visually: Qwen2.",
     "source_url": "https://qwenlm.github.io/blog/index.xml",
     "source_key": "qwen-blog"
+  },
+  {
+    "id": "2763d397-7d5e-5861-a54a-a70fea09954a",
+    "company": "Cohere",
+    "title": "The future of smart operations: Manufacturing and supply chain",
+    "url": "https://cohere.com/blog/ai-in-manufacturing",
+    "published_at": "2025-01-24T13:17:18+00:00",
+    "source_type": "scraped",
+    "summary": "Explore how AI is being used in manufacturing to deliver productivity gains.",
+    "content": "Explore how AI is being used in manufacturing to deliver productivity gains.",
+    "source_url": "https://cohere.com/sitemap.xml",
+    "source_key": "cohere-sitemap"
   },
   {
     "id": "280a9c75-bba2-47a2-a39f-e8024953730c",
@@ -64116,6 +64476,18 @@
     "source_key": "hugging-face-blog"
   },
   {
+    "id": "8bbfd741-e8c8-56ad-9a79-140cbcb66caf",
+    "company": "Cohere",
+    "title": "Your AI security guide: Benefits and best practices",
+    "url": "https://cohere.com/blog/ai-security",
+    "published_at": "2024-08-17T13:06:00+00:00",
+    "source_type": "scraped",
+    "summary": "Learn more about AI security, which refers to the measures and methods used to protect AI systems from vulnerabilities, misuse, or attacks.",
+    "content": "Learn more about AI security, which refers to the measures and methods used to protect AI systems from vulnerabilities, misuse, or attacks.",
+    "source_url": "https://cohere.com/sitemap.xml",
+    "source_key": "cohere-sitemap"
+  },
+  {
     "id": "085f1e38-13fb-5b04-8674-d733b6c589f4",
     "company": "Cohere",
     "title": "What are embeddings in machine learning?",
@@ -64786,6 +65158,18 @@
     "content": "",
     "source_url": "https://huggingface.co/blog/feed.xml",
     "source_key": "hugging-face-blog"
+  },
+  {
+    "id": "522ae73a-ae40-5891-b324-c95a2ba86216",
+    "company": "Cohere",
+    "title": "10 Ways C4AI Is Making an Impact, Two Years After Launching",
+    "url": "https://cohere.com/blog/10-ways-c4ai-is-making-an-impact-two-years-after-launching",
+    "published_at": "2024-07-11T10:50:59+00:00",
+    "source_type": "scraped",
+    "summary": "Enterprise AI company Cohere celebrates the two-year anniversary of Cohere For AI, its non-profit research lab, and highlights its many accomplishments.",
+    "content": "Enterprise AI company Cohere celebrates the two-year anniversary of Cohere For AI, its non-profit research lab, and highlights its many accomplishments.",
+    "source_url": "https://cohere.com/sitemap.xml",
+    "source_key": "cohere-sitemap"
   },
   {
     "id": "89db4f8b-57ca-45a3-a128-02fc97bc8687",
@@ -67476,6 +67860,18 @@
     "source_key": "hugging-face-blog"
   },
   {
+    "id": "e85b44ac-ad58-59f2-8d2b-fd08bf41c49a",
+    "company": "Cohere",
+    "title": "C4AI Launches Aya, an LLM Covering More Than 100 Languages",
+    "url": "https://cohere.com/blog/aya",
+    "published_at": "2024-02-13T07:30:40+00:00",
+    "source_type": "scraped",
+    "summary": "Explore Aya, an open-source multilingual LLM. Discover its impact on cross-cultural understanding and its potential to bridge language barriers.",
+    "content": "Explore Aya, an open-source multilingual LLM. Discover its impact on cross-cultural understanding and its potential to bridge language barriers.",
+    "source_url": "https://cohere.com/sitemap.xml",
+    "source_key": "cohere-sitemap"
+  },
+  {
     "id": "930f5f10-2f04-49e1-a2a8-2685738f6625",
     "company": "OpenAI",
     "title": "Memory and new controls for ChatGPT",
@@ -69934,6 +70330,18 @@
     "content": "",
     "source_url": "https://huggingface.co/blog/feed.xml",
     "source_key": "hugging-face-blog"
+  },
+  {
+    "id": "860d223e-6b5c-5eee-8023-0d1918833945",
+    "company": "Cohere",
+    "title": "Cohere Secures $270M Series C to Scale Enterprise Generative AI",
+    "url": "https://cohere.com/blog/announcement",
+    "published_at": "2023-06-08T13:03:44+00:00",
+    "source_type": "scraped",
+    "summary": "Cohere announces a $270M Series C funding round from Inovia Capital, NVIDIA, Oracle, Salesforce Ventures and others to bring generative AI to enterprises.",
+    "content": "Cohere announces a $270M Series C funding round from Inovia Capital, NVIDIA, Oracle, Salesforce Ventures and others to bring generative AI to enterprises.",
+    "source_url": "https://cohere.com/sitemap.xml",
+    "source_key": "cohere-sitemap"
   },
   {
     "id": "c20bb6d1-e510-46d9-a57b-e7d1698af71d",
