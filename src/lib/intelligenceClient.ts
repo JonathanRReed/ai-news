@@ -152,10 +152,10 @@ function mergeFirstPage(
   filters: IntelligenceFilters,
 ): FeedPage {
   const pageSize = dependencies.pageSize ?? PAGE_SIZE;
+  const matches = articleFilterPredicate(filters);
   const staticRows = dependencies.staticArticles
-    .filter(article => !isInternalReleaseBuild(article))
-    .map(staticFeedItem)
-    .filter((item) => matchesFilters(item, filters));
+    .filter((article) => matches(article) && !isInternalReleaseBuild(article))
+    .map(staticFeedItem);
   const liveKeys = new Set<string>();
   const liveIds = new Set<string>();
   for (const item of live.data) {
@@ -196,30 +196,22 @@ function mergeFirstPage(
   };
 }
 
-function compareTuple(left: { published_at: string; id: string }, right: FeedCursor) {
-  const dateOrder = Date.parse(right.publishedAt) - Date.parse(left.published_at);
-  if (dateOrder !== 0) return dateOrder;
-  return right.id.localeCompare(left.id);
-}
-
-function matchesFilters(item: FeedItem, filters: IntelligenceFilters) {
-  if (filters.company && filters.company !== 'All' && item.entity_name !== filters.company) return false;
-  const terms = boundedSearchTerms(filters.q);
-  const haystack = `${item.title} ${item.excerpt ?? ''} ${item.content ?? ''}`.toLowerCase();
-  if (terms.some((term) => !haystack.includes(term))) return false;
-  if (filters.topics?.length) {
-    const topics = deriveTopics({
-      title: item.title,
-      summary: item.excerpt ?? undefined,
-      content: item.content ?? undefined,
-    });
-    if (!filters.topics.some((topic) => topics.includes(topic))) return false;
-  }
-  return true;
+function articleFilterPredicate({ company, q, topics }: IntelligenceFilters) {
+  const terms = boundedSearchTerms(q);
+  return (article: Article) => {
+    if (company && company !== 'All' && article.company !== company) return false;
+    if (terms.length) {
+      const text = `${article.title} ${article.summary ?? ''} ${article.content ?? ''}`.toLowerCase();
+      if (terms.some((term) => !text.includes(term))) return false;
+    }
+    if (!topics?.length) return true;
+    const articleTopics = deriveTopics(article);
+    return topics.some((topic) => articleTopics.includes(topic));
+  };
 }
 
 export function matchesArticleFilters(article: Article, filters: IntelligenceFilters): boolean {
-  return matchesFilters(staticFeedItem(article), filters);
+  return articleFilterPredicate(filters)(article);
 }
 
 function matchesLiveTopics(item: FeedItem, filters: IntelligenceFilters) {
@@ -260,16 +252,24 @@ function staticPage(
   state: FeedPage['state'],
 ): FeedPage {
   const pageSize = dependencies.pageSize ?? PAGE_SIZE;
+  const matches = articleFilterPredicate(filters);
+  const cursorTime = cursor ? Date.parse(cursor.publishedAt) : 0;
   const all = dependencies.staticArticles
-    .filter(article => !isInternalReleaseBuild(article))
-    .map(staticFeedItem)
+    .filter((article) => !isInternalReleaseBuild(article))
+    .map((article) => ({ article, time: Date.parse(article.published_at) }))
     .sort((left, right) => (
-      Date.parse(right.published_at) - Date.parse(left.published_at) || right.id.localeCompare(left.id)
+      right.time - left.time || right.article.id.localeCompare(left.article.id)
     ));
-  const eligible = all
-    .filter((item) => !cursor || compareTuple(item, cursor) > 0)
-    .filter((item) => matchesFilters(item, filters));
-  const data = eligible.slice(0, pageSize);
+  const eligible: Article[] = [];
+  let freshest = all[0];
+  for (const row of all) {
+    const { article, time } = row;
+    if (!freshest.article.published_at || time > freshest.time) freshest = row;
+    if (eligible.length > pageSize) continue;
+    if (cursor && !(time < cursorTime || (time === cursorTime && article.id.localeCompare(cursor.id) < 0))) continue;
+    if (matches(article)) eligible.push(article);
+  }
+  const data = eligible.slice(0, pageSize).map(staticFeedItem);
   const last = data.at(-1);
   return {
     data,
@@ -277,7 +277,7 @@ function staticPage(
       ? { publishedAt: last.published_at, id: last.id }
       : null,
     state,
-    cacheFreshness: cacheFreshness(all),
+    cacheFreshness: freshest?.article.published_at ?? null,
   };
 }
 
