@@ -1,0 +1,134 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import StoryRows from "../../components/StoryRows.astro";
+import { THIN_ROBOTS } from "../../lib/articlePageSeo.js";
+import { articlePublicationDateLabel } from "../../lib/articleSeo.js";
+import { companyLogoAlt, resolveCompanyLogo } from "../../lib/companyCatalog.js";
+import { SITE_URL } from "../../lib/feeds.js";
+import { isModelPageIndexable, latestModelRecord, modelPagePath, modelVersions, type ModelPage } from "../../lib/modelPages.js";
+import { siteModelIndex } from "../../lib/siteModels.js";
+
+export function getStaticPaths() {
+  const index = siteModelIndex();
+  return index.pages.map((page) => ({
+    params: { slug: page.slug },
+    props: { page, versions: modelVersions(index, page) },
+  }));
+}
+
+const { page, versions } = Astro.props as { page: ModelPage; versions: ModelPage[] };
+const { name, maker, launch, records } = page;
+const canonicalUrl = `${SITE_URL}${modelPagePath(page)}`;
+const logo = resolveCompanyLogo(maker.name);
+const shortDate = (value: string) => articlePublicationDateLabel(value, "short");
+const all = [launch, ...records];
+const publishers = new Set(all.map((article) => article.company)).size;
+const otherCount = `${records.length} other record${records.length === 1 ? "" : "s"}`;
+
+const title = `${name}: launch and related records | AI News Hub`;
+const description = records.length
+  ? `The ${maker.name} launch record for ${name}, dated ${shortDate(launch.published_at)}, and ${otherCount} whose headline names it, each linked to the original source.`
+  : `The ${maker.name} launch record for ${name}, dated ${shortDate(launch.published_at)}, with its permanent AI News record and original source.`;
+
+const facts = [
+  { label: "Launch record", value: shortDate(launch.published_at) },
+  { label: "Latest record", value: shortDate(latestModelRecord(page).published_at) },
+  { label: "Records", value: String(all.length) },
+  { label: "Publishers", value: String(publishers) },
+];
+
+const structuredData = {
+  "@context": "https://schema.org",
+  "@type": "CollectionPage",
+  name: title,
+  description,
+  url: canonicalUrl,
+  about: { "@type": "Thing", name },
+  isPartOf: { "@type": "WebSite", name: "AI News Hub", url: SITE_URL },
+};
+---
+
+<Layout
+  title={title}
+  description={description}
+  canonical={canonicalUrl}
+  robots={isModelPageIndexable(page) ? undefined : THIN_ROBOTS}
+  currentPage="models"
+  structuredData={structuredData}
+  preloadImages={logo ? [logo] : []}
+>
+  <main id="main-content" class="industrial-shell flex-1">
+    <header class="industrial-container pb-8 pt-4 md:pb-10 md:pt-8">
+      <a href="/models/" class="micro-label inline-flex min-h-11 items-center text-text-2 transition-colors hover:text-white focus-industrial">All model releases</a>
+      <a href={`/entities/${maker.slug}/`} class="mt-4 flex min-h-11 w-fit items-center gap-3 focus-industrial">
+        {logo && (
+          <span class="flex h-8 w-8 items-center justify-center border border-white/20 bg-tile">
+            <img src={logo} alt={companyLogoAlt(maker.name)} width="22" height="22" class="h-[22px] w-[22px] object-contain" loading="eager" decoding="async" />
+          </span>
+        )}
+        <span class="font-bold text-white decoration-brand decoration-2 underline-offset-4 hover:underline">{maker.name}</span>
+      </a>
+      <h1 class="macro-heading model-name mt-3">{name}</h1>
+      <p class="mt-5 max-w-2xl text-lg leading-relaxed text-text-2">
+        The launch record from {maker.name}, then every other tracked headline that names {name}.
+      </p>
+      <dl class="mt-8 grid grid-cols-2 gap-px border border-white/15 bg-white/15 md:grid-cols-4">
+        {facts.map((fact) => (
+          <div class="bg-bg-0 p-4">
+            <dt class="micro-label text-muted">{fact.label}</dt>
+            <dd class="mt-2 font-mono text-sm tabular-nums text-white">{fact.value}</dd>
+          </div>
+        ))}
+      </dl>
+    </header>
+
+    <div class="industrial-container grid items-start gap-10 pb-16 md:pb-24 lg:grid-cols-[minmax(0,1fr)_20rem]">
+      <div class="min-w-0">
+        <section aria-labelledby="launch-heading">
+          <div class="border-b border-white/25 pb-3">
+            <h2 id="launch-heading" class="text-2xl font-bold text-white">Launch record</h2>
+          </div>
+          <StoryRows rows={[{ article: launch }]} headingLevel={3} flush />
+        </section>
+        <section class="mt-10" aria-labelledby="records-heading">
+          <div class="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 border-b border-white/25 pb-3">
+            <h2 id="records-heading" class="text-2xl font-bold text-white">Other records that name it</h2>
+            {records.length > 1 && <span class="micro-label text-text-2">Oldest first</span>}
+          </div>
+          {records.length ? (
+            <StoryRows rows={records.map((article) => ({ article }))} headingLevel={3} flush />
+          ) : (
+            <p class="border-b border-white/15 py-5 text-sm leading-relaxed text-text-2">No other tracked headline names {name} yet.</p>
+          )}
+        </section>
+      </div>
+
+      <aside class="min-w-0 space-y-10">
+        {versions.length > 1 && (
+          <nav aria-labelledby="versions-heading">
+            <h2 id="versions-heading" class="border-b border-white/25 pb-3 text-lg font-bold text-white">Versions</h2>
+            <ul>
+              {versions.map((version) => (
+                <li class="border-b border-white/15">
+                  <a href={modelPagePath(version)} class="model-version focus-industrial" aria-current={version.slug === page.slug ? "page" : undefined}>
+                    <span class="min-w-0 break-words">{version.name}</span>
+                    <time class="shrink-0 font-mono text-xs tabular-nums text-muted" datetime={version.launch.published_at}>{shortDate(version.launch.published_at)}</time>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </nav>
+        )}
+        <section class="industrial-border p-5" aria-labelledby="matching-heading">
+          <h2 id="matching-heading" class="text-lg font-bold text-white">How records are matched</h2>
+          <div class="mt-3 space-y-3 text-sm leading-relaxed text-text-2">
+            <p>The launch record is the earliest headline from {maker.name} that launches {name} by name.</p>
+            <p>Another record is listed only when its headline contains that full name. Spaces and hyphens count the same. A longer name, such as a mini or Live variant, is a different model.</p>
+            <p>Article text is not searched and similar names are not guessed, so some related records are missing.</p>
+            {versions.length > 1 && <p>Versions are names that differ only by version number, listed in launch order.</p>}
+          </div>
+        </section>
+      </aside>
+    </div>
+  </main>
+</Layout>

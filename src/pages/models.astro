@@ -6,6 +6,8 @@ import { allArticles } from "../lib/feeds.js";
 import { companyLogoAlt, resolveCompanyLogo, companies } from "../lib/companyCatalog.js";
 import { modelReleases } from "../lib/modelReleases.js";
 import { latestModelReleasesPerLab } from "../lib/modelReleaseProducers.js";
+import { modelPagePath, modelPagesNamedIn } from "../lib/modelPages.js";
+import { siteModelIndex } from "../lib/siteModels.js";
 
 const siteUrl = "https://ai-news.helloworldfirm.com";
 const canonicalUrl = `${siteUrl}/models/`;
@@ -20,6 +22,11 @@ const labNames = companies.filter((c) => c.name !== "All").map((c) => c.name);
 const latestPerLab = latestModelReleasesPerLab(releases, labNames);
 
 const timeline = releases.slice(0, 60);
+const models = siteModelIndex();
+const modelsByMaker = companies.flatMap((company) => {
+  const pages = models.pages.filter((page) => page.maker.name === company.name);
+  return pages.length ? [{ name: company.name, pages }] : [];
+});
 const leadReleaseLogo = latestPerLab[0] ? resolveCompanyLogo(latestPerLab[0].name) : "";
 
 function dateLabel(iso: string): string {
@@ -45,6 +52,7 @@ const structuredData = {
           Model announcements and AI product launches from official feeds, including model previews and substantive product previews.
           Routine CLI versions and prerelease builds stay in the news feed.
         </p>
+        <a href="#model-pages" class="ghost-button mt-6">Find a model by maker</a>
       </div>
     </section>
 
@@ -69,6 +77,9 @@ const structuredData = {
                   {displayHeadline(article)}
                 </a>
               </h2>
+              {modelPagesNamedIn(models, article).map((page) => (
+                <a href={modelPagePath(page)} class="model-page-link focus-industrial">{page.name} model page</a>
+              ))}
             </article>
           );
         })}
@@ -89,15 +100,48 @@ const structuredData = {
                 </a>
                 <div class="mt-1 flex flex-wrap items-center gap-2 text-xs text-text-2">
                   <span class="inline-flex items-center gap-1.5 text-white">
-                    {logo && <img src={logo} alt={companyLogoAlt(article.company)} width="14" height="14" class="h-3.5 w-3.5 object-contain" loading={index < 5 ? "eager" : "lazy"} decoding="async" fetchpriority={index === 0 ? "high" : undefined} />}
+                    {logo && (
+                      <span class="flex h-4 w-4 shrink-0 items-center justify-center bg-tile">
+                        <img src={logo} alt={companyLogoAlt(article.company)} width="14" height="14" class="h-3.5 w-3.5 object-contain" loading={index < 5 ? "eager" : "lazy"} decoding="async" fetchpriority={index === 0 ? "high" : undefined} />
+                      </span>
+                    )}
                     {article.company}
                   </span>
+                  {modelPagesNamedIn(models, article).map((page) => (
+                    <a href={modelPagePath(page)} class="model-page-link tap-area focus-industrial">{page.name} model page</a>
+                  ))}
                 </div>
               </div>
             </li>
           );
         })}
       </ol>
+      <section id="model-pages" class="mt-16" aria-labelledby="model-pages-heading">
+        <div class="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 border-b border-white/25 pb-3">
+          <h2 id="model-pages-heading" class="text-2xl font-bold text-white">Model pages by maker</h2>
+          <span class="micro-label text-text-2"><span class="font-mono tabular-nums">{models.pages.length}</span> models, newest launch first</span>
+        </div>
+        <p class="mt-3 max-w-2xl text-sm leading-relaxed text-text-2">
+          A model gets a page when its maker publishes a launch headline with the model's name and version number. Each page lists the other records whose headline contains that exact name.
+        </p>
+        <dl class="mt-4 border-t border-white/15">
+          {modelsByMaker.map((group) => (
+            <div class="grid gap-x-6 border-b border-white/15 py-3 md:grid-cols-[13rem_minmax(0,1fr)]">
+              <dt class="flex items-baseline justify-between gap-3 py-2 md:block">
+                <span class="font-bold text-white">{group.name}</span>
+                <span class="micro-label font-mono tabular-nums text-muted md:mt-1 md:block">{group.pages.length}</span>
+              </dt>
+              <dd>
+                <ul class="model-directory">
+                  {group.pages.map((page) => (
+                    <li><a href={modelPagePath(page)} class="focus-industrial">{page.name}</a></li>
+                  ))}
+                </ul>
+              </dd>
+            </div>
+          ))}
+        </dl>
+      </section>
       <a href="/" class="signal-button mt-10">Back to the feed</a>
     </section>
   </main>

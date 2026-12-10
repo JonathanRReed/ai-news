@@ -1072,3 +1072,79 @@ img[alt^="Provider mark for"][src^="data:"] {
     transition: none;
   }
 }
+
+/* Model pages. A model name keeps its maker's casing ("o3", "GLM-5.3-flashX"). */
+.macro-heading.model-name {
+  text-transform: none;
+  overflow-wrap: anywhere;
+}
+
+.model-page-link {
+  display: inline-block;
+  font-size: var(--text-xs);
+  font-weight: 600;
+  color: var(--ink-0);
+  text-decoration: underline;
+  text-decoration-color: var(--signal);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+}
+
+article > .model-page-link {
+  display: flex;
+  min-height: var(--control-h);
+  align-items: center;
+}
+
+.model-version {
+  display: flex;
+  min-height: var(--control-h);
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  border-left: 2px solid transparent;
+  padding: var(--space-2) var(--space-3) var(--space-2) var(--space-2);
+  color: var(--ink-0);
+}
+
+.model-version:hover {
+  background: var(--surface-2);
+}
+
+.model-version[aria-current="page"] {
+  border-left-color: var(--signal);
+  background: var(--surface-1);
+  font-weight: 700;
+}
+
+.model-directory {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: var(--space-5);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.model-directory a {
+  display: inline-flex;
+  min-height: var(--control-h);
+  align-items: center;
+  color: var(--ink-0);
+  font-size: var(--text-sm);
+  overflow-wrap: anywhere;
+}
+
+.model-directory a:hover {
+  text-decoration: underline;
+  text-decoration-color: var(--signal);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+}
+
+@media (pointer: fine) {
+  .model-directory a,
+  article > .model-page-link {
+    min-height: 2rem;
+  }
+}

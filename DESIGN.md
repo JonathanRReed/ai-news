@@ -112,14 +112,14 @@ This is an established identity. Refinement preserves the black-and-red desk, th
 ### Feed Rows
 
 - The feed is a ruled ledger, not a card stack. A row has a mono time gutter, the publisher mark, a meta line (publisher, rule-based Major update tag, record type), the title, an optional bounded excerpt, the original-source domain, and a save control.
-- No record carries derived topic or model labels, on feed rows, article pages, digests, or the model timeline. The rules that find them are broad and read as false on individual records. Topics are a feed filter only.
+- No record carries derived topic or model labels, on feed rows, article pages, digests, or the model timeline. The rules that find them are broad and read as false on individual records. Topics are a feed filter only. The one exception is a link to a model page, shown on article pages ("More on <model>") and on the model releases page only when the headline contains that model's exact name.
 - Titles drop the site name a publisher appends to its own titles, such as "| Cohere" (`src/lib/displayHeadline.ts`). Only the record's own publisher name is removed. Stored records, RSS and JSON feeds keep the full title, and the article page lists it in the source receipt when it differs.
 - A record whose publisher gives a date without a time shows no clock time. Midnight is never printed as if it were a publication time.
 - Publishers without a supplied mark show a lettered monogram, never a shared generic icon.
 - The title opens the permanent AI News record. The original-source link shows the publisher domain, stays visually distinct, and opens the publisher artifact.
 - Software releases print the project name beside the publisher's tag and set the tag in mono, because a bare version number names nothing. Link and control names include the project too.
 - Pre-release builds and per-package release tags from one project on one UTC day fold into a single row that states the count, says which of the two they are, names the newest tags, and opens to list every member. Folding is deterministic (`src/lib/releaseKind.ts`, `src/lib/feedRows.ts`), never hides a record, and never applies to news.
-- Static lists (daily pages, Major updates, publisher pages) use the same rows through `StoryRows.astro`.
+- Static lists (daily pages, Major updates, publisher pages, model pages) use the same rows through `StoryRows.astro`.
 - Read state steps the title back by weight and tone only. Row-wide opacity is not used, because it drops meta text below AA.
 
 ### Date Views
@@ -128,6 +128,14 @@ This is an established identity. Refinement preserves the black-and-red desk, th
 - "On this day" lists the same UTC date from earlier years, newest year first, at most five rows per year, with a link to that day's page.
 - A year page prints counts and links only. Publishers and makers are alphabetical. Month bars are plain CSS with the number printed beside them. A year with fewer than 50 records is `noindex, follow` and stays out of the sitemap.
 - A printed daily page is black on white with full source addresses and no navigation, controls, archive or earlier years.
+
+### Model Pages
+
+- `/models/<maker>-<name>/` exists only when the maker's own headline launches a versioned model name. The URL comes from the maker and the name, never from a record.
+- Matching is exact and the page says how it works (`src/lib/modelNames.ts`). A longer name is a different model, and article text is not searched.
+- The launch record leads, other records follow oldest first, and names that differ only by version number are listed together.
+- A page that holds only its launch record is `noindex, follow` and stays out of the sitemap.
+- Published model URLs are listed in `src/data/published-model-slugs.json`, and a test fails if one stops building.
 
 ### Source Health
 

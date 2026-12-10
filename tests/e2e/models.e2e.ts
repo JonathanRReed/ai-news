@@ -52,3 +52,39 @@ test("selects eligible releases consistently in the timeline and lab cards", asy
 
   expect(errors).toEqual([]);
 });
+
+test("gives a launched model a permanent page that its records link to", async ({ page }) => {
+  await page.goto("/models/");
+  await page.locator("#model-pages").getByRole("link", { name: "Grok 4.7", exact: true }).click();
+  await expect(page).toHaveURL(/\/models\/xai-grok-4-7\/$/);
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Grok 4.7");
+  await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", "https://ai-news.helloworldfirm.com/models/xai-grok-4-7/");
+  await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", /^index, follow/);
+  await expect(page.getByRole("heading", { name: "How records are matched" })).toBeVisible();
+
+  const launch = page.getByRole("region", { name: "Launch record" });
+  await expect(launch.getByRole("heading", { level: 3 })).toHaveText("Introducing Grok 4.7");
+  const others = page.getByRole("region", { name: "Other records that name it" });
+  await expect(others.locator('a[href^="http"]').first()).toBeVisible();
+  const dates = await others.locator("time").evaluateAll((times) => times.map((time) => Date.parse(time.getAttribute("datetime") || "")));
+  expect(dates).toEqual([...dates].sort((a, b) => a - b));
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
+
+  await others.getByRole("link", { name: "Grok 4.7 is now available on Amazon Bedrock", exact: true }).click();
+  await expect(page).toHaveURL(/\/article\//);
+  await page.getByRole("link", { name: /^More on Grok 4\.7/ }).click();
+  await expect(page).toHaveURL(/\/models\/xai-grok-4-7\/$/);
+});
+
+test("keeps a model page with only its launch out of search and the sitemap", async ({ page, request }) => {
+  const sitemap = await (await request.get("/sitemap-0.xml")).text();
+  expect(sitemap).toContain("<loc>https://ai-news.helloworldfirm.com/models/xai-grok-4-7/</loc>");
+  const index = await (await request.get("/models/")).text();
+  const slugs = [...new Set([...index.matchAll(/href="\/models\/([a-z0-9-]+)\/"/g)].map((match) => match[1]))];
+  const thin = slugs.find((slug) => !sitemap.includes(`/models/${slug}/</loc>`));
+  expect(thin).toBeDefined();
+  await page.goto(`/models/${thin}/`);
+  await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", "noindex, follow");
+  await expect(page.getByText(/^No other tracked headline names .+ yet\.$/)).toBeVisible();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
+});
