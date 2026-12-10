@@ -152,10 +152,10 @@ function mergeFirstPage(
   filters: IntelligenceFilters,
 ): FeedPage {
   const pageSize = dependencies.pageSize ?? PAGE_SIZE;
+  const matches = articleFilterPredicate(filters);
   const staticRows = dependencies.staticArticles
-    .filter(article => !isInternalReleaseBuild(article))
-    .map(staticFeedItem)
-    .filter((item) => matchesFilters(item, filters));
+    .filter((article) => matches(article) && !isInternalReleaseBuild(article))
+    .map(staticFeedItem);
   const liveKeys = new Set<string>();
   const liveIds = new Set<string>();
   for (const item of live.data) {
@@ -196,30 +196,44 @@ function mergeFirstPage(
   };
 }
 
-function compareTuple(left: { published_at: string; id: string }, right: FeedCursor) {
-  const dateOrder = Date.parse(right.publishedAt) - Date.parse(left.published_at);
-  if (dateOrder !== 0) return dateOrder;
-  return right.id.localeCompare(left.id);
+// Search text and topics are derived once per article object, not once per keystroke.
+const articleSearchText = new WeakMap<Article, string>();
+const articleTopicCache = new WeakMap<Article, string[]>();
+
+function searchTextFor(article: Article): string {
+  let text = articleSearchText.get(article);
+  if (text === undefined) {
+    text = `${article.title} ${article.summary ?? ''} ${article.content ?? ''}`.toLowerCase();
+    articleSearchText.set(article, text);
+  }
+  return text;
 }
 
-function matchesFilters(item: FeedItem, filters: IntelligenceFilters) {
-  if (filters.company && filters.company !== 'All' && item.entity_name !== filters.company) return false;
-  const terms = boundedSearchTerms(filters.q);
-  const haystack = `${item.title} ${item.excerpt ?? ''} ${item.content ?? ''}`.toLowerCase();
-  if (terms.some((term) => !haystack.includes(term))) return false;
-  if (filters.topics?.length) {
-    const topics = deriveTopics({
-      title: item.title,
-      summary: item.excerpt ?? undefined,
-      content: item.content ?? undefined,
-    });
-    if (!filters.topics.some((topic) => topics.includes(topic))) return false;
+function topicsFor(article: Article): string[] {
+  let topics = articleTopicCache.get(article);
+  if (!topics) {
+    topics = deriveTopics(article);
+    articleTopicCache.set(article, topics);
   }
-  return true;
+  return topics;
+}
+
+function articleFilterPredicate({ company, q, topics }: IntelligenceFilters) {
+  const terms = boundedSearchTerms(q);
+  return (article: Article) => {
+    if (company && company !== 'All' && article.company !== company) return false;
+    if (terms.length) {
+      const text = searchTextFor(article);
+      if (terms.some((term) => !text.includes(term))) return false;
+    }
+    if (!topics?.length) return true;
+    const articleTopics = topicsFor(article);
+    return topics.some((topic) => articleTopics.includes(topic));
+  };
 }
 
 export function matchesArticleFilters(article: Article, filters: IntelligenceFilters): boolean {
-  return matchesFilters(staticFeedItem(article), filters);
+  return articleFilterPredicate(filters)(article);
 }
 
 function matchesLiveTopics(item: FeedItem, filters: IntelligenceFilters) {
@@ -253,6 +267,57 @@ function cacheFreshness(items: FeedItem[]) {
   ), null);
 }
 
+interface StaticRow {
+  article: Article;
+  time: number;
+}
+
+interface StaticIndex {
+  length: number;
+  rows: StaticRow[];
+  freshest: string | null;
+}
+
+// The snapshot is sorted and screened for internal builds once per archive array. Each page
+// request is then a scan from the cursor, so typing a search does not re-sort the archive.
+const staticIndexCache = new WeakMap<Article[], StaticIndex>();
+
+function staticIndex(articles: Article[]): StaticIndex {
+  const cached = staticIndexCache.get(articles);
+  if (cached && cached.length === articles.length) return cached;
+  const rows = articles
+    .filter((article) => !isInternalReleaseBuild(article))
+    .map((article) => ({ article, time: Date.parse(article.published_at) }))
+    .sort((left, right) => (
+      right.time - left.time || right.article.id.localeCompare(left.article.id)
+    ));
+  let freshest = rows[0];
+  for (const row of rows) {
+    if (!freshest.article.published_at || row.time > freshest.time) freshest = row;
+  }
+  const index = { length: articles.length, rows, freshest: freshest?.article.published_at ?? null };
+  staticIndexCache.set(articles, index);
+  return index;
+}
+
+function isAfterCursor(row: StaticRow, cursorTime: number, cursorId: string) {
+  return row.time < cursorTime || (row.time === cursorTime && row.article.id.localeCompare(cursorId) < 0);
+}
+
+function firstRowAfterCursor(rows: StaticRow[], cursor: FeedCursor | null): number {
+  if (!cursor) return 0;
+  const cursorTime = Date.parse(cursor.publishedAt);
+  // Rows are in feed order, so "after the cursor" is false then true: binary search the edge.
+  let low = 0;
+  let high = rows.length;
+  while (low < high) {
+    const middle = (low + high) >>> 1;
+    if (isAfterCursor(rows[middle], cursorTime, cursor.id)) high = middle;
+    else low = middle + 1;
+  }
+  return low;
+}
+
 function staticPage(
   filters: IntelligenceFilters,
   cursor: FeedCursor | null,
@@ -260,16 +325,14 @@ function staticPage(
   state: FeedPage['state'],
 ): FeedPage {
   const pageSize = dependencies.pageSize ?? PAGE_SIZE;
-  const all = dependencies.staticArticles
-    .filter(article => !isInternalReleaseBuild(article))
-    .map(staticFeedItem)
-    .sort((left, right) => (
-      Date.parse(right.published_at) - Date.parse(left.published_at) || right.id.localeCompare(left.id)
-    ));
-  const eligible = all
-    .filter((item) => !cursor || compareTuple(item, cursor) > 0)
-    .filter((item) => matchesFilters(item, filters));
-  const data = eligible.slice(0, pageSize);
+  const matches = articleFilterPredicate(filters);
+  const { rows, freshest } = staticIndex(dependencies.staticArticles);
+  const eligible: Article[] = [];
+  for (let index = firstRowAfterCursor(rows, cursor); index < rows.length && eligible.length <= pageSize; index++) {
+    const { article } = rows[index];
+    if (matches(article)) eligible.push(article);
+  }
+  const data = eligible.slice(0, pageSize).map(staticFeedItem);
   const last = data.at(-1);
   return {
     data,
@@ -277,7 +340,7 @@ function staticPage(
       ? { publishedAt: last.published_at, id: last.id }
       : null,
     state,
-    cacheFreshness: cacheFreshness(all),
+    cacheFreshness: freshest,
   };
 }
 

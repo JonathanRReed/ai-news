@@ -1,5 +1,5 @@
 /* global KeyboardEvent */
-import React, { useState, useEffect, useRef, useMemo, useCallback } from "react";
+import React, { memo, useState, useEffect, useRef, useMemo, useCallback } from "react";
 import PublisherText from "./PublisherText.js";
 import { admittedArticles, articleSourceRouteIndex } from "../lib/articleAdmission.js";
 import { useArticlesContext } from "../hooks/useArticlesContext.js";
@@ -314,7 +314,7 @@ function BuildGroupRow({
   );
 }
 
-export default function ArticleListIsland({
+export default memo(function ArticleListIsland({
   density = "comfortable",
   view = "all",
   kind = "all",
@@ -883,4 +883,4 @@ export default function ArticleListIsland({
       )}
     </>
   );
-}
+});

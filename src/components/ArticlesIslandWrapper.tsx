@@ -1,4 +1,4 @@
-import React, { useState, useMemo, useEffect, useRef } from "react";
+import React, { useState, useMemo, useEffect, useRef, useCallback } from "react";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import type { InfiniteData } from "@tanstack/react-query";
 import { ArticlesProvider } from "../hooks/useArticlesContext.js";
@@ -118,11 +118,11 @@ export default function ArticlesIslandWrapper({
     [company, topics, debouncedQ],
   );
   const isDefault = company === "All" && !(topics && topics.length) && !(debouncedQ && debouncedQ.trim());
-  const clearFeedFilters = () => {
+  const clearFeedFilters = useCallback(() => {
     setFilters({ company: "All", topics: [], q: "" });
     setView("all");
     setKind("all");
-  };
+  }, []);
 
   const lastInitialArticle = initialArticles.at(-1);
   const initialData: InfiniteData<PageData, FeedCursor | null> | undefined =

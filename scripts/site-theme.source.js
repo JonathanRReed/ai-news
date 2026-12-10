@@ -18,10 +18,27 @@
     var meta = document.querySelector('meta[name="theme-color"]');
     if (meta) meta.setAttribute("content", theme === "light" ? "#f4f2ee" : "#0a0a0a");
   }
+  // A theme swap recolors every element at once. Color transitions on links and buttons would
+  // otherwise all start together, firing a transitionrun event per element and repainting the
+  // page for each animation frame, which delays the frame that shows the new theme.
+  // Transitions stay off for that one frame and come back once it has rendered.
+  function withoutTransitions(change) {
+    if (typeof requestAnimationFrame !== "function" || !document.head || !document.createElement) {
+      change();
+      return;
+    }
+    var pause = document.createElement("style");
+    pause.textContent = "*,*::before,*::after{transition:none!important}";
+    document.head.appendChild(pause);
+    change();
+    requestAnimationFrame(function () {
+      setTimeout(function () { pause.remove(); }, 0);
+    });
+  }
   window.__ecoTheme = {
     get: read,
     set: function (theme) {
-      apply(theme);
+      withoutTransitions(function () { apply(theme); });
       try {
         localStorage.setItem(KEY, theme);
       } catch {

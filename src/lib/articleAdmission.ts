@@ -43,8 +43,23 @@ const sourceByKey = new Map(
   intelligenceSources.map((source) => [source.sourceKey, source]),
 );
 
+// Admission parses the same publisher and endpoint URLs for every row, on every build page
+// and on the client archive load. Parsed results are remembered by their input string.
+// Callers only read the returned URL; it must never be mutated.
+const exactHttpsUrlCache = new Map<string, URL | null>();
+const EXACT_URL_CACHE_LIMIT = 50_000;
+
 function exactHttpsUrl(value: string | undefined): URL | null {
   if (!value) return null;
+  const cached = exactHttpsUrlCache.get(value);
+  if (cached !== undefined) return cached;
+  if (exactHttpsUrlCache.size >= EXACT_URL_CACHE_LIMIT) exactHttpsUrlCache.clear();
+  const parsed = parseExactHttpsUrl(value);
+  exactHttpsUrlCache.set(value, parsed);
+  return parsed;
+}
+
+function parseExactHttpsUrl(value: string): URL | null {
   try {
     const url = new URL(value);
     if (
@@ -61,16 +76,33 @@ function exactHttpsUrl(value: string | undefined): URL | null {
   }
 }
 
+const sourceEndpointCache = new Map<IntelligenceSource, string | undefined>();
+function sourceEndpoint(source: IntelligenceSource): string | undefined {
+  if (!sourceEndpointCache.has(source)) sourceEndpointCache.set(source, exactHttpsUrl(source.endpointUrl)?.toString());
+  return sourceEndpointCache.get(source);
+}
+
+const sourceHostsCache = new Map<IntelligenceSource, Set<string>>();
+function sourceHosts(source: IntelligenceSource): Set<string> {
+  let hosts = sourceHostsCache.get(source);
+  if (hosts) return hosts;
+  hosts = new Set(source.allowedHosts.map((host) => host.toLowerCase()));
+  for (const sourceUrl of [source.officialUrl, source.endpointUrl]) {
+    const parsed = exactHttpsUrl(sourceUrl);
+    if (parsed) hosts.add(parsed.hostname.toLowerCase());
+  }
+  sourceHostsCache.set(source, hosts);
+  return hosts;
+}
+
 function sourceForArticle(article: Article): IntelligenceSource | undefined {
   const endpoint = exactHttpsUrl(article.source_url)?.toString();
   if (!endpoint) return undefined;
 
   const source = article.source_key
     ? sourceByKey.get(article.source_key)
-    : intelligenceSources.find((candidate) => (
-      exactHttpsUrl(candidate.endpointUrl)?.toString() === endpoint
-    ));
-  if (!source || exactHttpsUrl(source.endpointUrl)?.toString() !== endpoint) return undefined;
+    : intelligenceSources.find((candidate) => sourceEndpoint(candidate) === endpoint);
+  if (!source || sourceEndpoint(source) !== endpoint) return undefined;
 
   const entity = getEntity(source.entitySlug);
   return entity?.name === article.company ? source : undefined;
@@ -78,14 +110,7 @@ function sourceForArticle(article: Article): IntelligenceSource | undefined {
 
 function admittedCanonicalUrl(source: IntelligenceSource, value: string): boolean {
   const url = exactHttpsUrl(value);
-  if (!url) return false;
-
-  const hosts = new Set(source.allowedHosts.map((host) => host.toLowerCase()));
-  for (const sourceUrl of [source.officialUrl, source.endpointUrl]) {
-    const parsed = exactHttpsUrl(sourceUrl);
-    if (parsed) hosts.add(parsed.hostname.toLowerCase());
-  }
-  return hosts.has(url.hostname.toLowerCase());
+  return url !== null && sourceHosts(source).has(url.hostname.toLowerCase());
 }
 
 export function isArticleAdmitted(article: Article): boolean {

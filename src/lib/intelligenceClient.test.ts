@@ -344,3 +344,29 @@ test('the search field keeps one trailing space so multi-word queries can be typ
   // What is searched and shared never carries the trailing space.
   expect(normalizeSearchQuery(normalizeSearchInput('gemini '))).toBe('gemini');
 });
+
+test('cursor paging through the static archive matches a full sort and filter, including tied times', async () => {
+  // Shuffled input, shared timestamps, and a search term matched by every third record.
+  const items = Array.from({ length: 95 }, (_, index) => ({
+    ...feedItem(index),
+    id: `${String((index * 37) % 95).padStart(8, '0')}-1111-5111-8111-111111111111`,
+    title: index % 3 === 0 ? `Gemini item ${index}` : `Item ${index}`,
+    published_at: new Date(Date.UTC(2026, 7, 30, 12, 0, -Math.floor(index / 4))).toISOString(),
+  }));
+  const articles = items.map(toArticle).sort(() => 0.5 - Math.random());
+  for (const q of ['', 'gemini']) {
+    const expected = [...articles]
+      .filter((article) => !q || article.title.toLowerCase().includes(q))
+      .sort((left, right) => Date.parse(right.published_at) - Date.parse(left.published_at) || right.id.localeCompare(left.id))
+      .map((article) => article.id);
+    const seen: string[] = [];
+    let cursor = null;
+    for (let page = 0; page < 20; page++) {
+      const result = await fetchIntelligencePage({ q }, cursor, { supabaseUrl: '', anonKey: '', staticArticles: articles, pageSize: 7 });
+      seen.push(...result.data.map((item) => item.id));
+      cursor = result.nextCursor;
+      if (!cursor) break;
+    }
+    expect(seen).toEqual(expected);
+  }
+});
