@@ -26,6 +26,12 @@ function isArticle(value: unknown): value is Article {
     && typeof article.published_at === 'string'
   );
 }
+// The archive is several megabytes. Parsing it and admitting its rows are separate tasks so
+// a keystroke or tap that arrives mid-load waits for one step, not the whole load.
+function yieldToMain(): Promise<void> {
+  return new Promise((resolve) => { globalThis.setTimeout(resolve, 0); });
+}
+
 async function fetchSupplementalArticles(): Promise<Article[]> {
   if (supplementalArticlesPromise) return supplementalArticlesPromise;
   supplementalArticlesPromise = (async () => {
@@ -33,7 +39,11 @@ async function fetchSupplementalArticles(): Promise<Article[]> {
       const response = await fetch(SUPPLEMENTAL_ARTICLES_PATH, { signal: AbortSignal.timeout(8000) });
       if (!response.ok) return [];
       const data: unknown = await response.json();
-      return Array.isArray(data) ? admittedArticles(data.filter(isArticle), { includeInternalBuilds: true }) : [];
+      if (!Array.isArray(data)) return [];
+      await yieldToMain();
+      const rows = data.filter(isArticle);
+      await yieldToMain();
+      return admittedArticles(rows, { includeInternalBuilds: true });
     } catch {
       return [];
     }
