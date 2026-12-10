@@ -127,7 +127,7 @@ function externalIdentityKey(sourceId, externalId) {
 }
 
 function alreadyPublishedAtXai(item, byUrl) {
-  if (item.source_key !== 'xai-news-sitemap' && item.source_key !== 'xai-grok-news-sitemap') return false;
+  if (item.source_key !== 'xai-spacexsi-news-sitemap' && item.source_key !== 'xai-grok-news-sitemap') return false;
   const url = new URL(item.canonical_url);
   if (url.hostname !== 'spacexsi.com' && url.hostname !== 'grok.com') return false;
   url.hostname = 'x.ai';

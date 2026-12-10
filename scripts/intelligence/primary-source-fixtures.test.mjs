@@ -50,8 +50,7 @@ describe('xAI news sitemap', () => {
   const source = sourceFor('xai-news-sitemap');
 
   test('dates articles from datePublished and strips the site suffix', async () => {
-    const legacy = { ...source, endpointUrl: 'https://x.ai/sitemap.xml' };
-    const result = await fetchSource(legacy, {
+    const result = await fetchSource(source, {
       fetchImpl: siteFetch({
         'https://x.ai/sitemap.xml': await fixture('xai-sitemap.xml'),
         'https://x.ai/news/grok-voice-3': await fixture('xai-grok-voice-3.html'),
@@ -66,6 +65,7 @@ describe('xAI news sitemap', () => {
   });
 
   test('follows the publisher split across the SpaceXSI and Grok sitemaps', async () => {
+    const spacex = sourceFor('xai-spacexsi-news-sitemap');
     const grok = sourceFor('xai-grok-news-sitemap');
     const voiceUrl = 'https://grok.com/news/grok-voice-3';
     const launchUrl = 'https://spacexsi.com/news/grok-4-7';
@@ -78,9 +78,9 @@ describe('xAI news sitemap', () => {
       [newUrl]: await fixture('xai-grok-economic-impact.html'),
     });
 
-    expect(source.endpointUrl).toBe('https://spacexsi.com/sitemap.xml');
+    expect(spacex.endpointUrl).toBe('https://spacexsi.com/sitemap.xml');
     expect(grok.endpointUrl).toBe('https://grok.com/sitemap.xml');
-    const spacexResult = await fetchSource(source, { fetchImpl });
+    const spacexResult = await fetchSource(spacex, { fetchImpl });
     const grokResult = await fetchSource(grok, { fetchImpl });
 
     expect(spacexResult.status).toBe('success');

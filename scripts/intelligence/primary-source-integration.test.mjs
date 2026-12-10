@@ -136,7 +136,7 @@ describe('DeepSeek undated pages', () => {
 });
 
 test('xAI sitemap moves preserve old records and add only new URLs', async () => {
-  const spacex = sources.find(({ sourceKey }) => sourceKey === 'xai-news-sitemap');
+  const spacex = sources.find(({ sourceKey }) => sourceKey === 'xai-spacexsi-news-sitemap');
   const grok = sources.find(({ sourceKey }) => sourceKey === 'xai-grok-news-sitemap');
   const old = [
     ['grok-4-7', '2026-09-21'],
@@ -144,7 +144,7 @@ test('xAI sitemap moves preserve old records and add only new URLs', async () =>
   ].map(([slug, date]) => {
     const canonicalUrl = `https://x.ai/news/${slug}`;
     return {
-      id: stableItemId(spacex.sourceKey, canonicalUrl),
+      id: stableItemId('xai-news-sitemap', canonicalUrl),
       legacy_id: slug,
       source_id: 'old-xai-source',
       canonical_url: canonicalUrl,

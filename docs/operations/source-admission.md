@@ -115,7 +115,9 @@ The 2026-12-09 check found that old xAI news URLs redirect to `spacexsi.com`
 or `grok.com`. Both sites publish sitemaps and date articles in the page
 metadata. The collector uses both sitemaps and reads only `/news/` pages.
 When a new URL has the same path and publication day as a stored `x.ai`
-article, the collector keeps the stored record.
+article, the collector keeps the stored record. The old `xai-news-sitemap`
+key stays in the catalog, inactive, with its `x.ai` endpoint, so the stored
+`x.ai` records keep their article pages. The SpaceXSI sitemap has its own key.
 
 ## Adding or changing a source
 

@@ -874,6 +874,26 @@
       "sourceKey": "xai-news-sitemap",
       "entitySlug": "xai",
       "name": "xAI News",
+      "officialUrl": "https://x.ai/news",
+      "endpointUrl": "https://x.ai/sitemap.xml",
+      "transportType": "sitemap",
+      "sourceRole": "newsroom",
+      "parserKey": "sitemap",
+      "sourceType": "scraped",
+      "itemType": "other",
+      "active": false,
+      "archiveOnly": false,
+      "required": false,
+      "verifiedAt": "2026-10-16",
+      "includePaths": [
+        "/news/"
+      ],
+      "allowedHosts": []
+    },
+    {
+      "sourceKey": "xai-spacexsi-news-sitemap",
+      "entitySlug": "xai",
+      "name": "xAI News",
       "officialUrl": "https://spacexsi.com/news",
       "endpointUrl": "https://spacexsi.com/sitemap.xml",
       "transportType": "sitemap",
@@ -888,9 +908,7 @@
       "includePaths": [
         "/news/"
       ],
-      "allowedHosts": [
-        "x.ai"
-      ]
+      "allowedHosts": []
     },
     {
       "sourceKey": "xai-grok-news-sitemap",
