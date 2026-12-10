@@ -1,27 +1,28 @@
 /* global KeyboardEvent */
-import React, { memo, useState, useEffect, useLayoutEffect, useRef, useMemo, useCallback } from "react";
+import React, { memo, useState, useEffect, useLayoutEffect, useRef, useMemo, useCallback, useSyncExternalStore } from "react";
 import PublisherText from "./PublisherText.js";
 import { admittedArticles, articleSourceRouteIndex } from "../lib/articleAdmission.js";
 import { articleFiltersKey } from "../hooks/useArticles.js";
 import { useArticlesContext } from "../hooks/useArticlesContext.js";
 import { countNewerThan, fetchSavedArticles } from "../hooks/fetchArticlesPage.js";
+import { useFeedReturn } from "../hooks/useFeedReturn.js";
+import { ArchiveUnavailableError, archiveProgress, subscribeArchiveProgress } from "../lib/archive.js";
+import { termSource } from "../lib/searchMatch.js";
+import type { FeedSnapshot } from "../lib/feedReturn.js";
+import SaveButton from "./SaveButton.js";
 import { companyLogoAlt, resolveCompanyLogo } from "../lib/companyCatalog.js";
 import { topicLabel } from "../lib/articleTags.js";
 import type { Article, PageData } from "../types/article.js";
 import type { ReadState } from "../hooks/useReadState.js";
 import type { FeedKind, FeedView } from "./ArticlesIslandWrapper.js";
 import { boundedSearchTerms, matchesArticleFilters } from "../lib/intelligenceClient.js";
-import { truncateArticleExcerpt } from "../lib/articleExcerpt.js";
 import { articlePath } from "../lib/articleRoutes.js";
 import { displayHeadline } from "../lib/displayHeadline.js";
 import { unavailableArticleSource } from "../lib/articleSourceAvailability.mjs";
 import { itemTypeLabel } from "../lib/itemTypes.js";
-import { cn } from "../lib/utils.js";
 import { feedDayLabel, groupFeedDays, rowExcerpt, UNDATED_DAY, utcClockTime, type BuildGroupFeedRow } from "../lib/feedRows.js";
 import { buildGroupLabel, recordDisplayTitle, recordKind, recordKindLabel, releaseTag, titleNeedsProject, type RecordKind } from "../lib/releaseKind.js";
 import { classifyMajorUpdate } from "../lib/majorUpdates.js";
-
-const EXPANDED_PREVIEW_MAX_LENGTH = 1_600;
 
 function getDomain(url: string): string {
   try {
@@ -81,29 +82,11 @@ const ExternalIcon = () => (
 
 function highlightText(text: string, terms: string[]): React.ReactNode {
   if (!terms.length) return <PublisherText text={text} />;
-  const escaped = terms.map((t) => t.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"));
-  const re = new RegExp(`(${escaped.join("|")})`, "ig");
-  const lower = terms.map((t) => t.toLowerCase());
-  return text.split(re).map((part, i) =>
-    lower.includes(part.toLowerCase())
+  // Splitting on one capturing group puts every match at an odd index.
+  return text.split(new RegExp(`(${terms.map(termSource).join("|")})`, "ig")).map((part, i) =>
+    i % 2
       ? <mark key={i} className="bg-brand/30 text-white"><PublisherText text={part} /></mark>
       : <React.Fragment key={i}><PublisherText text={part} /></React.Fragment>
-  );
-}
-
-function SavedButton({ saved, onToggle, title }: { saved: boolean; onToggle: () => void; title: string }) {
-  return (
-    <button
-      type="button"
-      onClick={onToggle}
-      aria-pressed={saved}
-      aria-label={saved ? `Remove “${title}” from saved` : `Save “${title}” for later`}
-      className="feed-save focus-industrial"
-    >
-      <svg width="16" height="16" viewBox="0 0 24 24" fill={saved ? "currentColor" : "none"} stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-        <path d="M5 3h14a1 1 0 0 1 1 1v17l-8-5-8 5V4a1 1 0 0 1 1-1z" />
-      </svg>
-    </button>
   );
 }
 
@@ -126,6 +109,7 @@ function FeedArticleRow({
   saved,
   selected,
   eager,
+  ready,
   onOpen,
   onToggleSaved,
 }: {
@@ -136,10 +120,10 @@ function FeedArticleRow({
   saved: boolean;
   selected: boolean;
   eager: boolean;
+  ready: boolean;
   onOpen: (id: string) => void;
   onToggleSaved: (id: string) => void;
 }) {
-  const [expanded, setExpanded] = useState(false);
   const logoPath = resolveCompanyLogo(article.company);
   const sourceUnavailable = Boolean(unavailableArticleSource(article.url));
   const safeUrl = sourceUnavailable ? "" : getSafeArticleUrl(article.url);
@@ -153,12 +137,6 @@ function FeedArticleRow({
   const provenance = provenanceLabel(article.source_type);
   const excerpt = rowExcerpt(article);
   const showExcerpt = density === "comfortable" && Boolean(excerpt);
-  const expandedExcerpt = truncateArticleExcerpt(
-    article.content || article.summary || "",
-    EXPANDED_PREVIEW_MAX_LENGTH,
-  );
-  const hasMoreExcerpt = expandedExcerpt.length > excerpt.length;
-  const previewId = `article-preview-${article.id.replace(/[^a-zA-Z0-9_-]/g, "-")}`;
   const clock = utcClockTime(article.published_at);
 
   return (
@@ -197,24 +175,8 @@ function FeedArticleRow({
           )}
         </h3>
 
-        {showExcerpt && (
-          <>
-            <p id={previewId} className={cn("feed-excerpt", !expanded && "line-clamp-2")}>
-              {expanded ? <PublisherText text={expandedExcerpt} /> : highlightText(excerpt, terms)}
-            </p>
-            {hasMoreExcerpt && (
-              <button
-                type="button"
-                className="tap-up mt-1 text-xs font-medium text-text-2 underline decoration-white/25 underline-offset-4 transition-colors hover:text-white hover:decoration-brand focus-industrial"
-                aria-expanded={expanded}
-                aria-controls={previewId}
-                onClick={() => setExpanded((value) => !value)}
-              >
-                {expanded ? "Collapse preview" : "Expand preview"}
-              </button>
-            )}
-          </>
-        )}
+        {/* Rows keep a two-line preview. The record's own page prints the whole stored excerpt. */}
+        {showExcerpt && <p className="feed-excerpt line-clamp-2">{highlightText(excerpt, terms)}</p>}
 
         {safeUrl && (
           <a
@@ -232,7 +194,7 @@ function FeedArticleRow({
         {sourceUnavailable && <span className="feed-source feed-source-missing">Source unavailable</span>}
       </div>
 
-      <SavedButton saved={saved} onToggle={() => onToggleSaved(article.id)} title={displayTitle} />
+      <SaveButton saved={saved} disabled={!ready} onToggle={() => onToggleSaved(article.id)} title={displayTitle} />
     </article>
   );
 }
@@ -240,12 +202,14 @@ function FeedArticleRow({
 function BuildGroupRow({
   group,
   open,
+  ready,
   selectedId,
   onToggle,
   onOpen,
 }: {
   group: BuildGroupFeedRow;
   open: boolean;
+  ready: boolean;
   selectedId?: string;
   onToggle: () => void;
   onOpen: (id: string) => void;
@@ -255,63 +219,80 @@ function BuildGroupRow({
   const listId = `build-group-${group.key.replace(/[^a-zA-Z0-9_-]/g, "-")}`;
   const tags = articles.slice(0, 2).map((article) => releaseTag(article.title));
 
+  const summary = (
+    <>
+      <span className="feed-logo">
+        <img src={resolveCompanyLogo(company)} alt="" loading="lazy" decoding="async" width={16} height={16} />
+      </span>
+      <span className="feed-builds-summary">
+        <span>
+          <span className="feed-publisher">{company}</span>
+          {" "}
+          <span className="tabular-nums">{buildGroupLabel(articles)}</span>
+        </span>
+        <span className="feed-builds-range">
+          <PublisherText text={tags.join(", ")} />
+          {articles.length > tags.length && ` and ${articles.length - tags.length} more`}
+        </span>
+      </span>
+      <svg className="feed-builds-chevron" viewBox="0 0 12 12" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="square" aria-hidden="true">
+        <path d="m2.5 4.5 3.5 3.5 3.5-3.5" />
+      </svg>
+    </>
+  );
+  const members = (
+    <ul id={listId} className="feed-builds-list">
+      {articles.map((article) => {
+        const safeUrl = unavailableArticleSource(article.url) ? "" : getSafeArticleUrl(article.url);
+        return (
+          <li key={article.id} data-article-id={article.id} data-selected={article.id === selectedId}>
+            <time className="feed-time" dateTime={article.published_at}>
+              {utcClockTime(article.published_at)}
+            </time>
+            <a href={articlePath(article.id)} onClick={() => onOpen(article.id)} className="feed-version focus-industrial">
+              <PublisherText text={displayHeadline(article)} />
+            </a>
+            {safeUrl && (
+              <a
+                href={safeUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={() => onOpen(article.id)}
+                className="feed-source focus-industrial text-xs"
+                aria-label={`Original source for ${company} ${article.title}`}
+              >
+                Source
+                <ExternalIcon />
+              </a>
+            )}
+          </li>
+        );
+      })}
+    </ul>
+  );
+
   return (
     <div className="feed-builds" data-build-group={group.key}>
       <span className="feed-builds-time" aria-hidden="true">{utcClockTime(newest.published_at)}</span>
-      <button
-        type="button"
-        className="feed-builds-toggle focus-industrial"
-        aria-expanded={open}
-        aria-controls={open ? listId : undefined}
-        onClick={onToggle}
-      >
-        <span className="feed-logo">
-          <img src={resolveCompanyLogo(company)} alt="" loading="lazy" decoding="async" width={16} height={16} />
-        </span>
-        <span className="feed-builds-summary">
-          <span>
-            <span className="feed-publisher">{company}</span>
-            {" "}
-            <span className="tabular-nums">{buildGroupLabel(articles)}</span>
-          </span>
-          <span className="feed-builds-range">
-            <PublisherText text={tags.join(", ")} />
-            {articles.length > tags.length && ` and ${articles.length - tags.length} more`}
-          </span>
-        </span>
-        <svg className="feed-builds-chevron" viewBox="0 0 12 12" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="square" aria-hidden="true">
-          <path d="m2.5 4.5 3.5 3.5 3.5-3.5" />
-        </svg>
-      </button>
-      {open && (
-        <ul id={listId} className="feed-builds-list">
-          {articles.map((article) => {
-            const safeUrl = unavailableArticleSource(article.url) ? "" : getSafeArticleUrl(article.url);
-            return (
-              <li key={article.id} data-article-id={article.id} data-selected={article.id === selectedId}>
-                <time className="feed-time" dateTime={article.published_at}>
-                  {utcClockTime(article.published_at)}
-                </time>
-                <a href={articlePath(article.id)} onClick={() => onOpen(article.id)} className="feed-version focus-industrial">
-                  <PublisherText text={displayHeadline(article)} />
-                </a>
-                {safeUrl && (
-                  <a
-                    href={safeUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    onClick={() => onOpen(article.id)}
-                    className="feed-source focus-industrial text-xs"
-                    aria-label={`Original source for ${company} ${article.title}`}
-                  >
-                    Source
-                    <ExternalIcon />
-                  </a>
-                )}
-              </li>
-            );
-          })}
-        </ul>
+      {ready ? (
+        <>
+          <button
+            type="button"
+            className="feed-builds-toggle focus-industrial"
+            aria-expanded={open}
+            aria-controls={open ? listId : undefined}
+            onClick={onToggle}
+          >
+            {summary}
+          </button>
+          {open && members}
+        </>
+      ) : (
+        // Opens without scripts, so no folded record is ever out of reach.
+        <details>
+          <summary className="feed-builds-toggle focus-industrial">{summary}</summary>
+          {members}
+        </details>
       )}
     </div>
   );
@@ -324,6 +305,8 @@ export default memo(function ArticleListIsland({
   readState,
   now = 0,
   archiveDays = [],
+  ready = true,
+  restore = null,
   onClearFilters,
 }: {
   density?: "comfortable" | "compact";
@@ -333,6 +316,10 @@ export default memo(function ArticleListIsland({
   now?: number;
   /** UTC days that have a published /digest/daily/ page, newest first. */
   archiveDays?: string[];
+  /** False until the page's scripts have run. Controls that need them stay plain links. */
+  ready?: boolean;
+  /** Where the reader was before they opened a story. */
+  restore?: FeedSnapshot | null;
   onClearFilters: () => void;
 }) {
   const { data, isFetching, isPlaceholderData, error, fetchNextPage, hasNextPage, refetch, filters } = useArticlesContext();
@@ -392,8 +379,11 @@ export default memo(function ArticleListIsland({
       .then((articles) => {
         if (!cancelled) { setSavedArchiveArticles(articles); setSavedArchiveFailed(false); }
       })
-      .catch(() => {
-        if (!cancelled) setSavedArchiveFailed(true);
+      .catch((error: unknown) => {
+        if (cancelled) return;
+        // Show what was found before the download stopped.
+        if (error instanceof ArchiveUnavailableError && error.found.length) setSavedArchiveArticles(error.found);
+        setSavedArchiveFailed(true);
       })
       .finally(() => {
         if (!cancelled) setLoadedSavedArchiveKey(savedArchiveKey);
@@ -454,14 +444,39 @@ export default memo(function ArticleListIsland({
     showHelpRef.current = showHelp;
   }, [showHelp]);
 
+  const rootRef = useRef<HTMLDivElement>(null);
+  const restoring = useFeedReturn({
+    root: rootRef,
+    restore,
+    view,
+    visible: visibleCount,
+    setVisible: setVisibleCount,
+    groups: openGroups,
+    setGroups: setOpenGroups,
+    pages: data?.pages.length ?? 0,
+    hasNextPage: Boolean(hasNextPage),
+    fetchNextPage,
+    settled: Boolean(data) && !isFetching && !isPlaceholderData && !savedArchiveLoading,
+  });
+  const scan = useSyncExternalStore(subscribeArchiveProgress, archiveProgress, () => null);
+
+  // Groups opened before the scripts arrived stay open.
+  useEffect(() => {
+    const opened = [...(rootRef.current?.querySelectorAll("[data-build-group] details[open]") ?? [])]
+      .map((element) => element.parentElement?.dataset.buildGroup)
+      .filter((key): key is string => Boolean(key));
+    if (opened.length) setOpenGroups(new Set(opened));
+  }, []);
+
   // Reset to the top only when the filter/view actually changes, not when data.pages
   // grows from "Load more" (that would wipe the just-appended page).
   /* eslint-disable react-hooks/set-state-in-effect */
   useEffect(() => {
+    if (restoring.current) return;
     setVisibleCount(20);
     setSelectedKey(null);
     setRemovedFromSaved(null);
-  }, [view, kind, filters.company, filters.q, filters.topics]);
+  }, [view, kind, filters.company, filters.q, filters.topics, restoring]);
   useLayoutEffect(() => {
     setPaginationStatus(null);
     return () => { pageRequest.current = null; };
@@ -512,7 +527,9 @@ export default memo(function ArticleListIsland({
   const hasMore = canFetchNextPage || visibleCount < articles.length;
   // A cursor with no next page to fetch means the feed hit its page limit, not the end.
   const atFeedLimit = view !== "saved" && !hasMore && Boolean(data?.pages.at(-1)?.next);
-  const searchTerms = boundedSearchTerms(filters.q);
+  const correction = view === "saved" ? undefined : data?.pages[0]?.correction;
+  const searchTerms = boundedSearchTerms(correction ? correction.q : filters.q);
+  const olderPartsMissing = Boolean(data?.pages.at(-1)?.partial);
   // Unread and record type narrow what is already in the browser, so the count says out of how many.
   const narrowedHere = view === "unread" || kind !== "all";
   const shown = visibleArticles.length;
@@ -813,11 +830,12 @@ export default memo(function ArticleListIsland({
   const anyRoute = (id: string, set: Set<string>) => (sourceRouteIds.get(id) ?? [id]).some((routeId) => set.has(routeId));
 
   return (
-    <>
+    <div ref={rootRef}>
       {(dataState === "degraded" || dataState === "unconfigured") && (
         <div role="status" className="mb-5 border border-brand/60 bg-brand/10 p-4 text-sm leading-relaxed text-white">
           <span className="micro-label mr-2 text-brand-hover">Published snapshot</span>
           Current updates are temporarily unavailable. The newest story in this published snapshot is dated {newestPublishedLabel}.
+          {olderPartsMissing && " Some older stories in the snapshot did not load."}
           {dataState === "degraded" && (
             <button type="button" className="feed-notice-action focus-industrial -ml-2 block" onClick={checkLiveFeed} disabled={checkingLive}>
               {checkingLive ? "Checking…" : "Try again"}
@@ -834,14 +852,29 @@ export default memo(function ArticleListIsland({
           </button>
         </p>
       )}
-      <p className="mb-1 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 text-xs text-text-2">
+      {correction && !isPlaceholderData && (
+        <p role="status" className="feed-notice">
+          {correction.q
+            ? `No match for “${filters.q}”. Showing ${correction.publisher} stories that mention “${correction.q}”.`
+            : `No story text matches “${filters.q}”. Showing stories from ${correction.publisher}.`}
+        </p>
+      )}
+      {!ready && (
+        <>
+          <p className="feed-static-scope" data-scope="news">News among the 20 newest stories. <a href="/stories/" className="rail-link focus-industrial">All stories</a></p>
+          <p className="feed-static-scope" data-scope="releases">Software releases among the 20 newest stories. <a href="/stories/" className="rail-link focus-industrial">All stories</a></p>
+        </>
+      )}
+      <p className="feed-scope mb-1 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 text-xs text-text-2">
         <span>
           <span className="font-semibold text-white">{activeFilters.length > 0 ? activeFilters.join(" / ") : "All tracked sources"}</span>
           {visibleArticles.length > 0 && <>, newest {relativeTime(visibleArticles[0].published_at, nowMs)}</>}
         </span>
         <span className="font-mono tabular-nums" aria-live="polite">
           {/* The previous results stay up while the next ones load, so say so. */}
-          {isPlaceholderData ? (searchTerms.length ? "Searching…" : "Updating…") : `${countLabel}, times in UTC`}
+          {scan
+            ? `Reading the snapshot, ${scan.checked} of ${scan.total} parts checked`
+            : isPlaceholderData ? (searchTerms.length ? "Searching…" : "Updating…") : `${countLabel}, times in UTC`}
         </span>
       </p>
 
@@ -870,6 +903,7 @@ export default memo(function ArticleListIsland({
                     saved={anyRoute(row.article.id, saved)}
                     selected={row.article.id === selectedId}
                     eager={eagerIds.has(row.article.id)}
+                    ready={ready}
                     onOpen={markSeen}
                     onToggleSaved={toggleSaved}
                   />
@@ -878,6 +912,7 @@ export default memo(function ArticleListIsland({
                     key={row.key}
                     group={row}
                     open={openGroups.has(row.key)}
+                    ready={ready}
                     selectedId={selectedId}
                     onToggle={() => toggleGroup(row.key)}
                     onOpen={markSeen}
@@ -929,7 +964,9 @@ export default memo(function ArticleListIsland({
       )}
 
       <div className="mt-8 flex flex-col items-center">
-        {hasMore ? (
+        {!ready ? (
+          <a href="/stories/" className="signal-button">Older stories</a>
+        ) : hasMore ? (
           <button
             type="button"
             className="signal-button disabled:cursor-not-allowed disabled:opacity-60"
@@ -953,7 +990,7 @@ export default memo(function ArticleListIsland({
         )}
       </div>
 
-      <div className="mt-4 hidden text-center md:block">
+      <div className="needs-js mt-4 hidden text-center md:block">
         <button type="button" className="font-mono text-xs text-text-2 transition-colors hover:text-white focus-industrial" onClick={() => setShowHelp(true)}>
           <kbd className="mr-1.5 border border-white/20 px-1.5 py-0.5 text-text-2">?</kbd>
           Keyboard shortcuts
@@ -1006,6 +1043,6 @@ export default memo(function ArticleListIsland({
           Top
         </button>
       )}
-    </>
+    </div>
   );
 });

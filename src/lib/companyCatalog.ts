@@ -1,6 +1,8 @@
 export interface CompanyEntry {
   name: string;
   logo: string;
+  /** The publisher's own page. "All" has none. */
+  slug?: string;
 }
 
 import { activeEntities } from './intelligenceCatalog.js';
@@ -55,7 +57,7 @@ export const companies: CompanyEntry[] = [
   { name: 'All', logo: FALLBACK_COMPANY_LOGO },
   ...activeEntities
     .filter((entity) => entity.entityType !== 'harness')
-    .map((entity) => ({ name: entity.name, logo: resolveCompanyLogo(entity.name) })),
+    .map((entity) => ({ name: entity.name, slug: entity.slug, logo: resolveCompanyLogo(entity.name) })),
 ];
 
 export function companyLogoAlt(company: string): string {

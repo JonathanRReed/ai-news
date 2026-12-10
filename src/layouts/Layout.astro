@@ -85,6 +85,8 @@ const imagePreloads = Array.from(new Set([preloadImage, ...preloadImages].filter
 
     <!-- Theme boots before paint so neither theme flashes. -->
     <script is:inline src="/site-theme.js"></script>
+    <!-- Controls that only work with scripts are left out when there are none. -->
+    <noscript><style is:inline>.needs-js { display: none !important; }</style></noscript>
 
     <!-- Ecosystem type, self-hosted -->
     <link rel="preload" href="/fonts/nebula-sans/NebulaSans-Book.woff2" as="font" type="font/woff2" crossorigin />

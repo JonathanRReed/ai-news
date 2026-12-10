@@ -21,6 +21,8 @@ function source({
   pageDatesOnly = false,
   rssCategories = [],
   verifiedAt = '2026-08-30',
+  // Why a source is not collected. Printed on /sources/.
+  inactiveReason = '',
 }) {
   return {
     sourceKey,
@@ -43,6 +45,7 @@ function source({
     allowedHosts,
     ...(pageDatesOnly ? { pageDatesOnly } : {}),
     ...(rssCategories.length ? { rssCategories } : {}),
+    ...(inactiveReason ? { inactiveReason } : {}),
   };
 }
 
@@ -311,6 +314,7 @@ export const sources = [
     sourceRole: 'newsroom',
     parserKey: 'html',
     active: false,
+    inactiveReason: 'x.ai/news is a web page without a feed, and it answered the collector with HTTP 403.',
   }),
   source({
     sourceKey: 'xai-news-sitemap',
@@ -323,6 +327,7 @@ export const sources = [
     includePaths: ['/news/'],
     verifiedAt: '2026-10-16',
     active: false,
+    inactiveReason: 'xAI news moved to spacexsi.com and grok.com. This entry stays so stored x.ai records keep their pages.',
   }),
   source({
     sourceKey: 'xai-spacexsi-news-sitemap',
@@ -422,6 +427,7 @@ export const sources = [
     sourceRole: 'releases',
     itemType: 'model_release',
     active: false,
+    inactiveReason: 'The repository release feed had no entries when it was checked.',
   }),
   source({
     sourceKey: 'tencent-hunyuan-releases',
@@ -433,6 +439,7 @@ export const sources = [
     sourceRole: 'releases',
     itemType: 'model_release',
     active: false,
+    inactiveReason: 'The repository release feed had no entries when it was checked.',
   }),
   source({
     sourceKey: 'stepfun-step3-releases',
@@ -444,6 +451,7 @@ export const sources = [
     sourceRole: 'releases',
     itemType: 'model_release',
     active: false,
+    inactiveReason: 'The repository release feed had no entries when it was checked.',
   }),
   source({
     sourceKey: 'cohere-sitemap',
@@ -485,6 +493,7 @@ export const sources = [
     sourceRole: 'newsroom',
     active: false,
     includePaths: ['/ai/'],
+    inactiveReason: 'The blog sitemap is too broad and needs a narrower path filter. Microsoft AI announcements have their own feed.',
   }),
   source({
     sourceKey: 'microsoft-ai-announcements',
@@ -580,6 +589,7 @@ export const sources = [
     sourceType: 'rss_unofficial',
     active: false,
     archiveOnly: true,
+    inactiveReason: 'A community feed, kept so older article pages keep working.',
   }),
   source({
     sourceKey: 'meta-research-archive',
@@ -599,6 +609,7 @@ export const sources = [
       'engineering.fb.com',
       'sustainability.fb.com',
     ],
+    inactiveReason: 'The old Meta Research feed, kept so older article pages keep working.',
   }),
   source({
     sourceKey: 'meta-techcrunch-archive',
@@ -611,6 +622,7 @@ export const sources = [
     sourceType: 'rss_unofficial',
     active: false,
     archiveOnly: true,
+    inactiveReason: 'A TechCrunch feed, which is not a first-party source, kept so older article pages keep working.',
   }),
   source({
     sourceKey: 'mistral-techcrunch-archive',
@@ -623,6 +635,7 @@ export const sources = [
     sourceType: 'rss_unofficial',
     active: false,
     archiveOnly: true,
+    inactiveReason: 'A TechCrunch feed, which is not a first-party source, kept so older article pages keep working.',
   }),
   source({
     sourceKey: 'xai-techcrunch-archive',
@@ -635,6 +648,7 @@ export const sources = [
     sourceType: 'rss_unofficial',
     active: false,
     archiveOnly: true,
+    inactiveReason: 'A TechCrunch feed, which is not a first-party source, kept so older article pages keep working.',
   }),
   ...[
     ['hermes-agent-releases', 'hermes-agent', 'Hermes Agent Releases', 'https://github.com/NousResearch/hermes-agent', 'https://github.com/NousResearch/hermes-agent/releases.atom'],
@@ -643,14 +657,15 @@ export const sources = [
     ['aider-releases', 'aider', 'Aider Releases', 'https://github.com/Aider-AI/aider', 'https://github.com/Aider-AI/aider/releases.atom'],
     ['cline-releases', 'cline', 'Cline Releases', 'https://github.com/cline/cline', 'https://github.com/cline/cline/releases.atom'],
     // The upstream repository is archived, so its feed can no longer change.
-    ['roo-code-releases', 'roo-code', 'Roo Code Releases', 'https://github.com/RooCodeInc/Roo-Code', 'https://github.com/RooCodeInc/Roo-Code/releases.atom', false],
+    ['roo-code-releases', 'roo-code', 'Roo Code Releases', 'https://github.com/RooCodeInc/Roo-Code', 'https://github.com/RooCodeInc/Roo-Code/releases.atom', false, 'The Roo Code repository is archived.'],
     ['goose-releases', 'goose', 'Goose Releases', 'https://github.com/aaif-goose/goose', 'https://github.com/aaif-goose/goose/releases.atom'],
     ['continue-releases', 'continue', 'Continue Releases', 'https://github.com/continuedev/continue', 'https://github.com/continuedev/continue/releases.atom'],
     ['letta-releases', 'letta', 'Letta Releases', 'https://github.com/letta-ai/letta', 'https://github.com/letta-ai/letta/releases.atom'],
     ['codex-cli-releases', 'codex-cli', 'Codex CLI Releases', 'https://github.com/openai/codex', 'https://github.com/openai/codex/releases.atom'],
     ['claude-code-releases', 'claude-code', 'Claude Code Releases', 'https://github.com/anthropics/claude-code', 'https://github.com/anthropics/claude-code/releases.atom'],
     ['gemini-cli-releases', 'gemini-cli', 'Gemini CLI Releases', 'https://github.com/google-gemini/gemini-cli', 'https://github.com/google-gemini/gemini-cli/releases.atom'],
-  ].map(([sourceKey, entitySlug, name, officialUrl, endpointUrl, active = true]) => source({
+  ].map(([sourceKey, entitySlug, name, officialUrl, endpointUrl, active = true, inactiveReason = '']) => source({
+    inactiveReason,
     sourceKey,
     entitySlug,
     name,

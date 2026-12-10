@@ -29,6 +29,7 @@ export interface IntelligenceSource {
   verifiedAt: string;
   includePaths: string[];
   allowedHosts: string[];
+  inactiveReason?: string;
 }
 
 const catalog = catalogJson as {
