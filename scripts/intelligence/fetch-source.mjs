@@ -1,6 +1,8 @@
+import { setTimeout as delay } from 'node:timers/promises';
 import { parseAtom, parseRss } from './parse-feed.mjs';
 import { discoveryDate, parseChangelogSections, parsePageMetadata, parseSitemap } from './parse-sitemap.mjs';
 import {
+  cancelResponseBody,
   fetchAdmittedResponse,
   readBoundedText,
   SourceResponseSizeError,
@@ -13,6 +15,10 @@ const MAX_SITEMAP_PAGES = 25;
 const MAX_FEED_BYTES = 2 * 1024 * 1024;
 const MAX_SITEMAP_BYTES = 1024 * 1024;
 const MAX_HTML_BYTES = 2 * 1024 * 1024;
+const REQUEST_TIMEOUT_MS = 10_000;
+const RETRY_DELAY_MS = 500;
+export const SOURCE_TIMEOUT_MS = 45_000;
+export const SOURCE_TIMEOUT_ERROR = 'source deadline exceeded';
 
 function sortableDate(value) {
   const timestamp = Date.parse(value ?? '');
@@ -40,26 +46,38 @@ function failedResult({ fetchedAt, httpStatus = null, error, etag = null, lastMo
   return { status: 'failed', items: [], httpStatus, fetchedAt, etag, lastModified, error };
 }
 
-async function request(source, url, fetchImpl, headers) {
-  return fetchAdmittedResponse(source, url, {
-    fetchImpl,
-    headers,
-  });
+async function requestSource(source, url, { fetchImpl, headers, maxBytes, signal, requestTimeoutMs }) {
+  for (let attempt = 0; ; attempt++) {
+    signal.throwIfAborted();
+    const attemptSignal = globalThis.AbortSignal.any([signal, globalThis.AbortSignal.timeout(requestTimeoutMs)]);
+    try {
+      const response = await fetchAdmittedResponse(source, url, { fetchImpl, headers, signal: attemptSignal });
+      if (response.ok) {
+        return { response, body: await readBoundedText(response, maxBytes, attemptSignal) };
+      }
+      cancelResponseBody(response);
+      const retryable = response.status === 408 || response.status === 429 || response.status >= 500;
+      if (attempt || !retryable) return { response, body: '' };
+    } catch (error) {
+      if (attempt || signal.aborted || error instanceof SourceUrlPolicyError
+        || error instanceof SourceResponseSizeError) throw error;
+    }
+    await delay(RETRY_DELAY_MS, undefined, { signal });
+  }
 }
 
-async function fetchSitemapItems(source, fetchImpl, initialResponse, initialXml, parsePage) {
+async function fetchSitemapItems(source, request, initialXml, parsePage, signal) {
   const discovered = parseSitemap(source, initialXml);
   const sitemapQueue = discovered.filter(({ isSitemap }) => isSitemap).slice(0, MAX_SITEMAPS);
   const pages = discovered.filter(({ isSitemap }) => !isSitemap);
 
   for (const entry of sitemapQueue) {
     try {
-      const response = await request(source, entry.url, fetchImpl, requestHeaders(source));
+      const { response, body } = await request(entry.url, requestHeaders(source), MAX_SITEMAP_BYTES);
       if (!response.ok) continue;
-      const xml = await readBoundedText(response, MAX_SITEMAP_BYTES);
-      pages.push(...parseSitemap(source, xml).filter(({ isSitemap }) => !isSitemap));
+      pages.push(...parseSitemap(source, body).filter(({ isSitemap }) => !isSitemap));
     } catch {
-      // One nested sitemap cannot erase valid pages from other sitemap files.
+      signal.throwIfAborted();
     }
   }
 
@@ -79,37 +97,38 @@ async function fetchSitemapItems(source, fetchImpl, initialResponse, initialXml,
 
   for (const page of uniquePages) {
     try {
-      const response = await request(
-        source,
+      const { response, body } = await request(
         page.url,
-        fetchImpl,
         requestHeaders(source, {}, 'text/html, application/xhtml+xml;q=0.9'),
+        MAX_HTML_BYTES,
       );
       if (!response.ok) continue;
-      const html = await readBoundedText(response, MAX_HTML_BYTES);
-      items.push(...parsePage(html, page));
+      items.push(...parsePage(body, page));
     } catch {
-      // A single malformed or unavailable page is isolated to that page.
+      signal.throwIfAborted();
     }
   }
 
-  return { items, httpStatus: initialResponse.status };
+  return items;
 }
 
 export async function fetchSource(source, options = {}) {
   const fetchImpl = options.fetchImpl ?? globalThis.fetch;
   const previousState = options.previousState ?? {};
   const fetchedAt = isoNow(options.now);
+  const signal = options.signal ?? globalThis.AbortSignal.timeout(SOURCE_TIMEOUT_MS);
   if (typeof fetchImpl !== 'function') {
     return failedResult({ fetchedAt, error: 'network fetch is unavailable' });
   }
 
+  const request = (url, headers, maxBytes) => requestSource(source, url, {
+    fetchImpl, headers, maxBytes, signal, requestTimeoutMs: options.requestTimeoutMs ?? REQUEST_TIMEOUT_MS,
+  });
   try {
-    const response = await request(
-      source,
+    const { response, body } = await request(
       source.endpointUrl,
-      fetchImpl,
       requestHeaders(source, previousState),
+      source.transportType === 'sitemap' ? MAX_SITEMAP_BYTES : MAX_FEED_BYTES,
     );
     const etag = response.headers.get('etag');
     const lastModified = response.headers.get('last-modified');
@@ -134,22 +153,18 @@ export async function fetchSource(source, options = {}) {
         error: `HTTP ${response.status}`,
       });
     }
-    const body = await readBoundedText(
-      response,
-      source.transportType === 'sitemap' ? MAX_SITEMAP_BYTES : MAX_FEED_BYTES,
-    );
     let items;
     if (source.parserKey === 'rss') items = parseRss(source, body);
     else if (source.parserKey === 'atom') items = parseAtom(source, body);
     else if (source.parserKey === 'sitemap') {
-      ({ items } = await fetchSitemapItems(source, fetchImpl, response, body, (html, page) => {
+      items = await fetchSitemapItems(source, request, body, (html, page) => {
         const item = parsePageMetadata(source, html, page.url, { lastModified: page.lastModified });
         return item ? [item] : [];
-      }));
+      }, signal);
     } else if (source.parserKey === 'sitemap_changelog') {
-      ({ items } = await fetchSitemapItems(source, fetchImpl, response, body, (html, page) => (
+      items = await fetchSitemapItems(source, request, body, (html, page) => (
         parseChangelogSections(source, html, page.url)
-      )));
+      ), signal);
     } else {
       return failedResult({
         fetchedAt,
@@ -180,6 +195,7 @@ export async function fetchSource(source, options = {}) {
       error: null,
     };
   } catch (error) {
+    if (signal.aborted) return failedResult({ fetchedAt, error: SOURCE_TIMEOUT_ERROR });
     if (error instanceof SourceUrlPolicyError) {
       return failedResult({ fetchedAt, error: 'source request blocked by URL policy' });
     }

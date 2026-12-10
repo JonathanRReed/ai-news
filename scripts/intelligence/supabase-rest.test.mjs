@@ -4,6 +4,22 @@ import { createAdminClient } from './supabase-rest.mjs';
 const serviceRoleKey = 'service-role-secret-for-tests';
 
 describe('createAdminClient', () => {
+  test('times out if Supabase sends headers and stalls the response body', async () => {
+    let calls = 0;
+    const client = createAdminClient({
+      url: 'https://local-fixture.example',
+      serviceRoleKey: 'test-key',
+      requestTimeoutMs: 50,
+      fetchImpl: async () => {
+        calls += 1;
+        return new globalThis.Response(new globalThis.ReadableStream());
+      },
+    });
+
+    await expect(client.rpc('record_intelligence_source_run')).rejects.toThrow('Supabase network request failed');
+    expect(calls).toBe(1);
+  }, 1_500);
+
   test('batches upserts and sends the service credential only in headers', async () => {
     const calls = [];
     const client = createAdminClient({

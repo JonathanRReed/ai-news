@@ -92,6 +92,24 @@ export function admittedExactOriginUrl(originValue, value) {
   return url;
 }
 
+export async function withAbort(signal, operation) {
+  signal.throwIfAborted();
+  let abort;
+  const aborted = new Promise((_resolve, reject) => {
+    abort = () => reject(signal.reason);
+    signal.addEventListener('abort', abort, { once: true });
+  });
+  try {
+    return await Promise.race([aborted, operation()]);
+  } finally {
+    signal.removeEventListener('abort', abort);
+  }
+}
+
+export function cancelResponseBody(response) {
+  response.body?.cancel().catch(() => {});
+}
+
 async function fetchWithRedirectPolicy(initialUrl, validateUrl, options = {}) {
   const fetchImpl = options.fetchImpl ?? globalThis.fetch;
   if (typeof fetchImpl !== 'function') throw new Error('network fetch is unavailable');
@@ -100,14 +118,15 @@ async function fetchWithRedirectPolicy(initialUrl, validateUrl, options = {}) {
   let currentUrl = initialUrl;
 
   for (let redirectCount = 0; ; redirectCount += 1) {
-    const response = await fetchImpl(currentUrl.toString(), {
+    const response = await withAbort(signal, () => fetchImpl(currentUrl.toString(), {
       method: options.method,
       headers: options.headers,
       body: options.body,
       redirect: 'manual',
       signal,
-    });
+    }));
     if (!REDIRECT_STATUSES.has(response.status)) return response;
+    cancelResponseBody(response);
     const location = response.headers.get('location');
     if (!location) throw new SourceUrlPolicyError('redirect was missing a location');
     const nextUrl = validateUrl(location, currentUrl);
@@ -136,12 +155,13 @@ export async function fetchExactOriginResponse(originValue, value, options = {})
   );
 }
 
-export async function readBoundedText(response, maxBytes) {
+export async function readBoundedText(response, maxBytes, signal) {
   if (!Number.isSafeInteger(maxBytes) || maxBytes < 1) {
     throw new TypeError('maxBytes must be a positive safe integer');
   }
   const declaredLength = response.headers.get('content-length');
   if (/^\d+$/.test(declaredLength ?? '') && Number(declaredLength) > maxBytes) {
+    cancelResponseBody(response);
     throw new SourceResponseSizeError();
   }
   if (!response.body) return '';
@@ -150,19 +170,19 @@ export async function readBoundedText(response, maxBytes) {
   const decoder = new TextDecoder();
   const chunks = [];
   let received = 0;
-  for (;;) {
-    const { done, value } = await reader.read();
-    if (done) break;
-    received += value.byteLength;
-    if (received > maxBytes) {
-      try {
-        await reader.cancel();
-      } catch {
-        // The size failure remains authoritative if stream cancellation also fails.
-      }
-      throw new SourceResponseSizeError();
+  try {
+    for (;;) {
+      const { done, value } = await (signal ? withAbort(signal, () => reader.read()) : reader.read());
+      if (done) break;
+      received += value.byteLength;
+      if (received > maxBytes) throw new SourceResponseSizeError();
+      chunks.push(decoder.decode(value, { stream: true }));
     }
-    chunks.push(decoder.decode(value, { stream: true }));
+  } catch (error) {
+    reader.cancel().catch(() => {});
+    throw error;
+  } finally {
+    reader.releaseLock();
   }
   chunks.push(decoder.decode());
   return chunks.join('');

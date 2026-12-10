@@ -1,6 +1,7 @@
 import { describe, expect, test } from 'bun:test';
 import { readFile } from 'node:fs/promises';
 import { URL } from 'node:url';
+import { syncSourceAlerts } from './source-alerts.mjs';
 
 const refresh = await readFile(new URL('../../.github/workflows/refresh-feeds.yml', import.meta.url), 'utf8');
 const verify = await readFile(new URL('../../.github/workflows/verify.yml', import.meta.url), 'utf8');
@@ -55,6 +56,70 @@ describe('refresh workflow', () => {
     expect(refresh.slice(report)).toContain('exit 1');
     expect(refresh.slice(stop, exportCache)).toContain('exit 1');
   });
+
+  test('syncs source alerts after publication using the completed receipt and job token', () => {
+    expect(refresh).toContain('issues: write');
+    const alert = position(refresh, 'Sync source alerts');
+    expect(position(refresh, 'Report a failed required source')).toBeLessThan(alert);
+    const step = refresh.slice(alert);
+    expect(step).toContain("!cancelled() && steps.ingest.outputs.completed == 'true'");
+    expect(step).toContain('GH_TOKEN: ${{ github.token }}');
+    expect(step).toContain('RECEIPT_PATH: ${{ steps.ingest.outputs.receipt_path }}');
+    expect(step).toContain('bun scripts/intelligence/source-alerts.mjs "$RECEIPT_PATH"');
+    expect(step).not.toContain('SUPABASE');
+  });
+
+  test('reserves part of the job timeout for publication and alerting', () => {
+    expect(refresh).toContain('timeout-minutes: 20');
+    expect(refresh).toMatch(/id: ingest\n\s+timeout-minutes: 15/);
+    expect(refresh.slice(position(refresh, 'Sync source alerts'))).toContain('timeout-minutes: 2');
+  });
+});
+
+test('source alerts wait for four failures, update one issue, close on recovery, and reopen on relapse', async () => {
+  const repository = 'owner/repo';
+  const runUrl = 'https://github.com/owner/repo/actions/runs/12345';
+  const sourceKey = 'test-source';
+  const marker = '<!-- ai-news-source-alert: test-source -->';
+  const requests = [];
+  let issues = [];
+  const request = async (args) => {
+    if (args[0] === '--paginate') return JSON.stringify([[], issues]);
+    requests.push(args);
+    return '';
+  };
+  const sync = (status, consecutiveFailures) => syncSourceAlerts({
+    sources: [{ sourceKey, status, consecutiveFailures }],
+  }, { repository, runUrl, request });
+
+  await sync('failed', 3);
+  expect(requests).toHaveLength(0);
+  await sync('failed', 4);
+  const create = requests.pop();
+  expect(create.slice(0, 5)).toEqual([
+    '--method', 'POST', 'repos/owner/repo/issues', '-f', 'title=Source test-source keeps failing',
+  ]);
+  const body = create.at(-1).slice('body='.length);
+  expect(body).toBe(`${marker}\n\nThe source has failed 4 consecutive refreshes.\n\n[Latest refresh run](${runUrl})`);
+
+  const issue = { number: 12, state: 'open', body, user: { login: 'github-actions[bot]' } };
+  issues = [issue, { ...issue, number: 13, user: { login: 'some-user' } }];
+  await sync('failed', 4);
+  expect(requests).toHaveLength(0);
+  await sync('failed', 5);
+  const update = requests.pop();
+  expect(update.slice(0, 5)).toEqual(['--method', 'PATCH', 'repos/owner/repo/issues/12', '-f', 'state=open']);
+  expect(update.at(-1)).toContain('failed 5 consecutive refreshes');
+
+  await sync('not_modified', 0);
+  expect(requests.pop()).toEqual([
+    '--method', 'PATCH', 'repos/owner/repo/issues/12', '-f', 'state=closed', '-f', 'state_reason=completed',
+  ]);
+  issue.state = 'closed';
+  await sync('success', 0);
+  expect(requests).toHaveLength(0);
+  await sync('failed', 4);
+  expect(requests.pop().slice(0, 5)).toEqual(['--method', 'PATCH', 'repos/owner/repo/issues/12', '-f', 'state=open']);
 });
 
 describe('verification workflow', () => {

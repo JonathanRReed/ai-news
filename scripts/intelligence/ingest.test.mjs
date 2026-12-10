@@ -1,4 +1,5 @@
 import { describe, expect, test } from 'bun:test';
+import { sources } from '../../config/intelligence-sources.mjs';
 import { manifestRows, runIngestion, runSummary, sanitizedLogError } from './ingest.mjs';
 
 const manifest = {
@@ -86,6 +87,34 @@ const validItem = {
 };
 
 describe('runIngestion', () => {
+  test('continues with other sources when one adapter hangs', async () => {
+    const client = fakeClient();
+    let hungSignal;
+    let fetchedWhileWaiting;
+    const receipt = await runIngestion({
+      manifest,
+      client,
+      sourceTimeoutMs: 50,
+      fetchSourceImpl: async (source, { signal }) => {
+        if (source.required) {
+          hungSignal = signal;
+          return new Promise(() => {});
+        }
+        fetchedWhileWaiting = hungSignal?.aborted === false;
+        return {
+          status: 'success',
+          items: [{ ...validItem, url: 'https://harness.example.com/releases/new' }],
+        };
+      },
+    });
+
+    expect(fetchedWhileWaiting).toBe(true);
+    expect(hungSignal.aborted).toBe(true);
+    expect(receipt.sources[0]).toMatchObject({ status: 'failed', error: 'source deadline exceeded' });
+    expect(receipt.counts).toMatchObject({ succeeded: 1, failed: 1, items: 1 });
+    expect(client.calls.rpcs.at(-1).name).toBe('finish_intelligence_ingestion');
+  }, 1_500);
+
   test('records optional source failure as partial without deleting history', async () => {
     const client = fakeClient();
     const receipt = await runIngestion({
@@ -123,7 +152,10 @@ describe('runIngestion', () => {
   });
 
   test('fails the overall run when a required source fails', async () => {
-    const client = fakeClient();
+    const client = fakeClient({ existingSources: [{
+      source_key: manifest.sources[0].sourceKey,
+      consecutive_failures: 3,
+    }] });
     const receipt = await runIngestion({
       manifest: { ...manifest, sources: [manifest.sources[0]] },
       client,
@@ -141,6 +173,8 @@ describe('runIngestion', () => {
 
     expect(receipt.status).toBe('failed');
     expect(receipt.requiredFailures).toEqual(['example-lab-news']);
+    expect(receipt.sources[0].consecutiveFailures).toBe(4);
+    expect(client.calls.patches[0].values.consecutive_failures).toBe(4);
     expect(client.calls.upserts.some(({ table }) => table === 'content_items')).toBeFalse();
   });
 
@@ -455,6 +489,40 @@ test('a reissue is still a conflict when the stored GUID is in the same feed on 
     ]})});
   expect(receipt.sources[0].error).toBe('conflicting source item identities');
   expect(client.calls.upserts.some(({table}) => table === 'content_items')).toBeFalse();
+});
+
+test('NVIDIA identity conflicts leave the rest of the feed ingestible in either order', async () => {
+  const source = sources.find(({ sourceKey }) => sourceKey === 'nvidia-generative-ai');
+  const nvidia = {
+    entities: [{ ...manifest.entities[0], slug: source.entitySlug, name: 'NVIDIA AI' }],
+    sources: [source],
+  };
+  const { sourceRows: [sourceRow] } = manifestRows(nvidia);
+  const origin = 'https://developer.nvidia.com';
+  const url = `${origin}/blog/post-training-nvidia-nemotron-to-increase-accuracy-in-your-scientific-domain/`;
+  const historical = {
+    id: 'nvidia-historical', source_id: sourceRow.id,
+    canonical_url: url, external_id: `${origin}/blog/?p=125036`,
+    published_at: '2026-11-13T17:00:00.000Z', first_seen_at: '2026-11-13T18:22:00.000Z',
+  };
+  const unaffected = { ...validItem, url: `${origin}/blog/unaffected/`, external_id: 'unaffected' };
+  const conflicts = [
+    { ...validItem, url, external_id: historical.external_id },
+    { ...validItem, url: `${url}?utm_source=feed`, external_id: `${origin}/blog/?p=126046` },
+  ];
+  for (const order of [conflicts, [...conflicts].reverse()]) {
+    const client = fakeClient({ existingContentItems: [historical] });
+    const receipt = await runIngestion({
+      manifest: nvidia,
+      client,
+      fetchSourceImpl: async () => ({ status: 'success', items: [...order, unaffected], httpStatus: 200 }),
+    });
+    expect(receipt.sources[0]).toMatchObject({ status: 'success', itemCount: 1, identityConflicts: 1 });
+    expect(runSummary(receipt, null).identityConflicts).toEqual([{ sourceKey: source.sourceKey, targets: 1 }]);
+    const rows = client.calls.upserts.find(({ table }) => table === 'content_items').rows;
+    expect(rows.map(({ canonical_url }) => canonical_url)).toEqual([unaffected.url]);
+    expect(client.calls.upserts.find(({ table }) => table === 'events').rows).toHaveLength(1);
+  }
 });
 
 describe('runSummary', () => {

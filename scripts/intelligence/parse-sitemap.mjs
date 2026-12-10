@@ -60,13 +60,16 @@ export function parseSitemap(source, xml) {
 }
 
 const TITLE_SUFFIXES = new Map([
-  ['xai-news-sitemap', [' | SpaceXSI', ' | xAI']],
+  ['xai-news-sitemap', [' | SpaceX Super Intelligence', ' | SpaceXSI', ' | xAI']],
+  ['xai-grok-news-sitemap', [' | Grok']],
   ['deepseek-api-news', [' | DeepSeek API Docs']],
   ['z-ai-model-blog', [' | AutoClaw Blog', ' | AutoClaw']],
 ]);
 const CHANGELOG_SUMMARY_LENGTH = 280;
 // Sitemap lastmod tracks edits, not publication. These sources must date from the page or be skipped.
-const PAGE_DATED_SOURCES = new Set(['xai-news-sitemap', 'deepseek-api-news', 'z-ai-model-blog']);
+const PAGE_DATED_SOURCES = new Set([
+  'xai-news-sitemap', 'xai-grok-news-sitemap', 'deepseek-api-news', 'z-ai-model-blog',
+]);
 
 function utcDate(year, month, day) {
   const date = new Date(Date.UTC(year, month - 1, day));
