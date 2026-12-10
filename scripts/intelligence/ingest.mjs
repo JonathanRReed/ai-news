@@ -1,4 +1,5 @@
 import { appendFileSync } from 'node:fs';
+import { correctedPublicationDate } from '../../src/lib/publicationCorrections.mjs';
 import { entities, sources } from '../../config/intelligence-sources.mjs';
 import { fetchSource, SOURCE_TIMEOUT_ERROR, SOURCE_TIMEOUT_MS } from './fetch-source.mjs';
 import { eventBundleForItems } from './events.mjs';
@@ -126,13 +127,16 @@ function externalIdentityKey(sourceId, externalId) {
   return externalId ? JSON.stringify([sourceId, externalId]) : null;
 }
 
-function alreadyPublishedAtXai(item, byUrl) {
+export function alreadyPublishedAtXai(item, byUrl) {
   if (item.source_key !== 'xai-spacexsi-news-sitemap' && item.source_key !== 'xai-grok-news-sitemap') return false;
   const url = new URL(item.canonical_url);
   if (url.hostname !== 'spacexsi.com' && url.hostname !== 'grok.com') return false;
   url.hostname = 'x.ai';
   const old = byUrl.get(url.href);
-  return old?.published_at.slice(0, 10) === item.published_at.slice(0, 10);
+  if (!old) return false;
+  // Some x.ai records were stored with a sitemap edit date and corrected later.
+  const published = correctedPublicationDate('xai-news-sitemap', old.canonical_url, old.published_at);
+  return published.slice(0, 10) === item.published_at.slice(0, 10);
 }
 
 function resolveSourceItems(items, source, sourceId, byUrl, byExternalId) {

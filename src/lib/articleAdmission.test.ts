@@ -34,9 +34,10 @@ describe("article cache admission", () => {
   });
 
   test("infers a missing record type without rewriting the cached record", () => {
-    const published = providerArticles.find(({ title }) => title === "Introducing GPT-4.1 in the API")!;
+    const { item_type: _stored, ...published } = providerArticles.find(({ title }) => title === "Introducing GPT-4.1 in the API")!;
     expect(admittedArticles([published])[0].item_type).toBe("model_release");
     expect(published).not.toHaveProperty("item_type");
+    expect(admittedArticles([{ ...published, item_type: "other" }])[0].item_type).toBe("model_release");
     expect(admittedArticles([{ ...published, item_type: "announcement" }])[0].item_type).toBe("announcement");
   });
 
