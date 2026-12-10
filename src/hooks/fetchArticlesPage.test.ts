@@ -24,7 +24,7 @@ function snapshot(articles: Article[], size = 400) {
   const { manifest, parts } = archiveParts(articles as never[], size);
   return (url: string) => {
     if (url.startsWith("/data/archive/index.json")) return Response.json(manifest);
-    const part = url.match(/^\/data\/archive\/(\d+)\.json/);
+    const part = url.match(/^\/data\/archive\/(\d+)-[^/]+\.json/);
     return part ? Response.json(parts.get(Number(part[1]))) : new Response("down", { status: 503 });
   };
 }

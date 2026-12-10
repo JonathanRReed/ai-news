@@ -3,7 +3,7 @@ import { deriveTopics } from './articleTags.js';
 import { sourceKeyForArticle, isInternalReleaseBuild, applyPublicArticleFilters } from './articleAdmission.js';
 import { intelligenceEntities } from './intelligenceCatalog.js';
 import { isSafeArticleRouteId } from './articleRoutes.js';
-import { termPattern } from './searchMatch.js';
+import { searchTokens, termPattern } from './searchMatch.js';
 import type { Article } from '../types/article.js';
 import type { FeedCursor, FeedItem, FeedPage } from '../types/intelligence.js';
 
@@ -65,7 +65,7 @@ export function normalizeSearchQuery(value = ''): string {
     return codePoint <= 31 || codePoint === 127 ? ' ' : character;
   }).join('');
   return withoutControlCharacters
-    .replace(/[,%().*]/g, ' ')
+    .replace(/[,%()*]|(?<!\d)\.|\.(?!\d)/g, ' ')
     .replace(/\s+/g, ' ')
     .trim()
     .slice(0, MAX_SEARCH_QUERY_LENGTH)
@@ -73,10 +73,7 @@ export function normalizeSearchQuery(value = ''): string {
 }
 
 export function boundedSearchTerms(value = ''): string[] {
-  return normalizeSearchQuery(value)
-    .toLocaleLowerCase('en-US')
-    .split(/\s+/)
-    .filter(Boolean)
+  return searchTokens(normalizeSearchQuery(value).toLocaleLowerCase('en-US'))
     .map((term) => term.slice(0, MAX_SEARCH_TERM_LENGTH))
     .slice(0, MAX_SEARCH_TERMS);
 }

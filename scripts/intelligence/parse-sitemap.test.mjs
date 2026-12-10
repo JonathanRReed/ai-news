@@ -268,3 +268,23 @@ test('Z.AI model blog pages date from the page and drop the site title suffix', 
     lastModified: '2026-11-23T00:00:00.000Z',
   })).toBeNull();
 });
+
+test('keeps the page title when section Open Graph metadata accompanies an unidentified sidebar article', () => {
+  const html = `<meta property="og:title" content="News">
+    <title>The first-party headline</title><h1>The first-party headline</h1>
+    <script type="application/ld+json">
+      {"@type":"NewsArticle","headline":"Unrelated sidebar article"}
+    </script>`;
+  expect(parsePageMetadata(source, html, 'https://example.com/news/model-release', {
+    lastModified: '2026-09-30',
+  })?.title).toBe('The first-party headline');
+});
+
+test('accepts a canonical JSON-LD node identified by @id even if url is unrelated', () => {
+  const html = `<meta property="og:title" content="Blog"><h1>The fallback</h1>
+    <meta property="article:published_time" content="2026-09-25">
+    <script type="application/ld+json">
+      {"@type":"Article","url":"/news/unrelated","@id":"/news/model-release#article","headline":"The identified headline","datePublished":"2026-09-25"}
+    </script>`;
+  expect(parsePageMetadata(source, html, 'https://example.com/news/model-release')?.title).toBe('The identified headline');
+});

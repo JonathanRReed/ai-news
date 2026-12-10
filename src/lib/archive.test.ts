@@ -1,12 +1,11 @@
 import { expect, test } from "bun:test";
+import { isInternalReleaseBuild } from "./articleAdmission.js";
 import { archiveParts } from "./archiveParts.js";
-import { admittedArticles } from "./articleAdmission.js";
-import type { Article } from "../types/article.js";
-import providerArticles from "../../public/data/provider-articles.json";
+import { providerFeedRows } from "./providerFeed.js";
 
 type Archive = typeof import("./archive.js");
 
-const rows = admittedArticles(providerArticles as Article[]).slice(0, 100) as never[];
+const rows = providerFeedRows().filter((row) => !isInternalReleaseBuild(row)).slice(0, 100);
 
 let instance = 0;
 async function run(
@@ -18,7 +17,7 @@ async function run(
   const requested: Array<number | "index"> = [];
   const original = globalThis.fetch;
   globalThis.fetch = Object.assign(async (input: RequestInfo | URL) => {
-    const part = String(input).match(/\/(\d+)\.json/);
+    const part = String(input).match(/\/(\d+)-[^/]+\.json/);
     const name = part ? Number(part[1]) : "index" as const;
     requested.push(name);
     return handler(name) ?? Response.json(name === "index" ? manifest : parts.get(name));
@@ -87,5 +86,52 @@ test("a publisher filter skips parts that do not hold that publisher", async () 
     const page = (await fetchArchivePage({ ...all, company: "No Such Publisher" }, null, 20, "degraded"))!;
     expect(page.data).toEqual([]);
     expect(requested).toEqual(["index"]);
+  });
+});
+
+test.each([404, 200])("a missing part (%i) refreshes the manifest and restarts both archive reads", async (status) => {
+  const first = archiveParts(rows, 30);
+  const second = archiveParts(rows.filter((_, index) => index !== 40), 30);
+  const saved = rows[9].id;
+  for (const read of [
+    (archive: Archive) => archive.fetchSavedArticles([saved, rows[10].id]),
+    async (archive: Archive) => (await archive.fetchArchivePage(all, null, 12, "static"))?.data,
+  ]) {
+    const archive = await import(`./archive.js?test=${instance++}`) as Archive;
+    const original = globalThis.fetch;
+    let manifestReads = 0;
+    const requests: string[] = [];
+    globalThis.fetch = Object.assign(async (input: RequestInfo | URL, init?: RequestInit) => {
+      const path = String(input);
+      requests.push(path);
+      if (path.endsWith("/index.json")) {
+        if (++manifestReads === 1) return Response.json(first.manifest);
+        expect(init?.cache).toBe("reload");
+        return Response.json(second.manifest);
+      }
+      const snapshot = manifestReads === 1 ? first : second;
+      const descriptor = snapshot.manifest.parts.find(({ part, version }) => path.endsWith(`/${part}-${version}.json`));
+      if (!descriptor || (manifestReads === 1 && descriptor.part !== 4)) {
+        return status === 404 ? new Response(null, { status }) : new Response("<html>AI News</html>", {
+          status, headers: { "Content-Type": "text/html" },
+        });
+      }
+      return Response.json(snapshot.parts.get(descriptor.part));
+    }, { preconnect: original.preconnect });
+    try {
+      expect((await read(archive))?.map(({ id }) => id)).toEqual(expect.arrayContaining([saved, rows[10].id]));
+      expect(manifestReads).toBe(2);
+      const newest = second.manifest.parts[0];
+      expect(requests[4]).toBe(`/data/archive/${newest.part}-${newest.version}.json`);
+    } finally {
+      globalThis.fetch = original;
+    }
+  }
+});
+
+test("a part that still returns 404 after the manifest reload stops the read", async () => {
+  await run((part) => part === 4 ? new Response(null, { status: 404 }) : null, async ({ fetchArchivePage }, requested) => {
+    expect(await fetchArchivePage(all, null, 20, "degraded")).toBeNull();
+    expect(requested).toEqual(["index", 4, "index", 4]);
   });
 });

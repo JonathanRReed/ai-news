@@ -1,9 +1,11 @@
 import type { APIRoute } from "astro";
+import { archivePartName } from "../../../lib/archive.js";
 import { providerArchive } from "../../../lib/archiveParts.js";
 import { jsonResponse } from "../../../lib/providerFeed.js";
 
 export function getStaticPaths() {
-  return [...providerArchive().parts].map(([part, rows]) => ({ params: { part: String(part) }, props: { rows } }));
+  const { manifest, parts } = providerArchive();
+  return manifest.parts.map((part) => ({ params: { part: archivePartName(part) }, props: { rows: parts.get(part.part) } }));
 }
 
 export const GET: APIRoute = ({ props }) => jsonResponse(props.rows);

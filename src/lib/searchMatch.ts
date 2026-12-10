@@ -5,7 +5,12 @@ import { intelligenceEntities } from './intelligenceCatalog.js';
 
 // A space or one punctuation mark. The class is valid in JavaScript and in Postgres.
 const SEPARATOR = '[-_. ‐‑‒–]';
-const LOOSENABLE = /^[a-z0-9]+(?:[-_][a-z0-9]+)*$/;
+const LOOSENABLE = /^[a-z0-9]+(?:[ _-][a-z0-9]+|\.\d+[a-z0-9]*)*$/;
+
+/** Keep the word immediately before a version with that version. */
+export function searchTokens(query: string): string[] {
+  return query.match(/(?<!\S)[a-z]{2,} \d+(?:\.\d+)*(?:[a-z])?(?!\S)|\S+/g) ?? [];
+}
 
 /**
  * A pattern for a term that joins words and numbers, so "gpt5", "gpt-5" and "GPT 5" are one
@@ -13,13 +18,13 @@ const LOOSENABLE = /^[a-z0-9]+(?:[-_][a-z0-9]+)*$/;
  */
 export function termPattern(term: string): string | null {
   if (!LOOSENABLE.test(term)) return null;
-  const parts = term.match(/[a-z]+|[0-9]+/g) ?? [];
-  if (parts.length < 2) return null;
+  const parts = term.match(/[a-z]+|[0-9]+(?:\.[0-9]+)*/g) ?? [];
+  if (parts.length < 2) return term.includes('.') ? term.replaceAll('.', '[.]') : null;
   return parts.reduce((pattern, part, index) => {
     // A single letter ("o3", "e-mail") may take a hyphen but never a space: "o 3" would
     // match "to 3 million".
     const singleLetter = [parts[index - 1], part].some((side) => /^[a-z]$/.test(side));
-    return `${pattern}${singleLetter ? '-?' : `${SEPARATOR}?`}${part}`;
+    return `${pattern}${singleLetter ? '-?' : `${SEPARATOR}?`}${part.replaceAll('.', '[.]')}`;
   });
 }
 

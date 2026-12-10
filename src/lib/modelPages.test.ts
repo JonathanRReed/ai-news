@@ -74,6 +74,7 @@ describe("model pages for the checked-in cache", () => {
     const titles = (slug: string) => index.pages.find((page) => page.slug === slug)!.records.map((article) => article.title);
     expect(titles("z-ai-glm-5-4")).toContain("GLM 5.4 is now available on Mistral Cloud | Mistral");
     expect(titles("z-ai-glm-5-3")).toContain("Introducing GLM 5.3 on Amazon Bedrock");
+    expect(titles("z-ai-glm-5-3")).toContain("When One GPU Isn’t Enough: Serving GLM-5.3 Across Two NVIDIA DGX Stations with vLLM");
     expect(titles("z-ai-glm-5-3").filter((title) => /flash/i.test(title))).toEqual([]);
     expect(titles("openai-gpt-6").filter((title) => /GPT.6(?:\.\d| (?:Astra|Sol|Luna|Cyber))/.test(title))).toEqual([]);
     expect(titles("openai-gpt-4o")).toContain("Retiring GPT-4o, GPT-4.1, GPT-4.1 mini, and OpenAI o4-mini in ChatGPT");
@@ -90,4 +91,9 @@ describe("model pages for the checked-in cache", () => {
     expect(versions.indexOf("Claude Opus 4.5")).toBeLessThan(versions.indexOf("Claude Opus 5.5"));
     expect(versions.filter((name) => !name.startsWith("Claude Opus "))).toEqual([]);
   });
+});
+
+test("a maker’s Preview headline launches its model", () => {
+  const page = siteModelIndex().pages.find(({ slug }) => slug === "google-deepmind-gemini-2-5-pro");
+  expect(page?.launch.title).toContain("Gemini 2.5 Pro Preview: even better coding performance");
 });

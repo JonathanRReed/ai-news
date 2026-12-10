@@ -352,7 +352,7 @@ test("links to All stories when the News filter reaches the ten-page limit", asy
   await page.route("**/data/archive/index.json", (route) => route.fulfill({
     json: { newest: "2026-12-09T18:00:00.000Z", parts: [{ part: 1, version: "test", oldest: "2026-12-09T17:00:00.000Z", companies: ["LangChain"] }] },
   }));
-  await page.route("**/data/archive/1.json*", (route) => route.fulfill({
+  await page.route("**/data/archive/1-test.json", (route) => route.fulfill({
     json: Array.from({ length: 201 }, (_, index) => ({
       id: `langchain-release-${index}`,
       title: `langchain==1.2.${index}`,

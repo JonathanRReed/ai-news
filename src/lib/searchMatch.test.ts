@@ -10,6 +10,9 @@ const finds = (q: string, title: string) => matchesArticleFilters(article(title)
 describe("joined words and numbers", () => {
   test.each([
     ["gpt5", "Introducing GPT-5"],
+    ["gpt 5", "Introducing GPT-5"],
+    ["claude opus 5.5", "Claude Opus-5.5 is now available"],
+    ["grok 4.7", "Introducing Grok4.7"],
     ["gpt-5", "GPT 5 is here"],
     ["GPT-5", "gpt5 system card"],
     ["gpt5", "Introducing GPT‑5"],
@@ -23,6 +26,9 @@ describe("joined words and numbers", () => {
 
   test.each([
     ["o3", "Grew to 3 million users"],
+    ["gpt 5", "Expanding AI access for California’s public servants with ChatGPT and 50%"],
+    ["claude opus 5.5", "Introducing Claude Opus 5 with 50% more coverage"],
+    ["grok 4.7", "Grok 4.6 gives 7 tips"],
     ["gpt5", "A new GPT. 5 things to know"],
     ["gpt5", "GPT-4 turns 5"],
     ["rag", "For agents"],
@@ -38,7 +44,7 @@ describe("joined words and numbers", () => {
 
   test("the live query uses the same pattern as the browser", async () => {
     let requested = "";
-    await fetchIntelligencePage({ company: "All", q: "gpt5 pricing" }, null, {
+    await fetchIntelligencePage({ company: "All", q: "gpt 5 grok 4.7 pricing" }, null, {
       supabaseUrl: "https://project.supabase.co",
       anonKey: "public-key",
       staticArticles: [],
@@ -46,6 +52,7 @@ describe("joined words and numbers", () => {
     });
     const filter = new URL(requested).searchParams.get("and")!;
     expect(filter).toContain(`title.imatch."${termPattern("gpt5")}"`);
+    expect(filter).toContain(`title.imatch."${termPattern("grok4.7")}"`);
     expect(filter).toContain("title.ilike.*pricing*");
     expect(new URL(requested).searchParams.get("order")).toBe("published_at.desc,id.desc");
   });

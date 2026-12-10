@@ -11,6 +11,11 @@ import type { FeedCursor, FeedPage } from '../types/intelligence.js';
 
 export const ARCHIVE_TIMEOUT_MS = 8_000;
 const MANIFEST_PATH = '/data/archive/index.json';
+const PART_MISSING = Symbol('archive part missing');
+
+export function archivePartName({ part, version }: ArchivePart): string {
+  return `${part}-${version}`;
+}
 
 export interface ArchivePart {
   part: number;
@@ -31,7 +36,7 @@ export interface ArchiveProgress {
 }
 
 let manifestPromise: Promise<ArchiveManifest | null> | null = null;
-const partPromises = new Map<string, Promise<Article[] | null>>();
+const partPromises = new Map<string, Promise<Article[] | null | typeof PART_MISSING>>();
 let progress: ArchiveProgress | null = null;
 const listeners = new Set<() => void>();
 
@@ -49,9 +54,15 @@ function setProgress(next: ArchiveProgress | null) {
   for (const listener of listeners) listener();
 }
 
-async function getJson(path: string): Promise<unknown> {
-  const response = await fetch(path, { signal: AbortSignal.timeout(ARCHIVE_TIMEOUT_MS) });
+async function getJson(path: string, reload = false): Promise<unknown> {
+  const response = await fetch(path, {
+    signal: AbortSignal.timeout(ARCHIVE_TIMEOUT_MS),
+    ...(reload ? { cache: 'reload' } : {}),
+  });
+  if (response.status === 404) return PART_MISSING;
   if (!response.ok) throw new Error(`${path} responded ${response.status}`);
+  // Pages can serve the home page for an asset removed by a deploy.
+  if (response.headers.get('content-type')?.includes('text/html')) return PART_MISSING;
   return response.json();
 }
 
@@ -75,33 +86,53 @@ function isArticle(value: unknown): value is Article {
   );
 }
 
-async function loadManifest(): Promise<ArchiveManifest | null> {
-  manifestPromise ??= getJson(MANIFEST_PATH)
+async function loadManifest(reload = false): Promise<ArchiveManifest | null> {
+  const pending = manifestPromise ??= getJson(MANIFEST_PATH, reload)
     .then((value) => (isManifest(value) ? value : null))
     .catch(() => null);
-  const manifest = await manifestPromise;
-  if (!manifest) manifestPromise = null;
+  const manifest = await pending;
+  if (!manifest && manifestPromise === pending) manifestPromise = null;
   return manifest;
 }
 
-async function loadPart({ part, version }: ArchivePart): Promise<Article[] | null> {
-  const path = `/data/archive/${part}.json?v=${version}`;
+async function loadPart(part: ArchivePart) {
+  const path = `/data/archive/${archivePartName(part)}.json`;
   let pending = partPromises.get(path);
   if (!pending) {
     pending = getJson(path)
-      .then((value) => (
-        Array.isArray(value) ? admittedArticles(value.filter(isArticle), { includeInternalBuilds: true }) : null
-      ))
+      .then((value) => {
+        if (value === PART_MISSING) return PART_MISSING;
+        return Array.isArray(value) ? admittedArticles(value.filter(isArticle), { includeInternalBuilds: true }) : null;
+      })
       .catch(() => null);
     partPromises.set(path, pending);
   }
   const rows = await pending;
-  if (!rows) {
-    partPromises.delete(path);
-    // A new deploy may have replaced the part, so the next try reads the list again too.
-    manifestPromise = null;
-  }
+  if (!Array.isArray(rows) && partPromises.get(path) === pending) partPromises.delete(path);
   return rows;
+}
+
+type ReadPart = (part: ArchivePart) => Promise<Article[] | null>;
+
+async function readSnapshot<T>(read: (manifest: ArchiveManifest, part: ReadPart) => Promise<T>): Promise<T | null> {
+  for (const retry of [false, true]) {
+    const pending = loadManifest(retry);
+    const cached = manifestPromise;
+    const manifest = await pending;
+    if (!manifest) return null;
+    try {
+      return await read(manifest, async (part) => {
+        const rows = await loadPart(part);
+        if (Array.isArray(rows)) return rows;
+        if (manifestPromise === cached) manifestPromise = null;
+        if (rows === PART_MISSING && !retry) throw PART_MISSING;
+        return null;
+      });
+    } catch (error) {
+      if (error !== PART_MISSING) throw error;
+    }
+  }
+  return null;
 }
 
 /**
@@ -114,8 +145,13 @@ export async function fetchArchivePage(
   pageSize: number,
   state: FeedPage['state'],
 ): Promise<(FeedPage & { partial?: boolean }) | null> {
-  const manifest = await loadManifest();
-  if (!manifest) return null;
+  return readSnapshot((manifest, readPart) => scanArchivePage(manifest, readPart, filters, cursor, pageSize, state));
+}
+
+async function scanArchivePage(
+  manifest: ArchiveManifest, readPart: ReadPart, filters: IntelligenceFilters,
+  cursor: FeedCursor | null, pageSize: number, state: FeedPage['state'],
+) {
   const cursorTime = cursor ? Date.parse(cursor.publishedAt) : Infinity;
   const company = filters.company && filters.company !== 'All' ? filters.company : null;
   const parts = manifest.parts.filter((part) => (
@@ -132,7 +168,7 @@ export async function fetchArchivePage(
     for (const [index, part] of parts.entries()) {
       // The first part is an ordinary wait. A longer scan says how far it has got.
       if (index > 0) setProgress({ checked: index, total: parts.length });
-      const loaded = await loadPart(part);
+      const loaded = await readPart(part);
       if (!loaded) {
         partial = true;
         break;
@@ -164,12 +200,16 @@ export class ArchiveUnavailableError extends Error {
 export async function fetchSavedArticles(ids: string[]): Promise<Article[]> {
   const wanted = new Set(ids.filter(Boolean));
   if (wanted.size === 0) return [];
-  const manifest = await loadManifest();
-  if (!manifest) throw new ArchiveUnavailableError([]);
+  const articles = await readSnapshot((manifest, readPart) => scanSavedArticles(manifest, readPart, wanted));
+  if (!articles) throw new ArchiveUnavailableError([]);
+  return articles;
+}
+
+async function scanSavedArticles(manifest: ArchiveManifest, readPart: ReadPart, wanted: Set<string>) {
   const missing = new Set(wanted);
   const found: Article[] = [];
   for (const part of manifest.parts) {
-    const rows = await loadPart(part);
+    const rows = await readPart(part);
     if (!rows) throw new ArchiveUnavailableError(found);
     for (const article of rows) {
       const routeIds = articleSourceRouteIds(article);

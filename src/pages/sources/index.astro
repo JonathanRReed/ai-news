@@ -3,12 +3,14 @@ import { URL } from "node:url";
 import Layout from "../../layouts/Layout.astro";
 import SourceStatusBoard from "../../components/SourceStatusBoard.tsx";
 import { intelligenceEntities, intelligenceSources } from "../../lib/intelligenceCatalog.js";
+import { publishedSourceCounts } from "../../lib/feeds.js";
 
 const siteUrl = "https://ai-news.helloworldfirm.com";
 const description = "Every source AI News collects from, with its last check, last success, newest item and failures, and why other sources are not collected.";
 const byName = <T extends { name: string }>(left: T, right: T) => left.name.localeCompare(right.name, "en-US", { sensitivity: "base" });
 const domainOf = (url: string) => new URL(url).hostname.replace(/^www\./, "");
 
+const counts = publishedSourceCounts();
 const active = intelligenceSources
   .filter((source) => source.active)
   .sort(byName)
@@ -18,6 +20,7 @@ const active = intelligenceSources
     entitySlug: source.entitySlug,
     officialUrl: source.officialUrl,
     domain: domainOf(source.officialUrl),
+    publishedCount: counts.get(source.sourceKey) ?? 0,
   }));
 const inactive = intelligenceSources.filter((source) => !source.active).sort(byName);
 const watchlist = intelligenceEntities.filter((entity) => entity.status === "watchlist").sort(byName);

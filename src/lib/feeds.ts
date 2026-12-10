@@ -33,6 +33,14 @@ export function allArticles(): Article[] {
     ));
 }
 
+export function publishedSourceCounts() {
+  const counts = new Map<string, number>();
+  for (const { source_key } of allArticles()) {
+    if (source_key) counts.set(source_key, (counts.get(source_key) ?? 0) + 1);
+  }
+  return counts;
+}
+
 interface RssOptions {
   title: string;
   description: string;

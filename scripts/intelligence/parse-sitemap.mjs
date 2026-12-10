@@ -151,7 +151,9 @@ function canonicalLink(html) {
   return canonical ? attribute(canonical, 'href') : '';
 }
 
-function* structuredArticles(source, html, canonical) {
+function* structuredArticles(source, html, canonical, { requireIdentity = false } = {}) {
+  const pageUrl = new URL(canonical);
+  pageUrl.hash = '';
   for (const match of html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script\s*>/gi)) {
     if (attribute(match[1], 'type').toLowerCase() !== 'application/ld+json') continue;
     let data;
@@ -163,18 +165,23 @@ function* structuredArticles(source, html, canonical) {
       if (Array.isArray(item['@graph'])) queue.push(...item['@graph']);
       const types = Array.isArray(item['@type']) ? item['@type'] : [item['@type']];
       if (!types.some(type => ['Article', 'NewsArticle', 'BlogPosting', 'TechArticle'].includes(type))) continue;
-      const identity = item.mainEntityOfPage?.['@id'] ?? item.mainEntityOfPage ?? item.url;
-      if (identity) {
-        if (typeof identity !== 'string') continue;
-        let articleUrl;
-        try { articleUrl = admittedHttpsUrl(source, decodeXml(identity).trim(), canonical); }
-        catch { continue; }
-        const pageUrl = new URL(canonical);
-        // JSON-LD often identifies the article or webpage node with a fragment.
-        articleUrl.hash = '';
-        pageUrl.hash = '';
-        if (articleUrl.toString() !== pageUrl.toString()) continue;
-      }
+      const main = item.mainEntityOfPage;
+      const identities = requireIdentity
+        ? [main?.['@id'], main?.url, main, item.url, item['@id']]
+        : [main?.['@id'] ?? main ?? item.url];
+      if ((requireIdentity || identities.some(Boolean)) && !identities.some((identity) => {
+        if (typeof identity !== 'string') return false;
+        const address = decodeXml(identity).trim();
+        if (!address) return false;
+        try {
+          const articleUrl = admittedHttpsUrl(source, address, canonical);
+          // JSON-LD often identifies the article or webpage node with a fragment.
+          articleUrl.hash = '';
+          return articleUrl.href === pageUrl.href;
+        } catch {
+          return false;
+        }
+      })) continue;
       yield item;
     }
   }
@@ -208,7 +215,7 @@ export function parsePageTitle(source, html, canonical) {
   if (socialTitle) return socialTitle;
   const documentTitle = articleTitle(tagValue(html, 'title'));
   if (!social && documentTitle) return documentTitle;
-  for (const item of structuredArticles(source, html, canonical)) {
+  for (const item of structuredArticles(source, html, canonical, { requireIdentity: true })) {
     const headline = typeof item.headline === 'string' ? articleTitle(item.headline) : '';
     if (headline) return headline;
   }

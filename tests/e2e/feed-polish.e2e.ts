@@ -216,7 +216,7 @@ test.describe("the snapshot on a poor connection", () => {
     await expect(page.getByRole("button", { name: "Load 20 more" })).toBeEnabled();
     expect(requested).toContain("/data/archive/index.json");
     expect(requested).not.toContain("/data/provider-feed.json");
-    expect(requested.filter((path) => /\/data\/archive\/\d+\.json/.test(path)).length).toBeLessThanOrEqual(2);
+    expect(requested.filter((path) => /\/data\/archive\/\d+-[^/]+\.json/.test(path)).length).toBeLessThanOrEqual(2);
   });
 
   test("slow: the first stories stay readable and the rest arrives", async ({ page }) => {
@@ -292,9 +292,6 @@ test.describe("source status", () => {
     const path = new URL(route.request().url()).pathname;
     const headers = { "access-control-allow-origin": "*" };
     if (path.endsWith("intelligence_source_health_v1")) return route.fulfill({ json: receipts, headers });
-    if (path.endsWith("/sources")) {
-      return route.fulfill({ json: active.map((source) => ({ source_key: source.sourceKey, content_items: [{ count: 1234 }] })), headers });
-    }
     return route.fulfill({ status: 503, body: "down", headers });
   });
 
@@ -304,7 +301,8 @@ test.describe("source status", () => {
     const row = page.locator(`#${failing.sourceKey}`);
     await expect(row).toContainText("Failing");
     await expect(row.locator("dd").last()).toHaveText("5");
-    await expect(row).toContainText("1,234");
+    const records = row.locator("dt").filter({ hasText: /^Records$/ }).locator("..").locator("dd");
+    await expect(records).toHaveText(/^\d[\d,]*$/);
     await expect(row).toContainText("Dec 8, 2026");
     await expect(page.getByRole("link", { name: failing.name }).first()).toHaveAttribute("href", `#${failing.sourceKey}`);
     await expect(page.locator(".status-row", { hasText: "Checked recently" })).toHaveCount(active.length - 1);

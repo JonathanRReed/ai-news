@@ -16,6 +16,7 @@ describe("model names in headlines", () => {
     ["Safety overview: GPT-6 Astra", ["GPT-6 Astra"]],
     ["GPT‑6 Cyber: Advancing the frontier of aligned cybersecurity agents", ["GPT-6 Cyber"]],
     ["GPT-5.5 System Card", ["GPT-5.5"]],
+    ["GPT-6 Use Cases for Startups", ["GPT-6"]],
     ["Mistral Large 4 (Le Chonk) is now open weight", ["Mistral Large 4"]],
     ["ERNIE 4.5 Open-source", ["ERNIE 4.5"]],
     ["DeepSeek V4 Preview Release", ["DeepSeek V4"]],
@@ -96,6 +97,8 @@ describe("launch headlines", () => {
     ["Introducing OpenAI o1", "OpenAI", ["o1"]],
     ["Previewing GPT-5.6 Sol: a next-generation model", "OpenAI", ["GPT-5.6 Sol"]],
     ["GLM-5", "Z.AI", ["GLM-5"]],
+    ["Gemini 2.5 Pro Preview", "Google DeepMind", ["Gemini 2.5 Pro"]],
+    ["Gemini 2.5 Pro Preview: improved coding", "Google DeepMind", ["Gemini 2.5 Pro"]],
   ])("%p launches the names it opens with", (title, publisher, expected) => {
     expect(launched(title, publisher)).toEqual(expected);
   });

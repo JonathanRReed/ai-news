@@ -1,7 +1,5 @@
-// Reads model names out of headlines. A name is a maker's family word, a version number and
-// every word attached to it, and names are compared whole. "Grok 4" is therefore a different
-// name from "Grok 4.7", and "Gemini 4" from "Gemini 4 Live". A word this file does not
-// recognise extends the name, so the failure is a missed match, never a wrong one.
+// Reads the maker's family, version and variants from headlines. Names are compared whole,
+// so "Grok 4" differs from "Grok 4.7", and "Gemini 4" differs from "Gemini 4 Live".
 // Names without a version number are not read at all.
 
 export interface ModelName {
@@ -68,8 +66,8 @@ const TOKEN = /^(\[[A-Za-z]+\]|[\p{L}\p{N}]+(?:\.\d+[A-Za-z]*)*\+?)/u;
 // stage of a release, not part of the model's name.
 const STOP = /^(?:is|are|now|in|on|for|with|and|or|to|at|from|by|of|as|the|a|an|vs|x|preview|release|released|system|model|models|series|family|technical|brings|delivers|powers)$/i;
 const OPEN_RELEASE = /^open[ -]?(?:source|weight)/i;
-// Lower-case words that publishers write as part of a name ("GPT-5.4 mini").
-const LOWER_VARIANT = /^(?:mini|nano|instant|thinking|pro|turbo|flash|lite|codex|live|audio|image|video|vision|voice|speech|text|tts|realtime|transcribe|embedding)$/;
+// Official variants also appear separated by spaces, including multiword names.
+const VARIANT = /^(?:arabic|argon|astra|audio|carbon|codex|cyber|dev|embedding|fast|flash|hydrogen|image|instant|klein|kontext|krea|large|lite|live|luna|max|mini|nano|neon|omni|plus|pro|realtime|small|sol|speech|super|terra|text|thinking|transcribe|translate|tts|turbo|ultra|video|vision|voice)$/i;
 const COORDINATED_VARIANT = /^(?:Sol|Luna|Astra|Terra|mini|nano)$/;
 const COORDINATOR = /^(?:\s*,\s*(?:and\s+|&\s*)?|\s+and\s+|\s*&\s*)/;
 // "Grok Bot 1.0" and the like are apps that carry a family's name, not models.
@@ -98,9 +96,10 @@ function continuesName(text: string, token: Token): boolean {
   // Anything hyphenated onto the name belongs to it ("GLM-5.3-flashX", "GPT-4-level").
   return token.separator === "-"
     || token.text.startsWith("[")
-    || /\p{Lu}/u.test(token.text)
-    || /^\d+(?:\.\d+)?\p{L}+$/u.test(token.text)
-    || LOWER_VARIANT.test(token.text);
+    || /^\d+(?:\.\d+)?[BKM]$/i.test(token.text)
+    || VARIANT.test(token.text)
+    || /^(?:computer[ -]use|extended[ -]thinking)\b/i.test(text.slice(token.end - token.text.length))
+    || /\bcomputer[ -]use$/i.test(text.slice(0, token.end));
 }
 
 interface Parts {
@@ -221,7 +220,7 @@ const PUBLISHER_VERB = /^(?:releases|introduces|announces|launches|previews)\s+/
 // An unversioned product of the same family listed first ("Muse Code and Muse Spark 1.2").
 const SIBLING_PRODUCT = /^(\p{Lu}\p{L}+)(?:\s\p{Lu}\p{L}+)*\s+(?:and|&)\s+(?=\1\b)/u;
 const AFTER_VERB_NAME = /^(?:$|\s*[:,.(|&]|\s+-\s|\s+(?:for|in|with|and|on|to|preview|model|models)\b)/i;
-const AFTER_BARE_NAME = /^(?:$|\s*[:,(|&]|\s+-\s|\s+(?:and|is|are|now|preview release)\b|\s+open[ -]?(?:source|weight))/i;
+const AFTER_BARE_NAME = /^(?:$|\s*[:,(|&]|\s+-\s|\s+(?:and|is|are|now)\b|\s+preview(?:\s+release\b|\s*(?:$|\p{P}))|\s+open[ -]?(?:source|weight))/iu;
 
 export interface LaunchHeadline {
   names: ModelName[];
