@@ -1,3 +1,4 @@
+import { displayHeadline } from "./displayHeadline.js";
 import type { Article } from "../types/article.js";
 
 // Deterministic record kinds for the feed. Nothing here ranks or hides a record:
@@ -69,7 +70,8 @@ export function releaseTag(title: string): string {
 
 // Release tags such as "0.156.1" name no project, so labels and link names add it.
 export function recordDisplayTitle(article: Pick<Article, "title" | "company" | "url" | "source_key" | "item_type">): string {
-  return recordKind(article) !== "story" && titleNeedsProject(article) ? `${article.company} ${article.title}` : article.title;
+  const title = displayHeadline(article);
+  return recordKind(article) !== "story" && titleNeedsProject(article) ? `${article.company} ${title}` : title;
 }
 
 // Release tags such as "0.156.1" name no project. The publisher's title stays

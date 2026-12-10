@@ -1,6 +1,6 @@
 ---
 import { companyLogoAlt, resolveCompanyLogo } from "../lib/companyCatalog.js";
-import { deriveTopics, topicLabel } from "../lib/articleTags.js";
+import { displayHeadline } from "../lib/displayHeadline.js";
 import { articleExcerpt } from "../lib/articleExcerpt.js";
 import { articlePath } from "../lib/articleRoutes.js";
 import PublisherText from "./PublisherText.astro";
@@ -32,7 +32,6 @@ function dateLabel(iso: string): string {
   <ol class="border-t border-white/15">
     {digest.topStories.map((article: Article, index: number) => {
       const logo = resolveCompanyLogo(article.company);
-      const topics = deriveTopics(article).slice(0, 3);
       const excerpt = articleExcerpt(article);
       return (
         <li class="grid grid-cols-[auto_minmax(0,1fr)] gap-4 border-b border-white/15 py-6 md:gap-6">
@@ -49,16 +48,11 @@ function dateLabel(iso: string): string {
             </div>
             <h2 class="text-xl font-bold leading-tight text-white md:text-2xl text-pretty break-words">
               <a href={articlePath(article.id)} class="decoration-brand decoration-2 underline-offset-4 transition-colors hover:text-brand-hover hover:underline focus-industrial">
-                <PublisherText text={article.title} />
+                <PublisherText text={displayHeadline(article)} />
               </a>
             </h2>
             {excerpt && (
               <p class="mt-2 max-w-3xl leading-relaxed text-text-2 text-pretty line-clamp-2"><PublisherText text={excerpt} /></p>
-            )}
-            {topics.length > 0 && (
-              <div class="mt-2 flex flex-wrap gap-2 text-xs text-text-2">
-                {topics.map((key) => <span>· {topicLabel(key)}</span>)}
-              </div>
             )}
           </div>
         </li>

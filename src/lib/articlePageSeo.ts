@@ -1,5 +1,6 @@
 import type { Article } from "../types/article.js";
 import { articleExcerpt } from "./articleExcerpt.js";
+import { displayHeadline } from "./displayHeadline.js";
 import { articleMetaDescription, articlePublicationDateLabel, cleanText, truncateAtWord } from "./articleSeo.js";
 import { itemTypeLabel } from "./itemTypes.js";
 import { unavailableArticleSource } from "./articleSourceAvailability.mjs";
@@ -260,11 +261,12 @@ export function articlePageSeoPlan(articles: Article[]): Map<string, ArticlePage
   const canonicals = duplicateCanonicals(unique);
   // A duplicate story names its keeper as canonical, so only self-canonical pages compete for
   // unique text. A duplicate takes its own first choice.
-  const titleChoices = new Map(unique.map((article) => [article.id, titleCandidates(article)]));
-  const descriptionChoices = new Map(unique.map((article) => [article.id, descriptionCandidates(article)]));
+  const shown = unique.map((article) => ({ ...article, title: displayHeadline(article) }));
+  const titleChoices = new Map(shown.map((article) => [article.id, titleCandidates(article)]));
+  const descriptionChoices = new Map(shown.map((article) => [article.id, descriptionCandidates(article)]));
   const selfIds = unique.filter((article) => !canonicals.has(article.id)).map((article) => article.id);
   const titles = assignUnique(selfIds, titleChoices);
-  separateRemainingTitles(selfIds, titles, new Map(unique.map((article) => [article.id, article])));
+  separateRemainingTitles(selfIds, titles, new Map(shown.map((article) => [article.id, article])));
   const descriptions = assignUnique(selfIds, descriptionChoices);
   for (const id of canonicals.keys()) {
     titles.set(id, titleChoices.get(id)![0]);

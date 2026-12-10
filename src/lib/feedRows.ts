@@ -1,4 +1,5 @@
 import { articleExcerpt } from "./articleExcerpt.js";
+import { displayHeadline } from "./displayHeadline.js";
 import { recordKind } from "./releaseKind.js";
 import type { Article } from "../types/article.js";
 
@@ -34,8 +35,9 @@ export const UNDATED_DAY = "undated";
 export function rowExcerpt(article: Article): string {
   if (recordKind(article) === "build") return "";
   const excerpt = articleExcerpt(article);
-  const repeatsTitle = excerpt.length <= article.title.length + 12
-    && excerpt.toLowerCase().includes(article.title.toLowerCase());
+  const title = displayHeadline(article);
+  const repeatsTitle = excerpt.length <= title.length + 12
+    && excerpt.toLowerCase().includes(title.toLowerCase());
   return repeatsTitle ? "" : excerpt;
 }
 

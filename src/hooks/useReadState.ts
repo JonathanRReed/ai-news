@@ -3,6 +3,7 @@ import { useCallback, useEffect, useState } from "react";
 const SEEN_KEY = "ai-news-seen";
 const SAVED_KEY = "ai-news-saved";
 const SEEN_CAP = 2000;
+const PROBE_KEY = "ai-news-storage-probe";
 
 function load(key: string): string[] {
   if (typeof window === "undefined") return [];
@@ -30,6 +31,8 @@ export interface ReadState {
   markSeen: (id: string) => void;
   toggleSaved: (id: string) => void;
   hydrated: boolean;
+  /** True when this browser refuses to store anything, so saves last for this visit only. */
+  storageBlocked?: boolean;
 }
 
 // Durable cross-session memory of what's been opened (seen) and starred (saved).
@@ -38,12 +41,19 @@ export function useReadState(): ReadState {
   const [seen, setSeen] = useState<Set<string>>(() => new Set());
   const [saved, setSaved] = useState<Set<string>>(() => new Set());
   const [hydrated, setHydrated] = useState(false);
+  const [storageBlocked, setStorageBlocked] = useState(false);
 
   useEffect(() => {
     /* eslint-disable react-hooks/set-state-in-effect */
     setSeen(new Set(load(SEEN_KEY)));
     setSaved(new Set(load(SAVED_KEY)));
     setHydrated(true);
+    try {
+      window.localStorage.setItem(PROBE_KEY, "1");
+      window.localStorage.removeItem(PROBE_KEY);
+    } catch {
+      setStorageBlocked(true);
+    }
     /* eslint-enable react-hooks/set-state-in-effect */
   }, []);
 
@@ -67,5 +77,5 @@ export function useReadState(): ReadState {
     });
   }, []);
 
-  return { seen, saved, markSeen, toggleSaved, hydrated };
+  return { seen, saved, markSeen, toggleSaved, hydrated, storageBlocked };
 }

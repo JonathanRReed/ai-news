@@ -252,6 +252,28 @@ html {
   }
 }
 
+@media (max-width: 767px) {
+  .home-layout {
+    gap: var(--space-4);
+  }
+
+  .home-major .rail-block {
+    padding-top: var(--space-3);
+  }
+
+  .home-major .rail-head {
+    margin-bottom: var(--space-2);
+  }
+
+  .home-major .rail-major-list li:not(:first-child) {
+    padding-block: var(--space-2) 0;
+  }
+
+  .home-major .rail-major-list li:first-child {
+    padding-bottom: var(--space-2);
+  }
+}
+
 .rail-note {
   margin-top: var(--space-2);
   font-size: var(--text-xs);
@@ -566,6 +588,14 @@ img[alt^="Provider mark for"][src^="data:"] {
   color: var(--signal-text);
 }
 
+.feed-save svg {
+  transition: transform var(--dur-fast) var(--ease-out);
+}
+
+.feed-save:active svg {
+  transform: scale(0.8);
+}
+
 /* Folded pre-release builds: one quiet line per project and day. */
 .feed-builds {
   border-bottom: 1px solid var(--line-0);
@@ -796,6 +826,34 @@ img[alt^="Provider mark for"][src^="data:"] {
   }
 }
 
+/* One ruled line for something that just happened or needs a retry. */
+.feed-notice {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: var(--space-3);
+  min-height: var(--control-h);
+  margin-bottom: var(--space-3);
+  border: 1px solid var(--line-1);
+  background: var(--surface-1);
+  padding: var(--space-1) var(--space-3);
+  font-size: var(--text-sm);
+  color: var(--ink-0);
+}
+
+.feed-notice-action {
+  min-height: var(--control-h);
+  border: 0;
+  background: transparent;
+  padding: 0 var(--space-2);
+  font-weight: 600;
+  color: var(--ink-0);
+  text-decoration: underline;
+  text-decoration-color: var(--signal);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+}
+
 /* Feed toolbar */
 .feed-toolbar {
   border: 1px solid var(--line-1);
@@ -868,10 +926,50 @@ img[alt^="Provider mark for"][src^="data:"] {
   color: var(--surface-0);
 }
 
-@media (min-width: 768px) {
+@media (min-width: 768px) and (pointer: fine) {
   .feed-chip,
   .feed-segment button {
     min-height: 2.25rem;
+  }
+}
+
+/* Touch screens: small text controls take a 44px tap area without taking more room.
+   .tap-up and .tap-down are for the stacked pair under a feed excerpt. */
+@media (pointer: coarse) {
+  .tap-area,
+  .tap-up,
+  .tap-down {
+    position: relative;
+  }
+
+  .tap-area::after,
+  .tap-up::after,
+  .tap-down::after {
+    content: "";
+    position: absolute;
+    inset: -0.875rem -0.5rem;
+  }
+
+  .tap-up::after {
+    inset: -1.75rem -0.5rem 0;
+  }
+
+  .tap-down::after {
+    inset: 0 -0.5rem -1.25rem;
+  }
+
+  .eco-theme-toggle {
+    width: var(--control-h);
+    height: var(--control-h);
+  }
+
+  .feed-builds-list li {
+    align-items: center;
+    padding-block: 0;
+  }
+
+  .feed-builds-list a {
+    padding-block: 0.75rem;
   }
 }
 
@@ -885,6 +983,30 @@ img[alt^="Provider mark for"][src^="data:"] {
 
 .company-strip::-webkit-scrollbar {
   display: none;
+}
+
+/* A mouse with no horizontal wheel needs a bar to drag, and the bar shows there is more.
+   The WebKit rules draw it even where the system hides scrollbars until you scroll. */
+@media (pointer: fine) {
+  .company-strip {
+    scrollbar-width: auto;
+  }
+
+  .company-strip::-webkit-scrollbar {
+    display: block;
+    height: 0.375rem;
+  }
+
+  .company-strip::-webkit-scrollbar-thumb {
+    background: var(--ink-3);
+  }
+
+  @supports not selector(::-webkit-scrollbar) {
+    .company-strip {
+      scrollbar-width: thin;
+      scrollbar-color: var(--ink-3) transparent;
+    }
+  }
 }
 
 .company-chip {
@@ -942,6 +1064,7 @@ img[alt^="Provider mark for"][src^="data:"] {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .feed-save svg,
   .feed-builds-chevron,
   .feed-chip,
   .feed-segment button,
