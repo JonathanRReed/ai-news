@@ -20,10 +20,15 @@
 - [RSS, latest 50 stories](/feed.xml)
 - [JSON, latest 300 stories](/articles.json)
 - [RSS, Major Updates](/feed/major.xml)
+- [iCalendar, Major Updates](/feed/major.ics)
+- [Plain text, latest UTC edition](/today.txt)
+- Dated plain text: `/digest/daily/{date}.txt`
+- Read-only MCP over Streamable HTTP: `https://ai-news.helloworldfirm.com/mcp`. [Client setup](/feeds/#mcp).
 - [RSS, labs and providers](/feed/labs.xml)
 - [RSS, harnesses](/feed/harnesses.xml)
 - Entity RSS: `/feed/entity/{slug}.xml`
 - Entity JSON Feed 1.1: `/feed/entity/{slug}.json`
+- Entity iCalendar: `/feed/entity/{slug}.ics`
 - Topic RSS: `/feed/topic/{slug}.xml`
 - [Sitemap index](/sitemap-index.xml)
 - [Full listing for assistants](/llms-full.txt): tracked entities, latest major updates, daily digests, and the latest 400 records with official titles, dates, source URLs, and excerpts, generated at build

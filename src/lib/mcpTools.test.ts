@@ -1,0 +1,78 @@
+import { expect, test } from "bun:test";
+import { buildMcpIndex } from "./mcpIndex.js";
+import { createMcpTools, mcpToolSchemas } from "./mcpTools.js";
+import type { Article } from "../types/article.js";
+
+const news: Article = {
+  id: "news", company: "OpenAI", title: "Introducing GPT-6 | OpenAI",
+  url: "https://openai.com/index/gpt-6/", published_at: "2026-12-08T23:45:00-02:00",
+  source_key: "openai-news", item_type: "model_release",
+  summary: "The publisher announced a multimodal model.",
+  content: "Extra stored text that the MCP search should not index.",
+};
+const release: Article = {
+  ...news, id: "release", company: "Codex CLI", title: "v1.7.2",
+  url: "https://github.com/openai/codex/releases/tag/v1.7.2", published_at: "2026-12-09T18:00:00Z",
+  source_key: "codex-cli-releases", item_type: "harness_release",
+};
+const older: Article = { ...news, id: "older", published_at: "2026-12-08T23:59:59Z" };
+const tools = createMcpTools(buildMcpIndex([release, news, older]));
+
+test("latest records are ordered, bounded and filter by publisher and the site's release type", () => {
+  expect(tools.latest_records({ limit: 1 }).records.map(({ id }) => id)).toEqual(["release"]);
+  expect(tools.latest_records({ publisher: "cOdEx CLI", type: "releases" }).records.map(({ id }) => id)).toEqual(["release"]);
+  expect(tools.latest_records({ publisher: "openai", type: "news" }).records.map(({ id }) => id)).toEqual(["news", "older"]);
+  expect(tools.latest_records({ publisher: "missing" }).records).toEqual([]);
+});
+
+test("search uses title and stored excerpt with inclusive UTC days", () => {
+  expect(tools.search_records({ query: "gpt-6", from: "2026-12-09", to: "2026-12-09" }).records.map(({ id }) => id)).toEqual(["news"]);
+  expect(tools.search_records({ query: "MULTIMODAL", publisher: "openai", to: "2026-12-08" }).records.map(({ id }) => id)).toEqual(["older"]);
+  expect(tools.search_records({ query: "Extra stored text" }).records).toEqual([]);
+  expect(mcpToolSchemas.search_records.safeParse({ query: " ", from: "2026-02-31" }).success).toBe(false);
+  expect(mcpToolSchemas.search_records.safeParse({ query: "test", from: "2026-12-09", to: "2026-12-08" }).success).toBe(false);
+});
+
+test("major updates use the published rules and an inclusive since cutoff", () => {
+  expect(tools.major_updates({ since: "2026-12-09" }).records).toEqual([
+    { ...tools.get_record({ id: "news" }).record!, reason: "Named model version announced or released" },
+  ]);
+  expect(tools.major_updates({ since: "2026-12-09T03:00:00+01:00" }).records).toEqual([]);
+});
+
+test("get_record returns both URLs and the exact publisher attribution in UTC", () => {
+  expect(tools.get_record({ id: "news" }).record).toEqual({
+    id: "news", title: news.title, publisher: "OpenAI", recordType: "model_release",
+    publishedAt: "2026-12-09T01:45:00.000Z", sourceUrl: news.url,
+    permalink: "https://ai-news.helloworldfirm.com/article/news/", excerpt: news.summary!,
+  });
+  expect(tools.get_record({ id: "missing" })).toEqual({ record: null });
+  expect(mcpToolSchemas.get_record.safeParse({ id: ".." }).success).toBe(false);
+});
+
+test("publishers report cached source coverage and unknown live health", () => {
+  const listing = tools.list_publishers({});
+  const openai = listing.publishers.find(({ slug }) => slug === "openai");
+  expect(openai).toMatchObject({
+    publisher: "OpenAI",
+    sourceHealth: { status: "unknown", cachedActiveSources: 1, latestPublicationAt: "2026-12-09T01:45:00.000Z" },
+  });
+  expect(openai!.sourceHealth.activeSources).toBeGreaterThanOrEqual(1);
+  expect(tools.list_publishers({ limit: 1, offset: 1 })).toEqual({
+    publishers: [listing.publishers[1]], nextOffset: 2,
+  });
+});
+
+test("record lists and publisher text have a fixed size limit", () => {
+  const input = `Publisher text ${"界".repeat(5_000)}`;
+  const oversized = createMcpTools(buildMcpIndex(Array.from({ length: 80 }, (_, i) => ({
+    ...news, id: `article-${i}`, title: input, summary: input,
+  }))));
+  const result = oversized.latest_records({ limit: 25 });
+  expect(result.records).toHaveLength(25);
+  expect(result.records.every(({ title, excerpt }) => title.length <= 500 && excerpt.length <= 500)).toBe(true);
+  expect(Buffer.byteLength(JSON.stringify(result))).toBeLessThan(85_000);
+  for (const limit of [0, 26, 1.5]) {
+    expect(mcpToolSchemas.latest_records.safeParse({ limit }).success).toBe(false);
+  }
+});
