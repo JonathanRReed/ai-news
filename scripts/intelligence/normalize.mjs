@@ -2,6 +2,7 @@ import { createHash } from 'node:crypto';
 import { URL } from 'node:url';
 import { normalizeArticleRouteId } from '../../src/lib/articleRoutes.ts';
 import { truncateArticleExcerpt } from '../../src/lib/articleExcerpt.ts';
+import { classifyRecordType } from '../../src/lib/recordClassification.ts';
 import { admittedHttpsUrl } from './source-policy.mjs';
 
 const TRACKING_PARAMETERS = new Set([
@@ -130,7 +131,14 @@ export function normalizeItem(input, source, options = {}) {
     admittedHttpsUrl(source, input.source_url ?? source.endpointUrl ?? source.officialUrl).toString(),
   );
   const sourceType = cleanText(input.source_type ?? source.sourceType) || 'rss_official';
-  const itemType = cleanText(input.item_type ?? source.itemType) || 'other';
+  const itemType = classifyRecordType({
+    title,
+    url: canonicalUrl,
+    summary,
+    content,
+    published_at: publishedAt,
+    item_type: cleanText(input.item_type),
+  }, source);
   const externalId = cleanText(input.external_id ?? input.externalId) || null;
   const firstSeenAt = optionalDate(input.first_seen_at, 'first_seen_at') ?? now;
   const lastSeenAt = optionalDate(input.last_seen_at, 'last_seen_at') ?? now;

@@ -1,5 +1,17 @@
 # Changelog
 
+## 1.2.0 (2026-12-09)
+
+- 26 first-party sources added, among them Google AI and Gemini, Google Research, Apple Machine Learning Research, Ai2, Cursor, GitHub Copilot, ElevenLabs, Black Forest Labs, Thinking Machines Lab, Ollama, and vLLM. Eleven more, including llama.cpp, Midjourney, and Windsurf, are on the watchlist with the reason for each. `docs/operations/source-admission.md` has a checklist for adding a source.
+- xAI collection works again. Its news moved from x.ai to spacexsi.com and grok.com, and the old sitemap had failed every run since about Nov 30. Stored x.ai records keep their pages, and moved articles are not stored twice.
+- Record types follow disclosed rules. On the cached records, model releases rise from 25 to 175, and announcements, API changes, deprecations, and benchmarks are labeled for the first time. Records the rules cannot place stay "other".
+- Ingestion only adds. Refreshes no longer overwrite a stored title, excerpt, or type. A publisher post that reuses a URL or ID no longer fails its whole source, and a sitemap page that times out is retried on the next refresh.
+- Source requests time out after 10 seconds with one retry, and each source has 45 seconds. When a source fails four refreshes in a row, the refresh workflow opens a GitHub issue and closes it when the source recovers.
+- Headlines drop the publisher name that publishers append ("... | Mistral", "... - MiniMax Research"). The article page still shows the publisher's original title.
+- On a phone, the search box sits about 200px higher on the home page. Topic labels are gone from article, digest, and model pages, since the topic rules are too broad to label one record.
+- Fixed in the browser feed: a failed "Load more" no longer replaces the feed with an error, the eleventh page no longer drops the newest stories, a failed archive download can be retried, an error no longer follows you to another publisher, and the ten-page limit always offers a way to all stories. Same-day package tags from the Vercel AI SDK, LangChain, and LangGraph fold into one row per project.
+- Astro 7.4.14, Vite 8.4.2, @astrojs/react 7, Tailwind CSS 4.3.5, Node 26, and Bun 1.4.5. 21 overrides were removed because the packages now resolve to patched versions on their own. TypeScript 7, ESLint 10, and Supabase CLI 3 wait on their dependents.
+
 ## 1.1.0 (2026-11-18)
 
 - The homepage leads with the feed. Rows are a ruled ledger under UTC day headers, one project's pre-release builds per day fold into a single expandable row, and a record-type filter (`?type=news` or `?type=releases`) separates news from software releases.

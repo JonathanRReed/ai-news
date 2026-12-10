@@ -1,13 +1,14 @@
 import { appendFileSync } from 'node:fs';
 import { entities, sources } from '../../config/intelligence-sources.mjs';
-import { fetchSource } from './fetch-source.mjs';
+import { fetchSource, SOURCE_TIMEOUT_ERROR, SOURCE_TIMEOUT_MS } from './fetch-source.mjs';
 import { eventBundleForItems } from './events.mjs';
 import { normalizeItem, stableItemId, stableRecordId } from './normalize.mjs';
 import { hashReceipt, writeReceipt } from './receipt.mjs';
-import { sourceAdmissionHosts } from './source-policy.mjs';
+import { sourceAdmissionHosts, withAbort } from './source-policy.mjs';
 import { createAdminClient } from './supabase-rest.mjs';
 
 const EXISTING_CONTENT_PAGE_SIZE = 1_000;
+const SOURCE_FETCH_CONCURRENCY = 6;
 
 function isoDate(value) {
   const date = new Date(value ?? Date.now());
@@ -60,6 +61,8 @@ export function manifestRows(manifest) {
         include_paths: source.includePaths ?? [],
         source_type: source.sourceType,
         item_type: source.itemType,
+        ...(source.pageDatesOnly ? { page_dates_only: true } : {}),
+        ...(source.rssCategories?.length ? { rss_categories: source.rssCategories } : {}),
       },
     };
   });
@@ -91,7 +94,7 @@ async function readExistingContentItems(client) {
   const rows = [];
   for (let offset = 0; ; offset += EXISTING_CONTENT_PAGE_SIZE) {
     const page = await client.selectRows('content_items', {
-      select: 'id,legacy_id,source_id,external_id,canonical_url,published_at,first_seen_at',
+      select: 'id,legacy_id,source_id,external_id,canonical_url,title,item_type,published_at,first_seen_at',
       order: 'id.asc',
       limit: EXISTING_CONTENT_PAGE_SIZE,
       offset,
@@ -123,21 +126,33 @@ function externalIdentityKey(sourceId, externalId) {
   return externalId ? JSON.stringify([sourceId, externalId]) : null;
 }
 
+function alreadyPublishedAtXai(item, byUrl) {
+  if (item.source_key !== 'xai-spacexsi-news-sitemap' && item.source_key !== 'xai-grok-news-sitemap') return false;
+  const url = new URL(item.canonical_url);
+  if (url.hostname !== 'spacexsi.com' && url.hostname !== 'grok.com') return false;
+  url.hostname = 'x.ai';
+  const old = byUrl.get(url.href);
+  return old?.published_at.slice(0, 10) === item.published_at.slice(0, 10);
+}
+
 function resolveSourceItems(items, source, sourceId, byUrl, byExternalId) {
   const batchUrls = new Map();
   const batchExternalIds = new Map();
-  // Validate before first-wins URL deduplication can hide conflicting identities.
+  const disputedUrls = new Set();
+  const disputedExternalIds = new Set();
   for (const item of items) {
+    if (!item.external_id) continue;
     const externalKey = externalIdentityKey(sourceId, item.external_id);
     const urlGuid = batchUrls.get(item.canonical_url);
-    const guidUrl = externalKey && batchExternalIds.get(externalKey);
-    if ((urlGuid && item.external_id && urlGuid !== item.external_id)
-      || (guidUrl && guidUrl !== item.canonical_url)) throw new SourceIdentityConflictError();
-    if (item.external_id) batchUrls.set(item.canonical_url, item.external_id);
-    if (externalKey) batchExternalIds.set(externalKey, item.canonical_url);
+    const guidUrl = batchExternalIds.get(externalKey);
+    if (urlGuid && urlGuid !== item.external_id) disputedUrls.add(item.canonical_url);
+    if (guidUrl && guidUrl !== item.canonical_url) disputedExternalIds.add(externalKey);
+    batchUrls.set(item.canonical_url, item.external_id);
+    batchExternalIds.set(externalKey, item.canonical_url);
   }
   const resolved = new Map();
-  let reissuedItems = 0;
+  const quarantined = new Set();
+  const reissued = new Set();
   for (const rawItem of items) {
     // Enrich same-URL duplicates before lookup so null/GUID copies resolve to
     // one historical target, even when the publisher changed that URL.
@@ -145,24 +160,26 @@ function resolveSourceItems(items, source, sourceId, byUrl, byExternalId) {
       ...rawItem, external_id: batchUrls.get(rawItem.canonical_url) ?? null,
     };
     const byCanonical = byUrl.get(item.canonical_url);
-    const byGuid = byExternalId.get(externalIdentityKey(sourceId, item.external_id));
-    if (byCanonical && byGuid && byCanonical.id !== byGuid.id)
-      throw new SourceIdentityConflictError();
+    const externalKey = externalIdentityKey(sourceId, item.external_id);
+    const byGuid = byExternalId.get(externalKey);
+    const existing = byCanonical ?? byGuid;
+    const targetUrl = existing?.canonical_url ?? item.canonical_url;
+    if (disputedUrls.has(item.canonical_url) || disputedExternalIds.has(externalKey)
+      || (byCanonical && byGuid && byCanonical.id !== byGuid.id)) {
+      quarantined.add(targetUrl);
+      if (byGuid) quarantined.add(byGuid.canonical_url);
+      continue;
+    }
     if (byCanonical?.source_id === sourceId && byCanonical.external_id && item.external_id
       && byCanonical.external_id !== item.external_id) {
-      // A publisher can reissue a post at the same URL under a new GUID (a new
-      // WordPress post ID, for example). That is still one article, so the stored
-      // record and its identity stay. It is only a conflict when the stored GUID is
-      // also in this feed on another URL: then two posts claim one record. A new
-      // GUID that already belongs to another stored record was refused just above.
-      if (batchExternalIds.has(externalIdentityKey(sourceId, byCanonical.external_id)))
-        throw new SourceIdentityConflictError();
-      reissuedItems += 1;
-      // The event is dated and slugged from this item, so give it the stored date.
-      // Otherwise the reissue's new pubDate would move an event that already exists.
+      // A reissue is safe only if no other entry claims the stored GUID.
+      if (batchExternalIds.has(externalIdentityKey(sourceId, byCanonical.external_id))) {
+        quarantined.add(targetUrl);
+        continue;
+      }
+      reissued.add(targetUrl);
       item = { ...item, published_at: byCanonical.published_at };
     }
-    const existing = byCanonical ?? byGuid;
     const canonical = existing && existing.canonical_url !== item.canonical_url
       ? {
         ...item,
@@ -177,12 +194,16 @@ function resolveSourceItems(items, source, sourceId, byUrl, byExternalId) {
       : item;
     const prior = resolved.get(canonical.canonical_url);
     if (prior?.external_id && canonical.external_id && prior.external_id !== canonical.external_id)
-      throw new SourceIdentityConflictError();
+      quarantined.add(targetUrl);
     if (!prior) resolved.set(canonical.canonical_url, canonical);
     else if (!prior.external_id && canonical.external_id)
       resolved.set(canonical.canonical_url, { ...prior, external_id: canonical.external_id });
   }
-  return { items: [...resolved.values()], reissuedItems };
+  for (const url of quarantined) {
+    resolved.delete(url);
+    reissued.delete(url);
+  }
+  return { items: [...resolved.values()], reissuedItems: reissued.size, identityConflicts: quarantined.size };
 }
 
 function statusFromResults(results) {
@@ -191,10 +212,50 @@ function statusFromResults(results) {
   return failed.some(({ required }) => required) ? 'failed' : 'partial';
 }
 
-function maxPublishedAt(items) {
+function maxPublishedAt(items, previous) {
   return items.reduce((latest, item) => (
     !latest || Date.parse(item.published_at) > Date.parse(latest) ? item.published_at : latest
-  ), null);
+  ), previous ?? null);
+}
+
+async function* fetchActiveSources(activeSources, previousByKey, { fetchSourceImpl, fetchImpl, sourceTimeoutMs, startedAt }) {
+  for (let index = 0; index < activeSources.length; index += SOURCE_FETCH_CONCURRENCY) {
+    const batch = activeSources.slice(index, index + SOURCE_FETCH_CONCURRENCY);
+    const pending = batch.map(async (source) => {
+      const previous = previousByKey.get(source.sourceKey) ?? {};
+      const signal = globalThis.AbortSignal.timeout(sourceTimeoutMs);
+      let fetchResult;
+      try {
+        const fetchOptions = {
+          fetchImpl,
+          signal,
+          previousState: {
+            // Failed writes must retry the body even if older runs saved its validators.
+            etag: previous.consecutive_failures > 0 ? null : previous.etag ?? null,
+            lastModified: previous.consecutive_failures > 0 ? null : previous.last_modified ?? null,
+          },
+          now: startedAt,
+        };
+        // The built-in adapter handles aborts itself so it can return completed sitemap pages.
+        fetchResult = await (fetchSourceImpl === fetchSource
+          ? fetchSource(source, fetchOptions)
+          : withAbort(signal, () => fetchSourceImpl(source, fetchOptions)));
+      } catch {
+        fetchResult = {
+          status: 'failed',
+          items: [],
+          httpStatus: null,
+          fetchedAt: startedAt,
+          etag: null,
+          lastModified: null,
+          error: signal.aborted ? SOURCE_TIMEOUT_ERROR : 'source adapter failed',
+        };
+      }
+      return { source, previous, fetchResult };
+    });
+    // Writes stay in manifest order because sources can share a canonical URL.
+    for (const result of pending) yield await result;
+  }
 }
 
 export async function runIngestion({
@@ -202,6 +263,7 @@ export async function runIngestion({
   client,
   fetchImpl = globalThis.fetch,
   fetchSourceImpl = fetchSource,
+  sourceTimeoutMs = SOURCE_TIMEOUT_MS,
   now,
   clock = () => new Date(),
   triggerSource = 'manual',
@@ -231,43 +293,29 @@ export async function runIngestion({
   });
   const results = [];
 
-  for (const source of activeSources) {
+  for await (const { source, previous, fetchResult: fetched } of fetchActiveSources(
+    activeSources, existingByKey, { fetchSourceImpl, fetchImpl, sourceTimeoutMs, startedAt },
+  )) {
     const sourceRow = sourceRowByKey.get(source.sourceKey);
     const entity = entityBySlug.get(source.entitySlug);
-    const previous = existingByKey.get(source.sourceKey) ?? {};
-    let fetchResult;
-    try {
-      fetchResult = await fetchSourceImpl(source, {
-        fetchImpl,
-        previousState: {
-          // Older failed runs may already have saved validators for rejected data.
-          etag: previous.consecutive_failures > 0 ? null : previous.etag ?? null,
-          lastModified: previous.consecutive_failures > 0 ? null : previous.last_modified ?? null,
-        },
-        now: startedAt,
-      });
-    } catch {
-      fetchResult = {
-        status: 'failed',
-        items: [],
-        httpStatus: null,
-        fetchedAt: startedAt,
-        etag: null,
-        lastModified: null,
-        error: 'source adapter failed',
-      };
-    }
+    let fetchResult = fetched;
 
     let normalizedItems = [];
     let reissuedItems = 0;
-    if (fetchResult.status === 'success') {
+    let identityConflicts = 0;
+    if (fetchResult.items.length) {
       try {
-        const resolvedSource = resolveSourceItems(fetchResult.items.map((item) => normalizeItem(item, {
+        const candidates = fetchResult.items.map((item) => normalizeItem(item, {
           ...source,
           entityName: entity.name,
-        }, { now: startedAt })), source, sourceRow.id, existingContentByUrl, existingContentByExternalId);
+        }, { now: startedAt })).filter((item) => !alreadyPublishedAtXai(item, existingContentByUrl));
+        const resolvedSource = resolveSourceItems(
+          candidates, source, sourceRow.id, existingContentByUrl, existingContentByExternalId,
+        );
         const canonicalItems = resolvedSource.items;
         reissuedItems = resolvedSource.reissuedItems;
+        identityConflicts = resolvedSource.identityConflicts;
+        if (identityConflicts && !canonicalItems.length) throw new SourceIdentityConflictError();
         normalizedItems = canonicalItems.map((item) => preserveExistingIdentity(
           item,
           existingContentByUrl.get(item.canonical_url),
@@ -280,8 +328,30 @@ export async function runIngestion({
           item,
           existingContentByUrl.get(item.canonical_url)?.source_id ?? sourceRow.id,
         ));
-        await client.upsertRows('content_items', itemRows, { onConflict: 'canonical_url' });
+        await client.upsertRows('content_items', itemRows, {
+          onConflict: 'canonical_url',
+          ignoreDuplicates: true,
+        });
+        const ownedItems = canonicalItems.flatMap((item) => {
+          const stored = existingContentByUrl.get(item.canonical_url);
+          if (stored && stored.source_id !== sourceRow.id) return [];
+          return [{
+            ...item,
+            title: stored?.title ?? item.title,
+            item_type: stored?.item_type ?? item.item_type,
+            published_at: stored?.published_at ?? item.published_at,
+          }];
+        });
         for (const itemRow of itemRows) {
+          const stored = existingContentByUrl.get(itemRow.canonical_url);
+          if (stored) {
+            if (stored.source_id === sourceRow.id && stored.external_id === null && itemRow.external_id) {
+              await client.patchRows('content_items', { id: `eq.${stored.id}`, external_id: 'is.null' }, {
+                external_id: itemRow.external_id,
+              });
+            }
+            continue;
+          }
           existingContentByUrl.set(itemRow.canonical_url, itemRow);
           if (itemRow.external_id) existingContentByExternalId.set(
             externalIdentityKey(itemRow.source_id, itemRow.external_id), itemRow,
@@ -289,14 +359,14 @@ export async function runIngestion({
         }
         await client.upsertRows(
           'content_item_entities',
-          normalizedItems.map((item) => ({
-            content_item_id: item.id,
+          ownedItems.map((item) => ({
+            content_item_id: storedIdByCanonicalId.get(item.id),
             entity_id: entityIdBySlug.get(source.entitySlug),
             role: 'publisher',
           })),
-          { onConflict: 'content_item_id,entity_id,role' },
+          { onConflict: 'content_item_id,entity_id,role', ignoreDuplicates: true },
         );
-        const eventBundle = eventBundleForItems(canonicalItems, {
+        const eventBundle = eventBundleForItems(ownedItems, {
           sourceName: source.name,
           entityId: entityIdBySlug.get(source.entitySlug),
         });
@@ -308,12 +378,14 @@ export async function runIngestion({
           ...eventItem,
           content_item_id: storedIdByCanonicalId.get(eventItem.content_item_id),
         }));
-        await client.upsertRows('events', eventRows, { onConflict: 'id' });
+        await client.upsertRows('events', eventRows, { onConflict: 'id', ignoreDuplicates: true });
         await client.upsertRows('event_items', eventItemRows, {
           onConflict: 'event_id,content_item_id',
+          ignoreDuplicates: true,
         });
         await client.upsertRows('event_entities', eventBundle.eventEntities, {
           onConflict: 'event_id,entity_id,role',
+          ignoreDuplicates: true,
         });
       } catch (error) {
         fetchResult = { ...fetchResult, status: 'failed', error: error instanceof SourceIdentityConflictError
@@ -325,6 +397,7 @@ export async function runIngestion({
 
     const completedAt = isoDate(fetchResult.fetchedAt ?? startedAt);
     const status = fetchResult.status;
+    const consecutiveFailures = status === 'failed' ? (previous.consecutive_failures ?? 0) + 1 : 0;
     const sourceResult = {
       sourceKey: source.sourceKey,
       required: source.required,
@@ -332,20 +405,23 @@ export async function runIngestion({
       httpStatus: fetchResult.httpStatus ?? null,
       itemCount: normalizedItems.length,
       reissuedItems,
+      identityConflicts,
+      consecutiveFailures,
       error: fetchResult.error ?? null,
     };
     results.push(sourceResult);
 
+    const keepValidators = status === 'failed' || fetchResult.incomplete === true;
     const healthPatch = {
       last_checked_at: completedAt,
-      // Failed writes must retry the same content rather than accepting a later 304.
-      etag: status === 'failed' ? previous.etag ?? null : fetchResult.etag ?? previous.etag ?? null,
-      last_modified: status === 'failed' ? previous.last_modified ?? null : fetchResult.lastModified ?? previous.last_modified ?? null,
-      consecutive_failures: status === 'failed' ? (previous.consecutive_failures ?? 0) + 1 : 0,
+      // Failed writes and incomplete sitemap scans must refetch rather than accept a later 304.
+      etag: keepValidators ? previous.etag ?? null : fetchResult.etag ?? previous.etag ?? null,
+      last_modified: keepValidators ? previous.last_modified ?? null : fetchResult.lastModified ?? previous.last_modified ?? null,
+      consecutive_failures: consecutiveFailures,
     };
-    if (status !== 'failed') {
-      healthPatch.last_success_at = completedAt;
-      healthPatch.last_item_at = maxPublishedAt(normalizedItems) ?? previous.last_item_at ?? null;
+    if (status !== 'failed') healthPatch.last_success_at = completedAt;
+    if (status !== 'failed' || normalizedItems.length) {
+      healthPatch.last_item_at = maxPublishedAt(normalizedItems, previous.last_item_at);
     }
     await client.patchRows('sources', { id: `eq.${sourceRow.id}` }, healthPatch);
     await client.rpc('record_intelligence_source_run', {
@@ -427,6 +503,9 @@ export function runSummary(receipt, storedReceipt) {
     reissued: receipt.sources
       .filter(({ reissuedItems }) => reissuedItems > 0)
       .map(({ sourceKey, reissuedItems }) => ({ sourceKey, items: reissuedItems })),
+    identityConflicts: receipt.sources
+      .filter(({ identityConflicts }) => identityConflicts > 0)
+      .map(({ sourceKey, identityConflicts }) => ({ sourceKey, targets: identityConflicts })),
     receipt: storedReceipt,
   };
 }
@@ -443,6 +522,6 @@ if (import.meta.main) {
   // The run finished and every source that worked is already written. The workflow
   // uses this to publish those records even when a required source failed.
   const outputPath = globalThis.process.env.GITHUB_OUTPUT;
-  if (outputPath) appendFileSync(outputPath, `completed=true\nstatus=${receipt.status}\n`);
+  if (outputPath) appendFileSync(outputPath, `completed=true\nstatus=${receipt.status}\nreceipt_path=${stored.path}\n`);
   if (receipt.status === 'failed') globalThis.process.exitCode = 1;
 }

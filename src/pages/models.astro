@@ -1,8 +1,8 @@
 ---
 import Layout from "../layouts/Layout.astro";
 import { articlePath } from "../lib/articleRoutes.js";
+import { displayHeadline } from "../lib/displayHeadline.js";
 import { allArticles } from "../lib/feeds.js";
-import { deriveEntities } from "../lib/articleTags.js";
 import { companyLogoAlt, resolveCompanyLogo, companies } from "../lib/companyCatalog.js";
 import { modelReleases } from "../lib/modelReleases.js";
 import { latestModelReleasesPerLab } from "../lib/modelReleaseProducers.js";
@@ -66,7 +66,7 @@ const structuredData = {
               </div>
               <h2 class="text-lg font-bold leading-tight text-white text-pretty break-words">
                 <a href={articlePath(article.id)} class="decoration-brand decoration-2 underline-offset-4 transition-colors hover:text-brand-hover hover:underline focus-industrial">
-                  {article.title}
+                  {displayHeadline(article)}
                 </a>
               </h2>
             </article>
@@ -79,21 +79,19 @@ const structuredData = {
       <p class="micro-label mb-4 text-text-2">Release timeline</p>
       <ol class="border-t border-white/15">
         {timeline.map((article, index) => {
-          const entities = deriveEntities(article);
           const logo = resolveCompanyLogo(article.company);
           return (
             <li class="grid grid-cols-[auto_minmax(0,1fr)_auto] items-baseline gap-3 border-b border-white/15 py-4 md:gap-5">
               <time class="font-mono text-xs tabular-nums text-muted" datetime={article.published_at}>{dateLabel(article.published_at)}</time>
               <div>
                 <a href={articlePath(article.id)} class="font-bold text-white decoration-brand decoration-2 underline-offset-4 transition-colors hover:text-brand-hover hover:underline focus-industrial break-words">
-                  {article.title}
+                  {displayHeadline(article)}
                 </a>
                 <div class="mt-1 flex flex-wrap items-center gap-2 text-xs text-text-2">
                   <span class="inline-flex items-center gap-1.5 text-white">
                     {logo && <img src={logo} alt={companyLogoAlt(article.company)} width="14" height="14" class="h-3.5 w-3.5 object-contain" loading={index < 5 ? "eager" : "lazy"} decoding="async" fetchpriority={index === 0 ? "high" : undefined} />}
                     {article.company}
                   </span>
-                  {entities.map((entity) => <span class="border border-brand/40 px-1.5 py-0.5 text-brand-hover">{entity}</span>)}
                 </div>
               </div>
             </li>

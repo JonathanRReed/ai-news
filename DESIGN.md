@@ -96,6 +96,7 @@ This is an established identity. Refinement preserves the black-and-red desk, th
 - Structure comes from one-pixel rules, shared grid lines, and tonal surfaces, not rounded card stacks.
 - The home opening is a compact masthead: one headline, one sentence, one line of scope figures. The feed starts inside the first desktop viewport.
 - The home page is Major updates followed by the feed, in that order in the document at every size. Wide screens move Major updates into a side column that stays in view while the feed scrolls; it must fit a 720px-tall window whole, so it lists at most four launches. Source status is one live fact in the masthead, and feed links live in the Major updates note and the footer.
+- Below 768px the masthead type is smaller, Major updates lists two launches, and its note leaves out the feed links, which stay in the footer. The search field starts inside a 390 by 844 first screen.
 - The home Major updates list shows launches from a model's own maker. Notices from other providers about the same model stay on the Major updates page, where each row states its reason in plain text.
 - The feed stays chronological and is grouped under UTC day headers that link to the permanent daily page. No row is enlarged as a lead.
 - Source receipts sit beside the claim they qualify or immediately after it.
@@ -110,7 +111,9 @@ This is an established identity. Refinement preserves the black-and-red desk, th
 
 ### Feed Rows
 
-- The feed is a ruled ledger, not a card stack. A row has a mono time gutter, the publisher mark, a meta line (publisher, rule-based Major update tag, record type), the title, an optional bounded excerpt, the original-source domain, and a save control. Rows carry no topic labels: the topic rules are broad and read as false on individual records.
+- The feed is a ruled ledger, not a card stack. A row has a mono time gutter, the publisher mark, a meta line (publisher, rule-based Major update tag, record type), the title, an optional bounded excerpt, the original-source domain, and a save control.
+- No record carries derived topic or model labels, on feed rows, article pages, digests, or the model timeline. The rules that find them are broad and read as false on individual records. Topics are a feed filter only.
+- Titles drop the site name a publisher appends to its own titles, such as "| Cohere" (`src/lib/displayHeadline.ts`). Only the record's own publisher name is removed. Stored records, RSS and JSON feeds keep the full title, and the article page lists it in the source receipt when it differs.
 - A record whose publisher gives a date without a time shows no clock time. Midnight is never printed as if it were a publication time.
 - Publishers without a supplied mark show a lettered monogram, never a shared generic icon.
 - The title opens the permanent AI News record. The original-source link shows the publisher domain, stays visually distinct, and opens the publisher artifact.
@@ -133,6 +136,14 @@ This is an established identity. Refinement preserves the black-and-red desk, th
 - Record type separates news from software releases. It filters the loaded records and travels in the address (`?type=news` or `?type=releases`) like every other filter. It is not remembered between visits.
 - Search, providers, and read state are always visible. Topics sit behind one control at every size; on small screens that control also holds record type and density. It reports how many of its filters are active and opens itself when a topic is active.
 
+- The search field names what it searches: all stories, one publisher's stories, or saved stories. Unread and record type narrow only the stories already loaded, so the count says how many of the loaded stories are shown.
+- The feed holds ten pages. At that limit it says so and links to All stories.
+
+### Failure and Recovery
+
+- A failed request leaves the rows already on screen and offers a retry beside the failure.
+- Unsaving a story in the Saved view offers Undo.
+
 ## Motion and Interaction
 
 - Motion is limited to state tracking: navigation feedback, disclosure, save state, and bounded list updates.
@@ -145,7 +156,7 @@ This is an established identity. Refinement preserves the black-and-red desk, th
 - Meet WCAG 2.2 AA contrast for text and controls.
 - Keep visible focus on every link, button, filter, and disclosure.
 - Preserve semantic headings, landmarks, time elements, source labels, and status announcements.
-- Touch targets are at least 44px where controls are not embedded in dense editorial text.
+- Touch targets are at least 44px where controls are not embedded in dense editorial text. Small text controls extend their tap area on touch screens without changing the layout.
 - Desktop, tablet, and mobile layouts have no clipped text or page-level horizontal overflow.
 
 ## Content Rules

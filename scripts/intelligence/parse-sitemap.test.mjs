@@ -1,6 +1,7 @@
 import { describe, expect, test } from 'bun:test';
 import { readFile } from 'node:fs/promises';
 import { URL } from 'node:url';
+import { sources } from '../../config/intelligence-sources.mjs';
 import { parsePageMetadata, parseSitemap } from './parse-sitemap.mjs';
 
 const sitemap = await readFile(new URL('./fixtures/sitemap.xml', import.meta.url), 'utf8');
@@ -36,6 +37,23 @@ describe('parsePageMetadata', () => {
       summary: 'A first-party description of what changed.',
       content: 'A first-party description of what changed.',
       source_url: 'https://example.com/sitemap.xml',
+    });
+  });
+
+  const spaceXSI = sources.find(({ sourceKey }) => sourceKey === 'xai-spacexsi-news-sitemap');
+  const spaceXSIUrl = 'https://spacexsi.com/news/a-new-model';
+  const spaceXSITitle = '<title>A new model | SpaceX Super Intelligence</title>';
+  const spaceXSISitemapEntry = { lastModified: '2026-12-09' };
+
+  test('skips a dateless SpaceXSI page even when the sitemap supplies lastmod', () => {
+    expect(parsePageMetadata(spaceXSI, spaceXSITitle, spaceXSIUrl, spaceXSISitemapEntry)).toBeNull();
+  });
+
+  test('strips the SpaceX Super Intelligence suffix from the HTML title', () => {
+    const html = spaceXSITitle + '<meta property="article:published_time" content="2026-11-19">';
+    expect(parsePageMetadata(spaceXSI, html, spaceXSIUrl, spaceXSISitemapEntry)).toMatchObject({
+      title: 'A new model',
+      published_at: '2026-11-19T00:00:00.000Z',
     });
   });
 

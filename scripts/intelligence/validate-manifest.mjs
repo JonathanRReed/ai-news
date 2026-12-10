@@ -124,6 +124,17 @@ export function validateManifest({ entities, sources }) {
     if (!Array.isArray(currentSource.includePaths)) {
       errors.push(`source ${key} includePaths must be an array`);
     }
+    if (currentSource.pageDatesOnly && (
+      currentSource.parserKey !== 'sitemap' || !currentSource.includePaths?.length
+    )) {
+      errors.push(`source ${key} pageDatesOnly requires a sitemap with bounded paths`);
+    }
+    if (currentSource.rssCategories !== undefined && (
+      currentSource.parserKey !== 'rss' || !Array.isArray(currentSource.rssCategories)
+      || currentSource.rssCategories.some((category) => typeof category !== 'string' || !category.trim())
+    )) {
+      errors.push(`source ${key} rssCategories requires RSS and non-empty category names`);
+    }
     if (!Array.isArray(currentSource.allowedHosts)) {
       errors.push(`source ${key} allowedHosts must be an array`);
     } else {

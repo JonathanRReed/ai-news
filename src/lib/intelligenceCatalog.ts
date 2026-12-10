@@ -1,6 +1,6 @@
 import catalogJson from "../data/intelligence-catalog.json";
 
-export type EntityType = "provider" | "lab" | "research_org" | "harness";
+export type EntityType = "provider" | "lab" | "research_org" | "harness" | "product";
 export type EntityStatus = "active" | "watchlist";
 
 export interface IntelligenceEntity {
@@ -92,6 +92,7 @@ export function entityTypeLabel(type: EntityType): string {
   switch (type) {
     case "research_org": return "Research organization";
     case "harness": return "Agent harness";
+    case "product": return "Tool";
     case "lab": return "AI lab";
     default: return "Model provider";
   }

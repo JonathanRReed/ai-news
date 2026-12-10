@@ -1,4 +1,5 @@
 import {
+  cancelResponseBody,
   fetchExactOriginResponse,
   readBoundedText,
   SourceResponseSizeError,
@@ -47,9 +48,9 @@ function batches(rows, batchSize) {
   return output;
 }
 
-async function parseSuccessfulResponse(response) {
+async function parseSuccessfulResponse(response, signal) {
   if (response.status === 204) return null;
-  const body = await readBoundedText(response, MAX_RESPONSE_BYTES);
+  const body = await readBoundedText(response, MAX_RESPONSE_BYTES, signal);
   if (!body) return null;
   try {
     return JSON.parse(body);
@@ -58,7 +59,9 @@ async function parseSuccessfulResponse(response) {
   }
 }
 
-export function createAdminClient({ url, serviceRoleKey, fetchImpl = globalThis.fetch }) {
+export function createAdminClient({
+  url, serviceRoleKey, fetchImpl = globalThis.fetch, requestTimeoutMs = REQUEST_TIMEOUT_MS,
+}) {
   const baseUrl = requireUrl(url);
   const credential = requireServiceRoleKey(serviceRoleKey);
   if (typeof fetchImpl !== 'function') throw new Error('Network fetch is unavailable');
@@ -71,19 +74,21 @@ export function createAdminClient({ url, serviceRoleKey, fetchImpl = globalThis.
 
   async function request(path, options = {}) {
     const target = new URL(path, baseUrl);
+    const signal = globalThis.AbortSignal.timeout(requestTimeoutMs);
     try {
       const response = await fetchExactOriginResponse(baseUrl, target, {
         fetchImpl,
         method: options.method,
         headers: { ...headers, ...options.headers },
         body: options.body,
-        signal: options.signal ?? globalThis.AbortSignal.timeout(REQUEST_TIMEOUT_MS),
+        signal,
         maxRedirects: 0,
       });
       if (!response.ok) {
+        cancelResponseBody(response);
         throw new Error(`Supabase request failed with HTTP ${response.status}`);
       }
-      return await parseSuccessfulResponse(response);
+      return await parseSuccessfulResponse(response, signal);
     } catch (error) {
       if (error instanceof SourceResponseSizeError) {
         throw new Error('Supabase response exceeded size limit');
@@ -111,10 +116,11 @@ export function createAdminClient({ url, serviceRoleKey, fetchImpl = globalThis.
       const batchSize = Math.min(Math.max(options.batchSize ?? MAX_BATCH_SIZE, 1), MAX_BATCH_SIZE);
       const target = new URL(`/rest/v1/${requireIdentifier(table, 'table')}`, baseUrl);
       if (options.onConflict) target.searchParams.set('on_conflict', options.onConflict);
+      const resolution = options.ignoreDuplicates ? 'ignore-duplicates' : 'merge-duplicates';
       for (const batch of batches(rows, batchSize)) {
         await request(`${target.pathname}${target.search}`, {
           method: 'POST',
-          headers: { prefer: 'resolution=merge-duplicates,return=minimal' },
+          headers: { prefer: `resolution=${resolution},return=minimal` },
           body: JSON.stringify(batch),
         });
       }

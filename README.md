@@ -22,7 +22,7 @@ bun run dev
 
 Use only the public Supabase URL and anonymous key in `PUBLIC_*` variables. Keep the service-role key in server or workflow configuration. Never commit credentials.
 
-The site uses Astro 7 static output, React 19 islands, Tailwind CSS 4, and Bun 1.4. Cloudflare Pages hosts the site. Supabase Postgres stores ingested records with row-level security, browser-safe read views, and service-role ingestion functions.
+The site uses Astro 7 static output, React 19 islands, Tailwind CSS 4, and Bun 1.4.5. Cloudflare Pages hosts the site. Supabase Postgres stores ingested records with row-level security, browser-safe read views, and service-role ingestion functions.
 
 ## Checks and operations
 

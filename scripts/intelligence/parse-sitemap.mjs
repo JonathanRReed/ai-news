@@ -59,14 +59,22 @@ export function parseSitemap(source, xml) {
     });
 }
 
+const XAI_TITLE_SUFFIXES = [' | SpaceX Super Intelligence', ' | SpaceXSI', ' | xAI'];
 const TITLE_SUFFIXES = new Map([
-  ['xai-news-sitemap', [' | SpaceXSI', ' | xAI']],
+  ['xai-news-sitemap', XAI_TITLE_SUFFIXES],
+  ['xai-spacexsi-news-sitemap', XAI_TITLE_SUFFIXES],
+  ['xai-grok-news-sitemap', [' | Grok']],
   ['deepseek-api-news', [' | DeepSeek API Docs']],
   ['z-ai-model-blog', [' | AutoClaw Blog', ' | AutoClaw']],
+  ['anthropic-launch-pages', [' \\ Anthropic']],
+  ['thinking-machines-blog', [' - Thinking Machines Lab']],
+  ['thinking-machines-news', [' - Thinking Machines Lab']],
 ]);
 const CHANGELOG_SUMMARY_LENGTH = 280;
 // Sitemap lastmod tracks edits, not publication. These sources must date from the page or be skipped.
-const PAGE_DATED_SOURCES = new Set(['xai-news-sitemap', 'deepseek-api-news', 'z-ai-model-blog']);
+const PAGE_DATED_SOURCES = new Set([
+  'xai-news-sitemap', 'xai-grok-news-sitemap', 'deepseek-api-news', 'z-ai-model-blog',
+]);
 
 function utcDate(year, month, day) {
   const date = new Date(Date.UTC(year, month - 1, day));
@@ -104,7 +112,12 @@ export function discoveryDate(source, entry) {
 }
 
 function sourcePageDate(source, html, canonical) {
-  return source.sourceKey === 'deepseek-api-news' ? deepseekNewsDate(html, canonical) : null;
+  if (source.sourceKey === 'deepseek-api-news') return deepseekNewsDate(html, canonical);
+  if (source.sourceKey === 'anthropic-launch-pages' && rootLevelPage(source, new URL(canonical).pathname)) {
+    const date = html.match(/<div class="landing">\s*<p class="eyebrow">([A-Za-z]+ \d{1,2}, \d{4})<\/p>/)?.[1];
+    if (date) return normalizeDate(date + ' UTC');
+  }
+  return null;
 }
 
 function attribute(tag, name) {
@@ -115,7 +128,7 @@ function attribute(tag, name) {
 function metaContent(html, key) {
   const tags = [...html.matchAll(/<meta\b[^>]*>/gi)].map((match) => match[0]);
   const matching = tags.find((tag) => {
-    return attribute(tag, 'property') === key || attribute(tag, 'name') === key;
+    return attribute(tag, 'property') === key || attribute(tag, 'name') === key || attribute(tag, 'itemprop') === key;
   });
   return matching ? attribute(matching, 'content') : '';
 }
@@ -171,7 +184,7 @@ function structuredPublicationDate(source, html, canonical) {
 export function parsePageMetadata(source, html, requestUrl, options = {}) {
   const rawCanonical = canonicalLink(html);
   const canonical = rawCanonical ? webUrl(source, rawCanonical) : webUrl(source, requestUrl);
-  if (!canonical) return null;
+  if (!canonical || (source.pageDatesOnly && !includedPath(source, canonical.pathname))) return null;
 
   const title = titleWithoutSuffix(
     source,
@@ -187,7 +200,7 @@ export function parsePageMetadata(source, html, requestUrl, options = {}) {
     structuredPublicationDate(source, html, canonical) ||
     sourcePageDate(source, html, canonical) ||
     (rootPage ? singleTimeElementDate(html) : null) ||
-    (PAGE_DATED_SOURCES.has(source.sourceKey) || rootPage ? null : normalizeDate(options.lastModified));
+    (source.pageDatesOnly || PAGE_DATED_SOURCES.has(source.sourceKey) || rootPage ? null : normalizeDate(options.lastModified));
   if (!title || !publishedAt) return null;
 
   return {

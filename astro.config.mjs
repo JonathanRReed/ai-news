@@ -3,6 +3,7 @@ import { URL } from "node:url";
 import { defineConfig } from "astro/config";
 import react from "@astrojs/react";
 import sitemap from "@astrojs/sitemap";
+import babel from "@rolldown/plugin-babel";
 import tailwindcss from "@tailwindcss/vite";
 import { articleSourceIdentity } from "./src/lib/articleSourceIdentity.mjs";
 import { admittedArticles } from "./src/lib/articleAdmission.ts";
@@ -62,11 +63,7 @@ for (const article of legacyArticles) {
 
 export default defineConfig({
   integrations: [
-    react({
-      babel: {
-        plugins: [["babel-plugin-react-compiler", {}]]
-      }
-    }),
+    react(),
     sitemap({
       filter: (page) => !deferredDigestUrls.has(page) && (!page.startsWith(ARTICLE_PREFIX) || articleUrlInSitemap(page)),
       serialize(item) {
@@ -83,7 +80,10 @@ export default defineConfig({
     assets: "_astro"
   },
   vite: {
-    plugins: [tailwindcss()],
+    plugins: [
+      tailwindcss(),
+      babel({ plugins: ["babel-plugin-react-compiler"] })
+    ],
     build: {
       cssCodeSplit: true,
       minify: "esbuild",

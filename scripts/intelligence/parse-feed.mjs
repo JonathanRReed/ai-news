@@ -43,9 +43,10 @@ function attrValue(tag, attrName) {
   return match ? decodeXml(match[1]).trim() : '';
 }
 
-function validWebUrl(source, value) {
+function validWebUrl(source, value, baseUrl) {
   try {
-    return admittedHttpsUrl(source, stripMarkup(value)).toString();
+    const url = stripMarkup(value);
+    return admittedHttpsUrl(source, url, /^\/(?![/\\\s])/.test(url) ? baseUrl : undefined).toString();
   } catch {
     return '';
   }
@@ -68,6 +69,11 @@ function atomLink(entry) {
 export function parseRss(source, xml, options = {}) {
   const maxItems = options.maxItems ?? 100;
   return blocks(xml, 'item').slice(0, maxItems).map((item) => {
+    if (source.rssCategories?.length
+      && !blocks(item, 'category').some((category) => (
+        source.rssCategories.includes(stripMarkup(tagValue(category, 'category')))
+      ))) return null;
+
     const url = validWebUrl(source, tagValue(item, 'link') || tagValue(item, 'guid'));
     const title = stripMarkup(tagValue(item, 'title'));
     const publishedAt = validDate(tagValue(item, 'pubDate') || tagValue(item, 'dc:date'));
@@ -93,7 +99,7 @@ export function parseRss(source, xml, options = {}) {
 export function parseAtom(source, xml, options = {}) {
   const maxItems = options.maxItems ?? 100;
   return blocks(xml, 'entry').slice(0, maxItems).map((entry) => {
-    const url = validWebUrl(source, atomLink(entry) || tagValue(entry, 'id'));
+    const url = validWebUrl(source, atomLink(entry) || tagValue(entry, 'id'), source.endpointUrl);
     const title = stripMarkup(tagValue(entry, 'title'));
     const publishedAt = validDate(tagValue(entry, 'published') || tagValue(entry, 'updated'));
     const content = stripMarkup(tagValue(entry, 'summary') || tagValue(entry, 'content'));

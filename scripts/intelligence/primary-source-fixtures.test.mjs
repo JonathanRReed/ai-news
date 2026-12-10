@@ -63,6 +63,42 @@ describe('xAI news sitemap', () => {
       { url: 'https://x.ai/news/grok-4-7', title: 'Introducing Grok 4.7', published_at: '2026-09-21T00:00:00.000Z' },
     ]);
   });
+
+  test('follows the publisher split across the SpaceXSI and Grok sitemaps', async () => {
+    const spacex = sourceFor('xai-spacexsi-news-sitemap');
+    const grok = sourceFor('xai-grok-news-sitemap');
+    const voiceUrl = 'https://grok.com/news/grok-voice-3';
+    const launchUrl = 'https://spacexsi.com/news/grok-4-7';
+    const newUrl = 'https://grok.com/news/the-total-economic-impact-of-grok-build';
+    const fetchImpl = siteFetch({
+      'https://spacexsi.com/sitemap.xml': await fixture('xai-spacexsi-sitemap.xml'),
+      'https://grok.com/sitemap.xml': await fixture('xai-grok-sitemap.xml'),
+      [launchUrl]: await fixture('xai-moved-grok-4-7.html'),
+      [voiceUrl]: await fixture('xai-moved-grok-voice-3.html'),
+      [newUrl]: await fixture('xai-grok-economic-impact.html'),
+    });
+
+    expect(spacex.endpointUrl).toBe('https://spacexsi.com/sitemap.xml');
+    expect(grok.endpointUrl).toBe('https://grok.com/sitemap.xml');
+    const spacexResult = await fetchSource(spacex, { fetchImpl });
+    const grokResult = await fetchSource(grok, { fetchImpl });
+
+    expect(spacexResult.status).toBe('success');
+    expect(spacexResult.items).toHaveLength(1);
+    expect(spacexResult.items[0]).toMatchObject({
+      url: launchUrl,
+      title: 'Introducing Grok 4.7',
+      published_at: '2026-09-21T00:00:00.000Z',
+    });
+    expect(grokResult.status).toBe('success');
+    expect(grokResult.items.map(({ url }) => url)).toEqual([newUrl, voiceUrl]);
+    expect(grokResult.items[1]).toMatchObject({
+      title: 'Introducing Grok Voice 3.0',
+      published_at: '2026-10-14T00:00:00.000Z',
+    });
+    expect(parsePageMetadata(grok, '<title>Undated post | Grok</title>',
+      voiceUrl, { lastModified: '2026-10-14' })).toBeNull();
+  });
 });
 
 describe('DeepSeek API news sitemap', () => {

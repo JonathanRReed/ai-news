@@ -21,3 +21,22 @@ test("saved archive lookup resolves a retained source alias to its exported repo
     globalThis.fetch = originalFetch;
   }
 });
+
+test("a failed archive download is not remembered, so trying again can succeed", async () => {
+  const originalFetch = globalThis.fetch;
+  // A fresh module instance: the test above already cached a successful download.
+  const specifier = "./fetchArticlesPage.js?retry";
+  const { fetchSavedArticles: fresh } = await import(specifier) as typeof import("./fetchArticlesPage.js");
+  let calls = 0;
+  globalThis.fetch = Object.assign(async () => {
+    calls += 1;
+    return calls === 1 ? new Response("down", { status: 503 }) : new Response("[]");
+  }, { preconnect: originalFetch.preconnect });
+  try {
+    expect(await fresh(["any"]).catch((error: Error) => error.message)).toContain("archive is unavailable");
+    expect(await fresh(["any"])).toEqual([]);
+    expect(calls).toBe(2);
+  } finally {
+    globalThis.fetch = originalFetch;
+  }
+});

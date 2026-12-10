@@ -11,7 +11,7 @@ export const PAGE_SIZE = 20;
 const SUPPLEMENTAL_ARTICLES_PATH = '/data/provider-feed.json';
 const SUPABASE_TIMEOUT_MS = 2_500;
 const REST_VIEW = 'intelligence_feed_v1';
-let supplementalArticlesPromise: Promise<Article[]> | null = null;
+let supplementalArticlesPromise: Promise<Article[] | null> | null = null;
 
 export type ArticleFilters = IntelligenceFilters;
 
@@ -32,29 +32,32 @@ function yieldToMain(): Promise<void> {
   return new Promise((resolve) => { globalThis.setTimeout(resolve, 0); });
 }
 
-async function fetchSupplementalArticles(): Promise<Article[]> {
-  if (supplementalArticlesPromise) return supplementalArticlesPromise;
-  supplementalArticlesPromise = (async () => {
+/** null when the download failed. A failure is not remembered, so trying again fetches again. */
+async function fetchSupplementalArticles(): Promise<Article[] | null> {
+  supplementalArticlesPromise ??= (async () => {
     try {
       const response = await fetch(SUPPLEMENTAL_ARTICLES_PATH, { signal: AbortSignal.timeout(8000) });
-      if (!response.ok) return [];
+      if (!response.ok) return null;
       const data: unknown = await response.json();
-      if (!Array.isArray(data)) return [];
+      if (!Array.isArray(data)) return null;
       await yieldToMain();
       const rows = data.filter(isArticle);
       await yieldToMain();
       return admittedArticles(rows, { includeInternalBuilds: true });
     } catch {
-      return [];
+      return null;
     }
   })();
-  return supplementalArticlesPromise;
+  const articles = await supplementalArticlesPromise;
+  if (!articles) supplementalArticlesPromise = null;
+  return articles;
 }
 
 export async function fetchSavedArticles(ids: string[]): Promise<Article[]> {
   const wanted = new Set(ids.filter(Boolean));
   if (wanted.size === 0) return [];
   const articles = await fetchSupplementalArticles();
+  if (!articles) throw new Error('The saved story archive is unavailable');
   return articles.filter((article) => articleSourceRouteIds(article).some((id) => wanted.has(id)));
 }
 
@@ -102,11 +105,9 @@ export async function fetchArticlesPage(
   // Without the live feed, the SSR seed alone has no cursor into the rest of the cache, so
   // a reader would be stuck on the first 20 stories. Load the export whenever the fallback
   // page is empty or cannot continue.
-  let cacheMissing = false;
   if (page.state !== 'live' && (page.data.length === 0 || !page.nextCursor)) {
     const staticArticles = await fetchSupplementalArticles();
-    cacheMissing = staticArticles.length === 0;
-    if (!cacheMissing) {
+    if (staticArticles?.length) {
       page = await fetchIntelligencePage(filters, pageParam, {
         supabaseUrl: SUPABASE_URL,
         anonKey: SUPABASE_REST_HEADERS.apikey,
@@ -114,11 +115,14 @@ export async function fetchArticlesPage(
         pageSize: PAGE_SIZE,
         timeoutMs: SUPABASE_TIMEOUT_MS,
       });
+    } else if (page.data.length === 0) {
+      // No matches in a loaded cache is an empty result. No cache at all is an outage.
+      throw new Error('The live feed and verified cache are unavailable');
+    } else {
+      // The seeded rows are not the end of the list. Keep a cursor so Load more can retry.
+      const last = page.data[page.data.length - 1];
+      page = { ...page, nextCursor: { publishedAt: last.published_at, id: last.id } };
     }
-  }
-  // No matches in a loaded cache is an empty result, not an outage.
-  if (page.state === 'degraded' && page.data.length === 0 && cacheMissing) {
-    throw new Error('The live feed and verified cache are unavailable');
   }
   return {
     data: admittedArticles(page.data.map(toArticle)),

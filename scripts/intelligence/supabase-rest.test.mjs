@@ -4,6 +4,22 @@ import { createAdminClient } from './supabase-rest.mjs';
 const serviceRoleKey = 'service-role-secret-for-tests';
 
 describe('createAdminClient', () => {
+  test('times out if Supabase sends headers and stalls the response body', async () => {
+    let calls = 0;
+    const client = createAdminClient({
+      url: 'https://local-fixture.example',
+      serviceRoleKey: 'test-key',
+      requestTimeoutMs: 50,
+      fetchImpl: async () => {
+        calls += 1;
+        return new globalThis.Response(new globalThis.ReadableStream());
+      },
+    });
+
+    await expect(client.rpc('record_intelligence_source_run')).rejects.toThrow('Supabase network request failed');
+    expect(calls).toBe(1);
+  }, 1_500);
+
   test('batches upserts and sends the service credential only in headers', async () => {
     const calls = [];
     const client = createAdminClient({
@@ -47,6 +63,24 @@ describe('createAdminClient', () => {
 
     expect(message).toContain('HTTP 500');
     expect(message).not.toContain(serviceRoleKey);
+  });
+
+  test('sends insert-only conflict resolution when requested', async () => {
+    let headers;
+    const client = createAdminClient({
+      url: 'https://example.supabase.co',
+      serviceRoleKey,
+      fetchImpl: async (_url, options) => {
+        headers = options.headers;
+        return new Response('', { status: 201 });
+      },
+    });
+
+    await client.upsertRows('content_items', [{ canonical_url: 'https://example.com/item' }], {
+      onConflict: 'canonical_url',
+      ignoreDuplicates: true,
+    });
+    expect(headers.prefer).toBe('resolution=ignore-duplicates,return=minimal');
   });
 
   test('supports service-role RPC calls without exposing the key in the payload', async () => {

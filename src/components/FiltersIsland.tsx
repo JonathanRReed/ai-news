@@ -82,6 +82,10 @@ export default function FiltersIsland({ filters, setFilters, density, setDensity
       return { ...f, topics: next };
     });
 
+  const searchScope = view === "saved"
+    ? "saved stories"
+    : filters.company && filters.company !== "All" ? `${filters.company} stories` : "all stories";
+
   const views = VIEWS.map((v) => (
     v.value === "saved" && savedCount > 0 ? { ...v, label: `Saved ${savedCount}` } : v
   ));
@@ -100,7 +104,7 @@ export default function FiltersIsland({ filters, setFilters, density, setDensity
           id="article-search"
           type="search"
           inputMode="search"
-          placeholder="Search every tracked source"
+          placeholder={`Search ${searchScope}`}
           className="focus-industrial h-full min-h-[52px] w-full border-none bg-transparent py-3 pl-12 pr-12 text-base text-white placeholder:text-text-2"
           value={filters.q || ""}
           maxLength={MAX_SEARCH_QUERY_LENGTH}

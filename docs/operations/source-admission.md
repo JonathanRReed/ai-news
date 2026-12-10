@@ -95,13 +95,10 @@ section index itself. A prefix without a trailing slash, such as `/claude-`,
 admits only single root-level pages, and those pages must carry their own
 publication date; sitemap `lastmod` is never used for them.
 
-The same pass found that `x.ai/sitemap.xml` now lists only `spacexsi.com` URLs
-and `x.ai` redirects there, so the xAI news sitemap parses no admitted pages.
-It stays unchanged until a host change can keep existing `x.ai` records from
-being duplicated. The Qwen blog feed is reachable but its newest entry is from
-2025-09, so it is no longer required. The Qwen Cloud model changelog was not
-admitted: its sitemap is empty and its dated sections mix in third-party
-models. The Roo Code repository is archived, so its release feed is inactive.
+The Qwen blog feed is reachable but its newest entry is from 2025-09, so it is
+no longer required. The Qwen Cloud model changelog has an empty sitemap and
+its dated sections mix in third-party models. The Roo Code repository is
+archived, so its release feed is inactive.
 
 The 2026-12-03 direct verification pass added the Qwen Research feed at
 `qwen.ai/research/rss`. The Qwen GitHub organization names `qwen.ai` as its
@@ -114,18 +111,54 @@ the same pass and not admitted. It is a single documentation page with no feed,
 the sitemap named in `robots.txt` returns HTTP 404, and its dated rows mix
 Qwen models with models from other makers.
 
+The 2026-12-09 check found that old xAI news URLs redirect to `spacexsi.com`
+or `grok.com`. Both sites publish sitemaps and date articles in the page
+metadata. The collector uses both sitemaps and reads only `/news/` pages.
+When a new URL has the same path and publication day as a stored `x.ai`
+article, the collector keeps the stored record. The old `xai-news-sitemap`
+key stays in the catalog, inactive, with its `x.ai` endpoint, so the stored
+`x.ai` records keep their article pages. The SpaceXSI sitemap has its own key.
+
 ## Adding or changing a source
 
-1. Verify the organization and canonical endpoint through its first-party site
-   or official repository.
-2. Add or update the entity and source definition.
-3. Add a minimal fixture when a new parser behavior is required.
-4. Run structural validation and the complete Bun suite.
-5. Run a bounded live verification and record the date.
-6. Keep the source optional for its first successful scheduled-equivalent run.
-7. Mark it required only after it has passed both a direct check and one complete
-   scheduled-equivalent refresh.
+1. Find the feed, sitemap, or release repository on the publisher's own site.
+2. Run a bounded `fetchSource` check. Check the media type, newest title,
+   publication date, canonical URL, and unique record identities. For a sitemap,
+   confirm the newest articles fit the page cap. Use `pageDatesOnly` when the
+   publisher dates its articles. Sitemap modification dates can order fetches.
+3. Add the entity and source to the manifest with the verification date. Add a
+   fixture for each new feed or page shape. If the channel fails the checks, put
+   the entity or channel on the watchlist and record why.
+4. Run `bun run sources:validate`, `bun run sources:seed`, and `bun test`.
+5. Keep the new source optional until it passes a full scheduled refresh.
+6. When replacing an endpoint that already has records, keep the old source
+   key and URL in the catalog for historical routes. Give the replacement its
+   own key.
 
 Do not activate an endpoint because it looks conventional. The rejected guesses
 in the initial audit included several `/rss.xml` and `/feed/` URLs that returned
 404, 410, or HTML despite resembling feed paths.
+
+## December 9 source checks
+
+The Keyword's AI feed uses the Google DeepMind entity because its posts
+include first-party Gemini and DeepMind updates. Google Research has its own
+feed. The general Google Developers feed also publishes posts outside AI.
+
+The GitHub Copilot feed selects GitHub's `Copilot` label from the general
+changelog. ElevenLabs selects the publisher's product, company, and research
+categories. Black Forest Labs publishes new FLUX posts without sitemap
+modification dates, so its source uses FLUX post paths to fit the page cap.
+Thinking Machines Lab's blog and newsroom have separate path filters so each
+section fits the cap.
+
+Perplexity and OpenRouter have official SDK release feeds. Their main changelog
+feeds need section URL support. Perplexity also reuses the same monthly URL
+for several entries. Windsurf's changelog redirects to Devin Desktop, whose
+entries also use section URLs. Those changelogs stay on the watchlist.
+
+llama.cpp stays on the watchlist. Every merged commit publishes a numbered
+build such as `b13132`, about seven a day, and no release carries a name. The
+Vercel AI SDK tags every workspace package (`ai@7.1.4`, `@ai-sdk/openai@3.0.2`),
+and LangChain and LangGraph tag Python packages as `name==version`. The feed
+folds those tags into one package release row per project per UTC day.

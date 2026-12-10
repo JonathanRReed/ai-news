@@ -1,7 +1,8 @@
 /* global KeyboardEvent */
-import React, { memo, useState, useEffect, useRef, useMemo, useCallback } from "react";
+import React, { memo, useState, useEffect, useLayoutEffect, useRef, useMemo, useCallback } from "react";
 import PublisherText from "./PublisherText.js";
 import { admittedArticles, articleSourceRouteIndex } from "../lib/articleAdmission.js";
+import { articleFiltersKey } from "../hooks/useArticles.js";
 import { useArticlesContext } from "../hooks/useArticlesContext.js";
 import { countNewerThan, fetchSavedArticles } from "../hooks/fetchArticlesPage.js";
 import { companyLogoAlt, resolveCompanyLogo } from "../lib/companyCatalog.js";
@@ -12,6 +13,7 @@ import type { FeedKind, FeedView } from "./ArticlesIslandWrapper.js";
 import { boundedSearchTerms, matchesArticleFilters } from "../lib/intelligenceClient.js";
 import { truncateArticleExcerpt } from "../lib/articleExcerpt.js";
 import { articlePath } from "../lib/articleRoutes.js";
+import { displayHeadline } from "../lib/displayHeadline.js";
 import { unavailableArticleSource } from "../lib/articleSourceAvailability.mjs";
 import { itemTypeLabel } from "../lib/itemTypes.js";
 import { cn } from "../lib/utils.js";
@@ -106,11 +108,12 @@ function SavedButton({ saved, onToggle, title }: { saved: boolean; onToggle: () 
 }
 
 function RowTitle({ article, kind, terms }: { article: Article; kind: RecordKind; terms: string[] }) {
-  if (kind === "story") return <>{highlightText(article.title, terms)}</>;
+  const title = displayHeadline(article);
+  if (kind === "story") return <>{highlightText(title, terms)}</>;
   return (
     <>
       {titleNeedsProject(article) && <><span className="feed-title-project">{article.company}</span>{" "}</>}
-      <span className="feed-version">{highlightText(article.title, terms)}</span>
+      <span className="feed-version">{highlightText(title, terms)}</span>
     </>
   );
 }
@@ -202,7 +205,7 @@ function FeedArticleRow({
             {hasMoreExcerpt && (
               <button
                 type="button"
-                className="mt-1 text-xs font-medium text-text-2 underline decoration-white/25 underline-offset-4 transition-colors hover:text-white hover:decoration-brand focus-industrial"
+                className="tap-up mt-1 text-xs font-medium text-text-2 underline decoration-white/25 underline-offset-4 transition-colors hover:text-white hover:decoration-brand focus-industrial"
                 aria-expanded={expanded}
                 aria-controls={previewId}
                 onClick={() => setExpanded((value) => !value)}
@@ -219,7 +222,7 @@ function FeedArticleRow({
             target="_blank"
             rel="noopener noreferrer"
             onClick={() => onOpen(article.id)}
-            className="feed-source focus-industrial"
+            className="feed-source tap-down focus-industrial"
             aria-label={`Original source${domain ? ` on ${domain}` : ""} for “${displayTitle}”`}
           >
             {domain || "Original source"}
@@ -290,7 +293,7 @@ function BuildGroupRow({
                   {utcClockTime(article.published_at)}
                 </time>
                 <a href={articlePath(article.id)} onClick={() => onOpen(article.id)} className="feed-version focus-industrial">
-                  <PublisherText text={article.title} />
+                  <PublisherText text={displayHeadline(article)} />
                 </a>
                 {safeUrl && (
                   <a
@@ -332,12 +335,17 @@ export default memo(function ArticleListIsland({
   archiveDays?: string[];
   onClearFilters: () => void;
 }) {
-  const { data, isFetching, error, fetchNextPage, hasNextPage, refetch, filters } = useArticlesContext();
-  const { seen, saved, markSeen, toggleSaved: toggleSavedRoute } = readState;
+  const { data, isFetching, isPlaceholderData, error, fetchNextPage, hasNextPage, refetch, filters } = useArticlesContext();
+  const { seen, saved, markSeen, toggleSaved: toggleSavedRoute, storageBlocked } = readState;
   const savedArchiveKey = JSON.stringify([...saved].sort());
   const [loadedSavedArchiveKey, setLoadedSavedArchiveKey] = useState<string | null>(null);
   const savedArchiveLoading = view === "saved" && saved.size > 0 && loadedSavedArchiveKey !== savedArchiveKey;
   const [savedArchiveArticles, setSavedArchiveArticles] = useState<Article[]>([]);
+  const [savedArchiveFailed, setSavedArchiveFailed] = useState(false);
+  const [savedArchiveAttempt, setSavedArchiveAttempt] = useState(0);
+  const savedFailed = view === "saved" && saved.size > 0 && savedArchiveFailed;
+  // Unsaving in the Saved view takes the row away, so the last one can be put back.
+  const [removedFromSaved, setRemovedFromSaved] = useState<string[] | null>(null);
   // Seed "now" from a build-time timestamp (prop) so the SSR/crawler render shows real
   // relative times instead of "Just now"; the effect then refreshes to the live clock.
   const [nowMs, setNowMs] = useState(now);
@@ -374,18 +382,26 @@ export default memo(function ArticleListIsland({
   const toggleSaved = useCallback((id: string) => {
     const savedIds = (sourceRouteIds.get(id) ?? [id]).filter((routeId) => saved.has(routeId));
     for (const routeId of savedIds.length ? savedIds : [id]) toggleSavedRoute(routeId);
-  }, [sourceRouteIds, saved, toggleSavedRoute]);
+    setRemovedFromSaved(view === "saved" && savedIds.length ? savedIds : null);
+  }, [sourceRouteIds, saved, toggleSavedRoute, view]);
 
   useEffect(() => {
     if (view !== "saved" || savedArchiveKey === "[]") return;
     let cancelled = false;
-    fetchSavedArticles(JSON.parse(savedArchiveKey) as string[]).then((articles) => {
-      if (!cancelled) { setSavedArchiveArticles(articles); setLoadedSavedArchiveKey(savedArchiveKey); }
-    });
+    fetchSavedArticles(JSON.parse(savedArchiveKey) as string[])
+      .then((articles) => {
+        if (!cancelled) { setSavedArchiveArticles(articles); setSavedArchiveFailed(false); }
+      })
+      .catch(() => {
+        if (!cancelled) setSavedArchiveFailed(true);
+      })
+      .finally(() => {
+        if (!cancelled) setLoadedSavedArchiveKey(savedArchiveKey);
+      });
     return () => {
       cancelled = true;
     };
-  }, [savedArchiveKey, view]);
+  }, [savedArchiveKey, view, savedArchiveAttempt]);
 
   const dataState = useMemo(() => {
     const pages = data?.pages ?? [];
@@ -410,11 +426,16 @@ export default memo(function ArticleListIsland({
   }, [allArticles, view, kind, seen, saved, sourceRouteIds]);
 
   const [visibleCount, setVisibleCount] = useState(20);
-  const [pendingIncrease, setPendingIncrease] = useState(false);
-  const [loadMoreError, setLoadMoreError] = useState(false);
+  const [paginationStatus, setPaginationStatus] = useState<"loading" | "error" | null>(null);
+  const pendingIncrease = paginationStatus === "loading";
+  const loadMoreError = paginationStatus === "error";
+  const pageRequest = useRef<symbol | null>(null);
+  const paginationKey = articleFiltersKey(filters);
   const [newCount, setNewCount] = useState(0);
   const [pendingNewStories, setPendingNewStories] = useState(false);
   const [newStoriesDismissed, setNewStoriesDismissed] = useState(false);
+  const [newStoriesFailed, setNewStoriesFailed] = useState(false);
+  const [checkingLive, setCheckingLive] = useState(false);
   // The selection is a record, not a position: opening a build group above it must not move it.
   const [selectedKey, setSelectedKey] = useState<string | null>(null);
   const [showHelp, setShowHelp] = useState(false);
@@ -439,7 +460,12 @@ export default memo(function ArticleListIsland({
   useEffect(() => {
     setVisibleCount(20);
     setSelectedKey(null);
+    setRemovedFromSaved(null);
   }, [view, kind, filters.company, filters.q, filters.topics]);
+  useLayoutEffect(() => {
+    setPaginationStatus(null);
+    return () => { pageRequest.current = null; };
+  }, [paginationKey]);
   /* eslint-enable react-hooks/set-state-in-effect */
 
   const visibleArticles = articles.slice(0, visibleCount);
@@ -483,40 +509,62 @@ export default memo(function ArticleListIsland({
   // item), so Unread/Saved views don't over-count things already in the list.
   const latestLoadedTs = allArticles.length > 0 ? new Date(allArticles[0].published_at).getTime() : 0;
   const canFetchNextPage = view !== "saved" && hasNextPage;
-  const loadedLabel = canFetchNextPage ? `${visibleArticles.length} loaded` : `${visibleArticles.length} total`;
+  const hasMore = canFetchNextPage || visibleCount < articles.length;
+  // A cursor with no next page to fetch means the feed hit its page limit, not the end.
+  const atFeedLimit = view !== "saved" && !hasMore && Boolean(data?.pages.at(-1)?.next);
   const searchTerms = boundedSearchTerms(filters.q);
+  // Unread and record type narrow what is already in the browser, so the count says out of how many.
+  const narrowedHere = view === "unread" || kind !== "all";
+  const shown = visibleArticles.length;
+  const matchNoun = searchTerms.length ? (shown === 1 ? "match" : "matches") : null;
+  const countLabel = view === "saved"
+    ? `${shown} saved`
+    : narrowedHere
+      ? `${shown} of ${allArticles.length} loaded${matchNoun ? " matches" : ""}`
+      : `${shown} ${matchNoun ?? (hasMore || atFeedLimit ? "shown" : "total")}${hasMore ? ", more below" : ""}`;
 
-  // A rejected page fetch must never leave the button stuck on its loading label, so the
-  // pending flag is cleared in a finally and the failure gets a visible line of its own.
   const loadMoreStories = async () => {
     const needsFetch = canFetchNextPage && visibleCount + 20 > articles.length;
     if (!needsFetch) {
       setVisibleCount((c) => c + 20);
       return;
     }
-    setLoadMoreError(false);
-    setPendingIncrease(true);
+    const request = Symbol();
+    pageRequest.current = request;
+    setPaginationStatus("loading");
     try {
       await fetchNextPage({ throwOnError: true });
+      if (pageRequest.current !== request) return;
       setVisibleCount((c) => c + 20);
+      setPaginationStatus(null);
     } catch {
-      setLoadMoreError(true);
-    } finally {
-      setPendingIncrease(false);
+      if (pageRequest.current === request) setPaginationStatus("error");
     }
   };
 
   const loadNewStories = async () => {
-    setLoadMoreError(false);
+    setNewStoriesFailed(false);
     setPendingNewStories(true);
     try {
       await refetch({ throwOnError: true });
       setNewCount(0);
     } catch {
-      setLoadMoreError(true);
+      setNewStoriesFailed(true);
     } finally {
       setPendingNewStories(false);
     }
+  };
+
+  const checkLiveFeed = async () => {
+    setCheckingLive(true);
+    await refetch();
+    setCheckingLive(false);
+  };
+
+  const retrySavedArchive = () => {
+    setSavedArchiveFailed(false);
+    setLoadedSavedArchiveKey(null);
+    setSavedArchiveAttempt((attempt) => attempt + 1);
   };
 
   /* eslint-disable react-hooks/set-state-in-effect */
@@ -653,13 +701,43 @@ export default memo(function ArticleListIsland({
     };
   }, [showHelp]);
 
-  if (error) {
+  const savedNotices = (
+    <>
+      {removedFromSaved && (
+        <p role="status" className="feed-notice">
+          Removed from saved.
+          <button
+            type="button"
+            className="feed-notice-action focus-industrial"
+            onClick={() => { removedFromSaved.forEach(toggleSavedRoute); setRemovedFromSaved(null); }}
+          >
+            Undo
+          </button>
+        </p>
+      )}
+      {storageBlocked && saved.size > 0 && (
+        <p role="status" className="feed-notice">This browser is blocking storage, so saved stories last only until you leave.</p>
+      )}
+    </>
+  );
+
+  const feedLimitNotice = (
+    <p className="text-sm text-text-2">
+      The feed shows up to ten pages. Browse <a className="text-white underline decoration-brand decoration-2 underline-offset-4 hover:text-brand-hover focus-industrial" href="/stories/">All stories</a>.
+    </p>
+  );
+
+  // Rows already on screen stay there when a later request fails.
+  if (error && allArticles.length === 0 && view !== "saved") {
     return (
       <div className="mt-8 border border-brand bg-bg-1 p-6">
         <p className="micro-label mb-3 text-brand-hover">Couldn&apos;t load the live feed</p>
         <p className="max-w-2xl text-base leading-relaxed text-text-2">
-          The current feed could not be loaded. Refresh in a moment, or browse <a className="text-white underline decoration-brand decoration-2 underline-offset-4 hover:text-brand-hover focus-industrial" href="/digest/daily/">News by date</a> for stories included in the latest published snapshot.
+          The current feed could not be loaded. Try again, or browse <a className="text-white underline decoration-brand decoration-2 underline-offset-4 hover:text-brand-hover focus-industrial" href="/digest/daily/">News by date</a> for stories included in the latest published snapshot.
         </p>
+        <button type="button" className="signal-button mt-6" onClick={() => refetch()}>
+          Try again
+        </button>
       </div>
     );
   }
@@ -671,21 +749,33 @@ export default memo(function ArticleListIsland({
   if (!isFetching && visibleArticles.length === 0) {
     const reason =
       view === "saved"
-        ? saved.size === 0 ? "You haven't saved any stories yet. Tap the bookmark on a card to keep it here." : "No saved stories are available in this view. Clear filters or try again later."
+        ? saved.size === 0
+          ? "You haven't saved any stories yet. Use the bookmark on a story to keep it here."
+          : savedFailed
+            ? "Your saved stories could not be loaded. They are still saved in this browser."
+            : "None of your saved stories match this view."
         : view === "unread"
           ? "You're all caught up. Every loaded story has been opened."
           : kind !== "all"
             ? `No ${kind === "news" ? "news stories" : "software releases"} in the stories loaded so far.`
             : "Try a different lab, topic or search term.";
     return (
+      <>
+      {savedNotices}
       <div className="mt-8 border border-white/20 bg-bg-1 p-8">
         <p className="micro-label mb-3 text-white">Nothing to show here</p>
         <p className="max-w-2xl text-base leading-relaxed text-text-2">{reason}</p>
+        {savedFailed && (
+          <button type="button" className="signal-button mr-3 mt-6" onClick={retrySavedArchive}>
+            Try again
+          </button>
+        )}
         {activeFilters.length > 0 && (
           <button type="button" className="ghost-button mt-6" onClick={onClearFilters}>
             Clear filters
           </button>
         )}
+        {atFeedLimit && <div className="mt-6">{feedLimitNotice}</div>}
         {canFetchNextPage && (
           <>
             <button
@@ -703,6 +793,7 @@ export default memo(function ArticleListIsland({
           </>
         )}
       </div>
+      </>
     );
   }
 
@@ -727,15 +818,30 @@ export default memo(function ArticleListIsland({
         <div role="status" className="mb-5 border border-brand/60 bg-brand/10 p-4 text-sm leading-relaxed text-white">
           <span className="micro-label mr-2 text-brand-hover">Published snapshot</span>
           Current updates are temporarily unavailable. The newest story in this published snapshot is dated {newestPublishedLabel}.
+          {dataState === "degraded" && (
+            <button type="button" className="feed-notice-action focus-industrial -ml-2 block" onClick={checkLiveFeed} disabled={checkingLive}>
+              {checkingLive ? "Checking…" : "Try again"}
+            </button>
+          )}
         </div>
+      )}
+      {savedNotices}
+      {savedFailed && (
+        <p role="alert" className="feed-notice">
+          Some saved stories could not be loaded.
+          <button type="button" className="feed-notice-action focus-industrial" onClick={retrySavedArchive}>
+            Try again
+          </button>
+        </p>
       )}
       <p className="mb-1 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 text-xs text-text-2">
         <span>
           <span className="font-semibold text-white">{activeFilters.length > 0 ? activeFilters.join(" / ") : "All tracked sources"}</span>
           {visibleArticles.length > 0 && <>, newest {relativeTime(visibleArticles[0].published_at, nowMs)}</>}
         </span>
-        <span className="font-mono tabular-nums">
-          {searchTerms.length ? `${loadedLabel.replace("loaded", "matches loaded")}` : loadedLabel}, times in UTC
+        <span className="font-mono tabular-nums" aria-live="polite">
+          {/* The previous results stay up while the next ones load, so say so. */}
+          {isPlaceholderData ? (searchTerms.length ? "Searching…" : "Updating…") : `${countLabel}, times in UTC`}
         </span>
       </p>
 
@@ -748,7 +854,7 @@ export default memo(function ArticleListIsland({
               <div className="feed-day-head">
                 <h2 className="feed-day-title">{feedDayLabel(day.day, nowMs)}</h2>
                 {day.day !== UNDATED_DAY && archiveDaySet.has(day.day) && (
-                  <a href={`/digest/daily/${day.day}/`} className="rail-link focus-industrial">
+                  <a href={`/digest/daily/${day.day}/`} className="rail-link tap-area focus-industrial">
                     Full day
                   </a>
                 )}
@@ -784,43 +890,62 @@ export default memo(function ArticleListIsland({
       )}
 
       {newCount > 0 && !newStoriesDismissed && (
-        <div role="status" aria-live="polite" className="fixed left-1/2 z-40 -translate-x-1/2" style={{ top: "calc(var(--header-h) + var(--space-4))" }}>
-          <button
-            type="button"
-            onClick={loadNewStories}
+        <div role="status" aria-live="polite" className="pointer-events-none fixed inset-x-0 z-40 flex justify-center px-4" style={{ top: "calc(var(--header-h) + var(--space-4))" }}>
+          <div
+            className="pointer-events-auto flex border border-brand/40 bg-bg-1"
+            style={{ boxShadow: "var(--shadow-1)" }}
             onKeyDown={(event) => {
               // The global handler ignores Escape while a button holds focus, so dismiss here too.
               if (event.key === "Escape") setNewStoriesDismissed(true);
             }}
-            disabled={pendingNewStories}
-            className="focus-industrial flex min-h-[var(--control-h)] items-center gap-2 border border-brand/40 bg-bg-1/85 px-4 py-2 backdrop-blur-glass transition-colors hover:border-brand disabled:cursor-not-allowed disabled:opacity-60"
-            style={{ boxShadow: "var(--shadow-1)" }}
           >
-            <span className="h-1.5 w-1.5 animate-pulse bg-brand" aria-hidden="true"></span>
-            <span className="micro-label tabular-nums text-white">
-              {pendingNewStories
-                ? "Loading new stories…"
-                : `Load ${newCount} new ${newCount === 1 ? "story" : "stories"}`}
-            </span>
-          </button>
-          <p className="micro-label mt-1 text-center text-text-2">Press Esc to dismiss</p>
+            <button
+              type="button"
+              onClick={loadNewStories}
+              disabled={pendingNewStories}
+              className="focus-industrial flex min-h-[var(--control-h)] items-center gap-2 px-4 py-2 transition-colors hover:bg-bg-2 disabled:cursor-not-allowed disabled:opacity-60"
+            >
+              <span className="h-1.5 w-1.5 animate-pulse bg-brand" aria-hidden="true"></span>
+              <span className="micro-label tabular-nums text-white">
+                {pendingNewStories
+                  ? "Loading new stories…"
+                  : newStoriesFailed
+                    ? "Could not load. Try again"
+                    : `Load ${newCount} new ${newCount === 1 ? "story" : "stories"}`}
+              </span>
+            </button>
+            <button
+              type="button"
+              onClick={() => setNewStoriesDismissed(true)}
+              className="focus-industrial flex min-h-11 min-w-11 items-center justify-center border-l border-white/20 text-text-2 transition-colors hover:text-white"
+              aria-label="Dismiss new stories notice"
+            >
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="square" aria-hidden="true">
+                <path d="M6 6l12 12M18 6L6 18" />
+              </svg>
+            </button>
+          </div>
         </div>
       )}
 
       <div className="mt-8 flex flex-col items-center">
-        <button
-          className={cn(
-            "signal-button transition-all duration-[var(--dur-base)] ease-[var(--ease-standard)] disabled:cursor-not-allowed disabled:opacity-30",
-            pendingIncrease && "opacity-80",
-          )}
-          onClick={loadMoreStories}
-          disabled={pendingIncrease || (!canFetchNextPage && visibleCount >= articles.length)}
-        >
-          {pendingIncrease ? (
-            <span className="mr-2 inline-block h-4 w-4 animate-spin border-2 border-white/30 border-t-white align-middle"></span>
-          ) : null}
-          {pendingIncrease ? "Loading…" : !canFetchNextPage && visibleCount >= articles.length ? "All caught up" : "Load 20 more"}
-        </button>
+        {hasMore ? (
+          <button
+            type="button"
+            className="signal-button disabled:cursor-not-allowed disabled:opacity-60"
+            onClick={loadMoreStories}
+            disabled={pendingIncrease}
+          >
+            {pendingIncrease && (
+              <span className="mr-2 inline-block h-4 w-4 animate-spin border-2 border-white/30 border-t-white align-middle"></span>
+            )}
+            {pendingIncrease ? "Loading…" : narrowedHere ? "Load older stories" : "Load 20 more"}
+          </button>
+        ) : atFeedLimit ? (
+          feedLimitNotice
+        ) : view !== "saved" && (
+          <p className="font-mono text-xs text-text-2">{searchTerms.length ? "No more matches" : "No older stories"}</p>
+        )}
         {loadMoreError && (
           <p role="alert" className="mt-3 text-sm leading-relaxed text-brand-hover">
             More stories could not be loaded. Try again in a moment.

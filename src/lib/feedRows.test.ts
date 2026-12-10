@@ -1,6 +1,6 @@
 import { describe, expect, test } from "bun:test";
 import { feedDayLabel, groupFeedDays, groupFeedRows, rowExcerpt, utcClockTime } from "./feedRows.js";
-import { buildGroupLabel, isReleaseRecord, recordDisplayTitle, recordKind, recordKindLabel } from "./releaseKind.js";
+import { buildFlavor, buildGroupLabel, isReleaseRecord, recordDisplayTitle, recordKind, recordKindLabel } from "./releaseKind.js";
 import type { Article } from "../types/article.js";
 
 function article(id: string, publishedAt: string, company: string, title: string, sourceKey = "example-news"): Article {
@@ -66,6 +66,20 @@ describe("record kinds", () => {
     expect(buildGroupLabel([pkg, alpha])).toBe("2 builds and package releases");
   });
 
+  test.each(["langchain-core==1.2.0", "sdk==0.4.15"])("folds the Python package tag %s as a package release", (title) => {
+    const pkg = release("py", "2026-12-08T10:00:00Z", "LangChain", title);
+    expect(recordKind(pkg)).toBe("build");
+    expect(buildFlavor(pkg)).toBe("package");
+  });
+
+  test("folds every tag from a monorepo that tags each package", () => {
+    for (const title of ["ai@7.1.4", "@ai-sdk/openai@3.0.2"]) {
+      const pkg = { ...release("v", "2026-12-08T10:00:00Z", "Vercel AI SDK", title), source_key: "vercel-ai-sdk-releases" };
+      expect(recordKind(pkg)).toBe("build");
+      expect(buildFlavor(pkg)).toBe("package");
+    }
+  });
+
   test("names the project in labels when the release tag alone would not", () => {
     expect(recordDisplayTitle(release("r", "2026-09-22T10:00:00Z", "Codex CLI", "0.156.1"))).toBe("Codex CLI 0.156.1");
     expect(recordDisplayTitle(release("h", "2026-09-22T10:00:00Z", "Hermes Agent", "Hermes Agent v0.21.4"))).toBe("Hermes Agent v0.21.4");
@@ -92,6 +106,29 @@ describe("feed rows", () => {
       "c2",
       "g1",
     ]);
+  });
+
+  test("folds LangChain and LangGraph package releases separately and names each project", () => {
+    const date = "2026-12-08T10:00:00Z";
+    const rows = groupFeedRows([
+      article("chain1", date, "LangChain", "langchain==1.2.0", "langchain-releases"),
+      article("graph1", date, "LangChain", "langgraph==1.2.0", "langgraph-releases"),
+      article("chain2", date, "LangChain", "langchain-core==1.2.0", "langchain-releases"),
+      article("graph2", date, "LangChain", "langgraph-sdk==0.4.15", "langgraph-releases"),
+    ]);
+    expect(rows.map((row) => row.type === "builds" && [row.company, row.articles.map(({ id }) => id)])).toEqual([
+      ["LangChain", ["chain1", "chain2"]],
+      ["LangGraph", ["graph1", "graph2"]],
+    ]);
+  });
+
+  test("folds older release rows without a source key by company", () => {
+    const builds = ["old1", "old2"].map((id) => ({
+      ...release(id, "2026-12-08T10:00:00Z", "Tool", "v1.0.0-alpha.1"),
+      source_key: undefined,
+      item_type: "harness_release",
+    }));
+    expect(groupFeedRows(builds)).toMatchObject([{ type: "builds", company: "Tool", articles: builds }]);
   });
 
   test("keeps every record reachable and never merges across days", () => {
