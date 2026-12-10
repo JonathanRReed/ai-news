@@ -122,6 +122,31 @@ test('source alerts wait for four failures, update one issue, close on recovery,
   expect(requests.pop().slice(0, 5)).toEqual(['--method', 'PATCH', 'repos/owner/repo/issues/12', '-f', 'state=open']);
 });
 
+test('closes open source alerts missing from the receipt', async () => {
+  const requests = [];
+  const alert = (number, sourceKey, state = 'open') => ({
+    number, state, body: `<!-- ai-news-source-alert: ${sourceKey} -->\n\nFailure`,
+    user: { login: 'github-actions[bot]' },
+  });
+  await syncSourceAlerts({
+    sources: [{ sourceKey: 'active', status: 'failed', consecutiveFailures: 1 }],
+  }, {
+    repository: 'owner/repo',
+    runUrl: 'https://github.com/owner/repo/actions/runs/12345',
+    request: async (args) => {
+      if (args[0] === '--paginate') return JSON.stringify([
+        [alert(1, 'deactivated'), alert(2, 'active'), alert(3, 'gone', 'closed')],
+        [{ ...alert(4, 'unrelated'), body: 'Unrelated issue' }],
+      ]);
+      requests.push(args);
+      return '';
+    },
+  });
+  expect(requests).toEqual([[
+    '--method', 'PATCH', 'repos/owner/repo/issues/1', '-f', 'state=closed', '-f', 'state_reason=not_planned',
+  ]]);
+});
+
 describe('verification workflow', () => {
   test('has no production credentials and runs every required gate', () => {
     expect(verify).toContain('contents: read');

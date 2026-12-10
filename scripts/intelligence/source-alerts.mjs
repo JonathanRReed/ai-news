@@ -3,6 +3,7 @@ import { readFile } from 'node:fs/promises';
 import { promisify } from 'node:util';
 
 const FAILURE_THRESHOLD = 4;
+const ALERT_MARKER = /^<!-- ai-news-source-alert: [a-z0-9]+(?:-[a-z0-9]+)* -->$/;
 const ACTIONS_BOT = 'github-actions[bot]';
 const execFileAsync = promisify(execFile);
 
@@ -16,12 +17,16 @@ export async function syncSourceAlerts(receipt, { repository, runUrl, request = 
   const pages = JSON.parse(await request([
     '--paginate', '--slurp', `${endpoint}?state=all&creator=${encodeURIComponent(ACTIONS_BOT)}&per_page=100`,
   ]));
-  const issues = new Map(pages.flat()
+  const alertIssues = pages.flat()
     .filter((issue) => issue.user.login === ACTIONS_BOT)
-    .map((issue) => [issue.body?.split('\n', 1)[0], issue]));
+    .map((issue) => [issue.body?.split('\n', 1)[0], issue])
+    .filter(([marker]) => ALERT_MARKER.test(marker));
+  const issues = new Map(alertIssues);
+  const activeMarkers = new Set();
 
   for (const { sourceKey, status, consecutiveFailures } of receipt.sources) {
     const marker = `<!-- ai-news-source-alert: ${sourceKey} -->`;
+    activeMarkers.add(marker);
     const issue = issues.get(marker);
     if (status === 'success' || status === 'not_modified') {
       if (issue?.state === 'open') {
@@ -39,6 +44,11 @@ export async function syncSourceAlerts(receipt, { repository, runUrl, request = 
       } else if (issue.state !== 'open' || issue.body !== body) {
         await request(['--method', 'PATCH', `${endpoint}/${issue.number}`, '-f', 'state=open', '-f', `body=${body}`]);
       }
+    }
+  }
+  for (const [marker, issue] of alertIssues) {
+    if (issue.state === 'open' && !activeMarkers.has(marker)) {
+      await request(['--method', 'PATCH', `${endpoint}/${issue.number}`, '-f', 'state=closed', '-f', 'state_reason=not_planned']);
     }
   }
 }

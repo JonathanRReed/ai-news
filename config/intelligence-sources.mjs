@@ -333,6 +333,7 @@ export const sources = [
     transportType: 'sitemap',
     sourceRole: 'newsroom',
     includePaths: ['/news/'],
+    pageDatesOnly: true,
     verifiedAt: '2026-12-09',
   }),
   source({

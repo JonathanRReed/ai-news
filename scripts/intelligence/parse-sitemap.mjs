@@ -59,8 +59,10 @@ export function parseSitemap(source, xml) {
     });
 }
 
+const XAI_TITLE_SUFFIXES = [' | SpaceX Super Intelligence', ' | SpaceXSI', ' | xAI'];
 const TITLE_SUFFIXES = new Map([
-  ['xai-news-sitemap', [' | SpaceX Super Intelligence', ' | SpaceXSI', ' | xAI']],
+  ['xai-news-sitemap', XAI_TITLE_SUFFIXES],
+  ['xai-spacexsi-news-sitemap', XAI_TITLE_SUFFIXES],
   ['xai-grok-news-sitemap', [' | Grok']],
   ['deepseek-api-news', [' | DeepSeek API Docs']],
   ['z-ai-model-blog', [' | AutoClaw Blog', ' | AutoClaw']],

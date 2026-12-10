@@ -908,7 +908,8 @@
       "includePaths": [
         "/news/"
       ],
-      "allowedHosts": []
+      "allowedHosts": [],
+      "pageDatesOnly": true
     },
     {
       "sourceKey": "xai-grok-news-sitemap",
