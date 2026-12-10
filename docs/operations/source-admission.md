@@ -116,16 +116,38 @@ Qwen models with models from other makers.
 
 ## Adding or changing a source
 
-1. Verify the organization and canonical endpoint through its first-party site
-   or official repository.
-2. Add or update the entity and source definition.
-3. Add a minimal fixture when a new parser behavior is required.
-4. Run structural validation and the complete Bun suite.
-5. Run a bounded live verification and record the date.
-6. Keep the source optional for its first successful scheduled-equivalent run.
-7. Mark it required only after it has passed both a direct check and one complete
-   scheduled-equivalent refresh.
+1. Find the feed, sitemap, or release repository on the publisher's own site.
+2. Run a bounded `fetchSource` check. Check the media type, newest title,
+   publication date, canonical URL, and unique record identities. For a sitemap,
+   confirm the newest articles fit the page cap. Use `pageDatesOnly` when the
+   publisher dates its articles. Sitemap modification dates can order fetches.
+3. Add the entity and source to the manifest with the verification date. Add a
+   fixture for each new feed or page shape. If the channel fails the checks, put
+   the entity or channel on the watchlist and record why.
+4. Run `bun run sources:validate`, `bun run sources:seed`, and `bun test`.
+5. Keep the new source optional until it passes a full scheduled refresh.
+6. When replacing an endpoint that already has records, keep the old source
+   key and URL in the catalog for historical routes. Give the replacement its
+   own key.
 
 Do not activate an endpoint because it looks conventional. The rejected guesses
 in the initial audit included several `/rss.xml` and `/feed/` URLs that returned
 404, 410, or HTML despite resembling feed paths.
+
+## December 9 source checks
+
+The Keyword's AI feed uses the Google DeepMind entity because its posts
+include first-party Gemini and DeepMind updates. Google Research has its own
+feed. The general Google Developers feed also publishes posts outside AI.
+
+The GitHub Copilot feed selects GitHub's `Copilot` label from the general
+changelog. ElevenLabs selects the publisher's product, company, and research
+categories. Black Forest Labs publishes new FLUX posts without sitemap
+modification dates, so its source uses FLUX post paths to fit the page cap.
+Thinking Machines Lab's blog and newsroom have separate path filters so each
+section fits the cap.
+
+Perplexity and OpenRouter have official SDK release feeds. Their main changelog
+feeds need section URL support. Perplexity also reuses the same monthly URL
+for several entries. Windsurf's changelog redirects to Devin Desktop, whose
+entries also use section URLs. Those changelogs stay on the watchlist.

@@ -111,10 +111,11 @@ export function createAdminClient({ url, serviceRoleKey, fetchImpl = globalThis.
       const batchSize = Math.min(Math.max(options.batchSize ?? MAX_BATCH_SIZE, 1), MAX_BATCH_SIZE);
       const target = new URL(`/rest/v1/${requireIdentifier(table, 'table')}`, baseUrl);
       if (options.onConflict) target.searchParams.set('on_conflict', options.onConflict);
+      const resolution = options.ignoreDuplicates ? 'ignore-duplicates' : 'merge-duplicates';
       for (const batch of batches(rows, batchSize)) {
         await request(`${target.pathname}${target.search}`, {
           method: 'POST',
-          headers: { prefer: 'resolution=merge-duplicates,return=minimal' },
+          headers: { prefer: `resolution=${resolution},return=minimal` },
           body: JSON.stringify(batch),
         });
       }

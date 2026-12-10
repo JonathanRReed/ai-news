@@ -5,6 +5,7 @@ import type { Article } from "../types/article.js";
 import { isSafeArticleRouteId } from "./articleRoutes.js";
 import { articleSourceIdentity } from "./articleSourceIdentity.mjs";
 import { decodePublisherPunctuation } from "./publisherText.js";
+import { classifyRecordType } from "./recordClassification.js";
 import deepMindSourceUrls from "../data/deepmind-source-urls.json";
 import duplicateSourceUrls from "../data/duplicate-source-urls.json";
 
@@ -125,12 +126,20 @@ export function sourceKeyForArticle(article: Article): string | null {
 }
 
 export function admittedRouteArticles(articles: Article[]): Article[] {
-  return articles.map(currentPublisherUrl).filter(isArticleAdmitted).map((article) => ({
-    ...article,
-    title: decodePublisherPunctuation(article.title),
-    ...(article.summary ? { summary: decodePublisherPunctuation(article.summary) } : {}),
-    ...(article.content ? { content: decodePublisherPunctuation(article.content) } : {}),
-  }));
+  return articles.flatMap((article) => {
+    if (!isSafeArticleRouteId(article.id)) return [];
+    const current = currentPublisherUrl(article);
+    const source = sourceForArticle(current);
+    if (!source || !admittedCanonicalUrl(source, current.url)) return [];
+    const decoded = {
+      ...current,
+      title: decodePublisherPunctuation(current.title),
+      ...(current.summary ? { summary: decodePublisherPunctuation(current.summary) } : {}),
+      ...(current.content ? { content: decodePublisherPunctuation(current.content) } : {}),
+    };
+    const itemType = classifyRecordType(decoded, source);
+    return [itemType === "other" ? decoded : { ...decoded, item_type: itemType }];
+  });
 }
 
 function sourcePreference(article: Article): number {

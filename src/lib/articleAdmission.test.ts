@@ -33,6 +33,13 @@ describe("article cache admission", () => {
     ])).toEqual([admitted]);
   });
 
+  test("infers a missing record type without rewriting the cached record", () => {
+    const published = providerArticles.find(({ title }) => title === "Introducing GPT-4.1 in the API")!;
+    expect(admittedArticles([published])[0].item_type).toBe("model_release");
+    expect(published).not.toHaveProperty("item_type");
+    expect(admittedArticles([{ ...published, item_type: "announcement" }])[0].item_type).toBe("announcement");
+  });
+
   test("decodes punctuation from admitted publisher records", () => {
     const article = admittedArticles([{
       ...admitted,
@@ -170,6 +177,14 @@ test('corrects the verified Cohere publication date without changing its permane
   expect(result.id).toBe(row.id);
   expect(result.url).toBe(row.url);
   expect(result.published_at).toBe('2025-01-29T15:38:00.000Z');
+});
+
+test('uses the verified date of the Z.AI post', () => {
+  const row = providerArticles.find(({ url }) => url === 'https://autoclaw.z.ai/en/blog/model/GLM-5.4/')!;
+  expect(admittedRouteArticles([row])[0]).toMatchObject({
+    id: row.id,
+    published_at: '2026-12-03T03:14:02.000Z',
+  });
 });
 
 test('repeated admission of the same rows returns equal, independent copies', async () => {

@@ -49,6 +49,24 @@ describe('createAdminClient', () => {
     expect(message).not.toContain(serviceRoleKey);
   });
 
+  test('sends insert-only conflict resolution when requested', async () => {
+    let headers;
+    const client = createAdminClient({
+      url: 'https://example.supabase.co',
+      serviceRoleKey,
+      fetchImpl: async (_url, options) => {
+        headers = options.headers;
+        return new Response('', { status: 201 });
+      },
+    });
+
+    await client.upsertRows('content_items', [{ canonical_url: 'https://example.com/item' }], {
+      onConflict: 'canonical_url',
+      ignoreDuplicates: true,
+    });
+    expect(headers.prefer).toBe('resolution=ignore-duplicates,return=minimal');
+  });
+
   test('supports service-role RPC calls without exposing the key in the payload', async () => {
     let call;
     const client = createAdminClient({

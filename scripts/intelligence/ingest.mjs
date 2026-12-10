@@ -60,6 +60,8 @@ export function manifestRows(manifest) {
         include_paths: source.includePaths ?? [],
         source_type: source.sourceType,
         item_type: source.itemType,
+        ...(source.pageDatesOnly ? { page_dates_only: true } : {}),
+        ...(source.rssCategories?.length ? { rss_categories: source.rssCategories } : {}),
       },
     };
   });
@@ -91,7 +93,7 @@ async function readExistingContentItems(client) {
   const rows = [];
   for (let offset = 0; ; offset += EXISTING_CONTENT_PAGE_SIZE) {
     const page = await client.selectRows('content_items', {
-      select: 'id,legacy_id,source_id,external_id,canonical_url,published_at,first_seen_at',
+      select: 'id,legacy_id,source_id,external_id,canonical_url,title,item_type,published_at,first_seen_at',
       order: 'id.asc',
       limit: EXISTING_CONTENT_PAGE_SIZE,
       offset,
@@ -280,8 +282,22 @@ export async function runIngestion({
           item,
           existingContentByUrl.get(item.canonical_url)?.source_id ?? sourceRow.id,
         ));
-        await client.upsertRows('content_items', itemRows, { onConflict: 'canonical_url' });
+        await client.upsertRows('content_items', itemRows, {
+          onConflict: 'canonical_url',
+          ignoreDuplicates: true,
+        });
+        const ownedItems = canonicalItems.flatMap((item) => {
+          const stored = existingContentByUrl.get(item.canonical_url);
+          if (stored && stored.source_id !== sourceRow.id) return [];
+          return [{
+            ...item,
+            title: stored?.title ?? item.title,
+            item_type: stored?.item_type ?? item.item_type,
+            published_at: stored?.published_at ?? item.published_at,
+          }];
+        });
         for (const itemRow of itemRows) {
+          if (existingContentByUrl.has(itemRow.canonical_url)) continue;
           existingContentByUrl.set(itemRow.canonical_url, itemRow);
           if (itemRow.external_id) existingContentByExternalId.set(
             externalIdentityKey(itemRow.source_id, itemRow.external_id), itemRow,
@@ -289,14 +305,14 @@ export async function runIngestion({
         }
         await client.upsertRows(
           'content_item_entities',
-          normalizedItems.map((item) => ({
-            content_item_id: item.id,
+          ownedItems.map((item) => ({
+            content_item_id: storedIdByCanonicalId.get(item.id),
             entity_id: entityIdBySlug.get(source.entitySlug),
             role: 'publisher',
           })),
-          { onConflict: 'content_item_id,entity_id,role' },
+          { onConflict: 'content_item_id,entity_id,role', ignoreDuplicates: true },
         );
-        const eventBundle = eventBundleForItems(canonicalItems, {
+        const eventBundle = eventBundleForItems(ownedItems, {
           sourceName: source.name,
           entityId: entityIdBySlug.get(source.entitySlug),
         });
@@ -308,12 +324,14 @@ export async function runIngestion({
           ...eventItem,
           content_item_id: storedIdByCanonicalId.get(eventItem.content_item_id),
         }));
-        await client.upsertRows('events', eventRows, { onConflict: 'id' });
+        await client.upsertRows('events', eventRows, { onConflict: 'id', ignoreDuplicates: true });
         await client.upsertRows('event_items', eventItemRows, {
           onConflict: 'event_id,content_item_id',
+          ignoreDuplicates: true,
         });
         await client.upsertRows('event_entities', eventBundle.eventEntities, {
           onConflict: 'event_id,entity_id,role',
+          ignoreDuplicates: true,
         });
       } catch (error) {
         fetchResult = { ...fetchResult, status: 'failed', error: error instanceof SourceIdentityConflictError

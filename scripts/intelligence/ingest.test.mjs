@@ -172,11 +172,14 @@ describe('runIngestion', () => {
       }),
     });
 
-    const itemRows = client.calls.upserts.find(({ table }) => table === 'content_items').rows;
+    const { rows: itemRows, options } = client.calls.upserts.find(({ table }) => table === 'content_items');
+    expect(options).toEqual({ onConflict: 'canonical_url', ignoreDuplicates: true });
     expect(itemRows[0]).toMatchObject(importedItem);
     expect(client.calls.upserts.find(({ table }) => table === 'content_item_entities').rows[0]
       .content_item_id).toBe('legacy-item-id');
-    const eventRow = client.calls.upserts.find(({ table }) => table === 'events').rows[0];
+    const eventWrite = client.calls.upserts.find(({ table }) => table === 'events');
+    expect(eventWrite.options).toEqual({ onConflict: 'id', ignoreDuplicates: true });
+    const eventRow = eventWrite.rows[0];
     expect(eventRow.anchor_item_id).toBe('legacy-item-id');
     expect(eventRow.id).toBe('732fbed4-8eaa-5e54-8a03-70350d562464');
     expect(client.calls.upserts.find(({ table }) => table === 'event_items').rows[0]).toMatchObject({
@@ -309,6 +312,8 @@ describe('source-scoped publisher identity', () => {
     const client = fakeClient({ existingContentItems: [existing] });
     await ingest(client, [{ ...validItem, external_id: 'incoming-guid' }]);
     expect(client.calls.upserts.find(({table}) => table === 'content_items').rows[0]).toMatchObject(existing);
+    expect(client.calls.upserts.find(({table}) => table === 'content_item_entities').rows).toEqual([]);
+    expect(client.calls.upserts.find(({table}) => table === 'events').rows).toEqual([]);
   });
 
   test('one batch cannot assign a new GUID to two different canonical URLs', async () => {
