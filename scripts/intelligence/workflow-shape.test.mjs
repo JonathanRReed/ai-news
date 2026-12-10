@@ -20,7 +20,8 @@ function position(text, value) {
 describe('refresh workflow', () => {
   test('uses Bun, least privilege, and no silent ingestion failure', () => {
     expect(refresh).toContain('contents: write');
-    expect(refresh).not.toContain('continue-on-error: true');
+    expect(refresh.split('\n      - name: ').filter((step) => step.includes('continue-on-error: true')))
+      .toEqual([expect.stringMatching(/^Watch official pages\n/)]);
     expect(refresh).toContain(`actions/checkout@${checkoutSha}`);
     expect(refresh).toContain(`oven-sh/setup-bun@${setupBunSha}`);
     expect(refresh).not.toMatch(/uses:\s+[^\s]+@v\d/);
@@ -57,6 +58,23 @@ describe('refresh workflow', () => {
     expect(refresh.slice(stop, exportCache)).toContain('exit 1');
   });
 
+  test('watches official pages after publishing the cache under the same concurrency group', () => {
+    const watch = position(refresh, 'Watch official pages');
+    const report = position(refresh, 'Report a failed required source');
+    const step = refresh.slice(watch, report);
+    expect(position(refresh, 'Commit refreshed cache')).toBeLessThan(watch);
+    expect(watch).toBeLessThan(report);
+    expect(refresh).toContain('concurrency:\n  group: refresh-intelligence-sources\n  cancel-in-progress: false');
+    expect(step).toContain('github.ref_name == github.event.repository.default_branch');
+    expect(step).toContain('continue-on-error: true');
+    expect(step).toContain('timeout-minutes: 2');
+    expect(step).toContain('bun scripts/intelligence/watch-pages.mjs');
+    expect(step).toContain('git add -A -- data/page-watch src/data/page-changes.json\n');
+    expect(step).toContain('commit --only -m "chore: refresh official page watch" -- data/page-watch src/data/page-changes.json\n');
+    expect(step).toContain('git push');
+    expect(step).not.toContain('SUPABASE');
+  });
+
   test('syncs source alerts after publication using the completed receipt and job token', () => {
     expect(refresh).toContain('issues: write');
     const alert = position(refresh, 'Sync source alerts');
@@ -70,7 +88,7 @@ describe('refresh workflow', () => {
   });
 
   test('reserves part of the job timeout for publication and alerting', () => {
-    expect(refresh).toContain('timeout-minutes: 20');
+    expect(refresh).toContain('timeout-minutes: 22');
     expect(refresh).toMatch(/id: ingest\n\s+timeout-minutes: 15/);
     expect(refresh.slice(position(refresh, 'Sync source alerts'))).toContain('timeout-minutes: 2');
   });
