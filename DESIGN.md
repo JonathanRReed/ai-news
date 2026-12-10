@@ -142,6 +142,7 @@ This is an established identity. Refinement preserves the black-and-red desk, th
 - Health receipts show last check, last success, latest item, item count when available, and consecutive failures.
 - Loading, missing, stale, failing, and healthy states must all fit the same structure without layout shifts.
 - Registry verification and live fetch health are separate facts and must not be conflated.
+- `/sources/` is the one board for every source: active sources with live receipts in a fixed alphabetical order, then sources that are not collected and watchlisted publishers, each with its recorded reason. The home source figure and the footer link to it. It has no primary navigation entry.
 
 ### Filters and Search
 
@@ -153,10 +154,14 @@ This is an established identity. Refinement preserves the black-and-red desk, th
 
 - The search field names what it searches: all stories, one publisher's stories, or saved stories. Unread and record type narrow only the stories already loaded, so the count says how many of the loaded stories are shown.
 - The feed holds ten pages. At that limit it says so and links to All stories.
+- Before scripts run, publisher chips are links to publisher pages, record type is a set of `?type=` links that filter the printed rows, search is a plain GET form, and the mobile menu is a native disclosure. Without scripts, controls that need them are not shown and the page says which.
+- Search treats a name and its number as one whether they are joined, hyphenated or spaced ("gpt5", "GPT-5"). Only when no story text matches is a publisher name read with one typo, and the feed says it did. Results stay chronological.
 
 ### Failure and Recovery
 
 - A failed request leaves the rows already on screen and offers a retry beside the failure.
+- The published snapshot loads in parts, newest first, each with its own time limit. A search that could not read every part never reports that there are no matches.
+- "Back to the feed" returns to the filters and row the reader left.
 - Unsaving a story in the Saved view offers Undo.
 
 ## Motion and Interaction

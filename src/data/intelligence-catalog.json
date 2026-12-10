@@ -868,7 +868,8 @@
       "required": false,
       "verifiedAt": "2026-08-30",
       "includePaths": [],
-      "allowedHosts": []
+      "allowedHosts": [],
+      "inactiveReason": "x.ai/news is a web page without a feed, and it answered the collector with HTTP 403."
     },
     {
       "sourceKey": "xai-news-sitemap",
@@ -888,7 +889,8 @@
       "includePaths": [
         "/news/"
       ],
-      "allowedHosts": []
+      "allowedHosts": [],
+      "inactiveReason": "xAI news moved to spacexsi.com and grok.com. This entry stays so stored x.ai records keep their pages."
     },
     {
       "sourceKey": "xai-spacexsi-news-sitemap",
@@ -1065,7 +1067,8 @@
       "required": false,
       "verifiedAt": "2026-08-30",
       "includePaths": [],
-      "allowedHosts": []
+      "allowedHosts": [],
+      "inactiveReason": "The repository release feed had no entries when it was checked."
     },
     {
       "sourceKey": "tencent-hunyuan-releases",
@@ -1083,7 +1086,8 @@
       "required": false,
       "verifiedAt": "2026-08-30",
       "includePaths": [],
-      "allowedHosts": []
+      "allowedHosts": [],
+      "inactiveReason": "The repository release feed had no entries when it was checked."
     },
     {
       "sourceKey": "stepfun-step3-releases",
@@ -1101,7 +1105,8 @@
       "required": false,
       "verifiedAt": "2026-08-30",
       "includePaths": [],
-      "allowedHosts": []
+      "allowedHosts": [],
+      "inactiveReason": "The repository release feed had no entries when it was checked."
     },
     {
       "sourceKey": "cohere-sitemap",
@@ -1181,7 +1186,8 @@
       "includePaths": [
         "/ai/"
       ],
-      "allowedHosts": []
+      "allowedHosts": [],
+      "inactiveReason": "The blog sitemap is too broad and needs a narrower path filter. Microsoft AI announcements have their own feed."
     },
     {
       "sourceKey": "microsoft-ai-announcements",
@@ -1713,7 +1719,8 @@
       "required": false,
       "verifiedAt": "2026-08-30",
       "includePaths": [],
-      "allowedHosts": []
+      "allowedHosts": [],
+      "inactiveReason": "A community feed, kept so older article pages keep working."
     },
     {
       "sourceKey": "meta-research-archive",
@@ -1737,7 +1744,8 @@
         "about.fb.com",
         "engineering.fb.com",
         "sustainability.fb.com"
-      ]
+      ],
+      "inactiveReason": "The old Meta Research feed, kept so older article pages keep working."
     },
     {
       "sourceKey": "meta-techcrunch-archive",
@@ -1755,7 +1763,8 @@
       "required": false,
       "verifiedAt": "2026-08-30",
       "includePaths": [],
-      "allowedHosts": []
+      "allowedHosts": [],
+      "inactiveReason": "A TechCrunch feed, which is not a first-party source, kept so older article pages keep working."
     },
     {
       "sourceKey": "mistral-techcrunch-archive",
@@ -1773,7 +1782,8 @@
       "required": false,
       "verifiedAt": "2026-08-30",
       "includePaths": [],
-      "allowedHosts": []
+      "allowedHosts": [],
+      "inactiveReason": "A TechCrunch feed, which is not a first-party source, kept so older article pages keep working."
     },
     {
       "sourceKey": "xai-techcrunch-archive",
@@ -1791,7 +1801,8 @@
       "required": false,
       "verifiedAt": "2026-08-30",
       "includePaths": [],
-      "allowedHosts": []
+      "allowedHosts": [],
+      "inactiveReason": "A TechCrunch feed, which is not a first-party source, kept so older article pages keep working."
     },
     {
       "sourceKey": "hermes-agent-releases",
@@ -1899,7 +1910,8 @@
       "required": false,
       "verifiedAt": "2026-08-30",
       "includePaths": [],
-      "allowedHosts": []
+      "allowedHosts": [],
+      "inactiveReason": "The Roo Code repository is archived."
     },
     {
       "sourceKey": "goose-releases",

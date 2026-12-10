@@ -836,7 +836,7 @@ img[alt^="Provider mark for"][src^="data:"] {
   margin-bottom: var(--space-3);
   border: 1px solid var(--line-1);
   background: var(--surface-1);
-  padding: var(--space-1) var(--space-3);
+  padding: var(--space-2) var(--space-3);
   font-size: var(--text-sm);
   color: var(--ink-0);
 }
@@ -934,24 +934,18 @@ img[alt^="Provider mark for"][src^="data:"] {
 }
 
 /* Touch screens: small text controls take a 44px tap area without taking more room.
-   .tap-up and .tap-down are for the stacked pair under a feed excerpt. */
+   .tap-down grows downward only, away from the title above it. */
 @media (pointer: coarse) {
   .tap-area,
-  .tap-up,
   .tap-down {
     position: relative;
   }
 
   .tap-area::after,
-  .tap-up::after,
   .tap-down::after {
     content: "";
     position: absolute;
     inset: -0.875rem -0.5rem;
-  }
-
-  .tap-up::after {
-    inset: -1.75rem -0.5rem 0;
   }
 
   .tap-down::after {
@@ -1146,5 +1140,378 @@ article > .model-page-link {
   .model-directory a,
   article > .model-page-link {
     min-height: 2rem;
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* Before scripts run, and without them                                 */
+/* ------------------------------------------------------------------ */
+.feed-toolbar button:disabled {
+  cursor: default;
+}
+
+a.company-chip,
+.feed-segment a {
+  text-decoration: none;
+}
+
+a.company-chip[aria-current="true"] {
+  background: var(--signal);
+  color: var(--signal-ink);
+}
+
+.feed-segment a {
+  display: inline-flex;
+  min-height: var(--control-h);
+  align-items: center;
+  border-left: 1px solid var(--line-1);
+  padding: 0 var(--space-3);
+  font-size: var(--text-xs);
+  font-weight: 500;
+  color: var(--ink-1);
+  white-space: nowrap;
+}
+
+.feed-segment a:first-child {
+  border-left: 0;
+}
+
+.feed-segment a[aria-current="true"] {
+  background: var(--ink-0);
+  color: var(--surface-0);
+}
+
+.feed-static-more {
+  margin-left: auto;
+}
+
+.feed-static-more summary {
+  cursor: pointer;
+  list-style: none;
+}
+
+.feed-static-more summary::-webkit-details-marker {
+  display: none;
+}
+
+.feed-static-more:has(details[open]) {
+  flex-basis: 100%;
+}
+
+.feed-static-more details[open] summary {
+  margin-bottom: var(--space-3);
+}
+
+/* A record type chosen from a link filters the printed rows until the scripts take over. */
+.feed-static-scope {
+  display: none;
+  margin-bottom: var(--space-2);
+  font-size: var(--text-xs);
+  color: var(--ink-1);
+}
+
+[data-feed-ready="false"]:has(#only-news:target) :is([data-kind="release"], [data-kind="build"], [data-build-group], .feed-scope, .feed-day:not(:has([data-kind="story"]))),
+[data-feed-ready="false"]:has(#only-releases:target) :is([data-kind="story"], .feed-scope, .feed-day:not(:has([data-kind="release"], [data-kind="build"], [data-build-group]))) {
+  display: none;
+}
+
+[data-feed-ready="false"]:has(#only-news:target) .feed-static-scope[data-scope="news"],
+[data-feed-ready="false"]:has(#only-releases:target) .feed-static-scope[data-scope="releases"] {
+  display: block;
+}
+
+[data-feed-ready="false"]:has(:is(#only-news, #only-releases):target) .feed-segment [data-kind-link="all"] {
+  background: transparent;
+  color: var(--ink-1);
+}
+
+[data-feed-ready="false"]:has(#only-news:target) .feed-segment [data-kind-link="news"],
+[data-feed-ready="false"]:has(#only-releases:target) .feed-segment [data-kind-link="releases"] {
+  background: var(--ink-0);
+  color: var(--surface-0);
+}
+
+.mobile-menu-static summary {
+  cursor: pointer;
+  list-style: none;
+}
+
+.mobile-menu-static summary::-webkit-details-marker {
+  display: none;
+}
+
+.mobile-menu-static nav {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  left: 0;
+  max-height: calc(100dvh - var(--header-h));
+  overflow-y: auto;
+  border-bottom: 1px solid var(--line-1);
+  background: var(--surface-1);
+  padding: var(--space-2) var(--space-5) var(--space-4);
+}
+
+.mobile-menu-static nav a + a {
+  border-top: 1px solid var(--line-0);
+}
+
+/* The article page has room to say what the bookmark does. */
+.feed-save.feed-save-labelled {
+  width: auto;
+  gap: var(--space-2);
+  margin: 0 0 0 auto;
+  border: 1px solid var(--line-1);
+  padding: 0 var(--space-4);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--ink-0);
+}
+
+.feed-save.feed-save-labelled:hover {
+  border-color: var(--ink-2);
+}
+
+/* ------------------------------------------------------------------ */
+/* Source status: a ruled board, one receipt line per source            */
+/* ------------------------------------------------------------------ */
+.status-figures {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1px;
+  border: 1px solid var(--line-1);
+  background: var(--line-1);
+}
+
+.status-figures > div {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--space-2);
+  background: var(--surface-0);
+  padding: var(--space-3) var(--space-4);
+}
+
+.status-figures dt {
+  font-size: var(--text-xs);
+  color: var(--ink-1);
+}
+
+.status-figures dd {
+  font-family: var(--font-mono);
+  font-size: var(--text-lg);
+  font-weight: 600;
+  color: var(--ink-0);
+}
+
+@media (min-width: 768px) {
+  .status-figures {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.status-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: var(--space-3);
+  min-height: var(--control-h);
+  margin-block: var(--space-3) var(--space-4);
+  font-size: var(--text-sm);
+  color: var(--ink-0);
+}
+
+.status-line a {
+  text-decoration: underline;
+  text-decoration-color: var(--signal);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+}
+
+.status-ledger ul,
+.status-reasons {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.status-ledger ul {
+  border-top: 1px solid var(--line-1);
+}
+
+.status-reasons {
+  margin-top: var(--space-4);
+  border-top: 1px solid var(--line-1);
+}
+
+.status-section-title {
+  font-size: var(--text-lg);
+  font-weight: 700;
+  color: var(--ink-0);
+}
+
+.status-row,
+.status-reasons li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: start;
+  column-gap: var(--space-4);
+  row-gap: var(--space-3);
+  border-bottom: 1px solid var(--line-0);
+  padding: var(--space-4) 0;
+}
+
+/* The left rule repeats what the status word says, never in place of it. */
+.status-row[data-tone="warn"],
+.status-row[data-tone="bad"] {
+  padding-left: var(--space-3);
+}
+
+.status-row[data-tone="warn"] {
+  box-shadow: inset 3px 0 0 rgb(var(--warn-ch));
+}
+
+.status-row[data-tone="bad"] {
+  box-shadow: inset 3px 0 0 var(--signal);
+}
+
+.status-name {
+  min-width: 0;
+}
+
+.status-name h3 {
+  font-size: var(--text-base);
+  font-weight: 600;
+  line-height: var(--leading-snug);
+  overflow-wrap: anywhere;
+}
+
+.status-name h3 a {
+  color: var(--ink-0);
+  text-decoration: none;
+}
+
+.status-name h3 a:hover {
+  color: var(--signal-text);
+  text-decoration: underline;
+  text-decoration-color: var(--signal);
+  text-underline-offset: 4px;
+}
+
+.status-name .feed-source {
+  font-size: var(--text-xs);
+}
+
+.status-word {
+  font-size: var(--text-xs);
+  font-weight: 600;
+  color: var(--ink-1);
+  text-align: right;
+}
+
+.status-row[data-tone="warn"] .status-word {
+  color: rgb(var(--warn-ch));
+}
+
+.status-row[data-tone="bad"] .status-word {
+  color: var(--signal-text);
+}
+
+.status-row dl {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-2) var(--space-4);
+}
+
+.status-row dt {
+  font-size: var(--text-xs);
+  color: var(--ink-2);
+}
+
+.status-row dd,
+.status-head {
+  font-size: var(--text-xs);
+}
+
+.status-row dd {
+  font-family: var(--font-mono);
+  color: var(--ink-0);
+  white-space: nowrap;
+}
+
+.status-reason {
+  grid-column: 1 / -1;
+  max-width: 72ch;
+  font-size: var(--text-sm);
+  line-height: var(--leading-normal);
+  color: var(--ink-1);
+}
+
+.status-head {
+  display: none;
+}
+
+@media (min-width: 768px) {
+  .status-reasons li {
+    grid-template-columns: minmax(0, 18rem) 7rem minmax(0, 1fr);
+  }
+
+  .status-reasons .status-word {
+    text-align: left;
+  }
+
+  .status-reasons .status-reason {
+    grid-column: auto;
+  }
+
+  .status-row dl {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+}
+
+/* Wide screens line the receipts up under one set of column labels. */
+@media (min-width: 1100px) {
+  .status-head,
+  .status-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr) repeat(5, minmax(0, 0.85fr));
+    column-gap: var(--space-3);
+  }
+
+  .status-head {
+    position: sticky;
+    top: var(--header-h);
+    z-index: 5;
+    align-items: end;
+    border-bottom: 1px solid var(--line-1);
+    background: var(--surface-0);
+    padding: var(--space-3) 0 var(--space-2);
+    color: var(--ink-1);
+  }
+
+  .status-ledger ul {
+    border-top: 0;
+  }
+
+  .status-word {
+    text-align: left;
+  }
+
+  .status-row dl {
+    display: contents;
+  }
+
+  .status-row dl dt {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .status-row {
+    position: relative;
   }
 }

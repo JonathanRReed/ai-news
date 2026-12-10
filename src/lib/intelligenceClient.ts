@@ -3,6 +3,7 @@ import { deriveTopics } from './articleTags.js';
 import { sourceKeyForArticle, isInternalReleaseBuild, applyPublicArticleFilters } from './articleAdmission.js';
 import { intelligenceEntities } from './intelligenceCatalog.js';
 import { isSafeArticleRouteId } from './articleRoutes.js';
+import { termPattern } from './searchMatch.js';
 import type { Article } from '../types/article.js';
 import type { FeedCursor, FeedItem, FeedPage } from '../types/intelligence.js';
 
@@ -219,12 +220,17 @@ function topicsFor(article: Article): string[] {
 }
 
 function articleFilterPredicate({ company, q, topics }: IntelligenceFilters) {
-  const terms = boundedSearchTerms(q);
+  const matchers = boundedSearchTerms(q).map((term) => {
+    const pattern = termPattern(term);
+    if (!pattern) return (text: string) => text.includes(term);
+    const expression = new RegExp(pattern);
+    return (text: string) => expression.test(text);
+  });
   return (article: Article) => {
     if (company && company !== 'All' && article.company !== company) return false;
-    if (terms.length) {
+    if (matchers.length) {
       const text = searchTextFor(article);
-      if (terms.some((term) => !text.includes(term))) return false;
+      if (matchers.some((matches) => !matches(text))) return false;
     }
     if (!topics?.length) return true;
     const articleTopics = topicsFor(article);
@@ -256,9 +262,12 @@ function cursorFilter(cursor: FeedCursor) {
 function qFilter(value = '') {
   const terms = boundedSearchTerms(value);
   if (!terms.length) return null;
-  return `(${terms.map((term) => (
-    `or(title.ilike.*${term}*,excerpt.ilike.*${term}*,content.ilike.*${term}*)`
-  )).join(',')})`;
+  return `(${terms.map((term) => {
+    const pattern = termPattern(term);
+    // The quotes keep PostgREST from reading the dots and spaces in the pattern as syntax.
+    const match = pattern ? `imatch."${pattern}"` : `ilike.*${term}*`;
+    return `or(title.${match},excerpt.${match},content.${match})`;
+  }).join(',')})`;
 }
 
 function cacheFreshness(items: FeedItem[]) {
@@ -318,7 +327,8 @@ function firstRowAfterCursor(rows: StaticRow[], cursor: FeedCursor | null): numb
   return low;
 }
 
-function staticPage(
+/** One page of the published snapshot, from whatever part of it has been loaded. */
+export function staticPage(
   filters: IntelligenceFilters,
   cursor: FeedCursor | null,
   dependencies: IntelligenceDependencies,

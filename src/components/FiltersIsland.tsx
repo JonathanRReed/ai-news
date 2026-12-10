@@ -1,4 +1,5 @@
-import React, { useEffect, useState } from "react";
+/* global HTMLDetailsElement */
+import React, { useEffect, useRef, useState } from "react";
 import CompanySelect from "./CompanySelect.js";
 import { TOPICS } from "../lib/articleTags.js";
 import type { ArticleFilters } from "../hooks/fetchArticlesPage.js";
@@ -15,6 +16,8 @@ interface FiltersIslandProps {
   kind: FeedKind;
   setKind: React.Dispatch<React.SetStateAction<FeedKind>>;
   savedCount: number;
+  /** False until scripts run. Record type and publisher are links until then. */
+  ready: boolean;
 }
 
 const VIEWS: { value: FeedView; label: string }[] = [
@@ -39,11 +42,13 @@ function Segment<T extends string>({
   options,
   value,
   onChange,
+  disabled,
 }: {
   label: string;
   options: { value: T; label: string }[];
   value: T;
   onChange: (value: T) => void;
+  disabled?: boolean;
 }) {
   return (
     <div className="feed-segment" role="group" aria-label={label}>
@@ -52,6 +57,7 @@ function Segment<T extends string>({
           key={option.value}
           type="button"
           aria-pressed={value === option.value}
+          disabled={disabled}
           onClick={() => onChange(option.value)}
           className="focus-industrial"
         >
@@ -62,12 +68,48 @@ function Segment<T extends string>({
   );
 }
 
-export default function FiltersIsland({ filters, setFilters, density, setDensity, view, setView, kind, setKind, savedCount }: FiltersIslandProps) {
+// Real addresses, so a record type can be chosen before the scripts arrive. The fragment lets
+// the stylesheet filter the printed rows for a reader who has no scripts at all.
+function KindLinks() {
+  return (
+    <div className="feed-segment" role="group" aria-label="Filter by record type">
+      {KINDS.map((option) => (
+        <a
+          key={option.value}
+          href={option.value === "all" ? "/" : `/?type=${option.value}#only-${option.value}`}
+          data-kind-link={option.value}
+          aria-current={option.value === "all" ? "true" : undefined}
+          className="focus-industrial"
+        >
+          {option.label}
+        </a>
+      ))}
+    </div>
+  );
+}
+
+const Chevron = ({ up }: { up?: boolean }) => (
+  <svg className={up ? "h-3 w-3 rotate-180" : "h-3 w-3"} viewBox="0 0 12 12" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="square" aria-hidden="true">
+    <path d="m2.5 4.5 3.5 3.5 3.5-3.5" />
+  </svg>
+);
+
+export default function FiltersIsland({ filters, setFilters, density, setDensity, view, setView, kind, setKind, savedCount, ready }: FiltersIslandProps) {
   const activeTopics = filters.topics ?? [];
   // Search, publishers, read state and record type stay in view. Topics, and on small
   // screens the record type and density too, sit behind one control that reports its count.
   const [moreOpen, setMoreOpen] = useState(false);
   const hasActiveTopics = activeTopics.length > 0;
+  const searchRef = useRef<HTMLInputElement>(null);
+  const staticMoreRef = useRef<HTMLDetailsElement>(null);
+
+  // Text typed and a panel opened before the scripts arrived carry over.
+  useEffect(() => {
+    const typed = searchRef.current?.value;
+    if (typed) setFilters((f) => ({ ...f, q: normalizeSearchInput(typed) }));
+    if (staticMoreRef.current?.open) setMoreOpen(true);
+  }, [setFilters]);
+
   /* eslint-disable react-hooks/set-state-in-effect */
   useEffect(() => {
     // A pressed topic (from a shared link, say) must never be hidden behind a closed control.
@@ -92,7 +134,14 @@ export default function FiltersIsland({ filters, setFilters, density, setDensity
 
   return (
     <div className="feed-toolbar">
-      <div className="group relative flex min-h-[52px] items-center">
+      {/* A plain GET until scripts run, so Enter pressed early still searches. */}
+      <form
+        role="search"
+        action="/"
+        method="get"
+        onSubmit={(event) => event.preventDefault()}
+        className="needs-js group relative flex min-h-[52px] items-center"
+      >
         <label htmlFor="article-search" className="sr-only">Search articles</label>
         <div className="pointer-events-none absolute inset-y-0 left-4 flex items-center text-text-2 transition-colors group-focus-within:text-brand">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -101,7 +150,9 @@ export default function FiltersIsland({ filters, setFilters, density, setDensity
           </svg>
         </div>
         <input
+          ref={searchRef}
           id="article-search"
+          name="q"
           type="search"
           inputMode="search"
           placeholder={`Search ${searchScope}`}
@@ -113,6 +164,7 @@ export default function FiltersIsland({ filters, setFilters, density, setDensity
         />
         {filters.q ? (
           <button
+            type="button"
             className="absolute inset-y-0 right-1 flex min-h-11 min-w-11 items-center justify-center text-text-2 transition-colors hover:text-white focus-industrial"
             onClick={() => setFilters((f) => ({ ...f, q: "" }))}
             aria-label="Clear search"
@@ -125,28 +177,32 @@ export default function FiltersIsland({ filters, setFilters, density, setDensity
         ) : (
           <kbd className="pointer-events-none absolute right-4 hidden border border-white/20 px-1.5 py-0.5 font-mono text-xs text-text-2 md:block" aria-hidden="true">/</kbd>
         )}
-      </div>
+      </form>
 
       <div className="border-t border-white/[0.12]">
         <CompanySelect
           activeCompany={filters.company ?? "All"}
           onCompanyChange={(company) => setFilters((f) => ({ ...f, company }))}
+          ready={ready}
         />
       </div>
 
       <div className="feed-toolbar-row">
-        <Segment label="Filter by read state" options={views} value={view} onChange={setView} />
+        <div className="needs-js">
+          <Segment label="Filter by read state" options={views} value={view} onChange={setView} disabled={!ready} />
+        </div>
         <div className="max-md:hidden">
-          <Segment label="Filter by record type" options={KINDS} value={kind} onChange={setKind} />
+          {ready ? <Segment label="Filter by record type" options={KINDS} value={kind} onChange={setKind} /> : <KindLinks />}
         </div>
         {/* .feed-chip is unlayered CSS and would beat a responsive utility, so wrappers carry them. */}
-        <div className="ml-auto flex items-center gap-3">
+        <div className={ready ? "ml-auto flex items-center gap-3" : "needs-js ml-auto flex items-center gap-3 max-md:hidden"}>
           <div className="max-md:hidden">
-            <Segment label="Row density" options={DENSITIES} value={density} onChange={setDensity} />
+            <Segment label="Row density" options={DENSITIES} value={density} onChange={setDensity} disabled={!ready} />
           </div>
           <button
             type="button"
             className="feed-chip focus-industrial gap-2"
+            disabled={!ready}
             aria-expanded={moreOpen}
             aria-controls="feed-more-filters"
             onClick={() => setMoreOpen((open) => !open)}
@@ -159,11 +215,17 @@ export default function FiltersIsland({ filters, setFilters, density, setDensity
                 <span className="max-md:hidden">{activeTopics.length || ""}</span>
               </span>
             )}
-            <svg className={moreOpen ? "h-3 w-3 rotate-180" : "h-3 w-3"} viewBox="0 0 12 12" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="square" aria-hidden="true">
-              <path d="m2.5 4.5 3.5 3.5 3.5-3.5" />
-            </svg>
+            <Chevron up={moreOpen} />
           </button>
         </div>
+        {!ready && (
+          <div className="feed-static-more md:hidden">
+            <details ref={staticMoreRef}>
+              <summary className="feed-chip focus-industrial gap-2">Filters <Chevron /></summary>
+              <KindLinks />
+            </details>
+          </div>
+        )}
       </div>
 
       <div id="feed-more-filters" hidden={!moreOpen}>

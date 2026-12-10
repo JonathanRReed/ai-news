@@ -1,3 +1,4 @@
+/* global PerformanceNavigationTiming */
 import React, { useState, useMemo, useEffect, useRef, useCallback } from "react";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import type { InfiniteData } from "@tanstack/react-query";
@@ -10,6 +11,7 @@ import type { ArticleFilters } from "../hooks/fetchArticlesPage.js";
 import type { Article, PageData } from "../types/article.js";
 import type { FeedCursor } from "../types/intelligence.js";
 import { normalizeSearchQuery } from "../lib/intelligenceClient.js";
+import { readFeedSnapshot, setFeedRestore, type FeedSnapshot } from "../lib/feedReturn.js";
 
 // One request per pause in typing, not one per keystroke.
 const SEARCH_DEBOUNCE_MS = 250;
@@ -51,6 +53,16 @@ function urlFilters(): ArticleFilters | null {
   };
 }
 
+/** The saved position, when this load is a return to the same filtered feed. */
+function returnSnapshot(): FeedSnapshot | null {
+  const snapshot = readFeedSnapshot();
+  if (!snapshot) return null;
+  if (snapshot.restore) setFeedRestore(false);
+  const [navigation] = window.performance.getEntriesByType("navigation") as PerformanceNavigationTiming[];
+  const returning = snapshot.restore || navigation?.type === "back_forward";
+  return returning && snapshot.url === `${window.location.pathname}${window.location.search}` ? snapshot : null;
+}
+
 export default function ArticlesIslandWrapper({
   initialArticles = [],
   now = 0,
@@ -67,14 +79,26 @@ export default function ArticlesIslandWrapper({
   const [density, setDensity] = useState<"comfortable" | "compact">("comfortable");
   const [view, setView] = useState<FeedView>("all");
   const [kind, setKind] = useState<FeedKind>("all");
+  const [restore, setRestore] = useState<FeedSnapshot | null>(null);
+  const [debouncedQ, setDebouncedQ] = useState("");
   const readState = useReadState();
   const firstWrite = useRef(true);
 
   useEffect(() => {
     /* eslint-disable react-hooks/set-state-in-effect */
     const fromUrl = urlFilters();
-    if (fromUrl) setFilters(fromUrl);
+    if (fromUrl) {
+      // Words already typed into the field win over the address.
+      setFilters((current) => ({ ...fromUrl, q: current.q || fromUrl.q }));
+      // A search from the address is not typing, so it does not wait for a pause.
+      setDebouncedQ(fromUrl.q ?? "");
+    }
     setKind(urlKind());
+    const snapshot = returnSnapshot();
+    if (snapshot) {
+      setRestore(snapshot);
+      setView(snapshot.view);
+    }
     try {
       const savedDensity = window.localStorage.getItem("ai-news-density");
       if (savedDensity === "compact" || savedDensity === "comfortable") setDensity(savedDensity);
@@ -106,7 +130,6 @@ export default function ArticlesIslandWrapper({
 
   const { company, topics, q } = filters;
   // The input stays instant; only the term the query key is built from waits for a pause.
-  const [debouncedQ, setDebouncedQ] = useState(filters.q ?? "");
   useEffect(() => {
     const next = q ?? "";
     const timer = window.setTimeout(() => setDebouncedQ(next), SEARCH_DEBOUNCE_MS);
@@ -143,30 +166,42 @@ export default function ArticlesIslandWrapper({
   return (
     <QueryClientProvider client={queryClient}>
       <ArticlesProvider filters={stableFilters} initialData={initialData}>
-        <fieldset disabled={!ready} aria-busy={!ready} aria-label="News filters and saved stories" className="min-w-0 border-0 p-0">
-        <div className="mb-5">
-          <FiltersIsland
-            filters={filters}
-            setFilters={setFilters}
+        <div role="group" aria-busy={!ready} aria-label="News filters and saved stories" data-feed-ready={ready} className="min-w-0">
+          {!ready && (
+            <>
+              <span id="only-news" />
+              <span id="only-releases" />
+              <noscript>
+                <p className="feed-notice">Search, saved stories and topic filters need JavaScript. Publisher and record type links work without it.</p>
+              </noscript>
+            </>
+          )}
+          <div className="mb-5">
+            <FiltersIsland
+              filters={filters}
+              setFilters={setFilters}
+              density={density}
+              setDensity={setDensity}
+              view={view}
+              setView={setView}
+              kind={kind}
+              setKind={setKind}
+              savedCount={readState.saved.size}
+              ready={ready}
+            />
+          </div>
+          <ArticleListIsland
             density={density}
-            setDensity={setDensity}
             view={view}
-            setView={setView}
             kind={kind}
-            setKind={setKind}
-            savedCount={readState.saved.size}
+            readState={readState}
+            now={now}
+            archiveDays={archiveDays}
+            ready={ready}
+            restore={restore}
+            onClearFilters={clearFeedFilters}
           />
         </div>
-        <ArticleListIsland
-          density={density}
-          view={view}
-          kind={kind}
-          readState={readState}
-          now={now}
-          archiveDays={archiveDays}
-          onClearFilters={clearFeedFilters}
-        />
-        </fieldset>
       </ArticlesProvider>
     </QueryClientProvider>
   );

@@ -3,6 +3,8 @@ export type DataState = 'live' | 'static' | 'degraded' | 'unconfigured';
 export interface FeedCursor {
   publishedAt: string;
   id: string;
+  /** Set when a search was read as a publisher name, so later pages stay in that reading. */
+  correction?: { publisher: string; q: string };
 }
 
 export interface FeedItem {

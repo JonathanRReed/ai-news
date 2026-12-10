@@ -2,11 +2,12 @@
 import { URL } from "node:url";
 import Layout from "../../layouts/Layout.astro";
 import SourceHealthReceipt from "../../components/SourceHealthReceipt.tsx";
+import SaveArticleButton from "../../components/SaveArticleButton.tsx";
 import PublisherText from "../../components/PublisherText.astro";
 import providerArticles from "../../../public/data/provider-articles.json";
 import routeAliases from "../../../public/data/route-aliases.json";
 import legacyArticles from "../../data/legacy-article-records.json";
-import { admittedArticles, admittedRouteArticles } from "../../lib/articleAdmission.js";
+import { admittedArticles, admittedRouteArticles, articleSourceRouteIds } from "../../lib/articleAdmission.js";
 import { duplicateArticleTargets } from "../../lib/duplicateArticleRoutes.js";
 import { isPublisherSectionIndex } from "../../lib/publisherSectionIndexes.mjs";
 import { articleExcerpt } from "../../lib/articleExcerpt.js";
@@ -165,9 +166,9 @@ const structuredData = {
 >
   <main id="main-content" class="industrial-shell flex-1">
     <article class="industrial-container max-w-3xl pb-12 pt-6 md:pb-16 md:pt-12">
-      <a href="/" class="micro-label inline-flex min-h-11 items-center text-text-2 transition-colors hover:text-white focus-industrial">Back to the feed</a>
+      <a href="/" data-back-to-feed class="micro-label inline-flex min-h-11 items-center text-text-2 transition-colors hover:text-white focus-industrial">Back to the feed</a>
 
-      <div class="mt-4 flex items-center gap-3 border-b border-white/15 pb-5">
+      <div class="mt-4 flex flex-wrap items-center gap-3 border-b border-white/15 pb-5">
         {logo && (
           <span class="flex h-11 w-11 shrink-0 items-center justify-center border border-white/20 bg-tile">
             <img src={logo} alt={companyLogoAlt(article.company)} width="32" height="32" class="h-8 w-8 object-contain" loading="eager" decoding="async" fetchpriority="high" />
@@ -177,6 +178,10 @@ const structuredData = {
           <p class="micro-label text-white">{article.company}</p>
           <time class="micro-label tabular-nums text-text-2" datetime={article.published_at}>{dateLabel}</time>
         </div>
+        {/* The Saved view lists records the snapshot holds, so a record that left the feed offers no save. */}
+        {!archived && (
+          <SaveArticleButton client:load id={article.id} routeIds={articleSourceRouteIds(article)} title={recordDisplayTitle(article)} />
+        )}
       </div>
 
       <h1 class="mt-8 text-3xl font-bold leading-tight text-white md:text-5xl text-pretty break-words"><PublisherText text={headline} /></h1>
@@ -296,3 +301,23 @@ const structuredData = {
     </article>
   </main>
 </Layout>
+
+<script>
+  import { planBack, readFeedSnapshot, setFeedRestore } from "../../lib/feedReturn.js";
+
+  const link = document.querySelector<HTMLAnchorElement>("[data-back-to-feed]");
+  if (link) {
+    const plan = planBack(document.referrer, window.location.origin, window.history.length, readFeedSnapshot());
+    link.href = plan.href;
+    link.addEventListener("click", (event) => {
+      // Modified clicks open a new tab as they would on any link.
+      if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      if (plan.useHistory) {
+        event.preventDefault();
+        window.history.back();
+      } else if (plan.restore) {
+        setFeedRestore(true);
+      }
+    });
+  }
+</script>

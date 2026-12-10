@@ -1,3 +1,4 @@
+/* global Event */
 import { useCallback, useEffect, useState } from "react";
 
 const SEEN_KEY = "ai-news-seen";
@@ -44,17 +45,32 @@ export function useReadState(): ReadState {
   const [storageBlocked, setStorageBlocked] = useState(false);
 
   useEffect(() => {
-    /* eslint-disable react-hooks/set-state-in-effect */
-    setSeen(new Set(load(SEEN_KEY)));
-    setSaved(new Set(load(SAVED_KEY)));
-    setHydrated(true);
+    const read = () => {
+      setSeen(new Set(load(SEEN_KEY)));
+      setSaved(new Set(load(SAVED_KEY)));
+    };
+    let blocked = false;
     try {
       window.localStorage.setItem(PROBE_KEY, "1");
       window.localStorage.removeItem(PROBE_KEY);
     } catch {
-      setStorageBlocked(true);
+      blocked = true;
     }
+    /* eslint-disable react-hooks/set-state-in-effect */
+    read();
+    setHydrated(true);
+    if (blocked) setStorageBlocked(true);
     /* eslint-enable react-hooks/set-state-in-effect */
+    if (blocked) return;
+    // A story saved on its own page, or in another tab, must show here. Without this, Back
+    // brings up the old list and the next save would write over the newer one.
+    const onPageShow = (event: Event) => { if ((event as Event & { persisted?: boolean }).persisted) read(); };
+    window.addEventListener("pageshow", onPageShow);
+    window.addEventListener("storage", read);
+    return () => {
+      window.removeEventListener("pageshow", onPageShow);
+      window.removeEventListener("storage", read);
+    };
   }, []);
 
   const markSeen = useCallback((id: string) => {
