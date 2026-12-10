@@ -108,6 +108,29 @@ describe("feed rows", () => {
     ]);
   });
 
+  test("folds LangChain and LangGraph package releases separately and names each project", () => {
+    const date = "2026-12-08T10:00:00Z";
+    const rows = groupFeedRows([
+      article("chain1", date, "LangChain", "langchain==1.2.0", "langchain-releases"),
+      article("graph1", date, "LangChain", "langgraph==1.2.0", "langgraph-releases"),
+      article("chain2", date, "LangChain", "langchain-core==1.2.0", "langchain-releases"),
+      article("graph2", date, "LangChain", "langgraph-sdk==0.4.15", "langgraph-releases"),
+    ]);
+    expect(rows.map((row) => row.type === "builds" && [row.company, row.articles.map(({ id }) => id)])).toEqual([
+      ["LangChain", ["chain1", "chain2"]],
+      ["LangGraph", ["graph1", "graph2"]],
+    ]);
+  });
+
+  test("folds older release rows without a source key by company", () => {
+    const builds = ["old1", "old2"].map((id) => ({
+      ...release(id, "2026-12-08T10:00:00Z", "Tool", "v1.0.0-alpha.1"),
+      source_key: undefined,
+      item_type: "harness_release",
+    }));
+    expect(groupFeedRows(builds)).toMatchObject([{ type: "builds", company: "Tool", articles: builds }]);
+  });
+
   test("keeps every record reachable and never merges across days", () => {
     const days = groupFeedDays(feed);
     expect(days.map((day) => [day.day, day.count])).toEqual([["2026-09-22", 5], ["2026-09-21", 1]]);

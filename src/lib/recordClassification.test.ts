@@ -7,6 +7,7 @@ import { classifyMajorUpdate } from "./majorUpdates.js";
 
 const cases = [
   ["Introducing GPT-4.1 in the API", "openai-news", "model_release"],
+  ["Introducing our latest image generation model in the API", "openai-news", "model_release"],
   ["Introducing Claude Fable 5.2 and Claude Mythos 5.2", "anthropic-launch-pages", "model_release"],
   ["Introducing Claude Fable 5.2 on AWS", "aws-machine-learning", "announcement"],
   ["New tools and features in the Responses API", "openai-news", "api_change"],

@@ -5,7 +5,7 @@ type RecordEvidence = Pick<Article, "title" | "url" | "summary" | "content" | "p
 type SourceEvidence = { entitySlug?: string; sourceRole?: string; itemType?: string; archiveOnly?: boolean };
 
 const LAUNCH = /^(?:introducing|announcing|launching|releasing|unveiling|meet)\s+(?:the\s+)?/i;
-const MODEL_DESCRIPTION = /\b(?:foundation|language|vision|audio|speech|image|video|multimodal|reasoning|embedding|open[ -]weight) models?\b/i;
+const MODEL_DESCRIPTION = /\b(?:foundation|language|vision|audio|speech|image(?: generation)?|video|multimodal|reasoning|embedding|open[ -]weight) models?\b/i;
 const MODEL_MAKERS: Record<string, RegExp> = {
   openai: /^(?:GPT[- ](?:\d|live\b|rosalind\b|oss\b|image\b)|o[134]\b|Sora\b|DALL[·-]E\b)/i,
   anthropic: /^Claude\s+(?:Opus|Sonnet|Haiku|Fable|Mythos|Instant|\d)\b/i,

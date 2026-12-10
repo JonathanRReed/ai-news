@@ -1,7 +1,8 @@
 /* global KeyboardEvent */
-import React, { memo, useState, useEffect, useRef, useMemo, useCallback } from "react";
+import React, { memo, useState, useEffect, useLayoutEffect, useRef, useMemo, useCallback } from "react";
 import PublisherText from "./PublisherText.js";
 import { admittedArticles, articleSourceRouteIndex } from "../lib/articleAdmission.js";
+import { articleFiltersKey } from "../hooks/useArticles.js";
 import { useArticlesContext } from "../hooks/useArticlesContext.js";
 import { countNewerThan, fetchSavedArticles } from "../hooks/fetchArticlesPage.js";
 import { companyLogoAlt, resolveCompanyLogo } from "../lib/companyCatalog.js";
@@ -425,8 +426,11 @@ export default memo(function ArticleListIsland({
   }, [allArticles, view, kind, seen, saved, sourceRouteIds]);
 
   const [visibleCount, setVisibleCount] = useState(20);
-  const [pendingIncrease, setPendingIncrease] = useState(false);
-  const [loadMoreError, setLoadMoreError] = useState(false);
+  const [paginationStatus, setPaginationStatus] = useState<"loading" | "error" | null>(null);
+  const pendingIncrease = paginationStatus === "loading";
+  const loadMoreError = paginationStatus === "error";
+  const pageRequest = useRef<symbol | null>(null);
+  const paginationKey = articleFiltersKey(filters);
   const [newCount, setNewCount] = useState(0);
   const [pendingNewStories, setPendingNewStories] = useState(false);
   const [newStoriesDismissed, setNewStoriesDismissed] = useState(false);
@@ -458,6 +462,10 @@ export default memo(function ArticleListIsland({
     setSelectedKey(null);
     setRemovedFromSaved(null);
   }, [view, kind, filters.company, filters.q, filters.topics]);
+  useLayoutEffect(() => {
+    setPaginationStatus(null);
+    return () => { pageRequest.current = null; };
+  }, [paginationKey]);
   /* eslint-enable react-hooks/set-state-in-effect */
 
   const visibleArticles = articles.slice(0, visibleCount);
@@ -515,23 +523,22 @@ export default memo(function ArticleListIsland({
       ? `${shown} of ${allArticles.length} loaded${matchNoun ? " matches" : ""}`
       : `${shown} ${matchNoun ?? (hasMore || atFeedLimit ? "shown" : "total")}${hasMore ? ", more below" : ""}`;
 
-  // A rejected page fetch must never leave the button stuck on its loading label, so the
-  // pending flag is cleared in a finally and the failure gets a visible line of its own.
   const loadMoreStories = async () => {
     const needsFetch = canFetchNextPage && visibleCount + 20 > articles.length;
     if (!needsFetch) {
       setVisibleCount((c) => c + 20);
       return;
     }
-    setLoadMoreError(false);
-    setPendingIncrease(true);
+    const request = Symbol();
+    pageRequest.current = request;
+    setPaginationStatus("loading");
     try {
       await fetchNextPage({ throwOnError: true });
+      if (pageRequest.current !== request) return;
       setVisibleCount((c) => c + 20);
+      setPaginationStatus(null);
     } catch {
-      setLoadMoreError(true);
-    } finally {
-      setPendingIncrease(false);
+      if (pageRequest.current === request) setPaginationStatus("error");
     }
   };
 
@@ -714,6 +721,12 @@ export default memo(function ArticleListIsland({
     </>
   );
 
+  const feedLimitNotice = (
+    <p className="text-sm text-text-2">
+      The feed shows up to ten pages. Browse <a className="text-white underline decoration-brand decoration-2 underline-offset-4 hover:text-brand-hover focus-industrial" href="/stories/">All stories</a>.
+    </p>
+  );
+
   // Rows already on screen stay there when a later request fails.
   if (error && allArticles.length === 0 && view !== "saved") {
     return (
@@ -762,6 +775,7 @@ export default memo(function ArticleListIsland({
             Clear filters
           </button>
         )}
+        {atFeedLimit && <div className="mt-6">{feedLimitNotice}</div>}
         {canFetchNextPage && (
           <>
             <button
@@ -928,9 +942,7 @@ export default memo(function ArticleListIsland({
             {pendingIncrease ? "Loading…" : narrowedHere ? "Load older stories" : "Load 20 more"}
           </button>
         ) : atFeedLimit ? (
-          <p className="text-center text-sm text-text-2">
-            The feed stops here. Older stories are in <a className="text-white underline decoration-brand decoration-2 underline-offset-4 hover:text-brand-hover focus-industrial" href="/stories/">All stories</a>.
-          </p>
+          feedLimitNotice
         ) : view !== "saved" && (
           <p className="font-mono text-xs text-text-2">{searchTerms.length ? "No more matches" : "No older stories"}</p>
         )}

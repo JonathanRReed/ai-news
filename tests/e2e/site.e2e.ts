@@ -348,6 +348,53 @@ test("a failed archive load keeps the rows on screen and can be retried", async 
   await expect.poll(() => rows.count()).toBeGreaterThan(before);
 });
 
+test("links to All stories when the News filter reaches the ten-page limit", async ({ page }) => {
+  await page.route("**/data/provider-feed.json", (route) => route.fulfill({
+    json: Array.from({ length: 201 }, (_, index) => ({
+      id: `langchain-release-${index}`,
+      title: `langchain==1.2.${index}`,
+      company: "LangChain",
+      url: `https://github.com/langchain-ai/langchain/releases/tag/langchain%3D%3D1.2.${index}`,
+      published_at: new Date(Date.UTC(2026, 11, 9, 18, 0, -index)).toISOString(),
+      source_url: "https://github.com/langchain-ai/langchain/releases.atom",
+      source_key: "langchain-releases",
+      item_type: "harness_release",
+    })),
+  }));
+  await page.goto("/?company=LangChain&type=news");
+
+  const feed = page.locator("#articles");
+  const loadMore = feed.getByRole("button", { name: "Load more to keep looking" });
+  for (let pageNumber = 1; pageNumber < 10; pageNumber++) {
+    await loadMore.click();
+  }
+  await expect(loadMore).toHaveCount(0);
+  await expect(feed.getByText("No news stories in the stories loaded so far.")).toBeVisible();
+  await expect(feed.getByRole("link", { name: "All stories", exact: true })).toHaveAttribute("href", "/stories/");
+});
+
+test("clears an archive load error when the publisher changes", async ({ page }) => {
+  let archiveDown = true;
+  await page.route("**/data/provider-feed.json", (route) => (
+    archiveDown ? route.fulfill({ status: 503, body: "down" }) : route.continue()
+  ));
+  await page.goto("/");
+  const loadMore = page.getByRole("button", { name: "Load 20 more" });
+  await loadMore.click();
+  const error = page.getByRole("alert").filter({ hasText: "More stories could not be loaded" });
+  await expect(error).toBeVisible();
+
+  archiveDown = false;
+  await page.getByRole("button", { name: "OpenAI", exact: true }).click();
+  await expect(page).toHaveURL(/[?&]company=OpenAI/);
+  await expect(error).toHaveCount(0);
+  const rows = page.locator("#articles [data-article-id]");
+  await expect(rows).toHaveCount(20);
+  await loadMore.click();
+  await expect(rows).toHaveCount(40);
+  await expect(error).toHaveCount(0);
+});
+
 test("unsaving a story in the Saved view can be undone", async ({ page }) => {
   await page.addInitScript(() => {
     localStorage.setItem("ai-news-saved", JSON.stringify(["23517512-d27f-5bed-8711-af9838e4868a"]));

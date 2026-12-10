@@ -1,5 +1,6 @@
 import { articleExcerpt } from "./articleExcerpt.js";
 import { displayHeadline } from "./displayHeadline.js";
+import { intelligenceSources } from "./intelligenceCatalog.js";
 import { recordKind } from "./releaseKind.js";
 import type { Article } from "../types/article.js";
 
@@ -26,6 +27,10 @@ export interface FeedDay {
 }
 
 export const UNDATED_DAY = "undated";
+
+const releaseProjectNames = new Map(intelligenceSources
+  .filter(({ sourceRole }) => sourceRole === "releases")
+  .map(({ sourceKey, name }) => [sourceKey, name.replace(/ Releases$/, "")]));
 
 /**
  * The excerpt a row prints, or "" for none. A pre-release build keeps its row but not its
@@ -57,13 +62,14 @@ export function groupFeedRows(articles: Article[], options: { foldBuilds?: boole
       rows.push({ type: "article", article });
       continue;
     }
-    const key = `${utcDayKey(article.published_at)}|${article.company}`;
+    const key = `${utcDayKey(article.published_at)}|${article.source_key || article.company}`;
     const existing = groups.get(key);
     if (existing) {
       existing.articles.push(article);
       continue;
     }
-    const group: BuildGroupFeedRow = { type: "builds", key, company: article.company, articles: [article] };
+    const company = releaseProjectNames.get(article.source_key ?? "") ?? article.company;
+    const group: BuildGroupFeedRow = { type: "builds", key, company, articles: [article] };
     groups.set(key, group);
     rows.push(group);
   }

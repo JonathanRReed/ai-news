@@ -8,12 +8,13 @@ import type { FeedCursor } from '../types/intelligence.js';
 
 export { PAGE_SIZE };
 
+export function articleFiltersKey({ company, topics, q }: ArticleFilters): string {
+  return JSON.stringify({ company, topics, q });
+}
+
 export const useArticles = (filters: ArticleFilters, initialData?: InfiniteData<PageData, FeedCursor | null>) => {
-  const { company, topics, q } = filters;
-  const queryKey = useMemo<[string, string]>(
-    () => ['articles', JSON.stringify({ company, topics, q })],
-    [company, topics, q]
-  );
+  const filtersKey = articleFiltersKey(filters);
+  const queryKey = useMemo<[string, string]>(() => ['articles', filtersKey], [filtersKey]);
   return useInfiniteQuery<PageData, Error, InfiniteData<PageData>, [string, string], FeedCursor | null>({
     queryKey,
     initialPageParam: null,
