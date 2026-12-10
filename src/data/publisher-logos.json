@@ -15,20 +15,6 @@
       "fetched": "2026-12-09"
     },
     {
-      "slug": "cline",
-      "file": "publishers/cline.png",
-      "kind": "github-avatar",
-      "sourceUrl": "https://github.com/cline.png?size=64",
-      "fetched": "2026-12-09"
-    },
-    {
-      "slug": "cognition",
-      "file": "publishers/cognition.svg",
-      "kind": "brand-kit",
-      "sourceUrl": "https://devin.ai/assets/brand/logos/cognition/Cognition_Symbol.svg",
-      "fetched": "2026-12-09"
-    },
-    {
       "slug": "continue",
       "file": "publishers/continue.png",
       "kind": "github-avatar",
@@ -205,9 +191,21 @@
       "checked": "2026-12-09"
     },
     {
+      "slug": "cline",
+      "reason": "Terms bar copying or displaying its intellectual property without a license.",
+      "sourceUrl": "https://cline.bot/tos",
+      "checked": "2026-12-09"
+    },
+    {
       "slug": "codex-cli",
       "reason": "No mark of its own. OpenAI brand guidelines require permission to use its logo.",
       "sourceUrl": "https://openai.com/brand/",
+      "checked": "2026-12-09"
+    },
+    {
+      "slug": "cognition",
+      "reason": "Website terms bar commercial copying of its marks and logos.",
+      "sourceUrl": "https://cognition.com/legal/website-terms-of-use",
       "checked": "2026-12-09"
     },
     {
