@@ -1,0 +1,346 @@
+{
+  "marks": [
+    {
+      "slug": "aider",
+      "file": "publishers/aider.png",
+      "kind": "site-icon",
+      "sourceUrl": "https://aider.chat/assets/icons/apple-touch-icon.png",
+      "fetched": "2026-12-09"
+    },
+    {
+      "slug": "black-forest-labs",
+      "file": "publishers/black-forest-labs.svg",
+      "kind": "brand-kit",
+      "sourceUrl": "https://bfl.ai/brand/symbol-black.svg",
+      "fetched": "2026-12-09"
+    },
+    {
+      "slug": "cline",
+      "file": "publishers/cline.png",
+      "kind": "github-avatar",
+      "sourceUrl": "https://github.com/cline.png?size=64",
+      "fetched": "2026-12-09"
+    },
+    {
+      "slug": "cognition",
+      "file": "publishers/cognition.svg",
+      "kind": "brand-kit",
+      "sourceUrl": "https://devin.ai/assets/brand/logos/cognition/Cognition_Symbol.svg",
+      "fetched": "2026-12-09"
+    },
+    {
+      "slug": "continue",
+      "file": "publishers/continue.png",
+      "kind": "github-avatar",
+      "sourceUrl": "https://github.com/continuedev.png?size=64",
+      "fetched": "2026-12-09"
+    },
+    {
+      "slug": "cursor",
+      "file": "publishers/cursor.svg",
+      "kind": "site-icon",
+      "sourceUrl": "https://cursor.com/marketing-static/favicon-light.svg",
+      "fetched": "2026-12-09"
+    },
+    {
+      "slug": "hermes-agent",
+      "file": "publishers/hermes-agent.png",
+      "kind": "site-icon",
+      "sourceUrl": "https://hermes-agent.nousresearch.com/docs/img/favicon.ico",
+      "fetched": "2026-12-09"
+    },
+    {
+      "slug": "kimi-cli",
+      "file": "publishers/kimi-cli.png",
+      "kind": "site-icon",
+      "sourceUrl": "https://www.kimi.com/favicon.ico",
+      "fetched": "2026-12-09"
+    },
+    {
+      "slug": "langchain",
+      "file": "publishers/langchain.svg",
+      "kind": "brand-kit",
+      "sourceUrl": "https://cdn.prod.website-files.com/65b8cd72835ceeacd4449a53/6a9936e596131f0a19b2c18d_Clip%20path%20group.svg",
+      "fetched": "2026-12-09"
+    },
+    {
+      "slug": "letta",
+      "file": "publishers/letta.png",
+      "kind": "github-avatar",
+      "sourceUrl": "https://github.com/letta-ai.png?size=64",
+      "fetched": "2026-12-09"
+    },
+    {
+      "slug": "llama-cpp",
+      "file": "publishers/llama-cpp.png",
+      "kind": "github-avatar",
+      "sourceUrl": "https://github.com/ggml-org.png?size=64",
+      "fetched": "2026-12-09"
+    },
+    {
+      "slug": "llamaindex",
+      "file": "publishers/llamaindex.svg",
+      "kind": "brand-kit",
+      "sourceUrl": "https://www.llamaindex.ai/assets/brand/kit/llamaindex-mark.svg",
+      "fetched": "2026-12-09"
+    },
+    {
+      "slug": "minimax",
+      "file": "publishers/minimax.png",
+      "kind": "site-icon",
+      "sourceUrl": "https://www.minimax.io/favicon.ico",
+      "fetched": "2026-12-09"
+    },
+    {
+      "slug": "moonshot-ai",
+      "file": "publishers/moonshot-ai.png",
+      "kind": "site-icon",
+      "sourceUrl": "https://statics.kimi.ai/moonshot-ai/favicon.ico",
+      "fetched": "2026-12-09"
+    },
+    {
+      "slug": "nous-research",
+      "file": "publishers/nous-research.png",
+      "kind": "site-icon",
+      "sourceUrl": "https://nousresearch.com/favicon.ico",
+      "fetched": "2026-12-09"
+    },
+    {
+      "slug": "openclaw",
+      "file": "publishers/openclaw.svg",
+      "kind": "site-icon",
+      "sourceUrl": "https://openclaw.ai/favicon.svg",
+      "fetched": "2026-12-09"
+    },
+    {
+      "slug": "openhands",
+      "file": "publishers/openhands.png",
+      "kind": "github-avatar",
+      "sourceUrl": "https://github.com/OpenHands.png?size=64",
+      "fetched": "2026-12-09"
+    },
+    {
+      "slug": "openrouter",
+      "file": "publishers/openrouter.svg",
+      "kind": "brand-kit",
+      "sourceUrl": "https://openrouter.ai/brand/logos/transparent/glyph/svg/glyph-ink.svg",
+      "fetched": "2026-12-09"
+    },
+    {
+      "slug": "roo-code",
+      "file": "publishers/roo-code.png",
+      "kind": "github-avatar",
+      "sourceUrl": "https://github.com/RooCodeInc.png?size=64",
+      "fetched": "2026-12-09"
+    },
+    {
+      "slug": "sakana-ai",
+      "file": "publishers/sakana-ai.png",
+      "kind": "site-icon",
+      "sourceUrl": "https://sakana.ai/favicon.ico",
+      "fetched": "2026-12-09"
+    },
+    {
+      "slug": "stepfun",
+      "file": "publishers/stepfun.svg",
+      "kind": "site-icon",
+      "sourceUrl": "https://www.stepfun.com/step_favicon.svg",
+      "fetched": "2026-12-09"
+    },
+    {
+      "slug": "zed",
+      "file": "publishers/zed.png",
+      "kind": "site-icon",
+      "sourceUrl": "https://zed.dev/favicon_black_64.png",
+      "fetched": "2026-12-09"
+    }
+  ],
+  "monograms": [
+    {
+      "slug": "01-ai",
+      "reason": "The only icon spells the name in text that is unreadable at 16px.",
+      "sourceUrl": "https://www.01.ai",
+      "checked": "2026-12-09"
+    },
+    {
+      "slug": "ai2",
+      "reason": "Terms require prior written approval to use its logos.",
+      "sourceUrl": "https://allenai.org/terms",
+      "checked": "2026-12-09"
+    },
+    {
+      "slug": "ai21-labs",
+      "reason": "Terms bar copying or reproducing material from its site.",
+      "sourceUrl": "https://www.ai21.com/terms-of-service/",
+      "checked": "2026-12-09"
+    },
+    {
+      "slug": "apple-ml",
+      "reason": "Apple requires a written license to use its logo or icons on a website.",
+      "sourceUrl": "https://www.apple.com/legal/intellectual-property/guidelinesfor3rdparties.html",
+      "checked": "2026-12-09"
+    },
+    {
+      "slug": "baidu-ernie",
+      "reason": "Qianfan agreement requires prior written consent to display its logos.",
+      "sourceUrl": "https://intl.cloud.baidu.com/en/doc/qianfan/s/Cmn5zc5tn",
+      "checked": "2026-12-09"
+    },
+    {
+      "slug": "bytedance-seed",
+      "reason": "Disclaimer requires prior written consent to display its trademarks.",
+      "sourceUrl": "https://seed.bytedance.com/en/disclaimer",
+      "checked": "2026-12-09"
+    },
+    {
+      "slug": "character-ai",
+      "reason": "Terms require prior written permission for each use of its marks.",
+      "sourceUrl": "https://character.ai/tos",
+      "checked": "2026-12-09"
+    },
+    {
+      "slug": "claude-code",
+      "reason": "Anthropic trademark guidelines require approval before use.",
+      "sourceUrl": "https://www.anthropic.com/legal/trademark-guidelines",
+      "checked": "2026-12-09"
+    },
+    {
+      "slug": "codex-cli",
+      "reason": "No mark of its own. OpenAI brand guidelines require permission to use its logo.",
+      "sourceUrl": "https://openai.com/brand/",
+      "checked": "2026-12-09"
+    },
+    {
+      "slug": "cohere",
+      "reason": "Terms require express written consent to use its logos.",
+      "sourceUrl": "https://cohere.com/terms-of-use",
+      "checked": "2026-12-09"
+    },
+    {
+      "slug": "elevenlabs",
+      "reason": "Terms require prior written permission to use its logos.",
+      "sourceUrl": "https://elevenlabs.io/terms-of-use",
+      "checked": "2026-12-09"
+    },
+    {
+      "slug": "gemini-cli",
+      "reason": "Google allows its logos only for purposes it has permitted.",
+      "sourceUrl": "https://partnermarketinghub.withgoogle.com/faq",
+      "checked": "2026-12-09"
+    },
+    {
+      "slug": "github-copilot",
+      "reason": "GitHub requires prior written permission to use its logos and artwork.",
+      "sourceUrl": "https://brand.github.com/foundations/logo",
+      "checked": "2026-12-09"
+    },
+    {
+      "slug": "google-research",
+      "reason": "Google allows its logos only for purposes it has permitted.",
+      "sourceUrl": "https://partnermarketinghub.withgoogle.com/faq",
+      "checked": "2026-12-09"
+    },
+    {
+      "slug": "goose",
+      "reason": "LF Projects policy permits the logo only as a link to the project.",
+      "sourceUrl": "https://lfprojects.org/policies/trademark-policy/",
+      "checked": "2026-12-09"
+    },
+    {
+      "slug": "liquid-ai",
+      "reason": "Terms require prior written permission to use its logos.",
+      "sourceUrl": "https://www.liquid.ai/terms-conditions",
+      "checked": "2026-12-09"
+    },
+    {
+      "slug": "microsoft-ai",
+      "reason": "Trademark guidelines require an express license for logos and icons.",
+      "sourceUrl": "https://www.microsoft.com/en-us/legal/intellectualproperty/trademarks",
+      "checked": "2026-12-09"
+    },
+    {
+      "slug": "midjourney",
+      "reason": "Its trademark policy and site refused the request, so no terms or icon could be checked.",
+      "sourceUrl": "https://docs.midjourney.com/hc/en-us/articles/32084281102349-Midjourney-Trademark-Policy",
+      "checked": "2026-12-09"
+    },
+    {
+      "slug": "ollama",
+      "reason": "Terms grant no right to use its branding without permission.",
+      "sourceUrl": "https://ollama.com/terms",
+      "checked": "2026-12-09"
+    },
+    {
+      "slug": "perplexity",
+      "reason": "Terms bar reproducing logos shown on its services without written permission.",
+      "sourceUrl": "https://www.perplexity.ai/hub/legal/terms-of-service-prior-2026-01-23",
+      "checked": "2026-12-09"
+    },
+    {
+      "slug": "reflection-ai",
+      "reason": "Terms bar using site graphics without authorization.",
+      "sourceUrl": "https://reflection.ai/legal/terms-of-service",
+      "checked": "2026-12-09"
+    },
+    {
+      "slug": "reka",
+      "reason": "Terms require permission to use the Reka logo.",
+      "sourceUrl": "https://reka.ai/legal/terms-of-use",
+      "checked": "2026-12-09"
+    },
+    {
+      "slug": "runway",
+      "reason": "Brand guidelines set a 24px minimum height. Most marks here render smaller.",
+      "sourceUrl": "https://runway.com/brand-guidelines",
+      "checked": "2026-12-09"
+    },
+    {
+      "slug": "safe-superintelligence",
+      "reason": "The site serves no icon.",
+      "sourceUrl": "https://ssi.inc",
+      "checked": "2026-12-09"
+    },
+    {
+      "slug": "stability-ai",
+      "reason": "Terms require prior written permission to use its logos.",
+      "sourceUrl": "https://stability.ai/2025-terms-of-service",
+      "checked": "2026-12-09"
+    },
+    {
+      "slug": "tencent-hunyuan",
+      "reason": "Tencent service agreement requires prior written consent to use its logos.",
+      "sourceUrl": "https://en.security.tencent.com/tencent/service_agreement/en-us/",
+      "checked": "2026-12-09"
+    },
+    {
+      "slug": "thinking-machines",
+      "reason": "The brand kit has only wordmarks, unreadable at 16px, and the site icon is a plain square.",
+      "sourceUrl": "https://thinkingmachines.ai/brand/",
+      "checked": "2026-12-09"
+    },
+    {
+      "slug": "vercel-ai-sdk",
+      "reason": "Vercel requires a trademark attribution line on any page set that shows its marks. The site has none yet.",
+      "sourceUrl": "https://vercel.com/geist/brands",
+      "checked": "2026-12-09"
+    },
+    {
+      "slug": "vllm",
+      "reason": "LF Projects policy permits the logo only as a link to the project.",
+      "sourceUrl": "https://lfprojects.org/policies/trademark-policy/",
+      "checked": "2026-12-09"
+    },
+    {
+      "slug": "windsurf",
+      "reason": "Brand page asks to be contacted before any use it does not cover, and it does not cover news listings.",
+      "sourceUrl": "https://windsurf.com/brand",
+      "checked": "2026-12-09"
+    },
+    {
+      "slug": "z-ai",
+      "reason": "Terms require prior written consent to display its logos.",
+      "sourceUrl": "https://chat.z.ai/legal-agreement/terms-of-service",
+      "checked": "2026-12-09"
+    }
+  ]
+}
