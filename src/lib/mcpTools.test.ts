@@ -16,13 +16,23 @@ const release: Article = {
   source_key: "codex-cli-releases", item_type: "harness_release",
 };
 const older: Article = { ...news, id: "older", published_at: "2026-12-08T23:59:59Z" };
-const tools = createMcpTools(buildMcpIndex([release, news, older]));
+const build: Article = {
+  ...release, id: "build", title: "rust-v1.8.0-alpha.4",
+  url: "https://github.com/openai/codex/releases/tag/rust-v1.8.0-alpha.4", published_at: "2026-12-09T20:00:00Z",
+};
+const tools = createMcpTools(buildMcpIndex([release, news, older, build]));
 
 test("latest records are ordered, bounded and filter by publisher and the site's release type", () => {
   expect(tools.latest_records({ limit: 1 }).records.map(({ id }) => id)).toEqual(["release"]);
   expect(tools.latest_records({ publisher: "cOdEx CLI", type: "releases" }).records.map(({ id }) => id)).toEqual(["release"]);
   expect(tools.latest_records({ publisher: "openai", type: "news" }).records.map(({ id }) => id)).toEqual(["news", "older"]);
   expect(tools.latest_records({ publisher: "missing" }).records).toEqual([]);
+});
+
+test("latest records leave out pre-release builds unless asked", () => {
+  expect(tools.latest_records({ publisher: "codex cli" }).records.map(({ id }) => id)).toEqual(["release"]);
+  expect(tools.latest_records({ type: "releases" }).records.map(({ id }) => id)).toEqual(["release"]);
+  expect(tools.latest_records({ type: "builds" }).records.map(({ id }) => id)).toEqual(["build"]);
 });
 
 test("search uses title and stored excerpt with inclusive UTC days", () => {

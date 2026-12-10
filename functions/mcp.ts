@@ -18,7 +18,7 @@ const HEADERS = {
 
 const toolDescriptions = {
   get_record: "Look up one published record by ID. Returns null if the ID is absent.",
-  latest_records: "Get the latest AI News records, newest first. Defaults to 10 records.",
+  latest_records: "Get the latest AI News records, newest first. Leaves out pre-release and per-package builds unless type is builds. Defaults to 10 records.",
   list_publishers: "List active publishers and cached source coverage. Live source health is unknown.",
   major_updates: "Get updates selected by the published Major Updates rules, newest first. Defaults to 10 records.",
   search_records: "Search publisher titles and excerpts, newest first. Defaults to 10 records.",

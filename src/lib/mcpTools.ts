@@ -14,7 +14,9 @@ const utcDay = z.iso.date();
 
 export const mcpToolSchemas = {
   latest_records: z.strictObject({
-    limit, publisher, type: z.enum(["news", "releases"]).optional(),
+    limit, publisher,
+    type: z.enum(["news", "releases", "builds"]).optional()
+      .describe("news, releases, or builds (pre-release and per-package tags). Without a type, builds are left out."),
   }),
   search_records: z.strictObject({
     query: z.string().trim().min(1).max(200).describe("Case-insensitive substring of the title or excerpt."),
@@ -64,7 +66,7 @@ export function createMcpTools({ records, publishers }: McpIndex) {
   return {
     latest_records(args: z.infer<typeof mcpToolSchemas.latest_records>) {
       const publisher = args.publisher && normalize(args.publisher);
-      return { records: records.filter((row) => matchesPublisher(row, publisher) && (!args.type || row.type === args.type))
+      return { records: records.filter((row) => matchesPublisher(row, publisher) && (args.type ? row.type === args.type : row.type !== "builds"))
         .slice(0, args.limit ?? DEFAULT_LIMIT).map(publicRecord) };
     },
     search_records(args: z.infer<typeof mcpToolSchemas.search_records>) {

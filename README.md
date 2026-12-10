@@ -94,7 +94,7 @@ In Claude's Connectors settings, add `https://ai-news.helloworldfirm.com/mcp` as
 
 | Tool | Arguments |
 | --- | --- |
-| `latest_records` | Optional `limit`, `publisher`, `type` (`news` or `releases`) |
+| `latest_records` | Optional `limit`, `publisher`, `type` (`news`, `releases` or `builds`). Without `type`, pre-release and per-package builds are left out. |
 | `search_records` | Required `query`. Optional `publisher`, `from`, `to`, `limit`. Dates are inclusive UTC days in `YYYY-MM-DD` format. |
 | `major_updates` | Optional `limit` and inclusive `since` as a UTC date or ISO timestamp with a timezone |
 | `get_record` | Required `id` from a permanent article URL |

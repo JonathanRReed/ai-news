@@ -3,7 +3,7 @@ import { sourceKeyForArticle } from "./articleAdmission.js";
 import { allArticles } from "./feeds.js";
 import { activeEntities, entityForArticle, entitySources } from "./intelligenceCatalog.js";
 import { classifyMajorUpdate } from "./majorUpdates.js";
-import { isReleaseRecord } from "./releaseKind.js";
+import { recordKind } from "./releaseKind.js";
 import type { Article } from "../types/article.js";
 
 export interface IndexedRecord {
@@ -14,10 +14,14 @@ export interface IndexedRecord {
   publishedAt: string;
   sourceUrl: string;
   recordType: string;
-  type: "news" | "releases";
+  type: "news" | "releases" | "builds";
   excerpt: string;
   majorReason?: string;
 }
+
+// Pre-release and per-package tags are "builds": the feed folds them, and MCP leaves them out
+// of latest_records unless asked.
+const MCP_TYPE = { story: "news", release: "releases", build: "builds" } as const;
 
 export function buildMcpIndex(articles: Article[] = allArticles()) {
   const newestBySource = new Map<string, string>();
@@ -38,7 +42,7 @@ export function buildMcpIndex(articles: Article[] = allArticles()) {
       publishedAt,
       sourceUrl: article.url,
       recordType: article.item_type ?? "other",
-      type: isReleaseRecord(article) ? "releases" : "news",
+      type: MCP_TYPE[recordKind(article)],
       excerpt: articleExcerpt(article),
       ...(major ? { majorReason: major.reason } : {}),
     }];
