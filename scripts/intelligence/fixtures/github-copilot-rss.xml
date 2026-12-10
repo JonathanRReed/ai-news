@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0"><channel>
+  <title>GitHub Changelog</title>
+  <item>
+    <title>Severity filters for GitHub Copilot code review</title>
+    <link>https://blog.github.com/changelog/2026-12-09-filter-comments-by-severity-in-copilot-code-review-ga/</link>
+    <pubDate>Wed, 09 Dec 2026 22:36:10 +0000</pubDate>
+    <category domain="changelog-type"><![CDATA[Improvement]]></category>
+    <category domain="changelog-label"><![CDATA[Copilot]]></category>
+  </item>
+  <item>
+    <title>Dependabot self-hosted runners will require Docker 23+</title>
+    <link>https://blog.github.com/changelog/2026-12-08-dependabot-will-require-docker-v23-or-higher/</link>
+    <pubDate>Tue, 08 Dec 2026 19:00:00 +0000</pubDate>
+    <category domain="changelog-label"><![CDATA[Supply Chain Security]]></category>
+  </item>
+</channel></rss>

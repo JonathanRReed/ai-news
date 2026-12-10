@@ -1545,5 +1545,12 @@
     "recorded": "2026-11-02T00:00:00.000Z",
     "published_at": "2026-11-11T00:00:00.000Z",
     "verified": "2026-11-18"
+  },
+  {
+    "sourceKey": "z-ai-model-blog",
+    "url": "https://autoclaw.z.ai/en/blog/model/GLM-5.4/",
+    "recorded": "2026-11-23T09:39:22.000Z",
+    "published_at": "2026-12-03T03:14:02.000Z",
+    "verified": "2026-12-10"
   }
 ]

@@ -19,6 +19,7 @@ const rows = [
     content: null,
     source_url: 'https://example.com/feed.xml',
     source_key: 'example-news',
+    item_type: 'api_change',
   },
   {
     id: '22222222-2222-5222-8222-222222222222',
@@ -75,6 +76,8 @@ describe('exportLegacyArticles', () => {
       'legacy-c',
     ]);
     expect(pages.flat().every(({ source_key: sourceKey }) => sourceKey === 'example-news')).toBeTrue();
+    expect(queries[0].select.split(',')).toContain('item_type');
+    expect(pages[0][0].item_type).toBe('api_change');
     expect(queries[1].or).toContain('published_at.lt.2026-08-30T11:00:00.000Z');
     expect(queries[1].or).toContain(`id.lt.${rows[1].id}`);
   });

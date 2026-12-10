@@ -33,3 +33,31 @@ The classifier does not fully parse arbitrary prose. These pre-existing edge cas
 The sparse numbered-caption fallback can also admit analysis wording without independent release evidence. These are precision and recall limits, not evidence that every selected artifact has launched or is AI-powered.
 
 Frozen publisher fixtures and general boundary tests cover the selection rules. Browser tests verify the same selections in the timeline and producer cards.
+
+## Record types
+
+The collector assigns record types when it inserts an item. The site can
+derive a label for an older item with a missing type or `other`. Refreshes
+keep the stored article, publication date, and event intact.
+
+- Keep an explicit type and the configured types for dedicated model or agent
+  tool release feeds. Archive feeds keep their configured type.
+- Use `deprecation` for explicit retirement, end-of-support, or deprecation
+  notices. Use `security` for advisories, named CVE fixes, and changes to the
+  publisher's vulnerability disclosure policy.
+- Use `benchmark` for headlines that introduce or describe a new benchmark.
+  A headline about performance on an existing benchmark keeps its usual type.
+- Use `model_release` when the headline names the publisher's model family or
+  announces a model with a clear technical description, and the Models page
+  rules also identify a launch. Third-party availability, guide, and system
+  card headlines cannot use this rule.
+- Use `api_change` for an explicit API introduction, upgrade, or change.
+  A headline that only mentions using an API keeps its usual type.
+- Use `research` for research feeds and known first-party research paths.
+  Use `announcement` for a launch headline or an explicit partnership,
+  financial result, or public offering announcement. Other items keep the
+  source default.
+
+Major updates uses its own rules. For example, the AWS notice that Claude
+Fable 5.2 is available is an announcement and remains a Major update with
+the reason "Named model version from another maker."

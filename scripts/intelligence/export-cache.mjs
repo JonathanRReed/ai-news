@@ -27,6 +27,7 @@ function toLegacyArticle(row, sourceByKey) {
     content: row.content || '',
     source_url: row.source_url || '',
     source_key: row.source_key,
+    item_type: row.item_type || 'other',
   };
 }
 
@@ -51,7 +52,7 @@ export async function* exportLegacyArticles({
 
   while (true) {
     const query = {
-      select: 'id,legacy_id,entity_name,title,canonical_url,published_at,excerpt,content,source_key,source_url,source_type',
+      select: 'id,legacy_id,entity_name,title,canonical_url,published_at,excerpt,content,source_key,source_url,source_type,item_type',
       order: 'published_at.desc,id.desc',
       limit: pageSize,
     };
