@@ -1,13 +1,18 @@
 import { createHash, randomUUID } from 'node:crypto';
-import { mkdir, readFile, rename, rm, writeFile } from 'node:fs/promises';
+import { appendFile, mkdir, readFile, rename, rm, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { entityBySlug } from '../../config/intelligence-sources.mjs';
 import { watchedPages } from '../../config/page-watch.mjs';
+import { WATCH_EXTRACTOR_VERSION } from './extract-watched-page.mjs';
 import { watchedPageReader } from './fetch-watched-page.mjs';
 
 const LINE_LIMIT = 8;
 const CHARACTER_LIMIT = 300;
 const sha256 = (text) => createHash('sha256').update(text).digest('hex');
+const snapshotHeader = `# AI News watch extractor v${WATCH_EXTRACTOR_VERSION}\n`;
+const snapshotVersion = (snapshot) => Number(snapshot?.match(/^# AI News watch extractor v(\d+)\n/)?.[1] ?? 1);
+
+class PageWatchStateError extends Error {}
 
 async function readSnapshot(path) {
   try {
@@ -79,10 +84,12 @@ export async function watchPages({
     let previousHash = previous === null ? null : sha256(previous);
     const lastChange = latest.get(page.key);
 
-    // A local run interrupted after writing the log can finish promoting its pending snapshot.
-    if (lastChange && lastChange.new_hash !== previousHash) {
+    // A re-baseline starts a new version without editing the earlier log.
+    // Within a version, recover only a pending snapshot that matches an interrupted log write.
+    if (lastChange && (lastChange.extractor_version ?? 1) >= snapshotVersion(previous)
+      && lastChange.new_hash !== previousHash) {
       if (lastChange.previous_hash !== previousHash || pending === null || sha256(pending) !== lastChange.new_hash) {
-        throw new Error(`${page.key} snapshot and change log disagree`);
+        throw new PageWatchStateError(`${page.key} snapshot and change log disagree`);
       }
       await rename(pendingPath, previousPath);
       previous = pending;
@@ -98,9 +105,9 @@ export async function watchPages({
       continue;
     }
 
-    const snapshot = read.value;
+    const snapshot = snapshotHeader + read.value;
     const newHash = sha256(snapshot);
-    if (previous === null) {
+    if (previous === null || snapshotVersion(previous) < WATCH_EXTRACTOR_VERSION) {
       await writeAtomic(previousPath, snapshot);
       status = 'baseline';
     } else if (newHash === previousHash) {
@@ -118,6 +125,7 @@ export async function watchPages({
         name: page.name,
         url: page.url,
         detected_at: checkedAt,
+        extractor_version: WATCH_EXTRACTOR_VERSION,
         previous_hash: previousHash,
         new_hash: newHash,
         ...lineDiff(previousPath, pendingPath),
@@ -133,8 +141,15 @@ export async function watchPages({
 }
 
 if (import.meta.main) {
-  for (const { key, status, bytes, error } of await watchPages()) {
-    if (error) console.warn(`${key}: ${status} (${error})`);
-    else console.log(`${key}: ${status} (${bytes} bytes)`);
+  const output = globalThis.process.env.GITHUB_OUTPUT;
+  try {
+    for (const { key, status, bytes, error } of await watchPages()) {
+      if (error) console.warn(`${key}: ${status} (${error})`);
+      else console.log(`${key}: ${status} (${bytes} bytes)`);
+    }
+    if (output) await appendFile(output, 'state_mismatch=false\n');
+  } catch (error) {
+    if (output && error instanceof PageWatchStateError) await appendFile(output, 'state_mismatch=true\n');
+    throw error;
   }
 }

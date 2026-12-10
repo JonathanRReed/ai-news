@@ -4,7 +4,7 @@ import { mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { watchedPages } from '../../config/page-watch.mjs';
-import { extractWatchedPage } from './extract-watched-page.mjs';
+import { extractWatchedPage, WATCH_EXTRACTOR_VERSION } from './extract-watched-page.mjs';
 import { robotsAllows, watchedPageReader } from './fetch-watched-page.mjs';
 import { watchPages } from './watch-pages.mjs';
 
@@ -15,6 +15,7 @@ const page = {
   selector: 'article#prices',
 };
 const normalized = extractWatchedPage(before, page);
+const versioned = (content) => `# AI News watch extractor v${WATCH_EXTRACTOR_VERSION}\n${content}`;
 const hash = (text) => createHash('sha256').update(text).digest('hex');
 const response = (body, status = 200, contentType = 'text/html') => new Response(body, {
   status, headers: { 'content-type': contentType },
@@ -35,6 +36,14 @@ describe('watch extraction', () => {
     ['tracking and cache parameters', before.replace('utm_source=nav&amp;cb=123', 'utm_source=feed&amp;cb=456')],
   ])('ignores %s', (_description, fixture) => {
     expect(extractWatchedPage(fixture, page)).toBe(normalized);
+  });
+
+  test('tracks normalized destination changes in visible links', () => {
+    const withLink = before.replace('Prices per one million tokens.', '<a href="./guide?utm_source=feed&amp;version=1#setup">Migration guide</a>');
+    const original = extractWatchedPage(withLink, page);
+    expect(original).toContain('https://example.com/guide?version=1#setup');
+    expect(extractWatchedPage(withLink.replace('utm_source=feed', 'utm_medium=email'), page)).toBe(original);
+    expect(extractWatchedPage(withLink.replace('version=1', 'version=2'), page)).not.toBe(original);
   });
 
   test('supports Gemini fallback Markdown and the pricing table template', () => {
@@ -136,15 +145,16 @@ describe('watch state', () => {
     expect((await run(before))[0].status).toBe('baseline');
     expect(await readFile(log, 'utf8')).toBe('[]\n');
     expect((await run(after))[0].status).toBe('pending');
-    expect(await readFile(snapshot, 'utf8')).toBe(normalized);
+    expect(await readFile(snapshot, 'utf8')).toBe(versioned(normalized));
     expect(await readFile(log, 'utf8')).toBe('[]\n');
     expect((await run(after))[0].status).toBe('confirmed');
     const changed = extractWatchedPage(after, page);
-    expect(await readFile(snapshot, 'utf8')).toBe(changed);
+    expect(await readFile(snapshot, 'utf8')).toBe(versioned(changed));
     const changes = JSON.parse(await readFile(log, 'utf8'));
     expect(changes).toEqual([{
       key: page.key, entity: 'openai', publisher: 'OpenAI', observer: 'AI News', name: page.name, url: page.url,
-      detected_at: time.toISOString(), previous_hash: hash(normalized), new_hash: hash(changed),
+      detected_at: time.toISOString(), extractor_version: WATCH_EXTRACTOR_VERSION,
+      previous_hash: hash(versioned(normalized)), new_hash: hash(versioned(changed)),
       added: ['example-1 | $1.50 | $4.00'], removed: ['example-1 | $1.00 | $4.00'], truncated: false,
     }]);
     expect((await run(after))[0].status).toBe('unchanged');
@@ -153,17 +163,46 @@ describe('watch state', () => {
     expect(JSON.parse(await readFile(log, 'utf8'))[0]).toEqual(changes[0]);
   });
 
+  test('re-baselines old snapshots without logging changes and then confirms a link change', async () => {
+    const content = before.replace('Prices per one million tokens.', '<a href="./guide?utm_source=feed">Migration guide</a>');
+    const updated = content.replace('./guide?', './new-guide?');
+    const old = 'Pricing\nMigration guide\n';
+    await mkdir(join(root, 'data/page-watch/pending'), { recursive: true });
+    await writeFile(snapshot, old);
+    await writeFile(pending, old + 'An earlier candidate.\n');
+    const oldLog = JSON.stringify([{ key: page.key, new_hash: hash(old) }]);
+    await writeFile(log, oldLog);
+    expect((await run(content))[0].status).toBe('baseline');
+    expect(await readFile(log, 'utf8')).toBe(oldLog);
+    await expect(readFile(pending, 'utf8')).rejects.toMatchObject({ code: 'ENOENT' });
+    expect((await run(content))[0].status).toBe('unchanged');
+    expect((await run(updated))[0].status).toBe('pending');
+    expect((await run(updated))[0].status).toBe('confirmed');
+    expect(JSON.parse(await readFile(log, 'utf8')).at(-1).added).toContain('Migration guide <https://example.com/new-guide>');
+  });
+
   test('a failed fetch clears the pending candidate and preserves the baseline and log', async () => {
     expect((await run(null, 503))[0].status).toBe('failed');
     await expect(readFile(snapshot, 'utf8')).rejects.toMatchObject({ code: 'ENOENT' });
     expect((await run(before))[0].status).toBe('baseline');
     expect((await run(after))[0].status).toBe('pending');
     expect((await run(null, 503))[0]).toMatchObject({ status: 'failed', error: 'page returned HTTP 503' });
-    expect(await readFile(snapshot, 'utf8')).toBe(normalized);
+    expect(await readFile(snapshot, 'utf8')).toBe(versioned(normalized));
     await expect(readFile(pending, 'utf8')).rejects.toMatchObject({ code: 'ENOENT' });
     expect((await run(after))[0].status).toBe('pending');
     expect((await run(before))[0].status).toBe('unchanged');
     expect(await readFile(log, 'utf8')).toBe('[]\n');
+  });
+
+  test('a snapshot disagreement preserves the log and fails the watch', async () => {
+    await run(before);
+    const damagedLog = JSON.stringify([{
+      key: page.key, extractor_version: WATCH_EXTRACTOR_VERSION, previous_hash: 'missing', new_hash: 'also-missing',
+    }]);
+    await writeFile(log, damagedLog);
+    await expect(run(after)).rejects.toThrow('example-pricing snapshot and change log disagree');
+    expect(await readFile(log, 'utf8')).toBe(damagedLog);
+    expect(await readFile(snapshot, 'utf8')).toBe(versioned(normalized));
   });
 
   test('bounds the excerpt and completes an interrupted promotion without a duplicate record', async () => {
@@ -177,9 +216,9 @@ describe('watch state', () => {
     expect(record.added[1]).toBe('0 ' + '字'.repeat(298));
     expect(record.truncated).toBe(true);
     await writeFile(pending, await readFile(snapshot, 'utf8'));
-    await writeFile(snapshot, normalized);
+    await writeFile(snapshot, versioned(normalized));
     expect((await run(larger))[0].status).toBe('unchanged');
-    expect(await readFile(snapshot, 'utf8')).toBe(extractWatchedPage(larger, page));
+    expect(await readFile(snapshot, 'utf8')).toBe(versioned(extractWatchedPage(larger, page)));
     expect(await readFile(log, 'utf8')).toBe(saved);
   });
 });

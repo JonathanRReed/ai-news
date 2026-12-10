@@ -84,17 +84,38 @@ jobs:
           fi
 
       - name: Watch official pages
+        id: watch
         if: github.ref_name == github.event.repository.default_branch
-        continue-on-error: true
         timeout-minutes: 2
         run: |
           bun scripts/intelligence/watch-pages.mjs
           git add -A -- data/page-watch src/data/page-changes.json
           if ! git diff --cached --quiet -- data/page-watch src/data/page-changes.json; then
-            git -c user.name="github-actions[bot]" -c user.email="github-actions[bot]@users.noreply.github.com" \
-              commit --only -m "chore: refresh official page watch" -- data/page-watch src/data/page-changes.json
-            git push
+            git config user.name "github-actions[bot]"
+            git config user.email "github-actions[bot]@users.noreply.github.com"
+            git commit --only -m "chore: refresh official page watch" -- data/page-watch src/data/page-changes.json
+            for attempt in 1 2 3; do
+              if git push; then
+                break
+              fi
+              if [[ "$attempt" == 3 ]]; then
+                echo "::error::Could not push page watch changes after three attempts."
+                exit 1
+              fi
+              if ! git pull --rebase; then
+                echo "::error::Could not rebase page watch changes."
+                exit 1
+              fi
+            done
           fi
+
+      - name: Sync page watch alert
+        if: ${{ !cancelled() && steps.watch.outputs.state_mismatch != '' }}
+        timeout-minutes: 2
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PAGE_WATCH_STATE_MISMATCH: ${{ steps.watch.outputs.state_mismatch }}
+        run: bun scripts/intelligence/source-alerts.mjs --page-watch
 
       - name: Report a failed required source
         if: steps.ingest.outputs.exit_code != '0'

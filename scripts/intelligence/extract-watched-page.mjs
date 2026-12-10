@@ -1,3 +1,7 @@
+import { URL } from 'node:url';
+
+export const WATCH_EXTRACTOR_VERSION = 2;
+
 const HTML_NOISE = [
   'nav', '[role="navigation"]', '[role="toolbar"]', 'footer', 'script', 'style',
   'template', 'svg', '[aria-hidden="true"]', '[hidden]:not([data-content-switcher-pane])', '.last-updated',
@@ -5,6 +9,7 @@ const HTML_NOISE = [
 ].join(', ');
 const BLOCKS = ['h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'p', 'li', 'div', 'section', 'blockquote', 'pre', 'dd', 'dt'];
 const SNAPSHOT_LIMIT = 128 * 1024;
+const TRACKING_PARAMETER = /^(?:utm_.*|fbclid|gclid|trk|cachebuster|cb|_)$/i;
 const ENTITIES = {
   amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", nbsp: ' ', ensp: ' ', emsp: ' ',
   thinsp: ' ', lrm: '', rlm: '', shy: '', ndash: '–', mdash: '—', hellip: '…',
@@ -32,7 +37,21 @@ function normalizeText(raw) {
     .trim();
 }
 
-function htmlLines(html, selector, ignore) {
+function linkDestination(href, pageUrl) {
+  if (!href?.trim()) return null;
+  try {
+    const url = new URL(decodeText(href), pageUrl);
+    if (!['https:', 'http:'].includes(url.protocol) || url.username || url.password) return null;
+    for (const key of [...url.searchParams.keys()]) {
+      if (TRACKING_PARAMETER.test(key)) url.searchParams.delete(key);
+    }
+    return url.href;
+  } catch {
+    return null;
+  }
+}
+
+function htmlLines(html, selector, pageUrl, ignore) {
   const within = (...tags) => tags.map((tag) => `${selector} ${tag}`).join(', ');
   let roots = 0;
   let pending = '';
@@ -60,6 +79,12 @@ function htmlLines(html, selector, ignore) {
     })
     .on(within('br', 'td > span.flex > span', 'th > span.flex > span'), {
       element() { pending += ' '; },
+    })
+    .on(within('a[href]'), {
+      element(element) {
+        const destination = linkDestination(element.getAttribute('href'), pageUrl);
+        if (destination) element.onEndTag(() => { pending += ` <${destination}>`; });
+      },
     })
     .on(within('tr'), {
       element(element) {
@@ -115,8 +140,8 @@ function geminiHtml(html, selector) {
 
 export function extractWatchedPage(html, page) {
   const lines = page.format === 'gemini-markdown'
-    ? htmlLines(geminiHtml(html, page.selector), 'main')
-    : htmlLines(html, page.selector, page.ignore);
+    ? htmlLines(geminiHtml(html, page.selector), 'main', page.url)
+    : htmlLines(html, page.selector, page.url, page.ignore);
   const snapshot = `${lines.join('\n')}\n`;
   if (Buffer.byteLength(snapshot) > SNAPSHOT_LIMIT) throw new Error('normalized snapshot exceeded size limit');
   return snapshot;

@@ -1,6 +1,7 @@
 import { describe, expect, test } from 'bun:test';
 import { readFile } from 'node:fs/promises';
 import { URL } from 'node:url';
+import * as sourceAlerts from './source-alerts.mjs';
 import { syncSourceAlerts } from './source-alerts.mjs';
 
 const refresh = await readFile(new URL('../../.github/workflows/refresh-feeds.yml', import.meta.url), 'utf8');
@@ -20,8 +21,7 @@ function position(text, value) {
 describe('refresh workflow', () => {
   test('uses Bun, least privilege, and no silent ingestion failure', () => {
     expect(refresh).toContain('contents: write');
-    expect(refresh.split('\n      - name: ').filter((step) => step.includes('continue-on-error: true')))
-      .toEqual([expect.stringMatching(/^Watch official pages\n/)]);
+    expect(refresh).not.toContain('continue-on-error: true');
     expect(refresh).toContain(`actions/checkout@${checkoutSha}`);
     expect(refresh).toContain(`oven-sh/setup-bun@${setupBunSha}`);
     expect(refresh).not.toMatch(/uses:\s+[^\s]+@v\d/);
@@ -66,12 +66,12 @@ describe('refresh workflow', () => {
     expect(watch).toBeLessThan(report);
     expect(refresh).toContain('concurrency:\n  group: refresh-intelligence-sources\n  cancel-in-progress: false');
     expect(step).toContain('github.ref_name == github.event.repository.default_branch');
-    expect(step).toContain('continue-on-error: true');
     expect(step).toContain('timeout-minutes: 2');
     expect(step).toContain('bun scripts/intelligence/watch-pages.mjs');
     expect(step).toContain('git add -A -- data/page-watch src/data/page-changes.json\n');
     expect(step).toContain('commit --only -m "chore: refresh official page watch" -- data/page-watch src/data/page-changes.json\n');
     expect(step).toContain('git push');
+    expect(step).toContain('git pull --rebase');
     expect(step).not.toContain('SUPABASE');
   });
 
@@ -190,4 +190,55 @@ describe('browser query memory boundary', () => {
   test('retains a hard maximum for loaded infinite-query pages', () => {
     expect(useArticles).toMatch(/maxPages:\s*10\b/);
   });
+});
+
+test('page watch state alerts open once and close on recovery', async () => {
+  expect(refresh).toContain('steps.watch.outputs.state_mismatch');
+  const calls = [];
+  let issues = [];
+  const request = async (args) => {
+    calls.push(args);
+    return JSON.stringify([issues]);
+  };
+  const options = { repository: 'owner/repo', runUrl: 'https://github.com/owner/repo/actions/runs/1', request };
+  await sourceAlerts.syncPageWatchAlert('mismatch', options);
+  expect(calls.at(-1)).toContain('POST');
+  issues = [{ number: 4, user: { login: 'github-actions[bot]' }, state: 'open', body: '<!-- ai-news-page-watch-alert -->' }];
+  calls.length = 0;
+  await sourceAlerts.syncPageWatchAlert('mismatch', options);
+  expect(calls).toHaveLength(1);
+  await sourceAlerts.syncPageWatchAlert('ok', options);
+  expect(calls.at(-1)).toEqual(expect.arrayContaining(['PATCH', 'repos/owner/repo/issues/4', 'state=closed']));
+});
+
+test.each(['retry', 'conflict'])('watch publication handles a concurrent push: %s', (scenario) => {
+  const step = refresh.split('      - name: Watch official pages\n')[1].split('\n      - name: ')[0];
+  const commands = step.split('        run: |\n')[1].replace(/^ {10}/gm, '');
+  const fixture = `
+    pushes=0
+    bun() { return 0; }
+    git() {
+      case "$1" in
+        diff) return 1 ;;
+        push)
+          echo push
+          pushes=$((pushes + 1))
+          [[ "$pushes" -gt 1 ]]
+          ;;
+        pull)
+          echo "pull $2"
+          [[ "$SCENARIO" != conflict ]]
+          ;;
+        config|commit|add) return 0 ;;
+        *) return 2 ;;
+      esac
+    }
+  `;
+  const result = globalThis.Bun.spawnSync(['bash', '-e', '-c', fixture + commands], {
+    env: { ...globalThis.process.env, SCENARIO: scenario },
+  });
+  expect(result.exitCode).toBe(scenario === 'retry' ? 0 : 1);
+  const calls = result.stdout.toString().trim().split('\n');
+  expect(calls.slice(0, 2)).toEqual(['push', 'pull --rebase']);
+  expect(calls.filter((call) => call === 'push')).toHaveLength(scenario === 'retry' ? 2 : 1);
 });
