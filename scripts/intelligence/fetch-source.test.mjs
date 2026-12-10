@@ -61,13 +61,64 @@ describe('fetchSource', () => {
   });
 
   test('sanitizes network failures', async () => {
+    let attempts = 0;
     const result = await fetchSource(source, {
-      fetchImpl: async () => { throw new Error('socket failed with secret=abc'); },
+      fetchImpl: async () => {
+        attempts += 1;
+        throw new Error('socket failed with secret=abc');
+      },
     });
 
     expect(result.status).toBe('failed');
     expect(result.error).toBe('network request failed');
+    expect(attempts).toBe(2);
   });
+
+  test('retries a transient HTTP failure once after a delay', async () => {
+    const attempts = [];
+    const result = await fetchSource(source, {
+      fetchImpl: async () => {
+        attempts.push(globalThis.performance.now());
+        return attempts.length === 1 ? response(null, { status: 503 }) : response(rss);
+      },
+    });
+
+    expect(result.status).toBe('success');
+    expect(attempts).toHaveLength(2);
+    expect(attempts[1] - attempts[0]).toBeGreaterThanOrEqual(400);
+  });
+
+  test('times out while reading the body and retries with a fresh signal', async () => {
+    const signals = [];
+    const result = await fetchSource(source, {
+      requestTimeoutMs: 30,
+      fetchImpl: async (_url, { signal }) => {
+        signals.push(signal);
+        return signals.length === 1 ? response(new globalThis.ReadableStream()) : response(rss);
+      },
+    });
+
+    expect(result.status).toBe('success');
+    expect(signals).toHaveLength(2);
+    expect(signals[0].aborted).toBe(true);
+    expect(signals[1].aborted).toBe(false);
+  }, 1_500);
+
+  test('stops sitemap traversal on its source deadline', async () => {
+    const sitemapSource = { ...source, transportType: 'sitemap', parserKey: 'sitemap' };
+    const urls = [];
+    const result = await fetchSource(sitemapSource, {
+      signal: globalThis.AbortSignal.timeout(50),
+      fetchImpl: async (url) => {
+        urls.push(url);
+        if (url === sitemapSource.endpointUrl) return response(sitemap);
+        return new Promise(() => {});
+      },
+    });
+
+    expect(result).toMatchObject({ status: 'failed', error: 'source deadline exceeded' });
+    expect(urls).toHaveLength(2);
+  }, 1_500);
 
   test('blocks an off-host redirect before contacting its target', async () => {
     const requested = [];

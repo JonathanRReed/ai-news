@@ -134,3 +134,38 @@ describe('DeepSeek undated pages', () => {
     expect(result.items).toEqual([]);
   });
 });
+
+test('xAI sitemap moves preserve old records and add only new URLs', async () => {
+  const spacex = sources.find(({ sourceKey }) => sourceKey === 'xai-news-sitemap');
+  const grok = sources.find(({ sourceKey }) => sourceKey === 'xai-grok-news-sitemap');
+  const old = [
+    ['grok-4-7', '2026-09-21'],
+    ['grok-voice-3', '2026-10-14'],
+  ].map(([slug, date]) => {
+    const canonicalUrl = `https://x.ai/news/${slug}`;
+    return {
+      id: stableItemId(spacex.sourceKey, canonicalUrl),
+      legacy_id: slug,
+      source_id: 'old-xai-source',
+      canonical_url: canonicalUrl,
+      published_at: `${date}T00:00:00.000Z`,
+      first_seen_at: `${date}T01:00:00.000Z`,
+    };
+  });
+  const client = memoryClient(old);
+  const newUrl = 'https://grok.com/news/the-total-economic-impact-of-grok-build';
+  const fetchImpl = siteFetch({
+    [spacex.endpointUrl]: await fixture('xai-spacexsi-sitemap.xml'),
+    [grok.endpointUrl]: await fixture('xai-grok-sitemap.xml'),
+    'https://spacexsi.com/news/grok-4-7': await fixture('xai-moved-grok-4-7.html'),
+    'https://grok.com/news/grok-voice-3': await fixture('xai-moved-grok-voice-3.html'),
+    [newUrl]: await fixture('xai-grok-economic-impact.html'),
+  });
+  const ingest = () => runIngestion({ manifest: { entities, sources: [spacex, grok] }, client, fetchImpl });
+  const receipt = await ingest();
+
+  expect(receipt.counts).toMatchObject({ succeeded: 2, items: 1 });
+  await ingest();
+  expect([...client.content.keys()]).toEqual([...old.map(({ canonical_url }) => canonical_url), newUrl]);
+  for (const row of old) expect(client.content.get(row.canonical_url)).toEqual(row);
+});

@@ -95,13 +95,10 @@ section index itself. A prefix without a trailing slash, such as `/claude-`,
 admits only single root-level pages, and those pages must carry their own
 publication date; sitemap `lastmod` is never used for them.
 
-The same pass found that `x.ai/sitemap.xml` now lists only `spacexsi.com` URLs
-and `x.ai` redirects there, so the xAI news sitemap parses no admitted pages.
-It stays unchanged until a host change can keep existing `x.ai` records from
-being duplicated. The Qwen blog feed is reachable but its newest entry is from
-2025-09, so it is no longer required. The Qwen Cloud model changelog was not
-admitted: its sitemap is empty and its dated sections mix in third-party
-models. The Roo Code repository is archived, so its release feed is inactive.
+The Qwen blog feed is reachable but its newest entry is from 2025-09, so it is
+no longer required. The Qwen Cloud model changelog has an empty sitemap and
+its dated sections mix in third-party models. The Roo Code repository is
+archived, so its release feed is inactive.
 
 The 2026-12-03 direct verification pass added the Qwen Research feed at
 `qwen.ai/research/rss`. The Qwen GitHub organization names `qwen.ai` as its
@@ -113,6 +110,12 @@ Alibaba Cloud Model Studio's "Model releases and updates" page was checked in
 the same pass and not admitted. It is a single documentation page with no feed,
 the sitemap named in `robots.txt` returns HTTP 404, and its dated rows mix
 Qwen models with models from other makers.
+
+The 2026-12-09 check found that old xAI news URLs redirect to `spacexsi.com`
+or `grok.com`. Both sites publish sitemaps and date articles in the page
+metadata. The collector uses both sitemaps and reads only `/news/` pages.
+When a new URL has the same path and publication day as a stored `x.ai`
+article, the collector keeps the stored record.
 
 ## Adding or changing a source
 

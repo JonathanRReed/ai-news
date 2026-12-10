@@ -7,6 +7,7 @@ on:
 
 permissions:
   contents: write
+  issues: write
 
 concurrency:
   group: refresh-intelligence-sources
@@ -46,6 +47,7 @@ jobs:
       # and committed, and the last step turns the job red so the failure is seen.
       - name: Ingest official sources
         id: ingest
+        timeout-minutes: 15
         env:
           SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
           SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
@@ -86,3 +88,11 @@ jobs:
         run: |
           echo "::error::A required source failed. Records from the sources that worked were published; see the ingest step for the source name."
           exit 1
+
+      - name: Sync source alerts
+        if: ${{ !cancelled() && steps.ingest.outputs.completed == 'true' && github.ref_name == github.event.repository.default_branch }}
+        timeout-minutes: 2
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RECEIPT_PATH: ${{ steps.ingest.outputs.receipt_path }}
+        run: bun scripts/intelligence/source-alerts.mjs "$RECEIPT_PATH"
