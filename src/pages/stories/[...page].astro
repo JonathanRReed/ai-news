@@ -2,12 +2,10 @@
 import Layout from "../../layouts/Layout.astro";
 import { articlePath } from "../../lib/articleRoutes.js";
 import { displayHeadline } from "../../lib/displayHeadline.js";
-import { allArticles, SITE_URL } from "../../lib/feeds.js";
-
-const PAGE_SIZE = 60;
+import { allArticles, SITE_URL, STORY_PAGE_SIZE as PAGE_SIZE } from "../../lib/feeds.js";
 
 export function getStaticPaths() {
-  const count = Math.max(1, Math.ceil(allArticles().length / 60));
+  const count = Math.max(1, Math.ceil(allArticles().length / PAGE_SIZE));
   return Array.from({ length: count }, (_, index) => ({
     params: { page: index === 0 ? undefined : String(index + 1) },
     props: { pageNumber: index + 1 },

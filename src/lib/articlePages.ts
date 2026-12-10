@@ -1,6 +1,7 @@
 import type { Article } from "../types/article.js";
 import { admittedArticles, admittedRouteArticles } from "./articleAdmission.js";
 import { articleSourceIdentity } from "./articleSourceIdentity.mjs";
+import { duplicateArticleTargets } from "./duplicateArticleRoutes.js";
 
 const pagesCache = new WeakMap<Article[], WeakMap<Article[], Article[]>>();
 
@@ -21,7 +22,7 @@ export function selfArticlePages(providerArticles: Article[], legacyArticles: Ar
   const currentSources = new Set(current.map((article) => articleSourceIdentity(article.url)));
   const ids = new Set(current.map((article) => article.id));
   const routeOnly = admittedRouteArticles(providerArticles).filter((article) => (
-    !ids.has(article.id) && !currentSources.has(articleSourceIdentity(article.url))
+    !ids.has(article.id) && !duplicateArticleTargets.has(article.id) && !currentSources.has(articleSourceIdentity(article.url))
   ));
   for (const article of routeOnly) ids.add(article.id);
   const archived = admittedArticles(legacyArticles).filter((article) => (

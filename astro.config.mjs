@@ -1,4 +1,5 @@
 import { readFileSync } from "node:fs";
+import { appendFile } from "node:fs/promises";
 import { URL } from "node:url";
 import { defineConfig } from "astro/config";
 import react from "@astrojs/react";
@@ -11,6 +12,9 @@ import { articleInSitemap, articlePageSeoPlan } from "./src/lib/articlePageSeo.t
 import { selfArticlePages } from "./src/lib/articlePages.ts";
 import { digestWeeks } from "./src/lib/digest.ts";
 import { dailyDigests } from "./src/lib/dailyDigest.ts";
+import { duplicateArticleRedirectRules, permanentRedirectRules } from "./src/lib/duplicateArticleRoutes.ts";
+import { ENTITY_PAGE_SIZE, STORY_PAGE_SIZE } from "./src/lib/feeds.ts";
+import { entityForArticle } from "./src/lib/intelligenceCatalog.ts";
 
 const SITE = "https://ai-news.helloworldfirm.com";
 
@@ -20,6 +24,14 @@ const providerArticles = JSON.parse(
   readFileSync(new URL("./public/data/provider-articles.json", import.meta.url), "utf8")
 );
 const canonicalArticles = admittedArticles(providerArticles);
+const storyPages = Math.max(1, Math.ceil(canonicalArticles.length / STORY_PAGE_SIZE));
+const deepSeekUpdates = canonicalArticles.filter((article) => entityForArticle(article)?.slug === "deepseek").length;
+// Keep the published page URLs when deduplication leaves a page empty. A later
+// build can serve the normal archive page again once it has stories.
+const archiveRedirects = {
+  ...(storyPages < 103 && { "/stories/103/": storyPages === 1 ? "/stories/" : `/stories/${storyPages}/` }),
+  ...(deepSeekUpdates <= ENTITY_PAGE_SIZE && { "/entities/deepseek/page/2/": "/entities/deepseek/" }),
+};
 const legacyArticles = JSON.parse(
   readFileSync(new URL("./src/data/legacy-article-records.json", import.meta.url), "utf8")
 );
@@ -64,6 +76,15 @@ for (const article of legacyArticles) {
 export default defineConfig({
   integrations: [
     react(),
+    {
+      name: "cloudflare-redirects",
+      hooks: {
+        "astro:build:done": ({ dir }) => appendFile(new URL("_redirects", dir), (
+          duplicateArticleRedirectRules()
+          + Object.entries(archiveRedirects).map(([from, to]) => permanentRedirectRules(from, to)).join("")
+        )),
+      },
+    },
     sitemap({
       filter: (page) => !deferredDigestUrls.has(page) && (!page.startsWith(ARTICLE_PREFIX) || articleUrlInSitemap(page)),
       serialize(item) {
@@ -73,6 +94,9 @@ export default defineConfig({
       }
     })
   ],
+  redirects: Object.fromEntries(Object.entries(archiveRedirects).map(([from, destination]) => [
+    from, { status: 301, destination },
+  ])),
   output: "static",
   site: "https://ai-news.helloworldfirm.com",
   build: {

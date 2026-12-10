@@ -8,6 +8,8 @@ export const SITE_URL = "https://ai-news.helloworldfirm.com";
 // Feeds are rolling windows, not archives. Pages that link to them state these numbers.
 export const FEED_ITEM_LIMIT = 50;
 export const ARTICLES_JSON_LIMIT = 300;
+export const STORY_PAGE_SIZE = 60;
+export const ENTITY_PAGE_SIZE = 40;
 
 export function companySlug(name: string): string {
   return name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");

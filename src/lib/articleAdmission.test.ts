@@ -1,9 +1,12 @@
 import { describe, expect, test } from "bun:test";
-import { admittedArticles, admittedRouteArticles, isArticleAdmitted, articleSourceRouteIndex } from "./articleAdmission.js";
+import { admittedArticles, admittedRouteArticles, isArticleAdmitted, articleSourceRouteIds, articleSourceRouteIndex } from "./articleAdmission.js";
 import type { Article } from "../types/article.js";
 import providerArticles from "../../public/data/provider-articles.json";
 import deepMindSourceUrls from "../data/deepmind-source-urls.json";
 import duplicateSourceUrls from "../data/duplicate-source-urls.json";
+import duplicateArticleRoutes from "../data/duplicate-article-routes.json";
+import titleCorrections from "../data/title-corrections.json";
+import { publisherSectionIndexes } from "./publisherSectionIndexes.mjs";
 
 const admitted: Article = {
   id: "admitted",
@@ -15,6 +18,31 @@ const admitted: Article = {
   source_url: "https://openai.com/news/rss.xml",
   source_key: "openai-news",
 };
+
+test("verified duplicate routes stay hidden even when a loaded page omits the keeper", () => {
+  const cached = new Map<string, Article>(providerArticles.map((article) => [article.id, article]));
+  for (const { id, canonicalId } of duplicateArticleRoutes) {
+    const hidden = cached.get(id)!;
+    const keeper = cached.get(canonicalId)!;
+    expect(admittedRouteArticles([hidden])[0]?.id).toBe(id);
+    expect(admittedArticles([hidden], { includeInternalBuilds: true })).toEqual([]);
+    expect(admittedArticles([hidden, keeper]).map(({ id }) => id)).toEqual([canonicalId]);
+    expect(articleSourceRouteIds(keeper)).toContain(id);
+  }
+});
+
+test("publisher section records keep their route and show the verified correction when available", () => {
+  const records = providerArticles.filter(({ url }) => publisherSectionIndexes.has(url));
+  expect(records).toHaveLength(publisherSectionIndexes.size);
+  expect(admittedArticles(records)).toEqual([]);
+  expect(admittedRouteArticles(records)).toHaveLength(records.length);
+  for (const { url, title, recorded } of titleCorrections) {
+    const exported = records.find((record) => record.url === url)!;
+    expect(exported).toMatchObject({ title, stored_title: recorded });
+    expect(admittedRouteArticles([{ ...exported, title: recorded, stored_title: undefined }])[0])
+      .toMatchObject({ title, stored_title: recorded });
+  }
+});
 
 describe("article cache admission", () => {
   test("requires source identity, endpoint, company, and canonical host to agree", () => {

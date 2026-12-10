@@ -7,6 +7,8 @@ import providerArticles from "../../../public/data/provider-articles.json";
 import routeAliases from "../../../public/data/route-aliases.json";
 import legacyArticles from "../../data/legacy-article-records.json";
 import { admittedArticles, admittedRouteArticles } from "../../lib/articleAdmission.js";
+import { duplicateArticleTargets } from "../../lib/duplicateArticleRoutes.js";
+import { isPublisherSectionIndex } from "../../lib/publisherSectionIndexes.mjs";
 import { articleExcerpt } from "../../lib/articleExcerpt.js";
 import { cleanText, articleMetaDescription, articlePublicationDateLabel } from "../../lib/articleSeo.js";
 import { articlePageSeoPlan, INDEXABLE_ROBOTS } from "../../lib/articlePageSeo.js";
@@ -28,7 +30,12 @@ import type { Article } from "../../types/article.js";
 export function getStaticPaths() {
   const articles = admittedArticles(providerArticles as Article[]);
   const routeArticles = admittedRouteArticles(providerArticles as Article[]);
+  const currentById = new Map(articles.map((article) => [article.id, article]));
   const articleBySource = new Map(articles.map((article) => [articleSourceIdentity(article.url), article]));
+  for (const article of routeArticles) {
+    const target = currentById.get(duplicateArticleTargets.get(article.id) ?? "");
+    if (target) articleBySource.set(articleSourceIdentity(article.url), target);
+  }
   const articleById = new Map(routeArticles.map((article) => [
     article.id,
     articleBySource.get(articleSourceIdentity(article.url)) ?? article,
@@ -42,7 +49,7 @@ export function getStaticPaths() {
   for (const article of routeArticles) {
     if (paths.has(article.id)) continue;
     const canonical = articleBySource.get(articleSourceIdentity(article.url)) ?? article;
-    paths.set(article.id, { params: { id: article.id }, props: { article: canonical } });
+    paths.set(article.id, { params: { id: article.id }, props: { article: canonical, archived: isPublisherSectionIndex(article.url) } });
   }
   for (const alias of routeAliases as Array<{ legacy_id: string; destination_path: string }>) {
     if (!isSafeArticleRouteId(alias.legacy_id)) continue;
@@ -213,6 +220,9 @@ const structuredData = {
         <dl class="mt-5 grid gap-px bg-white/15 sm:grid-cols-2">
           {titleWasShortened && (
             <div class="bg-bg-0 p-4 sm:col-span-2"><dt class="micro-label text-muted">Publisher's title</dt><dd class="mt-2 text-sm text-white break-words"><PublisherText text={originalTitle} /></dd></div>
+          )}
+          {article.stored_title && (
+            <div class="bg-bg-0 p-4 sm:col-span-2"><dt class="micro-label text-muted">Stored title</dt><dd class="mt-2 text-sm text-white break-words"><PublisherText text={article.stored_title} /></dd></div>
           )}
           <div class="bg-bg-0 p-4"><dt class="micro-label text-muted">Original source</dt><dd class="mt-2 text-sm text-white">{domain || "Not recorded"}</dd></div>
           <div class="bg-bg-0 p-4"><dt class="micro-label text-muted">Published</dt><dd class="mt-2 font-mono text-sm text-white">{dateLabel}</dd></div>

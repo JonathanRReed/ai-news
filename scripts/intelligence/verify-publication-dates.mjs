@@ -3,7 +3,8 @@
 // tracks edits. Stored records are immutable, so every disagreement becomes a row in
 // src/data/publication-corrections.json, applied at export and at read time.
 //
-// Usage: bun scripts/intelligence/verify-publication-dates.mjs [--source <key>] [--limit <n>] [--dry-run]
+// Usage: bun run dates:verify [--source <key>] [--limit <n>] [--dry-run]
+// Probe a publisher page before it enters the cache: bun run dates:verify --source <key> --url <url>
 import { readFile, writeFile } from 'node:fs/promises';
 import process from 'node:process';
 import { setTimeout as delay } from 'node:timers/promises';
@@ -78,6 +79,7 @@ async function main() {
     return index >= 0 ? args[index + 1] : undefined;
   };
   const onlySource = flag('--source');
+  const url = flag('--url');
   const limit = Number(flag('--limit') ?? Number.POSITIVE_INFINITY);
   const dryRun = args.includes('--dry-run');
   const userAgent = process.env.VERIFY_USER_AGENT || DEFAULT_USER_AGENT;
@@ -88,6 +90,13 @@ async function main() {
       .filter((source) => source.parserKey === 'sitemap' && (!onlySource || source.sourceKey === onlySource))
       .map((source) => [source.sourceKey, source]),
   );
+  if (url) {
+    const source = sitemapSources.get(onlySource);
+    if (!source) throw new Error('--url requires a sitemap --source');
+    const result = await pageDate(source, url, userAgent, fetch);
+    process.stdout.write(`${JSON.stringify({ url, ...result })}\n`);
+    return;
+  }
   const records = JSON.parse(await readFile(CACHE_PATH, 'utf8'))
     .filter((record) => sitemapSources.has(record.source_key))
     .slice(0, limit);

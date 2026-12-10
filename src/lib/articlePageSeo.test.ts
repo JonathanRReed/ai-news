@@ -14,6 +14,7 @@ import {
 } from "./articlePageSeo.js";
 import { selfArticlePages } from "./articlePages.js";
 import { isInternalReleaseBuild } from "./articleAdmission.js";
+import { duplicateArticleRedirectRules } from "./duplicateArticleRoutes.js";
 
 const key = (value: string) => value.toLocaleLowerCase("en-US").replace(/[^\p{L}\p{N}]+/gu, " ").trim();
 
@@ -48,10 +49,16 @@ describe("article page SEO across the published cache", () => {
   });
 
   test("the Search Console duplicate pair resolves to one canonical story", () => {
-    const loser = plan.get("7adb4618-10ac-5941-9ee8-c540481ccd69")!;
+    // Both publisher URLs return the slash page. Its existing AI News canonical keeps
+    // that role, and the old canonical tag is now backed by a permanent redirect.
     const keeper = plan.get("757f0cbf-7c60-5405-9bd5-629a9f41a570")!;
-    expect(loser.canonicalId).toBe("757f0cbf-7c60-5405-9bd5-629a9f41a570");
+    expect(plan.has("7adb4618-10ac-5941-9ee8-c540481ccd69")).toBeFalse();
+    expect(duplicateArticleRedirectRules()).toContain(
+      "/article/7adb4618-10ac-5941-9ee8-c540481ccd69/ /article/757f0cbf-7c60-5405-9bd5-629a9f41a570/ 301\n",
+    );
     expect(keeper.canonicalId).toBe("757f0cbf-7c60-5405-9bd5-629a9f41a570");
+    expect(keeper.robots).toBe(THIN_ROBOTS);
+    expect(articleInSitemap(keeper, keeper.canonicalId)).toBeFalse();
   });
 
   test("thin pages and operational builds are noindex, follow and stay out of the sitemap", () => {

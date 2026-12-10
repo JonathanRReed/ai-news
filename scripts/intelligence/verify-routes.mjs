@@ -1,6 +1,7 @@
 import { readFile } from 'node:fs/promises';
 import { isSafeArticleRouteId } from '../../src/lib/articleRoutes.ts';
 import { isArticleAdmitted } from '../../src/lib/articleAdmission.ts';
+import verifiedDuplicates from '../../src/data/duplicate-article-routes.json' with { type: 'json' };
 
 function duplicates(values) {
   const seen = new Set();
@@ -70,12 +71,27 @@ export function verifyLegacyArticleRecords(records) {
   return { ok: duplicateIds.length === 0 && invalidRecords.length === 0, duplicateIds, invalidRecords };
 }
 
+export function verifyDuplicateArticleRoutes(articles) {
+  const byId = new Map(articles.map((article) => [article.id, article]));
+  const duplicateIds = new Set(verifiedDuplicates.map(({ id }) => id));
+  const invalid = verifiedDuplicates.filter(({ id, sourceKey, url, canonicalId, publisherUrl }) => {
+    const from = byId.get(id);
+    const to = byId.get(canonicalId);
+    return !from || !to || duplicateIds.has(canonicalId)
+      || from.company !== to.company || from.source_key !== sourceKey || from.url !== url
+      || (publisherUrl !== from.url && publisherUrl !== to.url)
+      || !isArticleAdmitted(from) || !isArticleAdmitted(to);
+  }).map(({ id }) => id);
+  return { ok: duplicateIds.size === verifiedDuplicates.length && invalid.length === 0, invalid };
+}
+
 if (import.meta.main) {
   const articles = JSON.parse(await readFile('public/data/provider-articles.json', 'utf8'));
   const aliases = JSON.parse(await readFile('public/data/route-aliases.json', 'utf8'));
   const legacyRecords = JSON.parse(await readFile('src/data/legacy-article-records.json', 'utf8'));
   const routes = verifyRouteAliases(articles, aliases);
   const legacy = verifyLegacyArticleRecords(legacyRecords);
-  globalThis.console.log(JSON.stringify({ routes, legacy }));
-  if (!routes.ok || !legacy.ok) globalThis.process.exitCode = 1;
+  const duplicateRoutes = verifyDuplicateArticleRoutes(articles);
+  globalThis.console.log(JSON.stringify({ routes, legacy, duplicateRoutes }));
+  if (!routes.ok || !legacy.ok || !duplicateRoutes.ok) globalThis.process.exitCode = 1;
 }
