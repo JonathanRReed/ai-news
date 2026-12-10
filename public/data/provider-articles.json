@@ -1,5 +1,31 @@
 [
   {
+    "id": "fba3c8b8-dd76-5490-942e-08ef10b1ca43",
+    "company": "Codex CLI",
+    "title": "0.177.0-alpha.5",
+    "url": "https://github.com/openai/codex/releases/tag/rust-v0.177.0-alpha.5",
+    "published_at": "2026-12-10T05:20:02+00:00",
+    "source_type": "rss_official",
+    "summary": "Release 0.177.0-alpha.5",
+    "content": "Release 0.177.0-alpha.5",
+    "source_url": "https://github.com/openai/codex/releases.atom",
+    "source_key": "codex-cli-releases",
+    "item_type": "harness_release"
+  },
+  {
+    "id": "d5bc5da6-09da-5bcf-9683-c23b70de21b1",
+    "company": "Codex CLI",
+    "title": "rust-v0.177.0-alpha.2.1",
+    "url": "https://github.com/openai/codex/releases/tag/rust-v0.177.0-alpha.2.1",
+    "published_at": "2026-12-10T03:32:53+00:00",
+    "source_type": "rss_official",
+    "summary": "Release 0.177.0-alpha.2.1",
+    "content": "Release 0.177.0-alpha.2.1",
+    "source_url": "https://github.com/openai/codex/releases.atom",
+    "source_key": "codex-cli-releases",
+    "item_type": "harness_release"
+  },
+  {
     "id": "ea71708f-b324-5816-bdf8-af835304353f",
     "company": "Codex CLI",
     "title": "0.177.0-alpha.4",
