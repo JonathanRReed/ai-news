@@ -42746,7 +42746,8 @@
   {
     "id": "8da4c8b2-b6e1-5819-9aca-5de256f408c9",
     "company": "Mistral AI",
-    "title": "Latest news | Mistral",
+    "title": "Latest updates from Mistral.",
+    "stored_title": "Latest news | Mistral",
     "url": "https://mistral.ai/news/",
     "published_at": "2026-08-28T09:10:00.737+00:00",
     "source_type": "scraped",

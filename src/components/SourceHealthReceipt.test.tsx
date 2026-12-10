@@ -1,6 +1,7 @@
 import React from "react";
 import { expect, test } from "bun:test";
 import { renderToStaticMarkup } from "react-dom/server";
+import SourceStatusBoard from "./SourceStatusBoard.js";
 import SourceHealthReceipt, { SourceStatus } from "./SourceHealthReceipt.js";
 
 test("one source has one complete card with an available original link before hydration", () => {
@@ -22,4 +23,13 @@ test("one failed check is shown even while the failure streak is below the faili
   expect(html).not.toContain("Checked recently");
   expect(html).toContain("border-warn/45");
   expect(html).toContain("Newest item not recorded");
+});
+
+test("the sources board renders published counts before fetching health", () => {
+  const source = {
+    sourceKey: "deepseek-news", name: "DeepSeek", entitySlug: "deepseek",
+    officialUrl: "https://www.deepseek.com/", domain: "deepseek.com", publishedCount: 7,
+  };
+  const html = renderToStaticMarkup(<SourceStatusBoard sources={[source]} />);
+  expect(html).toContain("<dt>Records</dt><dd>7</dd>");
 });

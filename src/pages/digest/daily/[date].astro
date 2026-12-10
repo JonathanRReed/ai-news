@@ -2,15 +2,26 @@
 import Layout from "../../../layouts/Layout.astro";
 import DailyDigestView from "../../../components/DailyDigestView.astro";
 import { dailyDigests } from "../../../lib/dailyDigest.js";
-import { SITE_URL } from "../../../lib/feeds.js";
+import { allArticles, SITE_URL } from "../../../lib/feeds.js";
+import { calendarDayIndex, onThisDay } from "../../../lib/onThisDay.js";
 import type { DailyDigest } from "../../../lib/dailyDigest.js";
+import type { OnThisDayYear } from "../../../lib/onThisDay.js";
 
 export function getStaticPaths() {
-  const digests = dailyDigests();
-  return digests.map((digest) => ({ params: { date: digest.day }, props: { digest, allDigests: digests } }));
+  const articles = allArticles();
+  const digests = dailyDigests(articles);
+  const calendar = calendarDayIndex(articles);
+  return digests.map((digest) => ({
+    params: { date: digest.day },
+    props: { digest, allDigests: digests, earlierYears: onThisDay(calendar, digest.day) },
+  }));
 }
 
-const { digest, allDigests } = Astro.props as { digest: DailyDigest; allDigests: DailyDigest[] };
+const { digest, allDigests, earlierYears } = Astro.props as {
+  digest: DailyDigest;
+  allDigests: DailyDigest[];
+  earlierYears: OnThisDayYear[];
+};
 const isLatest = digest.day === allDigests[0]?.day;
 const canonical = isLatest ? `${SITE_URL}/digest/daily/` : `${SITE_URL}/digest/daily/${digest.day}/`;
 const description = digest.redated?.length
@@ -19,5 +30,5 @@ const description = digest.redated?.length
 ---
 
 <Layout title={`${digest.label} AI Digest | AI News Hub`} description={description} canonical={canonical} currentPage="digest">
-  <main id="main-content" class="industrial-shell flex-1"><DailyDigestView digest={digest} allDigests={allDigests} /></main>
+  <main id="main-content" class="industrial-shell flex-1"><DailyDigestView digest={digest} allDigests={allDigests} earlierYears={earlierYears} /></main>
 </Layout>

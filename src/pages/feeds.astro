@@ -4,15 +4,17 @@ import FeedBuilderIsland from "../components/FeedBuilderIsland.tsx";
 import { activeEntities } from "../lib/intelligenceCatalog.js";
 import { ARTICLES_JSON_LIMIT, FEED_ITEM_LIMIT, SITE_URL } from "../lib/feeds.js";
 
-const description = "Free RSS and JSON feeds for AI news, individual labs, agent tools, topics, and major updates. No API key or account required.";
+const description = "Free AI News feeds in RSS, JSON, iCalendar, and plain text. Connect to the public MCP server to search published records.";
+const mcpUrl = `${SITE_URL}/mcp`;
+const copilotConfig = JSON.stringify({ mcpServers: { "ai-news": { type: "http", url: mcpUrl, tools: ["*"] } } }, null, 2);
 ---
 
-<Layout title="Free AI News RSS and JSON Feeds | AI News Hub" description={description} canonical={`${SITE_URL}/feeds/`} currentPage="feeds">
+<Layout title="AI News Feeds and MCP | AI News Hub" description={description} canonical={`${SITE_URL}/feeds/`} currentPage="feeds">
   <main id="main-content" class="industrial-shell flex-1">
     <section class="industrial-container py-10 md:py-14">
       <div class="max-w-5xl">
         <h1 class="macro-heading">Use AI News in your reader.</h1>
-        <p class="mt-6 max-w-3xl text-lg leading-relaxed text-text-2">Every feed is public and needs no API key. Each one carries its newest {FEED_ITEM_LIMIT} stories, and the JSON export carries the newest {ARTICLES_JSON_LIMIT}.</p>
+        <p class="mt-6 max-w-3xl text-lg leading-relaxed text-text-2">Every feed is public and needs no API key. RSS feeds carry up to {FEED_ITEM_LIMIT} stories, and the main JSON export carries up to {ARTICLES_JSON_LIMIT}.</p>
       </div>
     </section>
     <section class="industrial-container pb-10">
@@ -22,11 +24,30 @@ const description = "Free RSS and JSON feeds for AI news, individual labs, agent
         <a href="/feed/major.xml" class="col-span-12 p-5 text-xl font-bold text-white underline decoration-brand decoration-2 underline-offset-4 hover:text-brand-hover md:col-span-4">Major updates · RSS</a>
         <a href="/feed/labs.xml" class="col-span-12 p-5 text-xl font-bold text-white underline decoration-brand decoration-2 underline-offset-4 hover:text-brand-hover md:col-span-6">Labs and providers · RSS</a>
         <a href="/feed/harnesses.xml" class="col-span-12 p-5 text-xl font-bold text-white underline decoration-brand decoration-2 underline-offset-4 hover:text-brand-hover md:col-span-6">Agent tools · RSS</a>
+        <a href="/feed/major.ics" class="col-span-12 p-5 text-xl font-bold text-white underline decoration-brand decoration-2 underline-offset-4 hover:text-brand-hover md:col-span-4">Major updates · Calendar</a>
+        <a href="/today.txt" class="col-span-12 p-5 text-xl font-bold text-white underline decoration-brand decoration-2 underline-offset-4 hover:text-brand-hover md:col-span-4">Latest daily edition · Plain text</a>
+        <a href="#mcp" class="col-span-12 p-5 text-xl font-bold text-white underline decoration-brand decoration-2 underline-offset-4 hover:text-brand-hover md:col-span-4">MCP setup</a>
       </div>
+      <p class="mt-5 flex flex-wrap gap-x-5 gap-y-2 text-sm text-text-2">
+        <a href="/changes/" class="underline underline-offset-4 hover:text-white focus-industrial">Official page changes</a>
+        <a href="/feed/changes.xml" class="underline underline-offset-4 hover:text-white focus-industrial">Changes RSS</a>
+      </p>
     </section>
     <section class="industrial-container pb-16 md:pb-24">
       <div class="mb-4 border-b border-white/15 pb-3"><h2 class="text-2xl font-bold text-white">Build a focused feed</h2><p class="mt-2 text-text-2">Choose a company, project, or topic. The resulting feed uses a stable URL you can keep in any RSS reader.</p></div>
       <FeedBuilderIsland client:load entities={activeEntities} />
+    </section>
+    <section id="mcp" class="industrial-container pb-16 md:pb-24" aria-labelledby="mcp-heading">
+      <div class="max-w-3xl space-y-4">
+        <h2 id="mcp-heading" class="text-2xl font-bold text-white">Connect an MCP client</h2>
+        <p class="text-text-2">Use Streamable HTTP at <code class="break-all">{mcpUrl}</code>. The server can search published records, list Major Updates, and report cached publisher coverage. It needs no sign-in.</p>
+        <h3 class="font-bold text-white">Claude Code</h3>
+        <pre class="overflow-x-auto border border-white/15 p-4"><code>{`claude mcp add --transport http ai-news ${mcpUrl}`}</code></pre>
+        <p class="text-text-2">In Claude's Connectors settings, add the URL as a custom connector.</p>
+        <h3 class="font-bold text-white">Copilot in VS Code</h3>
+        <p class="text-text-2">Add this to <code>.mcp.json</code> at the workspace root.</p>
+        <pre class="overflow-x-auto border border-white/15 p-4"><code>{copilotConfig}</code></pre>
+      </div>
     </section>
   </main>
 </Layout>

@@ -1,8 +1,9 @@
 import { correctedPublicationDate } from '../../src/lib/publicationCorrections.mjs';
+import { correctedTitleFields } from '../../src/lib/titleCorrections.mjs';
 import { randomUUID } from 'node:crypto';
 import { open, readFile, rename } from 'node:fs/promises';
 import { createAdminClient } from './supabase-rest.mjs';
-import { verifyRouteAliases } from './verify-routes.mjs';
+import { verifyDuplicateArticleRoutes, verifyRouteAliases } from './verify-routes.mjs';
 import { sources as defaultSources } from '../../config/intelligence-sources.mjs';
 import { admittedHttpsUrl } from './source-policy.mjs';
 import deepMindSourceUrls from '../../src/data/deepmind-source-urls.json';
@@ -19,7 +20,7 @@ function toLegacyArticle(row, sourceByKey) {
   return {
     id: routeId,
     company: row.entity_name,
-    title: row.title,
+    ...correctedTitleFields(row.source_key, canonicalUrl, row.title),
     url: canonicalUrl,
     published_at: correctedPublicationDate(row.source_key, canonicalUrl, row.published_at),
     source_type: row.source_type || 'rss_official',
@@ -143,6 +144,7 @@ if (import.meta.main) {
     collectRouteAliases({ client }),
   ]);
   const routeVerification = verifyRouteAliases(articles, aliases);
+  const duplicateVerification = verifyDuplicateArticleRoutes(articles);
   const nextIds = new Set(articles.map(({ id }) => id));
   const aliasIds = new Set(aliases.map(({ legacy_id: id }) => id));
   const missingPreviousIds = previousArticles
@@ -151,6 +153,7 @@ if (import.meta.main) {
   if (!routeVerification.ok || missingPreviousIds.length) {
     throw new Error(`route verification failed before cache replacement (${missingPreviousIds.length} previous IDs missing)`);
   }
+  if (!duplicateVerification.ok) throw new Error(`duplicate route verification failed: ${duplicateVerification.invalid.join(', ')}`);
   await writeLegacyArticles(articles, 'public/data/provider-articles.json');
   await writeRouteAliases(aliases, 'public/data/route-aliases.json');
   globalThis.console.log(JSON.stringify({

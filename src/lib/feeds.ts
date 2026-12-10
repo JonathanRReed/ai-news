@@ -8,12 +8,14 @@ export const SITE_URL = "https://ai-news.helloworldfirm.com";
 // Feeds are rolling windows, not archives. Pages that link to them state these numbers.
 export const FEED_ITEM_LIMIT = 50;
 export const ARTICLES_JSON_LIMIT = 300;
+export const STORY_PAGE_SIZE = 60;
+export const ENTITY_PAGE_SIZE = 40;
 
 export function companySlug(name: string): string {
   return name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
 }
 
-function escapeXml(value: string): string {
+export function escapeXml(value: string): string {
   return (value || "")
     .replace(/&/g, "&amp;")
     .replace(/</g, "&lt;")
@@ -29,6 +31,14 @@ export function allArticles(): Article[] {
       new Date(b.published_at).getTime() - new Date(a.published_at).getTime()
       || b.id.localeCompare(a.id)
     ));
+}
+
+export function publishedSourceCounts() {
+  const counts = new Map<string, number>();
+  for (const { source_key } of allArticles()) {
+    if (source_key) counts.set(source_key, (counts.get(source_key) ?? 0) + 1);
+  }
+  return counts;
 }
 
 interface RssOptions {

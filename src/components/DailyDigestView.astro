@@ -1,61 +1,161 @@
 ---
 import StoryRows from "./StoryRows.astro";
+import PublisherText from "./PublisherText.astro";
+import { sourceDomain } from "../lib/articlePageSeo.js";
+import { articlePath } from "../lib/articleRoutes.js";
+import { unavailableArticleSource } from "../lib/articleSourceAvailability.mjs";
+import { displayHeadline } from "../lib/displayHeadline.js";
+import { SITE_URL } from "../lib/feeds.js";
+import { rowExcerpt, utcClockTime } from "../lib/feedRows.js";
+import { recordDisplayTitle } from "../lib/releaseKind.js";
 import type { DailyDigest } from "../lib/dailyDigest.js";
+import type { OnThisDayYear } from "../lib/onThisDay.js";
 import { cn } from "../lib/utils.js";
+import "../styles/daily.css";
 
-const { digest, allDigests } = Astro.props as { digest: DailyDigest; allDigests: DailyDigest[] };
+interface Props {
+  digest: DailyDigest;
+  allDigests: DailyDigest[];
+  earlierYears: OnThisDayYear[];
+}
+const { digest, allDigests, earlierYears } = Astro.props as Props;
 const rows = digest.stories.map((article) => ({ article }));
 const redatedRows = (digest.redated ?? []).map((article) => ({ article }));
+const year = digest.day.slice(0, 4);
+const monthDay = new Intl.DateTimeFormat("en-US", { month: "long", day: "numeric", timeZone: "UTC" })
+  .format(new Date(`${digest.day}T00:00:00Z`));
+const earlierCount = earlierYears.reduce((sum, entry) => sum + entry.total, 0);
+const front = digest.major.map(({ article, reason }) => ({
+  article,
+  reason,
+  excerpt: rowExcerpt(article),
+  domain: unavailableArticleSource(article.url) ? "" : sourceDomain(article.url),
+}));
+// Two columns suit two or four matches. One and three get their own measure.
+const frontColumns = front.length === 1 || front.length === 3 ? front.length : 2;
+const permanentUrl = `${SITE_URL}/digest/daily/${digest.day}/`.replace("https://", "");
 ---
 
-<section class="industrial-container py-10 md:py-14">
-  <div class="grid gap-8 lg:grid-cols-[minmax(0,1fr)_22rem] lg:items-end">
-    <div>
-      <h1 class="macro-heading">{digest.label}</h1>
-      <p class="mt-6 max-w-3xl text-lg leading-relaxed text-text-2">
-        {redatedRows.length > 0
-          ? "No updates are dated to this UTC day. This address is kept so earlier links still work."
-          : "Every update collected from official sources on this UTC date, ordered by publication time."}
-      </p>
-    </div>
-    {redatedRows.length === 0 && (
-      <dl class="grid grid-cols-3 gap-px bg-white/15 industrial-border">
-        <div class="bg-bg-0 p-4"><dt class="micro-label text-muted">Updates</dt><dd class="mt-2 font-mono text-2xl text-white">{digest.count}</dd></div>
-        <div class="bg-bg-0 p-4"><dt class="micro-label text-muted">Publishers</dt><dd class="mt-2 font-mono text-2xl text-white">{digest.entities}</dd></div>
-        <div class="bg-bg-0 p-4"><dt class="micro-label text-muted">Major</dt><dd class="mt-2 font-mono text-2xl text-white">{digest.majorCount}</dd></div>
-      </dl>
-    )}
-  </div>
-</section>
+<div class="daily-page">
+  <p class="daily-nameplate"><strong>AI News</strong> <span>{permanentUrl}</span></p>
 
-<section class="industrial-container pb-12">
-  {redatedRows.length > 0 ? (
-    <Fragment>
-      <div class="industrial-border mb-6 p-5">
-        <h2 class="text-lg font-semibold text-white">{redatedRows.length === 1 ? "One record was re-dated" : `${redatedRows.length} records were re-dated`}</h2>
-        <p class="mt-2 max-w-3xl text-sm leading-relaxed text-text-2">
-          {redatedRows.length === 1
-            ? "The record first listed here carried the date its publisher last edited the page. It now shows the publication date stated on the publisher's own page."
-            : "The records first listed here carried the date their publisher last edited each page. They now show the publication dates stated on the publisher's own pages."}
+  <section class="daily-masthead industrial-container py-6 md:py-14">
+    <div class="grid gap-4 md:gap-8 lg:grid-cols-[minmax(0,1fr)_22rem] lg:items-end">
+      <div>
+        <h1 class="macro-heading">{digest.label}</h1>
+        <p class="daily-intro mt-3 max-w-3xl text-sm leading-normal text-text-2 md:mt-6 md:text-lg md:leading-relaxed">
+          {redatedRows.length > 0
+            ? "No updates are dated to this UTC day. This address is kept so earlier links still work."
+            : "Every update collected from official sources on this UTC date, ordered by publication time."}
+        </p>
+        {earlierCount > 0 && (
+          <p class="daily-jump">
+            <a href="#on-this-day" class="rail-link tap-area focus-industrial">
+              On this day: {earlierCount} {earlierCount === 1 ? "record" : "records"} from earlier years
+            </a>
+          </p>
+        )}
+      </div>
+      {redatedRows.length === 0 && (
+        <dl class="daily-figures grid grid-cols-3 gap-px bg-white/15 industrial-border">
+          <div class="bg-bg-0 p-3 md:p-4"><dt class="micro-label text-muted">Updates</dt><dd class="mt-1 font-mono text-xl text-white md:mt-2 md:text-2xl">{digest.count}</dd></div>
+          <div class="bg-bg-0 p-3 md:p-4"><dt class="micro-label text-muted">Publishers</dt><dd class="mt-1 font-mono text-xl text-white md:mt-2 md:text-2xl">{digest.entities}</dd></div>
+          <div class="bg-bg-0 p-3 md:p-4"><dt class="micro-label text-muted">Major</dt><dd class="mt-1 font-mono text-xl text-white md:mt-2 md:text-2xl">{digest.majorCount}</dd></div>
+        </dl>
+      )}
+    </div>
+  </section>
+
+  {front.length > 0 && (
+    <section class="daily-front industrial-container" aria-labelledby="daily-front-heading">
+      <div class="daily-section-head">
+        <h2 id="daily-front-heading">Major updates</h2>
+        <a href="/major-updates/" class="rail-link tap-area focus-industrial">Picked by a published rule</a>
+      </div>
+      <ol class="front-list" data-columns={frontColumns}>
+        {front.map(({ article, reason, excerpt, domain }) => (
+          <li>
+            <p class="front-meta">
+              {utcClockTime(article.published_at) && <time datetime={article.published_at}>{utcClockTime(article.published_at)}</time>}
+              <span class="feed-publisher">{article.company}</span>
+            </p>
+            <h3 class="front-title">
+              <a href={articlePath(article.id)} class="focus-industrial"><PublisherText text={displayHeadline(article)} /></a>
+            </h3>
+            {excerpt && <p class="front-excerpt line-clamp-3"><PublisherText text={excerpt} /></p>}
+            <p class="front-foot">
+              <span>{reason}</span>
+              {domain ? (
+                <a href={article.url} target="_blank" rel="noopener noreferrer" class="feed-source tap-area focus-industrial" aria-label={`Original source on ${domain} for “${recordDisplayTitle(article)}”`}>{domain}</a>
+              ) : (
+                <span>Source unavailable</span>
+              )}
+            </p>
+          </li>
+        ))}
+      </ol>
+    </section>
+  )}
+
+  <section class="daily-day industrial-container pb-12" aria-labelledby={redatedRows.length === 0 ? "daily-all-heading" : undefined}>
+    {redatedRows.length > 0 ? (
+      <Fragment>
+        <div class="industrial-border mb-6 p-5">
+          <h2 class="text-lg font-semibold text-white">{redatedRows.length === 1 ? "One record was re-dated" : `${redatedRows.length} records were re-dated`}</h2>
+          <p class="mt-2 max-w-3xl text-sm leading-relaxed text-text-2">
+            {redatedRows.length === 1
+              ? "The record first listed here carried the date its publisher last edited the page. It now shows the publication date stated on the publisher's own page."
+              : "The records first listed here carried the date their publisher last edited each page. They now show the publication dates stated on the publisher's own pages."}
+          </p>
+        </div>
+        <StoryRows rows={redatedRows} />
+      </Fragment>
+    ) : (
+      <Fragment>
+        <div class="daily-section-head">
+          <h2 id="daily-all-heading">{digest.count === 1 ? "The one update" : `All ${digest.count} updates`}</h2>
+          <span class="micro-label text-muted">UTC, newest first</span>
+        </div>
+        <StoryRows rows={rows} time="clock" headingLevel={3} flush />
+      </Fragment>
+    )}
+  </section>
+
+  {earlierYears.length > 0 && (
+    <section id="on-this-day" class="daily-earlier industrial-container pb-12" aria-labelledby="on-this-day-heading">
+      <div class="daily-section-head">
+        <h2 id="on-this-day-heading">On this day</h2>
+        <span class="micro-label text-muted">{monthDay} in earlier years</span>
+      </div>
+      {earlierYears.map((entry) => (
+        <div class="earlier-year">
+          <div class="earlier-year-head">
+            <h3>{entry.year}</h3>
+            {entry.total > entry.articles.length && <p>Newest {entry.articles.length} of {entry.total}</p>}
+            <a href={`/digest/daily/${entry.day}/`} class="rail-link tap-area focus-industrial" aria-label={`All updates from ${entry.label}`}>
+              {entry.total > entry.articles.length ? `All ${entry.total}` : "Day page"}
+            </a>
+          </div>
+          <StoryRows rows={entry.articles.map((article) => ({ article }))} time="clock" headingLevel={4} flush />
+        </div>
+      ))}
+    </section>
+  )}
+
+  <section class="daily-archive industrial-container pb-16 md:pb-24">
+    <div class="border-t border-white/15 pt-8">
+      <div class="mb-4 flex flex-wrap items-baseline justify-between gap-3">
+        <h2 class="text-2xl font-bold text-white">Digest archive</h2>
+        <p class="flex flex-wrap gap-x-5 gap-y-2">
+          <a href="/digest/" class="rail-link tap-area focus-industrial">Weekly view</a>
+          <a href={`/digest/${year}/`} class="rail-link tap-area focus-industrial">{year} in review</a>
         </p>
       </div>
-      <StoryRows rows={redatedRows} />
-    </Fragment>
-  ) : (
-    <StoryRows rows={rows} time="clock" />
-  )}
-</section>
-
-<section class="industrial-container pb-16 md:pb-24">
-  <div class="border-t border-white/15 pt-8">
-    <div class="mb-4 flex flex-wrap items-baseline justify-between gap-3">
-      <h2 class="text-2xl font-bold text-white">Digest archive</h2>
-      <a href="/digest/" class="micro-label text-text-2 underline decoration-brand decoration-2 underline-offset-4 hover:text-white focus-industrial">Weekly view</a>
+      <ul class="flex flex-wrap gap-2">
+        {allDigests.slice(0, 60).map((item) => (
+          <li><a href={`/digest/daily/${item.day}/`} aria-current={item.day === digest.day ? "page" : undefined} class={cn("inline-flex min-h-[var(--control-h)] items-center md:min-h-9 border px-3 text-xs font-medium focus-industrial", item.day === digest.day ? "border-brand bg-brand text-[var(--signal-ink)]" : "border-white/20 text-text-2 hover:border-white/40 hover:text-white")}>{item.day}</a></li>
+        ))}
+      </ul>
     </div>
-    <ul class="flex flex-wrap gap-2">
-      {allDigests.slice(0, 60).map((item) => (
-        <li><a href={`/digest/daily/${item.day}/`} aria-current={item.day === digest.day ? "page" : undefined} class={cn("inline-flex min-h-[var(--control-h)] items-center md:min-h-9 border px-3 text-xs font-medium focus-industrial", item.day === digest.day ? "border-brand bg-brand text-[var(--signal-ink)]" : "border-white/20 text-text-2 hover:border-white/40 hover:text-white")}>{item.day}</a></li>
-      ))}
-    </ul>
-  </div>
-</section>
+  </section>
+</div>

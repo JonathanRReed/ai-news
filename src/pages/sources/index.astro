@@ -1,0 +1,84 @@
+---
+import { URL } from "node:url";
+import Layout from "../../layouts/Layout.astro";
+import SourceStatusBoard from "../../components/SourceStatusBoard.tsx";
+import { intelligenceEntities, intelligenceSources } from "../../lib/intelligenceCatalog.js";
+import { publishedSourceCounts } from "../../lib/feeds.js";
+
+const siteUrl = "https://ai-news.helloworldfirm.com";
+const description = "Every source AI News collects from, with its last check, last success, newest item and failures, and why other sources are not collected.";
+const byName = <T extends { name: string }>(left: T, right: T) => left.name.localeCompare(right.name, "en-US", { sensitivity: "base" });
+const domainOf = (url: string) => new URL(url).hostname.replace(/^www\./, "");
+
+const counts = publishedSourceCounts();
+const active = intelligenceSources
+  .filter((source) => source.active)
+  .sort(byName)
+  .map((source) => ({
+    sourceKey: source.sourceKey,
+    name: source.name,
+    entitySlug: source.entitySlug,
+    officialUrl: source.officialUrl,
+    domain: domainOf(source.officialUrl),
+    publishedCount: counts.get(source.sourceKey) ?? 0,
+  }));
+const inactive = intelligenceSources.filter((source) => !source.active).sort(byName);
+const watchlist = intelligenceEntities.filter((entity) => entity.status === "watchlist").sort(byName);
+const alertsUrl = "https://github.com/JonathanRReed/ai-news/issues?q=is%3Aissue+is%3Aopen+author%3Aapp%2Fgithub-actions+%22keeps+failing%22+in%3Atitle";
+---
+
+<Layout title="Source Status | AI News Hub" description={description} canonical={`${siteUrl}/sources/`}>
+  <main id="main-content" class="industrial-shell flex-1">
+    <section class="industrial-container pb-6 pt-8 md:pt-12">
+      <h1 class="macro-heading">Source status.</h1>
+      <p class="mt-5 max-w-3xl text-base leading-relaxed text-text-2 md:text-lg">
+        The collector reads each active source every six hours. A source counts as checked when a read succeeded in the last 12 hours.
+      </p>
+      <p class="mt-3 max-w-3xl text-sm leading-relaxed text-text-2">
+        When a source fails four checks in a row, the collector opens a GitHub issue. <a href={alertsUrl} target="_blank" rel="noopener noreferrer" class="text-white underline decoration-brand decoration-2 underline-offset-4 hover:text-brand-hover focus-industrial">See open source alerts</a>.
+      </p>
+      <noscript><p class="feed-notice mt-5">Live status needs JavaScript. The sources and reasons below are complete without it.</p></noscript>
+    </section>
+
+    <section class="industrial-container pb-12" aria-labelledby="active-heading">
+      <h2 id="active-heading" class="sr-only">Active sources</h2>
+      <SourceStatusBoard client:load sources={active} />
+    </section>
+
+    <section class="industrial-container pb-12" aria-labelledby="inactive-heading">
+      <h2 id="inactive-heading" class="status-section-title">Not collected</h2>
+      <p class="mt-2 max-w-3xl text-sm text-text-2">{inactive.length} sources are on file and not read.</p>
+      <ul class="status-reasons">
+        {inactive.map((source) => (
+          <li id={source.sourceKey}>
+            <div class="status-name">
+              <h3><a href={`/entities/${source.entitySlug}/`} class="focus-industrial">{source.name}</a></h3>
+              <a href={source.officialUrl} target="_blank" rel="noopener noreferrer" class="feed-source focus-industrial" aria-label={`Official page for ${source.name} on ${domainOf(source.officialUrl)}`}>{domainOf(source.officialUrl)}</a>
+            </div>
+            <p class="status-word">{source.archiveOnly ? "Archive only" : "Not active"}</p>
+            <p class="status-reason">{source.inactiveReason ?? "No reason is recorded."}</p>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <section class="industrial-container pb-16 md:pb-24" aria-labelledby="watchlist-heading">
+      <h2 id="watchlist-heading" class="status-section-title">Watchlist</h2>
+      <p class="mt-2 max-w-3xl text-sm text-text-2">
+        {watchlist.length} publishers have no source that meets the <a href="https://github.com/JonathanRReed/ai-news/blob/main/docs/operations/source-admission.md" target="_blank" rel="noopener noreferrer" class="text-white underline decoration-brand decoration-2 underline-offset-4 hover:text-brand-hover focus-industrial">admission rules</a> yet.
+      </p>
+      <ul class="status-reasons">
+        {watchlist.map((entity) => (
+          <li>
+            <div class="status-name">
+              <h3><a href={`/entities/${entity.slug}/`} class="focus-industrial">{entity.name}</a></h3>
+              <a href={entity.homepageUrl} target="_blank" rel="noopener noreferrer" class="feed-source focus-industrial" aria-label={`${entity.name} on ${domainOf(entity.homepageUrl)}`}>{domainOf(entity.homepageUrl)}</a>
+            </div>
+            <p class="status-word">Watchlist</p>
+            <p class="status-reason">{entity.summary || "No reason is recorded."}</p>
+          </li>
+        ))}
+      </ul>
+    </section>
+  </main>
+</Layout>

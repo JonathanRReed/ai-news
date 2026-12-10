@@ -5,6 +5,7 @@ import {
   exportLegacyArticles,
 } from './export-cache.mjs';
 import deepMindSourceUrls from '../../src/data/deepmind-source-urls.json';
+import titleCorrections from '../../src/data/title-corrections.json';
 import { sources } from '../../config/intelligence-sources.mjs';
 
 const rows = [
@@ -135,4 +136,13 @@ test('exports a verified publication correction without changing the stored iden
   expect(result[0].published_at).toBe('2025-01-29T15:38:00.000Z');
   expect(result[0].id).toBe(row.id);
   expect(row.published_at).toBe('2026-09-30T00:00:00Z');
+});
+
+test('exports the verified title with its stored value and preserves later titles', async () => {
+  const { sourceKey, url, recorded, title } = titleCorrections[0];
+  const row = { ...rows[0], source_key: sourceKey, canonical_url: url, title: recorded };
+  const client = { async selectRows() { return [row]; } };
+  expect((await collectLegacyArticles({ client }))[0]).toMatchObject({ title, stored_title: recorded });
+  row.title = 'A different title';
+  expect((await collectLegacyArticles({ client }))[0]).not.toHaveProperty('stored_title');
 });

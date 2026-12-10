@@ -1,3 +1,8 @@
+import providerArticles from "../../public/data/provider-articles.json";
+import { duplicateArticleTargets } from "./duplicateArticleRoutes.js";
+import { allArticles, publishedSourceCounts } from "./feeds.js";
+import { isInternalReleaseBuild } from "./articleAdmission.js";
+import { isPublisherSectionIndex } from "./publisherSectionIndexes.mjs";
 import { expect, test } from "bun:test";
 import { displayedSourceHealth, newestItemDate, receiptStatus } from "./source-health.js";
 
@@ -33,4 +38,19 @@ test("the newest item date is a plain UTC calendar date", () => {
   expect(newestItemDate("2026-11-30T23:30:00-05:00")).toBe("Dec 1, 2026");
   expect(newestItemDate(null)).toBe("not recorded");
   expect(newestItemDate("invalid")).toBe("not recorded");
+});
+
+test("source counts come from the same admitted records as publisher pages", () => {
+  const counts = publishedSourceCounts();
+  const published = allArticles();
+  const excluded = providerArticles.filter(({ id, url }) => duplicateArticleTargets.has(id)
+    || isPublisherSectionIndex(url) || isInternalReleaseBuild({ url }));
+  const sourceKeys = new Set(excluded.flatMap((row) => "source_key" in row ? [row.source_key] : []));
+  expect(sourceKeys.size).toBeGreaterThan(2);
+  for (const key of sourceKeys) {
+    const raw = providerArticles.filter((row) => "source_key" in row && row.source_key === key).length;
+    const count = published.filter(({ source_key }) => source_key === key).length;
+    expect(counts.get(key) ?? 0).toBe(count);
+    expect(count).toBeLessThan(raw);
+  }
 });

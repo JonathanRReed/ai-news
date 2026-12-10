@@ -9,6 +9,8 @@ export interface DailyDigest {
   count: number;
   entities: number;
   majorCount: number;
+  /** The day's Major updates with the rule each one matched, newest first. */
+  major: Array<{ article: Article; reason: string }>;
   stories: Article[];
   /**
    * Records that used to be listed on this date and were re-dated after their publication
@@ -66,6 +68,7 @@ export function dailyDigests(
     count: 0,
     entities: 0,
     majorCount: 0,
+    major: [],
     stories: [],
     redated: redated.slice().sort((a, b) => b.published_at.localeCompare(a.published_at) || b.id.localeCompare(a.id)),
   }));
@@ -77,12 +80,14 @@ export function dailyDigests(
         new Date(b.published_at).getTime() - new Date(a.published_at).getTime()
         || b.id.localeCompare(a.id)
       ));
+      const major = majorUpdates(ordered);
       return {
         day,
         label: dayLabel(day),
         count: ordered.length,
         entities: new Set(ordered.map((article) => article.company)).size,
-        majorCount: majorUpdates(ordered).length,
+        majorCount: major.length,
+        major,
         stories: ordered,
       };
     });

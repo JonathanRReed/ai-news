@@ -1,7 +1,9 @@
 ---
 import { PRIMARY_NAV } from "../lib/navigation.js";
+import { latestReviewYear } from "../lib/yearReview.js";
 
 const year = new Date().getFullYear();
+const reviewYear = latestReviewYear();
 const browseNav = PRIMARY_NAV.filter((item) => item.key !== "feeds" && item.key !== "about");
 const related = [
   {
@@ -52,6 +54,7 @@ const related = [
           {browseNav.map((item) => (
             <li><a href={item.href}>{item.label}</a></li>
           ))}
+          {reviewYear && <li><a href={`/digest/${reviewYear}/`}>{reviewYear} in review</a></li>}
         </ul>
       </nav>
       <nav class="eco-footer-group" aria-labelledby="footer-feeds-heading">
@@ -59,8 +62,10 @@ const related = [
         <ul>
           <li><a href="/feeds/">Feed builder</a></li>
           <li><a href="/feed.xml">RSS</a></li>
+          <li><a href="/changes/">Official page changes</a></li>
           <li><a href="/articles.json">Articles JSON</a></li>
           <li><a href="/data/provider-feed.json">Provider feed JSON</a></li>
+          <li><a href="/sources/">Source status</a></li>
           <li><a href="https://github.com/JonathanRReed/ai-news" target="_blank" rel="noopener noreferrer">Source on GitHub</a></li>
         </ul>
       </nav>

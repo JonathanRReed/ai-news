@@ -40,6 +40,43 @@ describe('parsePageMetadata', () => {
     });
   });
 
+  test('uses an article heading when Open Graph and the HTML title contain section labels', () => {
+    const html = `<meta property="og:site_name" content="Example Lab">
+      <meta property="og:title" content="Blog | Example Lab"><title>Latest news</title>
+      <h1>Introducing <span>the new model</span></h1>`;
+    expect(parsePageMetadata(source, html, 'https://example.com/news/model-release', {
+      lastModified: '2026-09-30',
+    })?.title).toBe('Introducing the new model');
+  });
+
+  test('uses a matching article JSON-LD headline instead of a site label', () => {
+    const html = `<meta property="og:site_name" content="Example Lab">
+      <meta property="og:title" content="Example Lab"><h1>News</h1>
+      <script type="application/ld+json">[
+        {"@type":"Article","url":"/news/unrelated","headline":"An unrelated post"},
+        {"@type":"BlogPosting","url":"/news/model-release","headline":"The model is out","datePublished":"2026-09-25"}
+      ]</script>`;
+    expect(parsePageMetadata(source, html, 'https://example.com/news/model-release')?.title).toBe('The model is out');
+  });
+
+  test('skips section labels with no article title and canonical URLs at a section root', () => {
+    const html = '<title>Latest news</title><h1>Newsroom</h1>';
+    const requestUrl = 'https://example.com/news/model-release';
+    const date = { lastModified: '2026-09-30' };
+    expect(parsePageMetadata(source, html, requestUrl, date)).toBeNull();
+    expect(parsePageMetadata(source, page.replace(
+      'https://example.com/news/model-release',
+      'https://example.com/news/',
+    ), requestUrl, date)).toBeNull();
+  });
+
+  test('skips verified section collections inside an otherwise admitted path', () => {
+    const runway = sources.find(({ sourceKey }) => sourceKey === 'runway-news');
+    expect(parsePageMetadata(runway, '<h1>RNA Sessions</h1>', 'https://runway.com/research/rna-sessions', {
+      lastModified: '2026-09-30',
+    })).toBeNull();
+  });
+
   const spaceXSI = sources.find(({ sourceKey }) => sourceKey === 'xai-spacexsi-news-sitemap');
   const spaceXSIUrl = 'https://spacexsi.com/news/a-new-model';
   const spaceXSITitle = '<title>A new model | SpaceX Super Intelligence</title>';
@@ -230,4 +267,24 @@ test('Z.AI model blog pages date from the page and drop the site title suffix', 
   expect(parsePageMetadata(zSource, index, 'https://autoclaw.z.ai/en/blog/model/', {
     lastModified: '2026-11-23T00:00:00.000Z',
   })).toBeNull();
+});
+
+test('keeps the page title when section Open Graph metadata accompanies an unidentified sidebar article', () => {
+  const html = `<meta property="og:title" content="News">
+    <title>The first-party headline</title><h1>The first-party headline</h1>
+    <script type="application/ld+json">
+      {"@type":"NewsArticle","headline":"Unrelated sidebar article"}
+    </script>`;
+  expect(parsePageMetadata(source, html, 'https://example.com/news/model-release', {
+    lastModified: '2026-09-30',
+  })?.title).toBe('The first-party headline');
+});
+
+test('accepts a canonical JSON-LD node identified by @id even if url is unrelated', () => {
+  const html = `<meta property="og:title" content="Blog"><h1>The fallback</h1>
+    <meta property="article:published_time" content="2026-09-25">
+    <script type="application/ld+json">
+      {"@type":"Article","url":"/news/unrelated","@id":"/news/model-release#article","headline":"The identified headline","datePublished":"2026-09-25"}
+    </script>`;
+  expect(parsePageMetadata(source, html, 'https://example.com/news/model-release')?.title).toBe('The identified headline');
 });

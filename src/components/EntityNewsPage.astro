@@ -3,7 +3,7 @@ import Layout from "../layouts/Layout.astro";
 import StoryRows from "../components/StoryRows.astro";
 import EntityWatchButton from "../components/EntityWatchButton.tsx";
 import SourceHealthReceipt from "../components/SourceHealthReceipt.tsx";
-import { SITE_URL } from "../lib/feeds.js";
+import { ENTITY_PAGE_SIZE as pageSize, SITE_URL } from "../lib/feeds.js";
 import {
   entityTypeLabel,
   isEntityCovered,
@@ -24,7 +24,6 @@ const covered = isEntityCovered(entity.slug);
 const activeSources = sources.filter((source) => source.active);
 const publicType = entity.entityType === "harness" ? "Agent tool" : entityTypeLabel(entity.entityType);
 const description = `Tracked ${entity.name} news, releases, research, source status, RSS, JSON, and a free local watchlist.`;
-const pageSize = 40;
 const pageCount = Math.max(1, Math.ceil(articles.length / pageSize));
 const pageUrl = (page: number) => page === 1 ? `/entities/${entity.slug}/` : `/entities/${entity.slug}/page/${page}/`;
 const rows = articles.slice((pageNumber - 1) * pageSize, pageNumber * pageSize).map((article) => ({ article }));

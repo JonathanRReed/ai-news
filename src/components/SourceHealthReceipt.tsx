@@ -5,7 +5,7 @@ import { cn } from "../lib/utils.js";
 import { supabaseConfigured } from "../lib/supabaseClient.js";
 import { fetchSourceHealth } from "../lib/fetchSourceHealth.js";
 
-type SourceHealth = {
+export type SourceHealth = {
   source_key: string;
   name: string;
   active: boolean;
@@ -31,7 +31,7 @@ function validDate(value: unknown): value is string | null {
   return value === null || (typeof value === "string" && Number.isFinite(Date.parse(value)));
 }
 
-function isSourceHealth(value: unknown): value is SourceHealth {
+export function isSourceHealth(value: unknown): value is SourceHealth {
   if (!value || typeof value !== "object") return false;
   const source = value as Record<string, unknown>;
   return (
@@ -65,11 +65,12 @@ function dateTime(value: string | null): string {
 
 // The same written labels the overview panel uses, so one source never reads
 // "healthy" here and "Checked recently" there.
-function statusLabel(status: ReceiptStatus): string {
+export function statusLabel(status: ReceiptStatus): string {
   switch (status) {
     case "healthy": return "Checked recently";
     case "stale": return "Delayed";
     case "inactive": return "Not active";
+    case "failing": return "Failing";
     case "check_failed": return "Last check failed";
     default: return "Unavailable";
   }

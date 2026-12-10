@@ -108,10 +108,16 @@ test("saved and read flags on the retained alias still apply to the report", () 
   expect(unread).not.toContain("data-article-id=");
 });
 
-test('SSR keeps interactive controls disabled until their event handlers are ready', () => {
+test('before scripts run, publisher and record type are links and stored-state controls wait', () => {
   const html = renderToStaticMarkup(<ArticlesIslandWrapper initialArticles={[versionArticle]} now={Date.parse('2026-10-15T23:00:00Z')} />);
-  expect(html).toContain('<fieldset disabled="" aria-busy="true"');
-  expect(html).toContain('News filters and saved stories');
+  expect(html).toContain('aria-busy="true" aria-label="News filters and saved stories" data-feed-ready="false"');
+  expect(html).not.toContain('<fieldset');
+  expect(html).toContain('href="/entities/openai/"');
+  expect(html).toContain('href="/?type=news#only-news"');
+  expect(html).toContain('href="/?type=releases#only-releases"');
+  expect(html).toMatch(/<form role="search"[^>]* action="\/" method="get"/);
+  expect(html).toMatch(/<button type="button" disabled="" aria-pressed="false" aria-label="Save /);
+  expect(html).toContain('<a href="/stories/" class="signal-button">Older stories</a>');
   expect(html).toContain('/article/package-version-preview/');
 });
 
@@ -203,4 +209,11 @@ test("saved builds are listed as their own rows instead of being folded", () => 
   const html = renderLedger(ledger, "saved", { saved: new Set(["alpha-1", "alpha-2"]) });
   expect(html).not.toContain("data-build-group=");
   expect(html.match(/<article /g)).toHaveLength(2);
+});
+
+test("a row keeps a two-line preview and offers no expand control", () => {
+  const long = "A publisher sentence about a release. ".repeat(20);
+  const html = renderLedger([clineRelease("long", "v9.9.6", "2026-09-30T06:00:00Z", long)]);
+  expect(html).toContain('class="feed-excerpt line-clamp-2"');
+  expect(html).not.toContain("Expand preview");
 });

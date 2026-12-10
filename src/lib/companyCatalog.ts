@@ -1,11 +1,18 @@
 export interface CompanyEntry {
   name: string;
   logo: string;
+  /** The publisher's own page. "All" has none. */
+  slug?: string;
 }
 
-import { activeEntities } from './intelligenceCatalog.js';
+import { marks } from '../data/publisher-logos.json';
+import { activeEntities, entityForArticle } from './intelligenceCatalog.js';
 
 export const FALLBACK_COMPANY_LOGO = '/logos/Globe Icon.svg';
+
+// Marks fetched from a publisher's own site or brand kit, keyed by catalog slug. The manifest
+// records where each file came from, and why the other publishers keep a monogram.
+const MARK_BY_SLUG = new Map(marks.map((mark) => [mark.slug, `/logos/${mark.file}`]));
 
 const COMPANY_LOGO_MATCHERS = [
   { keys: ['openai'], logo: '/logos/OpenAI_logo.svg' },
@@ -44,6 +51,9 @@ function monogramLogo(company: string): string {
 }
 
 export function resolveCompanyLogo(company: string): string {
+  const entity = entityForArticle({ company: company || '' });
+  const mark = entity && MARK_BY_SLUG.get(entity.slug);
+  if (mark) return mark;
   const normalizedName = (company || '').toLowerCase();
   const match = COMPANY_LOGO_MATCHERS.find(({ keys }) => keys.some((key) => normalizedName.includes(key)));
   return match?.logo ?? monogramLogo(company);
@@ -55,7 +65,7 @@ export const companies: CompanyEntry[] = [
   { name: 'All', logo: FALLBACK_COMPANY_LOGO },
   ...activeEntities
     .filter((entity) => entity.entityType !== 'harness')
-    .map((entity) => ({ name: entity.name, logo: resolveCompanyLogo(entity.name) })),
+    .map((entity) => ({ name: entity.name, slug: entity.slug, logo: resolveCompanyLogo(entity.name) })),
 ];
 
 export function companyLogoAlt(company: string): string {

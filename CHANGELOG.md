@@ -1,5 +1,19 @@
 # Changelog
 
+## 1.3.0 (2026-12-10)
+
+- Model pages. `/models/<maker>-<name>/` exists for 175 named model versions. Each one leads with the maker's launch record, then lists every other headline that names the model exactly. 258 article pages link to their model page. Pages that hold only the launch record are `noindex, follow` and stay out of the sitemap.
+- Daily pages lead with that day's Major updates and add "On this day", the same date in earlier years. They print on one or two pages. `/digest/<year>/` counts records and Major updates by month and by publisher for 2015 through 2026. Years with fewer than 50 records stay out of the sitemap.
+- `/sources/` lists every source with its last successful run, its newest record, and its failure streak. Inactive and watchlisted sources show the recorded reason.
+- `/changes/` and `/feed/changes.xml` track 12 official pricing, model-list, and deprecation pages at OpenAI, Anthropic, Google, Mistral, xAI, and DeepSeek. A change counts only when it shows on two refreshes in a row, and each entry quotes at most 8 added and 8 removed lines from the page. These are AI News observations, not publisher announcements.
+- Machine feeds. `/mcp` is a read-only MCP server with five tools over the published records. It leaves out pre-release builds unless asked. Calendars at `/feed/major.ics` and `/feed/entity/<slug>.ics`, and plain-text editions at `/today.txt` and `/digest/daily/<date>.txt`.
+- 21 duplicate records are hidden from lists, feeds, counts, and the sitemap: 20 DeepSeek posts stored with and without a trailing slash, and Grok Bot 1.0, which xAI published at x.ai and again at grok.com. Each duplicate URL returns a 301 to the record that stays.
+- Mistral's news index shows its page heading instead of "Latest news | Mistral". Three AI21 and Runway records whose stored title was a section name left the news lists, and their pages still open. Ingestion now takes an article heading when the metadata title is a page label.
+- Search matches "gpt5" to "GPT-5". A publisher name with one typo is used only when nothing else matches, and the page says so.
+- The feed works before its scripts load: publisher chips and record-type filters are links, search is a form, and the menu opens. Article pages have a save button, and "Back to the feed" returns to your filters and place.
+- The snapshot used when the live feed is down is split into 17 parts of 40 to 70 KB gzipped, in place of one 927 KB file. A long search says how many parts it has read.
+- 20 more publishers show their own mark, from their brand kit, site icon, or GitHub avatar. Publishers whose terms require permission keep a monogram. `src/data/publisher-logos.json` records the source or the reason for each.
+
 ## 1.2.0 (2026-12-09)
 
 - 26 first-party sources added, among them Google AI and Gemini, Google Research, Apple Machine Learning Research, Ai2, Cursor, GitHub Copilot, ElevenLabs, Black Forest Labs, Thinking Machines Lab, Ollama, and vLLM. Eleven more, including llama.cpp, Midjourney, and Windsurf, are on the watchlist with the reason for each. `docs/operations/source-admission.md` has a checklist for adding a source.

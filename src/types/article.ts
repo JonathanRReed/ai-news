@@ -2,6 +2,7 @@ export interface Article {
   id: string;
   company: string;
   title: string;
+  stored_title?: string;
   url: string;
   published_at: string;
   item_type?: string;
@@ -19,4 +20,7 @@ export type PageData = {
   next?: FeedCursor;
   state: DataState;
   cacheFreshness: string | null;
+  /** Older parts of the snapshot failed to load. Load more tries them again. */
+  partial?: boolean;
+  correction?: { publisher: string; q: string };
 };

@@ -330,7 +330,7 @@ test("a publisher filter in the browser keeps every record from that publisher",
 
 test("a failed archive load keeps the rows on screen and can be retried", async ({ page }) => {
   let archiveDown = true;
-  await page.route("**/data/provider-feed.json", (route) => (
+  await page.route("**/data/archive/**", (route) => (
     archiveDown ? route.fulfill({ status: 503, body: "down" }) : route.continue()
   ));
   await page.goto("/");
@@ -349,7 +349,10 @@ test("a failed archive load keeps the rows on screen and can be retried", async 
 });
 
 test("links to All stories when the News filter reaches the ten-page limit", async ({ page }) => {
-  await page.route("**/data/provider-feed.json", (route) => route.fulfill({
+  await page.route("**/data/archive/index.json", (route) => route.fulfill({
+    json: { newest: "2026-12-09T18:00:00.000Z", parts: [{ part: 1, version: "test", oldest: "2026-12-09T17:00:00.000Z", companies: ["LangChain"] }] },
+  }));
+  await page.route("**/data/archive/1-test.json", (route) => route.fulfill({
     json: Array.from({ length: 201 }, (_, index) => ({
       id: `langchain-release-${index}`,
       title: `langchain==1.2.${index}`,
@@ -375,7 +378,7 @@ test("links to All stories when the News filter reaches the ten-page limit", asy
 
 test("clears an archive load error when the publisher changes", async ({ page }) => {
   let archiveDown = true;
-  await page.route("**/data/provider-feed.json", (route) => (
+  await page.route("**/data/archive/**", (route) => (
     archiveDown ? route.fulfill({ status: 503, body: "down" }) : route.continue()
   ));
   await page.goto("/");

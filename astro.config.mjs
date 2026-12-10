@@ -1,4 +1,5 @@
 import { readFileSync } from "node:fs";
+import { appendFile } from "node:fs/promises";
 import { URL } from "node:url";
 import { defineConfig } from "astro/config";
 import react from "@astrojs/react";
@@ -9,8 +10,13 @@ import { articleSourceIdentity } from "./src/lib/articleSourceIdentity.mjs";
 import { admittedArticles } from "./src/lib/articleAdmission.ts";
 import { articleInSitemap, articlePageSeoPlan } from "./src/lib/articlePageSeo.ts";
 import { selfArticlePages } from "./src/lib/articlePages.ts";
+import { isModelPageIndexable, latestModelRecord, modelIndex, modelPagePath } from "./src/lib/modelPages.ts";
 import { digestWeeks } from "./src/lib/digest.ts";
 import { dailyDigests } from "./src/lib/dailyDigest.ts";
+import { duplicateArticleRedirectRules, permanentRedirectRules } from "./src/lib/duplicateArticleRoutes.ts";
+import { ENTITY_PAGE_SIZE, STORY_PAGE_SIZE } from "./src/lib/feeds.ts";
+import { entityForArticle } from "./src/lib/intelligenceCatalog.ts";
+import { yearReviews } from "./src/lib/yearReview.ts";
 
 const SITE = "https://ai-news.helloworldfirm.com";
 
@@ -20,11 +26,26 @@ const providerArticles = JSON.parse(
   readFileSync(new URL("./public/data/provider-articles.json", import.meta.url), "utf8")
 );
 const canonicalArticles = admittedArticles(providerArticles);
+const storyPages = Math.max(1, Math.ceil(canonicalArticles.length / STORY_PAGE_SIZE));
+const deepSeekUpdates = canonicalArticles.filter((article) => entityForArticle(article)?.slug === "deepseek").length;
+// Keep the published page URLs when deduplication leaves a page empty. A later
+// build can serve the normal archive page again once it has stories.
+const archiveRedirects = {
+  ...(storyPages < 103 && { "/stories/103/": storyPages === 1 ? "/stories/" : `/stories/${storyPages}/` }),
+  ...(deepSeekUpdates <= ENTITY_PAGE_SIZE && { "/entities/deepseek/page/2/": "/entities/deepseek/" }),
+};
 const legacyArticles = JSON.parse(
   readFileSync(new URL("./src/data/legacy-article-records.json", import.meta.url), "utf8")
 );
 // Article pages that are thin (noindex) or name another record as canonical stay out of the sitemap.
-const articleSeoPlan = articlePageSeoPlan(selfArticlePages(providerArticles, legacyArticles));
+const articlePages = selfArticlePages(providerArticles, legacyArticles);
+const articleSeoPlan = articlePageSeoPlan(articlePages);
+// Model pages that hold only the launch record are noindex and stay out of the sitemap.
+const MODEL_PREFIX = `${SITE}/models/`;
+const modelLastmod = new Map(modelIndex(articlePages).pages.filter(isModelPageIndexable).map((page) => [
+  `${SITE}${modelPagePath(page)}`,
+  new Date(latestModelRecord(page).published_at).toISOString(),
+]));
 const ARTICLE_PREFIX = `${SITE}/article/`;
 function articleUrlInSitemap(page) {
   const id = page.slice(ARTICLE_PREFIX.length).replace(/\/$/, "");
@@ -33,6 +54,8 @@ function articleUrlInSitemap(page) {
 // The newest week and day are also served at /digest/ and /digest/daily/, and name those as canonical.
 const latestWeek = digestWeeks(Infinity)[0]?.week;
 const latestDay = dailyDigests()[0]?.day;
+// Years with only a handful of records are noindex and stay out of the sitemap.
+const thinYearUrls = new Set(yearReviews().filter((review) => !review.indexable).map((review) => `${SITE}/digest/${review.year}/`));
 const deferredDigestUrls = new Set([
   latestWeek && `${SITE}/digest/${latestWeek}/`,
   latestDay && `${SITE}/digest/daily/${latestDay}/`,
@@ -64,15 +87,28 @@ for (const article of legacyArticles) {
 export default defineConfig({
   integrations: [
     react(),
+    {
+      name: "cloudflare-redirects",
+      hooks: {
+        "astro:build:done": ({ dir }) => appendFile(new URL("_redirects", dir), (
+          duplicateArticleRedirectRules()
+          + Object.entries(archiveRedirects).map(([from, to]) => permanentRedirectRules(from, to)).join("")
+        )),
+      },
+    },
     sitemap({
-      filter: (page) => !deferredDigestUrls.has(page) && (!page.startsWith(ARTICLE_PREFIX) || articleUrlInSitemap(page)),
+      filter: (page) => !deferredDigestUrls.has(page) && !thinYearUrls.has(page) && (!page.startsWith(ARTICLE_PREFIX) || articleUrlInSitemap(page))
+        && (!page.startsWith(MODEL_PREFIX) || page === MODEL_PREFIX || modelLastmod.has(page)),
       serialize(item) {
-        const lastmod = articleLastmod.get(item.url) ?? weekLastmod.get(item.url);
+        const lastmod = articleLastmod.get(item.url) ?? weekLastmod.get(item.url) ?? modelLastmod.get(item.url);
         if (lastmod) item.lastmod = lastmod;
         return item;
       }
     })
   ],
+  redirects: Object.fromEntries(Object.entries(archiveRedirects).map(([from, destination]) => [
+    from, { status: 301, destination },
+  ])),
   output: "static",
   site: "https://ai-news.helloworldfirm.com",
   build: {

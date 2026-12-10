@@ -112,21 +112,37 @@ This is an established identity. Refinement preserves the black-and-red desk, th
 ### Feed Rows
 
 - The feed is a ruled ledger, not a card stack. A row has a mono time gutter, the publisher mark, a meta line (publisher, rule-based Major update tag, record type), the title, an optional bounded excerpt, the original-source domain, and a save control.
-- No record carries derived topic or model labels, on feed rows, article pages, digests, or the model timeline. The rules that find them are broad and read as false on individual records. Topics are a feed filter only.
+- No record carries derived topic or model labels, on feed rows, article pages, digests, or the model timeline. The rules that find them are broad and read as false on individual records. Topics are a feed filter only. The one exception is a link to a model page, shown on article pages ("More on <model>") and on the model releases page only when the headline contains that model's exact name.
 - Titles drop the site name a publisher appends to its own titles, such as "| Cohere" (`src/lib/displayHeadline.ts`). Only the record's own publisher name is removed. Stored records, RSS and JSON feeds keep the full title, and the article page lists it in the source receipt when it differs.
 - A record whose publisher gives a date without a time shows no clock time. Midnight is never printed as if it were a publication time.
 - Publishers without a supplied mark show a lettered monogram, never a shared generic icon.
 - The title opens the permanent AI News record. The original-source link shows the publisher domain, stays visually distinct, and opens the publisher artifact.
 - Software releases print the project name beside the publisher's tag and set the tag in mono, because a bare version number names nothing. Link and control names include the project too.
 - Pre-release builds and per-package release tags from one project on one UTC day fold into a single row that states the count, says which of the two they are, names the newest tags, and opens to list every member. Folding is deterministic (`src/lib/releaseKind.ts`, `src/lib/feedRows.ts`), never hides a record, and never applies to news.
-- Static lists (daily pages, Major updates, publisher pages) use the same rows through `StoryRows.astro`.
+- Static lists (daily pages, Major updates, publisher pages, model pages) use the same rows through `StoryRows.astro`.
 - Read state steps the title back by weight and tone only. Row-wide opacity is not used, because it drops meta text below AA.
+
+### Date Views
+
+- A daily page leads with that day's Major updates, then lists the whole day. Front headlines share one size, so order says only which came out later.
+- "On this day" lists the same UTC date from earlier years, newest year first, at most five rows per year, with a link to that day's page.
+- A year page prints counts and links only. Publishers and makers are alphabetical. Month bars are plain CSS with the number printed beside them. A year with fewer than 50 records is `noindex, follow` and stays out of the sitemap.
+- A printed daily page is black on white with full source addresses and no navigation, controls, archive or earlier years.
+
+### Model Pages
+
+- `/models/<maker>-<name>/` exists only when the maker's own headline launches a versioned model name. The URL comes from the maker and the name, never from a record.
+- Matching is exact and the page says how it works (`src/lib/modelNames.ts`). A longer name is a different model, and article text is not searched.
+- The launch record leads, other records follow oldest first, and names that differ only by version number are listed together.
+- A page that holds only its launch record is `noindex, follow` and stays out of the sitemap.
+- Published model URLs are listed in `src/data/published-model-slugs.json`, and a test fails if one stops building.
 
 ### Source Health
 
 - Health receipts show last check, last success, latest item, item count when available, and consecutive failures.
 - Loading, missing, stale, failing, and healthy states must all fit the same structure without layout shifts.
 - Registry verification and live fetch health are separate facts and must not be conflated.
+- `/sources/` is the one board for every source: active sources with live receipts in a fixed alphabetical order, then sources that are not collected and watchlisted publishers, each with its recorded reason. The home source figure and the footer link to it. It has no primary navigation entry.
 
 ### Filters and Search
 
@@ -138,10 +154,14 @@ This is an established identity. Refinement preserves the black-and-red desk, th
 
 - The search field names what it searches: all stories, one publisher's stories, or saved stories. Unread and record type narrow only the stories already loaded, so the count says how many of the loaded stories are shown.
 - The feed holds ten pages. At that limit it says so and links to All stories.
+- Before scripts run, publisher chips are links to publisher pages, record type is a set of `?type=` links that filter the printed rows, search is a plain GET form, and the mobile menu is a native disclosure. Without scripts, controls that need them are not shown and the page says which.
+- Search treats a name and its number as one whether they are joined, hyphenated or spaced ("gpt5", "GPT-5"). Only when no story text matches is a publisher name read with one typo, and the feed says it did. Results stay chronological.
 
 ### Failure and Recovery
 
 - A failed request leaves the rows already on screen and offers a retry beside the failure.
+- The published snapshot loads in parts, newest first, each with its own time limit. A search that could not read every part never reports that there are no matches.
+- "Back to the feed" returns to the filters and row the reader left.
 - Unsaving a story in the Saved view offers Undo.
 
 ## Motion and Interaction
