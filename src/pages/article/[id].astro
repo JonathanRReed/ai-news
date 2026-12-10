@@ -12,6 +12,8 @@ import { cleanText, articleMetaDescription, articlePublicationDateLabel } from "
 import { articlePageSeoPlan, INDEXABLE_ROBOTS } from "../../lib/articlePageSeo.js";
 import { selfArticlePages } from "../../lib/articlePages.js";
 import { articleSourceIdentity } from "../../lib/articleSourceIdentity.mjs";
+import { modelPagePath, modelPagesNamedIn } from "../../lib/modelPages.js";
+import { siteModelIndex } from "../../lib/siteModels.js";
 import { unavailableArticleSource } from "../../lib/articleSourceAvailability.mjs";
 import {
   articlePath as safeArticlePath,
@@ -120,6 +122,11 @@ const nearbyArticles = currentArticleIndex < 0
   ? []
   : [-2, -1, 1, 2].flatMap((offset) => articleTimeline[currentArticleIndex + offset] ?? []);
 
+const modelLinks = modelPagesNamedIn(siteModelIndex(), article).flatMap((page) => {
+  const others = [page.launch, ...page.records].filter(({ id }) => id !== article.id && id !== seo?.canonicalId).length;
+  return others ? [{ page, others }] : [];
+});
+
 const structuredData = {
   "@context": "https://schema.org",
   "@type": "WebPage",
@@ -202,6 +209,17 @@ const structuredData = {
             Read the original on {domain || "the source"}
           </a>
         </div>
+      )}
+
+      {modelLinks.length > 0 && (
+        <nav class="mt-10 border-t border-white/25" aria-label="Model pages">
+          {modelLinks.map(({ page, others }) => (
+            <a href={modelPagePath(page)} class="flex min-h-11 flex-wrap items-center justify-between gap-x-4 gap-y-1 border-b border-white/15 py-3 transition-colors hover:text-brand-hover focus-industrial">
+              <span class="font-bold text-white break-words">More on {page.name}</span>
+              <span class="font-mono text-xs tabular-nums text-text-2">{others} other record{others === 1 ? "" : "s"}</span>
+            </a>
+          ))}
+        </nav>
       )}
 
       <section class="mt-10 border border-white/15 bg-bg-1 p-5" aria-labelledby="source-details-heading">

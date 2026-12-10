@@ -9,6 +9,7 @@ import { articleSourceIdentity } from "./src/lib/articleSourceIdentity.mjs";
 import { admittedArticles } from "./src/lib/articleAdmission.ts";
 import { articleInSitemap, articlePageSeoPlan } from "./src/lib/articlePageSeo.ts";
 import { selfArticlePages } from "./src/lib/articlePages.ts";
+import { isModelPageIndexable, latestModelRecord, modelIndex, modelPagePath } from "./src/lib/modelPages.ts";
 import { digestWeeks } from "./src/lib/digest.ts";
 import { dailyDigests } from "./src/lib/dailyDigest.ts";
 
@@ -24,7 +25,14 @@ const legacyArticles = JSON.parse(
   readFileSync(new URL("./src/data/legacy-article-records.json", import.meta.url), "utf8")
 );
 // Article pages that are thin (noindex) or name another record as canonical stay out of the sitemap.
-const articleSeoPlan = articlePageSeoPlan(selfArticlePages(providerArticles, legacyArticles));
+const articlePages = selfArticlePages(providerArticles, legacyArticles);
+const articleSeoPlan = articlePageSeoPlan(articlePages);
+// Model pages that hold only the launch record are noindex and stay out of the sitemap.
+const MODEL_PREFIX = `${SITE}/models/`;
+const modelLastmod = new Map(modelIndex(articlePages).pages.filter(isModelPageIndexable).map((page) => [
+  `${SITE}${modelPagePath(page)}`,
+  new Date(latestModelRecord(page).published_at).toISOString(),
+]));
 const ARTICLE_PREFIX = `${SITE}/article/`;
 function articleUrlInSitemap(page) {
   const id = page.slice(ARTICLE_PREFIX.length).replace(/\/$/, "");
@@ -65,9 +73,10 @@ export default defineConfig({
   integrations: [
     react(),
     sitemap({
-      filter: (page) => !deferredDigestUrls.has(page) && (!page.startsWith(ARTICLE_PREFIX) || articleUrlInSitemap(page)),
+      filter: (page) => !deferredDigestUrls.has(page) && (!page.startsWith(ARTICLE_PREFIX) || articleUrlInSitemap(page))
+        && (!page.startsWith(MODEL_PREFIX) || page === MODEL_PREFIX || modelLastmod.has(page)),
       serialize(item) {
-        const lastmod = articleLastmod.get(item.url) ?? weekLastmod.get(item.url);
+        const lastmod = articleLastmod.get(item.url) ?? weekLastmod.get(item.url) ?? modelLastmod.get(item.url);
         if (lastmod) item.lastmod = lastmod;
         return item;
       }
