@@ -44,7 +44,7 @@ function comparisonKey(value: string): string {
   return value.toLocaleLowerCase("en-US").replace(/[^\p{L}\p{N}]+/gu, " ").trim();
 }
 
-function sourceDomain(url: string): string {
+export function sourceDomain(url: string): string {
   try {
     return new URL(url).hostname.replace(/^www\./, "");
   } catch {

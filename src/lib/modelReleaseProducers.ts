@@ -1,6 +1,6 @@
 import type { Article } from "../types/article.js";
 
-function canRepresentLab(article: Article): boolean {
+export function canRepresentLab(article: Article): boolean {
   // company is the admitted feed's entity, not a separate producer field.
   // Hugging Face's verified organization namespace is first-party; other
   // community namespaces keep their source label without producer credit.

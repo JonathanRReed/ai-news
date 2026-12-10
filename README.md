@@ -4,7 +4,7 @@ A free index of announcements from AI labs, model providers, research organizati
 
 [Live site](https://ai-news.helloworldfirm.com)
 
-Browse updates chronologically, filter by topic or organization, or follow RSS and JSON feeds. Major Updates explains why an item was selected. Daily archives use UTC; weekly digests are also available. Watchlists stay in your browser, with no account or server profile.
+Browse updates chronologically, filter by topic or organization, or follow RSS and JSON feeds. Major Updates explains why an item was selected. Daily archives use UTC and list the same date from earlier years; weekly digests and a page for each year are also available. Watchlists stay in your browser, with no account or server profile.
 
 Organization and project pages include source health and feeds. If Supabase is unavailable, the site uses its last verified static cache.
 
