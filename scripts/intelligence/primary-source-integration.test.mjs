@@ -4,7 +4,7 @@ import { URL } from 'node:url';
 import { entities, sources } from '../../config/intelligence-sources.mjs';
 import { collectLegacyArticles } from './export-cache.mjs';
 import { fetchSource } from './fetch-source.mjs';
-import { runIngestion } from './ingest.mjs';
+import { alreadyPublishedAtXai, runIngestion } from './ingest.mjs';
 import { normalizeItem, normalizeUrl, stableItemId } from './normalize.mjs';
 import { parsePageMetadata } from './parse-sitemap.mjs';
 
@@ -168,4 +168,18 @@ test('xAI sitemap moves preserve old records and add only new URLs', async () =>
   await ingest();
   expect([...client.content.keys()]).toEqual([...old.map(({ canonical_url }) => canonical_url), newUrl]);
   for (const row of old) expect(client.content.get(row.canonical_url)).toEqual(row);
+});
+
+test('a moved xAI article matches its stored record by the corrected publication date', () => {
+  const stored = new Map([['https://x.ai/news/grok-bot-1-0', {
+    canonical_url: 'https://x.ai/news/grok-bot-1-0',
+    published_at: '2026-11-02T00:00:00.000Z',
+  }]]);
+  const moved = {
+    source_key: 'xai-grok-news-sitemap',
+    canonical_url: 'https://grok.com/news/grok-bot-1-0',
+    published_at: '2026-11-11T00:00:00.000Z',
+  };
+  expect(alreadyPublishedAtXai(moved, stored)).toBe(true);
+  expect(alreadyPublishedAtXai({ ...moved, published_at: '2026-11-12T00:00:00.000Z' }, stored)).toBe(false);
 });
