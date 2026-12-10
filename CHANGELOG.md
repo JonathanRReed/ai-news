@@ -2,7 +2,7 @@
 
 ## 1.3.0 (2026-12-10)
 
-- Model pages. `/models/<maker>-<name>/` exists for 174 named model versions. Each one leads with the maker's launch record, then lists every other headline that names the model exactly. 258 article pages link to their model page. Pages that hold only the launch record are `noindex, follow` and stay out of the sitemap.
+- Model pages. `/models/<maker>-<name>/` exists for 175 named model versions. Each one leads with the maker's launch record, then lists every other headline that names the model exactly. 258 article pages link to their model page. Pages that hold only the launch record are `noindex, follow` and stay out of the sitemap.
 - Daily pages lead with that day's Major updates and add "On this day", the same date in earlier years. They print on one or two pages. `/digest/<year>/` counts records and Major updates by month and by publisher for 2015 through 2026. Years with fewer than 50 records stay out of the sitemap.
 - `/sources/` lists every source with its last successful run, its newest record, and its failure streak. Inactive and watchlisted sources show the recorded reason.
 - `/changes/` and `/feed/changes.xml` track 12 official pricing, model-list, and deprecation pages at OpenAI, Anthropic, Google, Mistral, xAI, and DeepSeek. A change counts only when it shows on two refreshes in a row, and each entry quotes at most 8 added and 8 removed lines from the page. These are AI News observations, not publisher announcements.
