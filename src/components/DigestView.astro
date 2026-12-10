@@ -5,6 +5,7 @@ import { articleExcerpt } from "../lib/articleExcerpt.js";
 import { articlePath } from "../lib/articleRoutes.js";
 import PublisherText from "./PublisherText.astro";
 import { cn } from "../lib/utils.js";
+import { latestReviewYear } from "../lib/yearReview.js";
 import type { DigestWeek } from "../lib/digest.js";
 import type { Article } from "../types/article.js";
 
@@ -13,6 +14,7 @@ interface Props {
   allWeeks: DigestWeek[];
 }
 const { digest, allWeeks } = Astro.props as Props;
+const reviewYear = latestReviewYear();
 
 function dateLabel(iso: string): string {
   return new Intl.DateTimeFormat("en-US", { timeZone: "UTC", month: "short", day: "numeric" }).format(new Date(iso));
@@ -62,6 +64,7 @@ function dateLabel(iso: string): string {
 
   <div class="mt-10 flex flex-wrap items-center gap-4">
     <a href="/" class="signal-button">Back to the feed</a>
+    {reviewYear && <a href={`/digest/${reviewYear}/`} class="ghost-button">{reviewYear} in review</a>}
   </div>
 
   {allWeeks.length > 1 && (

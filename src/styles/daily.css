@@ -1,0 +1,430 @@
+/* Daily page: the Major updates front block, earlier years, and the printed broadsheet. */
+
+.daily-nameplate {
+  display: none;
+}
+
+/* A record dated without a time prints none, so its empty cell must not indent the line. */
+.daily-page .feed-time:empty {
+  display: none;
+}
+
+.daily-jump {
+  margin-top: var(--space-4);
+}
+
+.daily-section-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-2) var(--space-4);
+  border-bottom: 1px solid var(--line-1);
+  padding-bottom: var(--space-3);
+}
+
+.daily-section-head h2 {
+  font-size: var(--text-xl);
+}
+
+/* A newspaper's front: one heavy rule, then the day's matches side by side. Every headline
+   is the same size, so position says only which came out later. */
+.daily-front {
+  margin-bottom: var(--space-7);
+  border-top: 3px solid var(--ink-0);
+  padding-top: var(--space-3);
+}
+
+.front-list {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.front-list li {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: var(--space-2);
+  border-bottom: 1px solid var(--line-1);
+  padding-block: var(--space-4);
+}
+
+.front-meta,
+.front-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: var(--space-3);
+  row-gap: var(--space-1);
+  font-size: var(--text-xs);
+  color: var(--ink-1);
+}
+
+.front-meta time {
+  color: var(--ink-2);
+}
+
+.front-title {
+  font-size: var(--text-xl);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.015em;
+  text-wrap: pretty;
+  overflow-wrap: anywhere;
+}
+
+.front-title a {
+  color: var(--ink-0);
+  text-decoration: none;
+}
+
+.front-title a:hover {
+  color: var(--signal-text);
+  text-decoration: underline;
+  text-decoration-color: var(--signal);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+}
+
+.front-excerpt {
+  max-width: 72ch;
+  font-size: var(--text-sm);
+  line-height: var(--leading-normal);
+  color: var(--ink-1);
+  text-wrap: pretty;
+}
+
+.front-foot {
+  margin-top: auto;
+  padding-top: var(--space-1);
+}
+
+/* Screen only: some browsers lay a printed page out wide enough to match these widths. */
+@media screen and (min-width: 768px) {
+  .front-list[data-columns="1"] .front-title {
+    max-width: 24ch;
+    font-size: var(--text-3xl);
+  }
+
+  .front-list[data-columns="2"] {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .front-list[data-columns="3"] {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .front-list[data-columns="2"] .front-title {
+    font-size: var(--text-2xl);
+  }
+
+  .front-list[data-columns="2"] li:nth-child(odd),
+  .front-list[data-columns="3"] li:not(:last-child) {
+    padding-right: var(--space-5);
+  }
+
+  .front-list[data-columns="2"] li:nth-child(even),
+  .front-list[data-columns="3"] li:not(:first-child) {
+    border-left: 1px solid var(--line-1);
+    padding-left: var(--space-5);
+  }
+}
+
+.earlier-year {
+  border-bottom: 1px solid var(--line-1);
+}
+
+.earlier-year-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: var(--space-4);
+  padding-top: var(--space-4);
+}
+
+.earlier-year-head h3 {
+  font-family: var(--font-mono);
+  font-size: var(--text-xl);
+  font-weight: 500;
+}
+
+.earlier-year-head p {
+  font-size: var(--text-xs);
+  color: var(--ink-1);
+}
+
+.earlier-year-head a {
+  margin-left: auto;
+}
+
+.earlier-year .story-rows > li:last-child {
+  border-bottom: 0;
+}
+
+@media screen and (min-width: 1024px) {
+  .earlier-year {
+    display: grid;
+    grid-template-columns: 10rem minmax(0, 1fr);
+    column-gap: var(--space-5);
+  }
+
+  .earlier-year-head {
+    flex-direction: column;
+    align-items: flex-start;
+    row-gap: var(--space-2);
+  }
+
+  .earlier-year-head a {
+    margin-left: 0;
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* Print: a broadsheet of the day. Paper, black type, source addresses. */
+/* ------------------------------------------------------------------ */
+@page {
+  margin: 11mm;
+}
+
+@media print {
+  /* Doubled :root outranks both theme blocks, so a dark reader still gets paper. */
+  :root:root:has(.daily-page) {
+    --surface-0: #ffffff;
+    --surface-1: #ffffff;
+    --surface-2: #ffffff;
+    --ink-0: #000000;
+    --ink-1: #1c1c1c;
+    --ink-2: #3a3a3a;
+    --line-0: #b5b5b5;
+    --line-1: #6f6f6f;
+    --signal: #000000;
+    --signal-text: #000000;
+    --bg-0: 255 255 255;
+    --paper: 0 0 0;
+    --text-1: 0 0 0;
+    --text-2: 28 28 28;
+    --muted: 58 58 58;
+    color-scheme: light;
+    overflow: visible;
+  }
+
+  :root:has(.daily-page) body {
+    display: block;
+    min-height: 0;
+    overflow: visible;
+    background: #ffffff;
+  }
+
+  :root:has(.daily-page) :is(.eco-header, .eco-footer, .eco-skip),
+  .daily-page :is(.daily-intro, .daily-jump, .daily-earlier, .daily-archive, .daily-section-head a, .daily-section-head span) {
+    display: none;
+  }
+
+  .daily-page .industrial-container {
+    width: auto;
+    margin-inline: 0;
+    padding-block: 0;
+  }
+
+  .daily-page a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .daily-nameplate {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 3mm;
+    border-bottom: 3pt solid #000000;
+    padding-bottom: 1.5mm;
+    font-size: 7.5pt;
+  }
+
+  .daily-nameplate strong {
+    font-size: 15pt;
+    font-style: italic;
+    text-transform: uppercase;
+  }
+
+  .daily-nameplate span {
+    font-family: var(--font-mono);
+  }
+
+  .daily-page .daily-masthead > div {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 2mm 6mm;
+    border-bottom: 0.75pt solid #000000;
+    padding-block: 3mm;
+  }
+
+  .daily-page .macro-heading {
+    font-size: 22pt;
+  }
+
+  .daily-page .daily-figures {
+    display: flex;
+    gap: 5mm;
+    border: 0;
+  }
+
+  .daily-page .daily-figures > div {
+    display: flex;
+    flex-direction: row-reverse;
+    align-items: baseline;
+    gap: 1.5mm;
+    padding: 0;
+  }
+
+  .daily-page .daily-figures dt,
+  .daily-page .daily-figures dd {
+    margin: 0;
+    font-size: 8.5pt;
+  }
+
+  .daily-page .daily-section-head {
+    break-after: avoid;
+    border-bottom: 0.75pt solid #000000;
+    padding-bottom: 1mm;
+  }
+
+  .daily-page .daily-section-head h2 {
+    font-size: 10pt;
+    text-transform: uppercase;
+  }
+
+  .daily-page .daily-day {
+    padding-top: 3mm;
+  }
+
+  .daily-page .daily-front {
+    margin-bottom: 1mm;
+    border-top: 0;
+    padding-top: 3mm;
+  }
+
+  .daily-page .front-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 5mm;
+  }
+
+  .daily-page .front-list[data-columns="1"] {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .daily-page .front-list[data-columns="3"] {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .daily-page .front-list li {
+    break-inside: avoid;
+    gap: 1mm;
+    border-bottom: 0.5pt solid var(--line-1);
+    padding: 2mm 0;
+  }
+
+  .daily-page .front-list .front-title {
+    max-width: none;
+    font-size: 13pt;
+  }
+
+  .daily-page .front-excerpt {
+    font-size: 8.5pt;
+    line-height: 1.35;
+  }
+
+  .daily-page :is(.front-meta, .front-foot) {
+    font-size: 7pt;
+  }
+
+  .daily-page .front-foot {
+    margin-top: 0;
+  }
+
+  .daily-page .daily-day .story-rows {
+    max-width: none;
+    columns: 3;
+    column-gap: 5mm;
+    column-rule: 0.5pt solid var(--line-0);
+  }
+
+  .daily-page .story-rows :is(.feed-row, .feed-builds) {
+    display: block;
+    break-inside: avoid;
+    border-bottom: 0.5pt solid var(--line-0);
+    padding: 1.6mm 0;
+  }
+
+  .daily-page .story-rows :is(.feed-logo, .feed-excerpt, .feed-builds-time, .feed-builds-chevron, svg) {
+    display: none;
+  }
+
+  .daily-page .story-rows .feed-body {
+    display: block;
+  }
+
+  .daily-page .story-rows .feed-meta {
+    column-gap: 1.5mm;
+    font-size: 6.5pt;
+  }
+
+  .daily-page .story-rows .feed-row > .feed-body > .feed-meta > .feed-time {
+    position: static;
+    font-size: 6.5pt;
+  }
+
+  .daily-page .story-rows .feed-row .feed-title {
+    margin-top: 0.3mm;
+    font-size: 8.5pt;
+    line-height: 1.25;
+  }
+
+  .daily-page .story-rows .feed-builds-toggle {
+    display: block;
+    min-height: 0;
+    padding: 0;
+    font-size: 7.5pt;
+  }
+
+  .daily-page .story-rows .feed-builds-range {
+    overflow: visible;
+    font-size: 6.5pt;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+
+  .daily-page .story-rows .feed-builds-list {
+    padding: 0;
+  }
+
+  .daily-page .story-rows .feed-builds-list li {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 0.3mm 0;
+    font-size: 7.5pt;
+  }
+
+  /* The publisher's full address stands in for the short domain label. */
+  .daily-page a.feed-source {
+    display: block;
+    margin-top: 0.4mm;
+    font-size: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .daily-page .front-foot a.feed-source {
+    flex-basis: 100%;
+  }
+
+  .daily-page a.feed-source::after {
+    content: attr(href);
+    font-family: var(--font-mono);
+    font-size: 6pt;
+    line-height: 1.3;
+  }
+}

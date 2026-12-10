@@ -2,15 +2,18 @@
 import Layout from "../../../layouts/Layout.astro";
 import DailyDigestView from "../../../components/DailyDigestView.astro";
 import { dailyDigests } from "../../../lib/dailyDigest.js";
-import { SITE_URL } from "../../../lib/feeds.js";
+import { allArticles, SITE_URL } from "../../../lib/feeds.js";
+import { calendarDayIndex, onThisDay } from "../../../lib/onThisDay.js";
 
-const digests = dailyDigests();
+const articles = allArticles();
+const digests = dailyDigests(articles);
 const latest = digests[0];
+const earlierYears = latest ? onThisDay(calendarDayIndex(articles), latest.day) : [];
 const description = "AI updates from official sources, organized by UTC date with publisher names and permanent story links.";
 ---
 
 <Layout title="AI News by Date | AI News Hub" description={description} canonical={`${SITE_URL}/digest/daily/`} currentPage="digest">
   <main id="main-content" class="industrial-shell flex-1">
-    {latest ? <DailyDigestView digest={latest} allDigests={digests} /> : <section class="industrial-container py-24"><h1 class="macro-heading">No digest yet.</h1></section>}
+    {latest ? <DailyDigestView digest={latest} allDigests={digests} earlierYears={earlierYears} /> : <section class="industrial-container py-24"><h1 class="macro-heading">No digest yet.</h1></section>}
   </main>
 </Layout>

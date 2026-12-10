@@ -22,7 +22,7 @@ interface Props {
   /** "clock" on a single-day page, where repeating the date on every row says nothing. */
   time?: "date" | "clock";
   /** Row titles sit one level under the heading that introduces the list. */
-  headingLevel?: 2 | 3;
+  headingLevel?: 2 | 3 | 4;
   /** On a single publisher's page the name on every row is noise. */
   hidePublisher?: boolean;
   /** Set when a ruled heading sits directly above, so the list draws no second rule. */
@@ -30,7 +30,7 @@ interface Props {
 }
 
 const { rows, emptyMessage = "No stories are available yet.", time = "date", headingLevel = 2, hidePublisher = false, flush = false } = Astro.props as Props;
-const Heading = `h${headingLevel}` as "h2" | "h3";
+const Heading = `h${headingLevel}` as "h2" | "h3" | "h4";
 const reasons = new Map(rows.map((row) => [row.article.id, row.reason]));
 const feedRows = groupFeedRows(rows.map((row) => row.article));
 const dateLabel = (iso: string) => new Intl.DateTimeFormat("en-US", {

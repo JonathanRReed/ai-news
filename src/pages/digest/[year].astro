@@ -1,0 +1,198 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import PublisherText from "../../components/PublisherText.astro";
+import { INDEXABLE_ROBOTS, THIN_ROBOTS } from "../../lib/articlePageSeo.js";
+import { articlePath } from "../../lib/articleRoutes.js";
+import { displayHeadline } from "../../lib/displayHeadline.js";
+import { SITE_URL } from "../../lib/feeds.js";
+import { entityForArticle } from "../../lib/intelligenceCatalog.js";
+import { OTHER_MAKER_REASON } from "../../lib/majorUpdates.js";
+import { yearReviews } from "../../lib/yearReview.js";
+import type { YearReview } from "../../lib/yearReview.js";
+import type { Article } from "../../types/article.js";
+import "../../styles/year.css";
+
+export function getStaticPaths() {
+  const reviews = yearReviews();
+  const years = reviews.map((review) => review.year);
+  return reviews.map((review) => ({ params: { year: review.year }, props: { review, years } }));
+}
+
+const { review, years } = Astro.props as { review: YearReview; years: string[] };
+const { year } = review;
+const shortDate = (iso: string) => new Intl.DateTimeFormat("en-US", { month: "short", day: "numeric", timeZone: "UTC" }).format(new Date(iso));
+const throughLabel = new Intl.DateTimeFormat("en-US", { dateStyle: "long", timeZone: "UTC" }).format(new Date(review.through));
+const busiestMonth = Math.max(...review.months.map((month) => month.count));
+const majorMonths = review.months.filter((month) => month.major.length > 0);
+const publisherHref = (article: Article) => {
+  const entity = entityForArticle(article);
+  return entity ? `/entities/${entity.slug}/` : undefined;
+};
+
+const title = `${year} AI News in Review | AI News Hub`;
+const description = `${review.count} AI News records dated ${year} from ${review.publishers.length} publishers, with monthly totals, Major updates and model releases linked to permanent records.`;
+const canonical = `${SITE_URL}/digest/${year}/`;
+const structuredData = {
+  "@context": "https://schema.org",
+  "@type": "CollectionPage",
+  name: title,
+  description,
+  url: canonical,
+  isPartOf: { "@type": "WebSite", name: "AI News Hub", url: SITE_URL },
+};
+const figures = [
+  { label: "Records", value: review.count },
+  { label: "Publishers", value: review.publishers.length },
+  { label: "Major updates", value: review.majorCount },
+  { label: "Model releases", value: review.launchCount },
+];
+const sections = [
+  { id: "months", label: "By month" },
+  { id: "publishers", label: "By publisher" },
+  ...(review.majorCount ? [{ id: "major", label: "Major updates" }] : []),
+  ...(review.launchCount ? [{ id: "models", label: "Model releases" }] : []),
+];
+---
+
+<Layout title={title} description={description} canonical={canonical} currentPage="digest" structuredData={structuredData} robots={review.indexable ? INDEXABLE_ROBOTS : THIN_ROBOTS}>
+  <main id="main-content" class="industrial-shell flex-1">
+    <section class="industrial-container py-10 md:py-14">
+      <h1 class="macro-heading">{year} in review.</h1>
+      <p class="mt-6 max-w-3xl text-lg leading-relaxed text-text-2 text-pretty">
+        Counts of the records AI News holds that are dated {year} in UTC, through {throughLabel}. They are not a count of everything published that year.
+      </p>
+      <dl class="year-figures">
+        {figures.map((figure) => (
+          <div><dt>{figure.label}</dt><dd>{figure.value}</dd></div>
+        ))}
+      </dl>
+      <nav class="year-jump" aria-label={`Sections of ${year} in review`}>
+        {sections.map((section) => <a href={`#${section.id}`} class="rail-link tap-area focus-industrial">{section.label}</a>)}
+      </nav>
+    </section>
+
+    <section id="months" class="industrial-container year-section" aria-labelledby="months-heading">
+      <div class="year-section-head">
+        <h2 id="months-heading">Records by month</h2>
+        <p>Open a month for its daily pages.</p>
+      </div>
+      <div class="month-columns" aria-hidden="true"><span>Month</span><span>Records</span><span>Major</span></div>
+      {review.months.map((month) => (
+        <details class="month">
+          <summary class="focus-industrial">
+            <span class="month-name">{month.label}</span>
+            <span class="month-bar" aria-hidden="true"><span style={`width:${(month.count / busiestMonth) * 100}%`}></span></span>
+            <span class="month-count">{month.count}<span class="sr-only"> records</span></span>
+            <span class="month-major">{month.major.length}<span class="sr-only"> Major updates</span></span>
+          </summary>
+          <ul class="month-days">
+            {month.days.map(({ day, count }) => (
+              <li>
+                <a href={`/digest/daily/${day}/`} class="focus-industrial">
+                  <span>{shortDate(day)}</span>
+                  <span class="month-day-count">{count}<span class="sr-only"> records</span></span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </details>
+      ))}
+    </section>
+
+    <section id="publishers" class="industrial-container year-section" aria-labelledby="publishers-heading">
+      <div class="year-section-head">
+        <h2 id="publishers-heading">Records by publisher</h2>
+        <p>Alphabetical.</p>
+      </div>
+      <table class="publisher-table">
+        <thead>
+          <tr><th scope="col">Publisher</th><th scope="col">Records</th><th scope="col">Major</th><th scope="col">Latest in {year}</th></tr>
+        </thead>
+        <tbody>
+          {review.publishers.map((publisher) => {
+            const href = publisherHref(publisher.latest);
+            return (
+              <tr>
+                <th scope="row">{href ? <a href={href} class="tap-area focus-industrial">{publisher.name}</a> : publisher.name}</th>
+                <td>{publisher.records}</td>
+                <td>{publisher.major}</td>
+                <td>
+                  <a href={articlePath(publisher.latest.id)} class="tap-area focus-industrial" aria-label={`Latest ${year} record from ${publisher.name}, ${shortDate(publisher.latest.published_at)}`}>
+                    <time datetime={publisher.latest.published_at}>{shortDate(publisher.latest.published_at)}</time>
+                  </a>
+                </td>
+              </tr>
+            );
+          })}
+        </tbody>
+      </table>
+    </section>
+
+    {review.majorCount > 0 && (
+      <section id="major" class="industrial-container year-section" aria-labelledby="major-heading">
+        <div class="year-section-head">
+          <h2 id="major-heading">Major updates by month</h2>
+          <p>Picked by a <a href="/major-updates/" class="focus-industrial">published rule</a>.</p>
+        </div>
+        {majorMonths.map((month) => (
+          <div class="year-group">
+            <h3>{month.label} <span>{month.major.length}</span></h3>
+            <ol class="year-lines">
+              {month.major.map(({ article, reason }) => (
+                <li>
+                  <time datetime={article.published_at}>{shortDate(article.published_at)}</time>
+                  <span class="year-line-publisher">{article.company}</span>
+                  <p>
+                    <a href={articlePath(article.id)} class="focus-industrial"><PublisherText text={displayHeadline(article)} /></a>
+                    {reason === OTHER_MAKER_REASON && <span class="year-line-note">{reason}</span>}
+                  </p>
+                </li>
+              ))}
+            </ol>
+          </div>
+        ))}
+      </section>
+    )}
+
+    {review.launchCount > 0 && (
+      <section id="models" class="industrial-container year-section" aria-labelledby="models-heading">
+        <div class="year-section-head">
+          <h2 id="models-heading">Model releases by maker</h2>
+          <p>The <a href="/models/" class="focus-industrial">Model releases</a> rule, which includes AI product launches. Notices about another publisher's model are left out.</p>
+        </div>
+        <div class="maker-list">
+          {review.launches.map(({ maker, articles }) => (
+            <details class="maker">
+              <summary class="focus-industrial"><span>{maker}</span><span class="maker-count">{articles.length}</span></summary>
+              <ol class="year-lines">
+                {articles.map((article) => (
+                  <li>
+                    <time datetime={article.published_at}>{shortDate(article.published_at)}</time>
+                    <p><a href={articlePath(article.id)} class="focus-industrial"><PublisherText text={displayHeadline(article)} /></a></p>
+                  </li>
+                ))}
+              </ol>
+            </details>
+          ))}
+        </div>
+      </section>
+    )}
+
+    <section class="industrial-container pb-16 md:pb-24">
+      <div class="border-t border-white/15 pt-8">
+        <div class="mb-4 flex flex-wrap items-baseline justify-between gap-3">
+          <h2 class="text-2xl font-bold text-white">Other years</h2>
+          <p class="flex flex-wrap gap-x-5 gap-y-2">
+            <a href="/digest/" class="rail-link tap-area focus-industrial">Weekly view</a>
+            <a href="/digest/daily/" class="rail-link tap-area focus-industrial">Daily view</a>
+          </p>
+        </div>
+        <ul class="year-chips">
+          {years.map((item) => (
+            <li><a href={`/digest/${item}/`} aria-current={item === year ? "page" : undefined} class="feed-chip focus-industrial">{item}</a></li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  </main>
+</Layout>

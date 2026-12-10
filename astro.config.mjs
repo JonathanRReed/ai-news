@@ -15,6 +15,7 @@ import { dailyDigests } from "./src/lib/dailyDigest.ts";
 import { duplicateArticleRedirectRules, permanentRedirectRules } from "./src/lib/duplicateArticleRoutes.ts";
 import { ENTITY_PAGE_SIZE, STORY_PAGE_SIZE } from "./src/lib/feeds.ts";
 import { entityForArticle } from "./src/lib/intelligenceCatalog.ts";
+import { yearReviews } from "./src/lib/yearReview.ts";
 
 const SITE = "https://ai-news.helloworldfirm.com";
 
@@ -45,6 +46,8 @@ function articleUrlInSitemap(page) {
 // The newest week and day are also served at /digest/ and /digest/daily/, and name those as canonical.
 const latestWeek = digestWeeks(Infinity)[0]?.week;
 const latestDay = dailyDigests()[0]?.day;
+// Years with only a handful of records are noindex and stay out of the sitemap.
+const thinYearUrls = new Set(yearReviews().filter((review) => !review.indexable).map((review) => `${SITE}/digest/${review.year}/`));
 const deferredDigestUrls = new Set([
   latestWeek && `${SITE}/digest/${latestWeek}/`,
   latestDay && `${SITE}/digest/daily/${latestDay}/`,
@@ -86,7 +89,7 @@ export default defineConfig({
       },
     },
     sitemap({
-      filter: (page) => !deferredDigestUrls.has(page) && (!page.startsWith(ARTICLE_PREFIX) || articleUrlInSitemap(page)),
+      filter: (page) => !deferredDigestUrls.has(page) && !thinYearUrls.has(page) && (!page.startsWith(ARTICLE_PREFIX) || articleUrlInSitemap(page)),
       serialize(item) {
         const lastmod = articleLastmod.get(item.url) ?? weekLastmod.get(item.url);
         if (lastmod) item.lastmod = lastmod;

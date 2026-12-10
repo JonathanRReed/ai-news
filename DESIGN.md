@@ -122,6 +122,13 @@ This is an established identity. Refinement preserves the black-and-red desk, th
 - Static lists (daily pages, Major updates, publisher pages) use the same rows through `StoryRows.astro`.
 - Read state steps the title back by weight and tone only. Row-wide opacity is not used, because it drops meta text below AA.
 
+### Date Views
+
+- A daily page leads with that day's Major updates, then lists the whole day. Front headlines share one size, so order says only which came out later.
+- "On this day" lists the same UTC date from earlier years, newest year first, at most five rows per year, with a link to that day's page.
+- A year page prints counts and links only. Publishers and makers are alphabetical. Month bars are plain CSS with the number printed beside them. A year with fewer than 50 records is `noindex, follow` and stays out of the sitemap.
+- A printed daily page is black on white with full source addresses and no navigation, controls, archive or earlier years.
+
 ### Source Health
 
 - Health receipts show last check, last success, latest item, item count when available, and consecutive failures.
