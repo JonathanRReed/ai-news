@@ -1,3 +1,4 @@
+# AI News watch extractor v2
 Model deprecations
 See which Claude models are active, deprecated, or retired, and find retirement dates and recommended replacements for models and API parameters.
 As safer and more capable models launch, Anthropic regularly retires older ones. Applications relying on Claude models might need occasional updates to keep working.
@@ -9,16 +10,16 @@ Legacy: The model will no longer receive updates and might be deprecated in the 
 Deprecated: The model is still functional but no longer recommended. Anthropic provides a recommended replacement and assigns a retirement date.
 Retired: The model is no longer available for use. Requests to retired models fail.
 Deprecated models are likely to be less reliable than active models. Move workloads to active models to maintain the highest level of support and reliability.
-The dates on this page apply to Anthropic-operated platforms: the Claude API, Claude Platform on AWS, Claude Models on Google Cloud (Anthropic managed), and Microsoft Foundry. Partner-operated platforms, Claude Models on Google Cloud (Google managed) and Amazon Bedrock, set their own retirement schedules, so a model’s lifecycle status and dates can differ. See the Amazon Bedrock (bedrock-mantle), Amazon Bedrock (bedrock-runtime), and Claude Models on Google Cloud (Google managed) model tables.
+The dates on this page apply to Anthropic-operated platforms: the Claude API, Claude Platform on AWS <https://platform.claude.com/docs/en/build-with-claude/claude-platform-on-aws>, Claude Models on Google Cloud (Anthropic managed) <https://platform.claude.com/docs/en/build-with-claude/claude-models-on-google-cloud/anthropic-managed>, and Microsoft Foundry <https://platform.claude.com/docs/en/build-with-claude/claude-in-microsoft-foundry>. Partner-operated platforms, Claude Models on Google Cloud (Google managed) and Amazon Bedrock, set their own retirement schedules, so a model’s lifecycle status and dates can differ. See the Amazon Bedrock (bedrock-mantle) <https://platform.claude.com/docs/en/build-with-claude/claude-in-amazon-bedrock#supported-models>, Amazon Bedrock (bedrock-runtime) <https://platform.claude.com/docs/en/build-with-claude/claude-on-amazon-bedrock-legacy#api-model-ids>, and Claude Models on Google Cloud (Google managed) <https://platform.claude.com/docs/en/build-with-claude/claude-models-on-google-cloud/google-managed#api-model-ids> model tables.
 Migrating to replacements
-Once a model is deprecated, migrate all usage to its recommended replacement or another active model before the retirement date. Once the model is retired, requests to it fail. On the Claude API, the Messages API returns a 404 not_found_error.
+Once a model is deprecated, migrate all usage to its recommended replacement <https://platform.claude.com/docs/en/about-claude/model-deprecations#deprecation-history> or another active model before the retirement date. Once the model is retired, requests to it fail. On the Claude API, the Messages API returns a 404 not_found_error <https://platform.claude.com/docs/en/api/errors#http-errors>.
 To help measure the performance of replacement models on your tasks, consider thorough testing of your applications with the new models well before the retirement date.
-For specific instructions on migrating to the latest Claude models, see Migration guides.
+For specific instructions on migrating to the latest Claude models, see Migration guides <https://platform.claude.com/docs/en/about-claude/models/migration-guide>.
 Notifications
-Before a model retires, Anthropic announces the retirement on this page. Anthropic also emails customers with active deployments of that model on the Claude API. If you use a cloud platform, even one that Anthropic operates, check which retirement dates apply to you instead of relying on an email. For publicly released models, Anthropic gives at least 60 days’ notice before retirement.
+Before a model retires, Anthropic announces the retirement on this page. Anthropic also emails customers with active deployments of that model on the Claude API. If you use a cloud platform, even one that Anthropic operates, check which retirement dates apply to you <https://platform.claude.com/docs/en/about-claude/model-deprecations#overview> instead of relying on an email. For publicly released models, Anthropic gives at least 60 days’ notice before retirement.
 Auditing model usage
 To help identify usage of deprecated models, you can access an audit of your API usage. Follow these steps:
-Go to the Usage page in Claude Console.
+Go to the Usage <https://platform.claude.com/spending/api-usage> page in Claude Console.
 Click Export.
 Review the downloaded CSV to see usage broken down by API key and model.
 This audit helps you locate any instances where your application is still using deprecated models, allowing you to prioritize updates to newer models before the retirement date.
@@ -32,7 +33,7 @@ Anthropic currently deprecates and retires models to ensure capacity for new mod
 Users who value specific models must migrate to new versions.
 Researchers lose access to models for ongoing and comparative studies.
 Model retirement introduces safety- and model welfare-related risks.
-At some point, Anthropic hopes to make past models publicly available again. In the meantime, Anthropic has committed to long-term preservation of model weights and other measures to help mitigate these impacts. For more details, see Commitments on Model Deprecation and Preservation.
+At some point, Anthropic hopes to make past models publicly available again. In the meantime, Anthropic has committed to long-term preservation of model weights and other measures to help mitigate these impacts. For more details, see Commitments on Model Deprecation and Preservation <https://www.anthropic.com/research/deprecation-commitments>.
 Model status
 Current and recently retired models are listed in the following table with their status:
 API model name | Current state | Deprecated | Tentative retirement date
@@ -68,16 +69,16 @@ On November 23, 2026, Anthropic notified developers using Claude Opus 4.5 of its
 Retirement date | Deprecated model | Recommended replacement
 January 22, 2027 | claude-opus-4-5-20251101 | claude-opus-5-5
 This retirement includes claude-opus-4-5, the same model’s ID without a date.
-To migrate, see Migrating from Claude Opus 4.5 or earlier in the Claude Opus 5.5 migration guide.
-If you use a platform other than the Claude API, see Overview for which dates apply. For what to change, see Migrating to replacements.
+To migrate, see Migrating from Claude Opus 4.5 or earlier <https://platform.claude.com/docs/en/models/opus-5-5/migration-guide#migrating-from-claude-opus-45> in the Claude Opus 5.5 migration guide.
+If you use a platform other than the Claude API, see Overview <https://platform.claude.com/docs/en/about-claude/model-deprecations#overview> for which dates apply. For what to change, see Migrating to replacements <https://platform.claude.com/docs/en/about-claude/model-deprecations#migrating-to-replacements>.
 2026-09-30: Claude Sonnet 4.5 model
-This model was retired on Anthropic-operated platforms on November 30, 2026. It is available as a deprecated model on Amazon Bedrock (bedrock-runtime).
+This model was retired on Anthropic-operated platforms <https://platform.claude.com/docs/en/about-claude/model-deprecations#overview> on November 30, 2026. It is available as a deprecated model on Amazon Bedrock (bedrock-runtime) <https://platform.claude.com/docs/en/build-with-claude/claude-on-amazon-bedrock-legacy#api-model-ids>.
 On September 30, 2026, Anthropic notified developers using Claude Sonnet 4.5 of its upcoming retirement on the Claude API.
 Retirement date | Deprecated model | Recommended replacement
 November 30, 2026 | claude-sonnet-4-5-20250929 | claude-sonnet-5-5
 This retirement includes claude-sonnet-4-5, the same model’s ID without a date.
-To migrate, see Migrating from Claude Sonnet 4.5 or earlier in the Claude Sonnet 5.5 migration guide.
-If you use a platform other than the Claude API, see Overview for which dates apply.
+To migrate, see Migrating from Claude Sonnet 4.5 or earlier <https://platform.claude.com/docs/en/models/sonnet-5-5/migration-guide#migrating-from-sonnet-45> in the Claude Sonnet 5.5 migration guide.
+If you use a platform other than the Claude API, see Overview <https://platform.claude.com/docs/en/about-claude/model-deprecations#overview> for which dates apply.
 2026-06-05: Claude Opus 4.1 model
 This model was retired August 5, 2026.
 On June 5, 2026, Anthropic notified developers using Claude Opus 4.1 of its upcoming retirement on the Claude API.
@@ -134,7 +135,7 @@ November 6, 2024 | claude-instant-1.0 | claude-haiku-4-5-20251001
 November 6, 2024 | claude-instant-1.1 | claude-haiku-4-5-20251001
 November 6, 2024 | claude-instant-1.2 | claude-haiku-4-5-20251001
 API parameter deprecations
-Anthropic occasionally deprecates request parameters that no longer apply to current models. A new model can reject a deprecated parameter, and a new API version can remove it for every model.
+Anthropic occasionally deprecates request parameters that no longer apply to current models. A new model can reject a deprecated parameter, and a new API version <https://platform.claude.com/docs/en/api/versioning> can remove it for every model.
 Parameter | Status | Behavior | Recommended replacement
-temperature, top_p, top_k | Removed in API version 2026-10-21 | Returns a 400 error. Earlier API versions return it when set to a non-default value on Claude 4.7 and later models and Claude Mythos Preview. | Omit and use prompting to guide model behavior.
-For migration steps, see Migration guides.
+temperature, top_p, top_k | Removed in API version 2026-10-21 <https://platform.claude.com/docs/en/api/migration-2026-10-21#sampling-parameters> | Returns a 400 error. Earlier API versions return it when set to a non-default value on Claude 4.7 and later models and Claude Mythos Preview <https://anthropic.com/glasswing>. | Omit and use prompting <https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices> to guide model behavior.
+For migration steps, see Migration guides <https://platform.claude.com/docs/en/about-claude/models/migration-guide>.

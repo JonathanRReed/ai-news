@@ -1,9 +1,10 @@
+# AI News watch extractor v2
 Gemini deprecations
-This page lists the known deprecation schedules for stable (GA) and preview models and for managed agents in the Gemini API. A "deprecation" is the announcement that we no longer provide support for a model, and that it will be "shut down" in the near future. Once a model is "shutdown", it is completely turned off, and the endpoint is no longer available.
-Deprecation announcements are made on the Release notes page, and the announced earliest shutdown dates are tracked on this page. To pick an upgrade target for your workload, see Choosing a model. Already-shutdown models and agents are listed under the Deprecated models and Deprecated agents sections.
+This page lists the known deprecation schedules for stable (GA) <https://aistudio.google.com/docs/models#stable> and preview <https://aistudio.google.com/docs/models#preview> models and for managed agents in the Gemini API. A "deprecation" is the announcement that we no longer provide support for a model, and that it will be "shut down" in the near future. Once a model is "shutdown", it is completely turned off, and the endpoint is no longer available.
+Deprecation announcements are made on the Release notes <https://aistudio.google.com/docs/changelog> page, and the announced earliest shutdown dates are tracked on this page. To pick an upgrade target for your workload, see Choosing a model <https://aistudio.google.com/docs/choosing-a-model#upgrade-paths>. Already-shutdown models and agents are listed under the Deprecated models and Deprecated agents sections.
 Note: The shutdown dates listed in the table indicate the earliest possible dates on which a model might be retired. We will communicate the exact shutdown date to users with advance notice to ensure a smooth transition to a replacement model.
 Gemini 4 models
-gemini-4-argon is deprecated. Effective December 15, 2026, it will no longer be available to select in Google AI Studio. API requests to gemini-4-argon will automatically route to gemini-4-carbon at Gemini 4 Carbon rates. Update your model string to gemini-4-carbon, or use gemini-4-neon for faster responses. Review the Gemini 4 Carbon migration guide or the Gemini 4 Neon migration guide before December 15, 2026.
+gemini-4-argon is deprecated. Effective December 15, 2026, it will no longer be available to select in Google AI Studio. API requests to gemini-4-argon will automatically route to gemini-4-carbon <https://aistudio.google.com/docs/models/gemini-4-carbon> at Gemini 4 Carbon rates <https://aistudio.google.com/docs/pricing#gemini-4-carbon>. Update your model string to gemini-4-carbon, or use gemini-4-neon <https://aistudio.google.com/docs/models/gemini-4-neon> for faster responses. Review the Gemini 4 Carbon migration guide <https://aistudio.google.com/docs/whats-new-gemini-4-carbon#migrate-from-gemini-4-argon> or the Gemini 4 Neon migration guide <https://aistudio.google.com/docs/whats-new-gemini-4-neon#migrate-from-gemini-4> before December 15, 2026.
 Model | Release date | Shutdown date | Recommended replacement
 gemini-4-live | December 2, 2026 | No shutdown date announced * |
 gemini-4-live-translate | December 2, 2026 | No shutdown date announced * |
@@ -33,7 +34,7 @@ Model | Release date | Shutdown date | Recommended replacement
 gemini-3-pro-preview | November 18, 2025 | March 9, 2026 | gemini-3.1-pro-preview
 gemini-3.1-flash-lite-preview | March 3, 2026 | May 25, 2026 | gemini-3.1-flash-lite
 Gemini 2.5 Pro models
-gemini-2.5-pro is deprecated and is no longer available to select in Google AI Studio. API requests to gemini-2.5-pro automatically route to the replacement model, gemini-3.8-flash, at Gemini 3.8 Flash rates. Update your model string to gemini-3.8-flash and review the breaking API changes in the Gemini 3.8 Flash migration guide.
+gemini-2.5-pro is deprecated and is no longer available to select in Google AI Studio. API requests to gemini-2.5-pro automatically route to the replacement model, gemini-3.8-flash <https://aistudio.google.com/docs/models/gemini-3.8-flash>, at Gemini 3.8 Flash rates <https://aistudio.google.com/docs/pricing#gemini-3.8-flash>. Update your model string to gemini-3.8-flash and review the breaking API changes in the Gemini 3.8 Flash migration guide <https://aistudio.google.com/docs/whats-new-gemini-3.8#migrate-to-gemini-3-8-flash>.
 Deprecated models
 Model | Release date | Shutdown date | Recommended replacement
 gemini-2.5-pro | June 17, 2025 | December 1, 2026 | gemini-3.8-flash (gemini-2.5-pro is deprecated and is no longer available in Google AI Studio. Effective December 1, 2026, the endpoint automatically routes API requests to gemini-3.8-flash.)
@@ -42,7 +43,7 @@ gemini-2.5-pro-preview-03-25 | March 3, 2025 | December 2, 2025 | gemini-3.8-fla
 gemini-2.5-pro-preview-05-06 | May 6, 2025 | December 2, 2025 | gemini-3.8-flash
 gemini-2.5-pro-preview-06-05 | June 5, 2025 | December 2, 2025 | gemini-3.8-flash
 Gemini 2.5 Flash models
-gemini-2.5-flash is deprecated and is no longer available to select in Google AI Studio. API requests to gemini-2.5-flash automatically route to the replacement model, gemini-3.5-flash-lite, at Gemini 3.5 Flash-Lite rates. Update your model string to gemini-3.5-flash-lite and review the breaking API changes in the Gemini 3.5 Flash-Lite migration guide. Access to gemini-2.5-flash-lite requires prior Gemini 2.5 model usage. gemini-2.5-flash-lite is not deprecated and remains available through the API until further notice.
+gemini-2.5-flash is deprecated and is no longer available to select in Google AI Studio. API requests to gemini-2.5-flash automatically route to the replacement model, gemini-3.5-flash-lite <https://aistudio.google.com/docs/models/gemini-3.5-flash-lite>, at Gemini 3.5 Flash-Lite rates <https://aistudio.google.com/docs/pricing#gemini-3.5-flash-lite>. Update your model string to gemini-3.5-flash-lite and review the breaking API changes in the Gemini 3.5 Flash-Lite migration guide <https://aistudio.google.com/docs/whats-new-gemini-3.6#migrate-to-gemini-3-5-flash-lite>. Access to gemini-2.5-flash-lite requires prior Gemini 2.5 model usage. gemini-2.5-flash-lite is not deprecated and remains available through the API until further notice.
 Model | Release date | Shutdown date | Recommended replacement
 gemini-2.5-flash-lite | July 22, 2025 | No shutdown date announced * |
 Deprecated models
@@ -124,9 +125,9 @@ Model | Release date | Shutdown date | Recommended replacement
 veo-3.1-lite-generate-preview | March 31, 2026 | October 22, 2026 | gemini-omni-1.2-flash
 veo-3.1-generate-preview | October 15, 2025 | October 22, 2026 | gemini-omni-1.2-flash
 veo-3.1-fast-generate-preview | October 15, 2025 | October 22, 2026 | gemini-omni-1.2-flash
-veo-3.0-generate-001 | September 9, 2025 | June 30, 2026 | gemini-omni-1.2-flash or the GA models on the Gemini Enterprise Agent Platform
-veo-3.0-fast-generate-001 | September 9, 2025 | June 30, 2026 | gemini-omni-1.2-flash or the GA models on the Gemini Enterprise Agent Platform
-veo-2.0-generate-001 | April 9, 2025 | June 30, 2026 | gemini-omni-1.2-flash or the GA models on the Gemini Enterprise Agent Platform
+veo-3.0-generate-001 | September 9, 2025 | June 30, 2026 | gemini-omni-1.2-flash or the GA models on the Gemini Enterprise Agent Platform <https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/veo/3-1-generate>
+veo-3.0-fast-generate-001 | September 9, 2025 | June 30, 2026 | gemini-omni-1.2-flash or the GA models on the Gemini Enterprise Agent Platform <https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/veo/3-1-generate>
+veo-2.0-generate-001 | April 9, 2025 | June 30, 2026 | gemini-omni-1.2-flash or the GA models on the Gemini Enterprise Agent Platform <https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/veo/3-1-generate>
 veo-3.0-generate-preview | July 31, 2025 | November 12, 2025 | gemini-omni-1.2-flash
 veo-3.0-fast-generate-preview | July 31, 2025 | November 12, 2025 | gemini-omni-1.2-flash
 Gemini Omni Flash models
@@ -138,18 +139,18 @@ Model | Release date | Shutdown date | Recommended replacement
 gemini-omni-flash-preview | June 30, 2026 | October 22, 2026 | gemini-omni-1.2-flash
 Genie models
 Model | Release date | Shutdown date | Recommended replacement
-genie-4 | November 19, 2026 | No shutdown date announced * |
+genie-4 <https://aistudio.google.com/docs/models/genie-4> | November 19, 2026 | No shutdown date announced * |
 Lyria models
 Model | Release date | Shutdown date | Recommended replacement
 lyria-3.5 | September 3, 2026 | No shutdown date announced * |
 Preview models
 lyria-realtime-exp is deprecated and will shut down on December 15, 2026. Starting on that date, it will no longer be available in the Gemini API or Google AI Studio. API requests won't automatically reroute. Live Music sessions will fail with WebSocket close errors, and REST calls to lyria-realtime-exp will return HTTP 4xx errors.
-lyria-realtime-exp is the only model on the Live Music API (BidiGenerateMusic endpoint). Real-time streaming music generation and the Google GenAI SDK live.music.connect methods will retire on the same date.
-Remove or disable Live Music API and live.music.connect calls before December 15, 2026. For non-real-time music generation, use the lyria-3.5 or lyria-3-clip-preview models. See Generate music with Lyria 3.5.
+lyria-realtime-exp is the only model on the Live Music API <https://aistudio.google.com/api-reference/live-music> (BidiGenerateMusic endpoint). Real-time streaming music generation and the Google GenAI SDK live.music.connect methods will retire on the same date.
+Remove or disable Live Music API and live.music.connect calls before December 15, 2026. For non-real-time music generation, use the lyria-3.5 <https://aistudio.google.com/docs/models/lyria-3.5> or lyria-3-clip-preview <https://aistudio.google.com/docs/models/lyria-3-clip-preview> models. See Generate music with Lyria 3.5 <https://aistudio.google.com/docs/music-generation>.
 Model | Release date | Shutdown date | Recommended replacement
 lyria-3-clip-preview | March 25, 2026 | No shutdown date announced * |
 lyria-3-pro-preview | March 25, 2026 | No shutdown date announced | lyria-3.5
-lyria-realtime-exp | May 20, 2025 | December 15, 2026 | None (lyria-realtime-exp and the Live Music API BidiGenerateMusic endpoint will shut down on December 15, 2026, with no automatic rerouting. For non-real-time music generation, see lyria-3.5 and lyria-3-clip-preview.)
+lyria-realtime-exp | May 20, 2025 | December 15, 2026 | None (lyria-realtime-exp and the Live Music API BidiGenerateMusic endpoint will shut down on December 15, 2026, with no automatic rerouting. For non-real-time music generation, see lyria-3.5 <https://aistudio.google.com/docs/models/lyria-3.5> and lyria-3-clip-preview <https://aistudio.google.com/docs/models/lyria-3-clip-preview>.)
 Robotics models
 Preview models
 Model | Release date | Shutdown date | Recommended replacement
@@ -161,7 +162,7 @@ gemini-robotics-er-1.6-preview | April 14, 2026 | August 31, 2026 | gemini-robot
 gemini-robotics-er-1.5-preview | September 25, 2025 | April 30, 2026 | gemini-robotics-er-2-preview
 Gemini Decision models
 Model | Release date | Shutdown date | Recommended replacement
-gemini-decision-1 | November 11, 2026 | No shutdown date announced * |
+gemini-decision-1 <https://aistudio.google.com/docs/models/gemini-decision-1> | November 11, 2026 | No shutdown date announced * |
 Managed agents
 Preview agents
 Agent | Release date | Shutdown date | Recommended replacement

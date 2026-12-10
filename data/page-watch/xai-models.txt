@@ -1,4 +1,5 @@
-Models
+# AI News watch extractor v2
+Models <https://docs.grok.com/developers/models#models>
 Grok 4.7
 New
 grok-4.7
@@ -10,7 +11,7 @@ $2.00 / 1M tokens
 Output
 $6.00 / 1M tokens
 Reasoning
-Configurable
+Configurable <https://docs.grok.com/developers/model-capabilities/text/reasoning#the-reasoning_effort-parameter>
 Voice API
 Real-time conversations, speech-to-text, and text-to-speech.
 STS
@@ -28,21 +29,21 @@ Generation & editing
 Speed
 Industry-leading
 Image · 1K / 2K
-Starting at $0.02 / image
+Starting at $0.02 / image <https://docs.grok.com/developers/pricing#imagine-api-pricing>
 Video · 480p / 720p / 1080p
-Starting at $0.02 / sec
-Which model should I choose?
+Starting at $0.02 / sec <https://docs.grok.com/developers/pricing#imagine-video-pricing>
+Which model should I choose? <https://docs.grok.com/developers/models#which-model-should-i-choose>
 Your choice depends on your use case. We have dedicated models and APIs for audio, image, and video capabilities. For everything else, including code, use Grok 4.7. It is the most capable model we’ve built.
 Use case | Model
-Code | Grok 4.7
-Chat | Grok 4.7
-Images | Image 2.0
-Videos | Video 1.5
-Voice | Grok Voice API
-Additional information regarding models
+Code | Grok 4.7 <https://docs.grok.com/developers/models/grok-4.7>
+Chat | Grok 4.7 <https://docs.grok.com/developers/models/grok-4.7>
+Images | Image 2.0 <https://docs.grok.com/developers/models/grok-imagine-image-2.0>
+Videos | Video 1.5 <https://docs.grok.com/developers/models/grok-imagine-video-1.5>
+Voice | Grok Voice API <https://docs.grok.com/developers/model-capabilities/audio/voice>
+Additional information regarding models <https://docs.grok.com/developers/models#additional-information-regarding-models>
 No access to realtime events without search tools enabled
 Grok has no knowledge of current events or data beyond what was present in its training data.
-To incorporate realtime data with your request, enable server-side search tools (Web Search / X Search). See Web Search and X Search.
+To incorporate realtime data with your request, enable server-side search tools (Web Search / X Search). See Web Search <https://docs.grok.com/developers/tools/web-search> and X Search <https://docs.grok.com/developers/tools/x-search>.
 Chat models
 No role order limitation: You can mix system, user, or assistant roles in any sequence for your conversation context.
 logprobs and top_logprobs are not supported by models grok-4.20 and newer. These fields will be silently ignored if set.
@@ -54,11 +55,11 @@ Minimum image size: both width and height at least 8 pixels, and at least 512 pi
 Image URLs must use https://, be publicly reachable and download within 5 seconds
 Any image/text input order is accepted (e.g., text prompt can precede image prompt)
 Batch API
-Not every model accepts Batch API requests. See Details on each model page.
+Not every model accepts Batch API <https://docs.grok.com/developers/advanced-api-usage/batch-api> requests. See Details on each model page.
 Encrypted reasoning
-On the Responses API, Grok reasoning models always return reasoning.encrypted_content, even when include does not list it. Non-reasoning models do not return encrypted_content. Even though encrypted_content is enabled by default, it is still recommended to explicitly add reasoning.encrypted_content to the include list. See Encrypted reasoning content.
+On the Responses API <https://docs.grok.com/developers/rest-api-reference/inference/responses#create-new-response>, Grok reasoning models always return reasoning.encrypted_content, even when include does not list it. Non-reasoning models do not return encrypted_content. Even though encrypted_content is enabled by default, it is still recommended to explicitly add reasoning.encrypted_content to the include list. See Encrypted reasoning content <https://docs.grok.com/developers/model-capabilities/text/reasoning#encrypted-reasoning-content>.
 The knowledge cut-off date of Grok 4.7 is May 2026.
-Model aliases
+Model aliases <https://docs.grok.com/developers/models#model-aliases>
 Some models have aliases to help users automatically migrate to the next version of the same model. In general:
 <modelname> is aliased to the latest stable version.
 <modelname>-latest is aliased to the latest version. This is suitable for users who want to access the latest features.

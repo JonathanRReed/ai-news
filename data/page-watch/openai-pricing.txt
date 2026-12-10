@@ -1,3 +1,4 @@
+# AI News watch extractor v2
 Flagship models
 Prices per 1M tokens.
 Standard
@@ -21,7 +22,7 @@ gpt-6-astra | $5.00 | $25.00 | $0.50 | $6.25 | $12.50
 gpt-6.1-sol | $1.00 | $5.00 | $0.05 | $1.25 | $2.50
 gpt-6.1-terra | $0.50 | $2.50 | $0.025 | $0.625 | $1.25
 gpt-6-luna | $0.05 | $0.25 | $0.005 | $0.0625 | $0.125
-* Flex remains available on the models listed here as we wind down the beta. We won’t be adding Flex to new models. We’ll publish the retirement date in the Flex processing guide once confirmed.
+* Flex remains available on the models listed here as we wind down the beta. We won’t be adding Flex to new models. We’ll publish the retirement date in the Flex processing guide <https://developers.openai.com/api/docs/guides/flex-processing> once confirmed.
 Fast
  | Prompt caching
 Model | Input | Output | Cached input | 30m write | 12h write
@@ -44,20 +45,20 @@ GPT-6.2 list rates
 Model | Input | Output | Cached input | 30m write | 12h write
 gpt-6.2-astra | $48.00 | $240.00 | $2.40 | $60.00 | $120.00
 gpt-6.2-sol | $12.00 | $60.00 | $0.60 | $15.00 | $30.00
-For GPT‑6.2 Astra, GPT‑6.2 Sol, GPT‑6.1 Terra, and GPT‑6 Luna, model token rates for eligible background requests are 30% below Standard for the 2‑hour completion window and 40% below Standard for the 8‑hour completion window.
+For GPT‑6.2 Astra, GPT‑6.2 Sol, GPT‑6.1 Terra, and GPT‑6 Luna, model token rates for eligible background requests <https://developers.openai.com/api/docs/guides/background#use-discounted-completion-windows> are 30% below Standard for the 2‑hour completion window and 40% below Standard for the 8‑hour completion window.
 Regional processing (data residency) endpoints are charged a 10% uplift for models released on or after March 5, 2026. FedRAMP endpoints are also charged a 10% uplift. Priority processing was renamed Fast mode on July 30, 2026.
 Requests processed with Private Inference incur a 40% uplift on the model’s standard token rates. For access, contact your OpenAI account team.
 Multimodal models
 Prices per 1M tokens unless noted.
 Images
 Standard
-Model | Modality | Input | Output | Cached input
+Model | Modality | Input | Output | Cached input <https://developers.openai.com/api/docs/guides/image-generation#cached-input-pricing>
 gpt-image-2.6-sunburst | Image | $8.00 | $30.00 | $2.00
 Text | $5.00 | - | $1.25
 gpt-image-2.6-flare | Image | $8.00 | $30.00 | $2.00
 Text | $5.00 | - | $1.25
 Batch
-Model | Modality | Input | Output | Cached input
+Model | Modality | Input | Output | Cached input <https://developers.openai.com/api/docs/guides/image-generation#cached-input-pricing>
 gpt-image-2.6-sunburst | Image | $4.00 | $15.00 | $1.00
 Text | $2.50 | - | $0.625
 gpt-image-2.6-flare | Image | $4.00 | $15.00 | $1.00
@@ -66,7 +67,7 @@ gpt-image-2.5-sunburst | Image | $4.00 | $15.00 | $1.00
 Text | $2.50 | - | $0.625
 gpt-image-2.5-flare | Image | $4.00 | $15.00 | $1.00
 Text | $2.50 | - | $0.625
-For image generation cost estimates, use the calculator in the image generation guide.
+For image generation cost estimates, use the calculator in the image generation guide <https://developers.openai.com/api/docs/guides/image-generation#calculating-costs>.
 Audio
 GPT-Live
 Model | Active rate | Standby rate
@@ -89,8 +90,8 @@ Prices per 1M tokens.
 Standard
  | Prompt caching
 Category | Model | Input | Output | Cached input | 30m write | 12h write
-CyberTrusted Access: Daybreak | gpt-6-cyber | $20.00 | $100.00 | $2.00 | $25.00 | $50.00
-Life SciencesTrusted Access: Rosalind | gpt-6-rosalind | $10.00 | $50.00 | $1.00 | $12.50 | $25.00
+CyberTrusted Access: Daybreak <https://openai.com/daybreak/> | gpt-6-cyber | $20.00 | $100.00 | $2.00 | $25.00 | $50.00
+Life SciencesTrusted Access: Rosalind <https://help.openai.com/en/articles/20001193-gpt-rosalind-for-life-sciences-research> | gpt-6-rosalind | $10.00 | $50.00 | $1.00 | $12.50 | $25.00
 Legal model configurations | gpt-6.2-astra-law | $8.00 | $40.00 | $0.40 | $10.00 | $20.00
 gpt-6-astra-law | $10.00 | $50.00 | $1.00 | - | -
 Healthcare model configurations | gpt-6.2-astra-healthcare | $8.00 | $40.00 | $0.40 | $10.00 | $20.00
@@ -118,14 +119,16 @@ Tool call | $2.50 / 1k calls
 Agent Kit | ChatKit file and image upload storage | $0.10 / GB-day 1 GB free
 Tokens used for built-in tools are billed at the chosen model’s per-token rates. GB refers to binary gigabytes (also known as gibibytes), where 1 GB is 2^30 bytes. Agent Kit’s free storage allowance applies per account per month.
 Web search content tokens are tokens retrieved from the search index and fed to the model alongside your prompt to generate an answer. For gpt-4o-mini and gpt-4.1-mini with the non-preview web search tool, search content tokens are billed as a fixed block of 8,000 input tokens per call.
-File search tool call pricing applies to the Responses API only. Container pricing includes Hosted Shell and Code Interpreter. Eligible container sessions will be billed by the minute, with a 5-minute minimum per session.
+File search tool call pricing applies to the Responses API only. Container pricing includes Hosted Shell <https://developers.openai.com/api/docs/guides/tools-shell#hosted-shell-quickstart> and Code Interpreter <https://developers.openai.com/api/docs/guides/tools-code-interpreter>. Eligible container sessions will be billed by the minute, with a 5-minute minimum per session.
 Cloud platforms
 OpenAI models on Amazon Bedrock and Microsoft Azure are billed through those services.
 Amazon Bedrock pricing
+<https://aws.amazon.com/bedrock/pricing/>
 Microsoft Azure pricing
+<https://azure.microsoft.com/en-us/pricing/details/azure-openai/>
 Fine-tuning
 Prices per 1M tokens.
-Fine-tuning is closed to new users. Existing users can continue training for the coming months. Fine-tuned models remain available for inference until their base models are deprecated. Deprecation timeline.
+Fine-tuning is closed to new users. Existing users can continue training for the coming months. Fine-tuned models remain available for inference until their base models are deprecated. Deprecation timeline <https://developers.openai.com/api/docs/deprecations#update-to-openais-self-serve-fine-tuning>.
 Standard
 Model | Training | Input | Output | Cached input
 gpt-4.1-2025-04-14 Deprecated | $25.00 | $3.00 | $12.00 | $0.75
