@@ -3,6 +3,7 @@ import React, { useEffect, useMemo, useState } from "react";
 import EntityWatchButton, { WATCHLIST_EVENT, WATCHLIST_KEY } from "./EntityWatchButton.js";
 import type { IntelligenceEntity } from "../lib/intelligenceCatalog.js";
 import { articlePath } from "../lib/articleRoutes.js";
+import { displayHeadline } from "../lib/displayHeadline.js";
 import { isWatchlistStory, type WatchlistStory } from "../lib/watchlist.js";
 import { articlePublicationDateLabel } from "../lib/articleSeo.js";
 
@@ -93,7 +94,7 @@ export default function WatchlistIsland({ entities }: { entities: IntelligenceEn
             {stories.map((article) => (
               <li key={article.id} className="border-b border-white/15 py-4">
                 <p className="micro-label mb-2 text-text-2">{article.company} · {articlePublicationDateLabel(article.published_at, "short")}</p>
-                <a href={articlePath(article.id)} className="text-lg font-bold text-white underline decoration-brand decoration-2 underline-offset-4 hover:text-brand-hover focus-industrial break-words">{article.title}</a>
+                <a href={articlePath(article.id)} className="text-lg font-bold text-white underline decoration-brand decoration-2 underline-offset-4 hover:text-brand-hover focus-industrial break-words">{displayHeadline(article)}</a>
               </li>
             ))}
           </ol>

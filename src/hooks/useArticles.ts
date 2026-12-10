@@ -22,7 +22,9 @@ export const useArticles = (filters: ArticleFilters, initialData?: InfiniteData<
       pageParam,
       pageParam === null ? (initialData?.pages[0]?.data ?? []) : [],
     ),
-    getNextPageParam: (last) => last.next,
+    // The browser keeps ten pages. An eleventh would push the newest stories out of the
+    // list, so paging stops at ten and the list says where older stories are.
+    getNextPageParam: (last, pages) => (pages.length < 10 ? last.next : undefined),
     maxPages: 10,
     // The search term is debounced upstream; keeping the previous results on screen
     // stops the list collapsing to skeletons between one query key and the next.

@@ -3,8 +3,8 @@ import type { Article } from "../types/article.js";
 // Topic facets are data-derived: each was confirmed to have >60 members in the
 // current corpus (Releases 114, Agents 101, Infra 100, Multimodal 95, Tooling 68,
 // Research 64). We deliberately omit "models/reasoning" (matched ~45% of items, too
-// broad to filter on, the entity tags cover "which model") and funding/policy (too
-// few members) so a chip never returns an empty feed.
+// broad to filter on) and funding/policy (too few members) so a chip never
+// returns an empty feed.
 export interface TopicFacet {
   key: string;
   label: string;
@@ -20,18 +20,6 @@ export const TOPICS: TopicFacet[] = [
   { key: "research", label: "Research", re: /\b(research|paper|study|benchmark|evaluation|eval|findings|alignment|interpretab(?:le|ility)?|safety)\b/i },
 ];
 
-const ENTITY_PATTERNS: { label: string; re: RegExp }[] = [
-  { label: "GPT", re: /\bgpt[- ]?\d|\bgpt\b|\bo[134]\b/i },
-  { label: "Claude", re: /\bclaude\b/i },
-  { label: "Gemini", re: /\bgemini\b/i },
-  { label: "Llama", re: /\bllama\b/i },
-  { label: "Qwen", re: /\bqwen\b/i },
-  { label: "DeepSeek", re: /\bdeepseek\b/i },
-  { label: "Mistral", re: /\b(mistral|mixtral)\b/i },
-  { label: "Grok", re: /\bgrok\b/i },
-  { label: "Nova", re: /\bnova\b/i },
-];
-
 function haystack(article: Pick<Article, "title" | "summary" | "content">): string {
   return `${article.title} ${article.summary ?? ""} ${article.content ?? ""}`;
 }
@@ -43,11 +31,6 @@ export function deriveTopics(article: Pick<Article, "title" | "summary" | "conte
 
 export function topicLabel(key: string): string {
   return TOPICS.find((topic) => topic.key === key)?.label ?? key;
-}
-
-export function deriveEntities(article: Pick<Article, "title" | "summary" | "content">): string[] {
-  const text = haystack(article);
-  return ENTITY_PATTERNS.filter((entity) => entity.re.test(text)).map((entity) => entity.label);
 }
 
 export function readingMinutes(article: Pick<Article, "content" | "summary">): number {

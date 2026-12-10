@@ -327,3 +327,61 @@ test("a publisher filter in the browser keeps every record from that publisher",
   await expect.poll(() => page.locator('#articles [data-article-id]').count()).toBeGreaterThan(5);
   await expect(page.getByRole("button", { name: "Google DeepMind", exact: true })).toBeInViewport();
 });
+
+test("a failed archive load keeps the rows on screen and can be retried", async ({ page }) => {
+  let archiveDown = true;
+  await page.route("**/data/provider-feed.json", (route) => (
+    archiveDown ? route.fulfill({ status: 503, body: "down" }) : route.continue()
+  ));
+  await page.goto("/");
+  const rows = page.locator("#articles [data-article-id], #articles [data-build-group]");
+  const loadMore = page.getByRole("button", { name: "Load 20 more" });
+  await expect(loadMore).toBeEnabled();
+  const before = await rows.count();
+  await loadMore.click();
+  await expect(page.getByText("More stories could not be loaded. Try again in a moment.")).toBeVisible();
+  expect(await rows.count()).toBe(before);
+  await expect(page.getByText("Couldn't load the live feed")).toHaveCount(0);
+
+  archiveDown = false;
+  await loadMore.click();
+  await expect.poll(() => rows.count()).toBeGreaterThan(before);
+});
+
+test("unsaving a story in the Saved view can be undone", async ({ page }) => {
+  await page.addInitScript(() => {
+    localStorage.setItem("ai-news-saved", JSON.stringify(["23517512-d27f-5bed-8711-af9838e4868a"]));
+  });
+  await page.goto("/");
+  await expect.poll(async () => page.locator('astro-island[component-url*="ArticlesIslandWrapper"]').evaluate((element) => !element.hasAttribute("ssr"))).toBe(true);
+  await page.getByRole("group", { name: "Filter by read state" }).getByRole("button", { name: /^Saved/ }).click();
+  const card = page.locator('article[data-article-id="23517512-d27f-5bed-8711-af9838e4868a"]');
+  await card.getByRole("button", { name: /^Remove/ }).click();
+  await expect(card).toHaveCount(0);
+  await page.getByRole("button", { name: "Undo" }).click();
+  await expect(card).toBeVisible();
+});
+
+test("the new stories notice can be dismissed without a keyboard", async ({ page }) => {
+  await page.route("https://arejerdupcduqhgdoyht.supabase.co/**", (route) => (
+    route.request().method() === "HEAD"
+      ? route.fulfill({ status: 200, headers: { "access-control-allow-origin": "*", "access-control-expose-headers": "content-range", "content-range": "0-0/3" } })
+      : route.fulfill({ status: 503, body: "down" })
+  ));
+  await page.goto("/");
+  const notice = page.getByRole("button", { name: "Load 3 new stories" });
+  await expect(notice).toBeVisible();
+  await page.getByRole("button", { name: "Dismiss new stories notice" }).click();
+  await expect(notice).toHaveCount(0);
+});
+
+test("titles drop the publisher site name and the article keeps the original", async ({ page }) => {
+  await page.goto("/article/310f71d5-50d1-5b19-801a-c5000f4031b3/");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("MiniMax M4: The Intelligence Frontier Under Compute Constraints");
+  await expect(page.getByText("MiniMax M4: The Intelligence Frontier Under Compute Constraints - MiniMax Research", { exact: true })).toBeVisible();
+});
+
+test("search starts on the first phone screen", async ({ page, isMobile }) => {
+  test.skip(!isMobile, "The compact masthead applies below 768 pixels");
+  await expect(page.getByRole("searchbox", { name: "Search articles" })).toBeInViewport({ ratio: 1 });
+});

@@ -10,6 +10,7 @@ import { utcDayKey, UNDATED_DAY } from "../lib/feedRows.js";
 import { admittedArticles } from "../lib/articleAdmission.js";
 import { articleExcerpt } from "../lib/articleExcerpt.js";
 import { articlePath } from "../lib/articleRoutes.js";
+import { displayHeadline } from "../lib/displayHeadline.js";
 import { resolveCompanyLogo } from "../lib/companyCatalog.js";
 import { activeEntities, intelligenceSources } from "../lib/intelligenceCatalog.js";
 import { majorUpdates, OTHER_MAKER_REASON } from "../lib/majorUpdates.js";
@@ -39,6 +40,8 @@ const latestMajorUpdates = allMajorUpdates
   ))
   .slice(0, 4);
 const shortDate = (iso: string) => new Intl.DateTimeFormat("en-US", { month: "short", day: "numeric", timeZone: "UTC" }).format(new Date(iso));
+// Phones list two launches so search stays on the first screen; the side column fits four.
+const railRowClass = (index: number) => ["", "", "max-md:hidden", "max-lg:hidden"][index];
 // Day headers in the feed link to the permanent daily page only when one was built.
 const archiveDays = [...new Set(articles.map((article) => utcDayKey(article.published_at)))]
   .filter((day) => day !== UNDATED_DAY)
@@ -123,12 +126,12 @@ const collectionStructuredData = {
   preloadImages={leadArticleLogo && !leadArticleLogo.startsWith("data:") ? [leadArticleLogo] : []}
 >
   <main id="main-content" class="industrial-shell">
-    <section class="industrial-container pb-6 pt-8 md:pb-8 md:pt-10">
+    <section class="industrial-container pb-4 pt-5 md:pb-8 md:pt-10">
       <h1 class="macro-heading masthead-heading">See what changed in AI today.</h1>
-      <p class="mt-3 max-w-4xl text-base leading-relaxed text-text-2 text-pretty md:text-lg">
+      <p class="mt-2 max-w-4xl text-sm leading-normal text-text-2 text-pretty md:mt-3 md:text-lg md:leading-relaxed">
         Announcements from AI labs, model makers, research teams, and agent tools, in the order they were published. No account required.
       </p>
-      <p class="mt-4 flex flex-wrap gap-x-5 gap-y-1 text-sm text-text-2">
+      <p class="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-xs text-text-2 md:mt-4 md:gap-x-5 md:text-sm">
         <span><span class="font-mono tabular-nums text-white">{trackedEntityCount}</span> companies and projects</span>
         <SourceHealthOverview client:load registryActive={activeSourceCount} />
         <span>Stories through <span class="font-mono text-white">{newestLabel}</span></span>
@@ -141,21 +144,22 @@ const collectionStructuredData = {
           <div class="rail-block">
             <div class="rail-head">
               <h2 id="rail-major-heading" class="rail-title">Major updates</h2>
-              <a href="/major-updates/" class="rail-link focus-industrial">All {majorUpdateCount}</a>
+              <a href="/major-updates/" class="rail-link tap-area focus-industrial">All {majorUpdateCount}</a>
             </div>
             <ol class="rail-major-list">
               {latestMajorUpdates.map(({ article }, index) => (
-                <li class={index >= 3 ? "max-lg:hidden" : undefined}>
+                <li class={railRowClass(index)}>
                   <p class="rail-major-meta">
                     <time datetime={article.published_at}>{shortDate(article.published_at)}</time>
                     <span>{article.company}</span>
                   </p>
-                  <a href={articlePath(article.id)} class="focus-industrial"><PublisherText text={article.title} /></a>
+                  <a href={articlePath(article.id)} class="focus-industrial"><PublisherText text={displayHeadline(article)} /></a>
                 </li>
               ))}
             </ol>
             <p class="rail-note">
-              Launches announced by their own makers, picked by a <a href="/major-updates/" class="focus-industrial">published rule</a>. Feeds: <a href="/feed/major.xml" class="focus-industrial">major updates</a>, <a href="/feed.xml" class="focus-industrial">the latest {FEED_ITEM_LIMIT} stories</a>, <a href="/feeds/" class="focus-industrial">by publisher or topic</a>.
+              Launches announced by their own makers, picked by a <a href="/major-updates/" class="focus-industrial">published rule</a>.{" "}
+              <span class="max-md:hidden">Feeds: <a href="/feed/major.xml" class="focus-industrial">major updates</a>, <a href="/feed.xml" class="focus-industrial">the latest {FEED_ITEM_LIMIT} stories</a>, <a href="/feeds/" class="focus-industrial">by publisher or topic</a>.</span>
             </p>
           </div>
         </aside>

@@ -1,6 +1,7 @@
 ---
 import Layout from "../../layouts/Layout.astro";
 import { articlePath } from "../../lib/articleRoutes.js";
+import { displayHeadline } from "../../lib/displayHeadline.js";
 import { allArticles, SITE_URL } from "../../lib/feeds.js";
 
 const PAGE_SIZE = 60;
@@ -51,7 +52,7 @@ const structuredData = {
     itemListElement: pageArticles.map((article, index) => ({
       "@type": "ListItem",
       position: (pageNumber - 1) * PAGE_SIZE + index + 1,
-      name: article.title,
+      name: displayHeadline(article),
       url: `${SITE_URL}${articlePath(article.id)}`,
     })),
   },
@@ -83,7 +84,7 @@ const structuredData = {
               <time class="micro-label tabular-nums text-muted sm:mt-1 sm:block" datetime={article.published_at}>{formatDate(article.published_at)}</time>
             </div>
             <a href={articlePath(article.id)} class="font-bold leading-snug text-white decoration-brand decoration-2 underline-offset-4 transition-colors hover:text-brand-hover hover:underline focus-industrial text-pretty break-words">
-              <span class="sr-only">Story {(pageNumber - 1) * PAGE_SIZE + index + 1}: </span>{article.title}
+              <span class="sr-only">Story {(pageNumber - 1) * PAGE_SIZE + index + 1}: </span>{displayHeadline(article)}
             </a>
           </li>
         ))}

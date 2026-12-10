@@ -2,6 +2,7 @@
 import { URL } from "node:url";
 import { companyLogoAlt, resolveCompanyLogo } from "../lib/companyCatalog.js";
 import { articlePath } from "../lib/articleRoutes.js";
+import { displayHeadline } from "../lib/displayHeadline.js";
 import { groupFeedRows, rowExcerpt, utcClockTime } from "../lib/feedRows.js";
 import { itemTypeLabel } from "../lib/itemTypes.js";
 import { classifyMajorUpdate } from "../lib/majorUpdates.js";
@@ -72,7 +73,7 @@ const sourceDomain = (url: string) => {
                 {row.articles.map((article) => (
                   <li>
                     <time class="feed-time" datetime={article.published_at}>{utcClockTime(article.published_at)}</time>
-                    <a href={articlePath(article.id)} class="feed-version focus-industrial"><PublisherText text={article.title} /></a>
+                    <a href={articlePath(article.id)} class="feed-version focus-industrial"><PublisherText text={displayHeadline(article)} /></a>
                   </li>
                 ))}
               </ul>
@@ -107,11 +108,11 @@ const sourceDomain = (url: string) => {
             <Heading class="feed-title">
               <a href={articlePath(article.id)} class="focus-industrial">
                 {kind === "story" ? (
-                  <PublisherText text={article.title} />
+                  <PublisherText text={displayHeadline(article)} />
                 ) : (
                   <Fragment>
                     {titleNeedsProject(article) && <Fragment><span class="feed-title-project">{article.company}</span>{" "}</Fragment>}
-                    <span class="feed-version"><PublisherText text={article.title} /></span>
+                    <span class="feed-version"><PublisherText text={displayHeadline(article)} /></span>
                   </Fragment>
                 )}
               </a>
@@ -120,7 +121,7 @@ const sourceDomain = (url: string) => {
               <p class="feed-excerpt line-clamp-2"><PublisherText text={excerpt} /></p>
             )}
             {domain && (
-              <a href={article.url} target="_blank" rel="noopener noreferrer" class="feed-source focus-industrial" aria-label={`Original source on ${domain} for “${displayTitle}”`}>
+              <a href={article.url} target="_blank" rel="noopener noreferrer" class="feed-source tap-down focus-industrial" aria-label={`Original source on ${domain} for “${displayTitle}”`}>
                 {domain}
                 <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" aria-hidden="true">
                   <path d="M4.5 2.5h5v5" /><path d="M9.5 2.5 2.5 9.5" />

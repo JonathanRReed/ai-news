@@ -63,7 +63,7 @@ export default function SourceHealthOverview({ registryActive }: { registryActiv
   // added only when it loaded, so an outage never prints a guess.
   return (
     <span aria-live="polite">
-      <a href="/labs/" className="rail-link focus-industrial !text-sm" title={rows ? `Last check ${lastCheckedLabel}` : undefined}>
+      <a href="/labs/" className="rail-link focus-industrial !text-xs md:!text-sm" title={rows ? `Last check ${lastCheckedLabel}` : undefined}>
         <span className="font-mono tabular-nums text-white">{registryActive}</span> active sources
       </a>
       {rows && troubled === 0 && <>, all checked in the last 12 hours</>}
