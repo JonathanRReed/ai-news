@@ -10,8 +10,10 @@ import {
   THIN_ROBOTS,
   articleInSitemap,
   articlePageSeoPlan,
+  characterCount,
 } from "./articlePageSeo.js";
 import { selfArticlePages } from "./articlePages.js";
+import { isInternalReleaseBuild } from "./articleAdmission.js";
 
 const key = (value: string) => value.toLocaleLowerCase("en-US").replace(/[^\p{L}\p{N}]+/gu, " ").trim();
 
@@ -35,7 +37,7 @@ describe("article page SEO across the published cache", () => {
     for (const article of pages) {
       const seo = plan.get(article.id)!;
       expect(seo.title.length).toBeLessThanOrEqual(ARTICLE_TITLE_MAX);
-      expect(seo.description.length).toBeGreaterThanOrEqual(ARTICLE_DESCRIPTION_MIN);
+      expect(characterCount(seo.description)).toBeGreaterThanOrEqual(ARTICLE_DESCRIPTION_MIN);
       expect(seo.description.length).toBeLessThanOrEqual(ARTICLE_DESCRIPTION_MAX);
     }
   });
@@ -52,11 +54,11 @@ describe("article page SEO across the published cache", () => {
     expect(keeper.canonicalId).toBe("757f0cbf-7c60-5405-9bd5-629a9f41a570");
   });
 
-  test("thin pages are noindex, follow and stay out of the sitemap", () => {
+  test("thin pages and operational builds are noindex, follow and stay out of the sitemap", () => {
     for (const article of pages) {
       const seo = plan.get(article.id)!;
       const keeper = plan.get(seo.canonicalId)!;
-      expect(seo.indexable).toBe(keeper.summaryWords >= ARTICLE_INDEX_MIN_WORDS);
+      expect(seo.indexable).toBe(keeper.summaryWords >= ARTICLE_INDEX_MIN_WORDS && !isInternalReleaseBuild(article));
       if (!seo.indexable) {
         expect(seo.robots).toBe(THIN_ROBOTS);
         expect(articleInSitemap(seo, article.id)).toBeFalse();

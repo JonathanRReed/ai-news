@@ -3,12 +3,14 @@ import { articleExcerpt } from "./articleExcerpt.js";
 import { articleMetaDescription, articlePublicationDateLabel, cleanText, truncateAtWord } from "./articleSeo.js";
 import { itemTypeLabel } from "./itemTypes.js";
 import { unavailableArticleSource } from "./articleSourceAvailability.mjs";
+import { isInternalReleaseBuild } from "./articleAdmission.js";
 
 /**
  * Article pages whose publisher excerpt has fewer words than this are kept out of search
  * indexes (`noindex, follow`) and out of the sitemap. The excerpt is the only original text
  * an article page carries, and it is capped at 500 characters, so a page under this line is
- * a headline, a date and a link. Digest, model, entity and hub pages are not affected.
+ * a headline, a date and a link. Operational release builds, which the feed hides, are never
+ * indexed. Digest, model, entity and hub pages are not affected.
  */
 export const ARTICLE_INDEX_MIN_WORDS = 20;
 
@@ -118,11 +120,16 @@ function joinSentence(text: string, sentence: string): string {
   return ENDS_SENTENCE.test(text) ? `${text} ${sentence}` : `${text}. ${sentence}`;
 }
 
+/** Characters as a reader or crawler counts them: an emoji is one, not two UTF-16 units. */
+export function characterCount(value: string): number {
+  return [...value].length;
+}
+
 /** Add whole context sentences until the description reaches the minimum, never past the maximum. */
 function withContext(base: string, context: string[]): string {
-  let description = truncateAtWord(cleanText(base).replace(/\s*Read the original at [^.]+\.$/, ""), ARTICLE_DESCRIPTION_MAX);
+  let description = truncateAtWord(cleanText(base).replace(/\s*Read the original at \S+\.$/, ""), ARTICLE_DESCRIPTION_MAX);
   for (const sentence of context) {
-    if (description.length >= ARTICLE_DESCRIPTION_MIN) break;
+    if (characterCount(description) >= ARTICLE_DESCRIPTION_MIN) break;
     const joined = joinSentence(description, sentence);
     if (joined.length <= ARTICLE_DESCRIPTION_MAX) description = joined;
   }
@@ -267,7 +274,7 @@ export function articlePageSeoPlan(articles: Article[]): Map<string, ArticlePage
   const plan = new Map<string, ArticlePageSeo>();
   for (const article of unique) {
     const canonicalId = canonicals.get(article.id) ?? article.id;
-    const indexable = (words.get(canonicalId) ?? 0) >= ARTICLE_INDEX_MIN_WORDS;
+    const indexable = (words.get(canonicalId) ?? 0) >= ARTICLE_INDEX_MIN_WORDS && !isInternalReleaseBuild(article);
     plan.set(article.id, {
       title: titles.get(article.id)!,
       description: descriptions.get(article.id)!,

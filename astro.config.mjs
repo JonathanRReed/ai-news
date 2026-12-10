@@ -8,6 +8,8 @@ import { articleSourceIdentity } from "./src/lib/articleSourceIdentity.mjs";
 import { admittedArticles } from "./src/lib/articleAdmission.ts";
 import { articleInSitemap, articlePageSeoPlan } from "./src/lib/articlePageSeo.ts";
 import { selfArticlePages } from "./src/lib/articlePages.ts";
+import { digestWeeks } from "./src/lib/digest.ts";
+import { dailyDigests } from "./src/lib/dailyDigest.ts";
 
 const SITE = "https://ai-news.helloworldfirm.com";
 
@@ -27,6 +29,13 @@ function articleUrlInSitemap(page) {
   const id = page.slice(ARTICLE_PREFIX.length).replace(/\/$/, "");
   return articleLastmod.has(page) && articleInSitemap(articleSeoPlan.get(id), id);
 }
+// The newest week and day are also served at /digest/ and /digest/daily/, and name those as canonical.
+const latestWeek = digestWeeks(Infinity)[0]?.week;
+const latestDay = dailyDigests()[0]?.day;
+const deferredDigestUrls = new Set([
+  latestWeek && `${SITE}/digest/${latestWeek}/`,
+  latestDay && `${SITE}/digest/daily/${latestDay}/`,
+].filter(Boolean));
 const articleLastmod = new Map();
 const weekLastmod = new Map();
 const currentSourceIds = new Set(canonicalArticles.map((article) => articleSourceIdentity(article.url)));
@@ -59,7 +68,7 @@ export default defineConfig({
       }
     }),
     sitemap({
-      filter: (page) => !page.startsWith(ARTICLE_PREFIX) || articleUrlInSitemap(page),
+      filter: (page) => !deferredDigestUrls.has(page) && (!page.startsWith(ARTICLE_PREFIX) || articleUrlInSitemap(page)),
       serialize(item) {
         const lastmod = articleLastmod.get(item.url) ?? weekLastmod.get(item.url);
         if (lastmod) item.lastmod = lastmod;
