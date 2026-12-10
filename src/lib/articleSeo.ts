@@ -45,9 +45,12 @@ export function articleMetaDescription(currentArticle: Pick<Article, "title">, c
 }
 
 
+// Static publication labels must not shift with the build machine's timezone.
+const publicationDateFormats = {
+  long: new Intl.DateTimeFormat("en-US", { timeZone: "UTC", month: "long", day: "numeric", year: "numeric" }),
+  short: new Intl.DateTimeFormat("en-US", { timeZone: "UTC", month: "short", day: "numeric", year: "numeric" }),
+};
+
 export function articlePublicationDateLabel(value: string, month: "long" | "short" = "long"): string {
-  // Static publication labels must not shift with the build machine's timezone.
-  return new Intl.DateTimeFormat("en-US", {
-    timeZone: "UTC", month, day: "numeric", year: "numeric",
-  }).format(new Date(value));
+  return publicationDateFormats[month].format(new Date(value));
 }

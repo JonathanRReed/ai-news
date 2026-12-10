@@ -162,11 +162,13 @@ test("retains both Education Report routes with one canonical and the publisher 
     await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", canonical);
     await expect(page.getByRole("heading", { level: 1 })).toHaveText("Education Report: How educators use Claude");
     await expect(page.locator('time[datetime="2025-08-27T00:09:00.000Z"]').first()).toHaveText("August 27, 2025");
+    // The publisher excerpt is under the 20-word index line, so both routes stay crawlable but unindexed.
+    await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", "noindex, follow");
   }
   const sitemap = await page.request.get("/sitemap-0.xml");
   expect(sitemap.status()).toBe(200);
   const xml = await sitemap.text();
-  expect(xml).toContain("/article/23517512-d27f-5bed-8711-af9838e4868a/");
+  expect(xml).not.toContain("/article/23517512-d27f-5bed-8711-af9838e4868a/");
   expect(xml).not.toContain("/article/f625fa71-efb5-5520-a965-d9f94c0a2f0e/");
 });
 
