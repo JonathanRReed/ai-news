@@ -154,3 +154,9 @@ Perplexity and OpenRouter have official SDK release feeds. Their main changelog
 feeds need section URL support. Perplexity also reuses the same monthly URL
 for several entries. Windsurf's changelog redirects to Devin Desktop, whose
 entries also use section URLs. Those changelogs stay on the watchlist.
+
+llama.cpp stays on the watchlist. Every merged commit publishes a numbered
+build such as `b13132`, about seven a day, and no release carries a name. The
+Vercel AI SDK tags every workspace package (`ai@7.1.4`, `@ai-sdk/openai@3.0.2`),
+and LangChain and LangGraph tag Python packages as `name==version`. The feed
+folds those tags into one package release row per project per UTC day.

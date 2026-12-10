@@ -17,6 +17,10 @@ const PRERELEASE_MARKER = /(?:^|[\d._-])(?:alpha|beta|rc|nightly|preview|canary|
 // repeat one release for every workspace package (sdk/core/v0.0.85).
 const AUTOMATION_TAG = /^release-publish\//i;
 const PACKAGE_PATH_TAG = /^[a-z0-9_-]+\/[a-z0-9_/-]*v?\d/i;
+// Python monorepos tag each package as name==version (langchain-core==1.2.0).
+const PYTHON_PACKAGE_TAG = /^[a-z0-9_.-]+==\d/i;
+// Monorepos whose every tag names one workspace package (ai@7.1.4, @ai-sdk/openai@3.0.2).
+const PACKAGE_TAG_SOURCES = new Set(["vercel-ai-sdk-releases"]);
 
 function tagOf(title: string): string {
   // "kosong-0.55.0: chore(release): bump ..." carries the tag before the colon.
@@ -32,7 +36,8 @@ export function isReleaseRecord(article: KindInput): boolean {
 export function recordKind(article: KindInput): RecordKind {
   if (!isReleaseRecord(article)) return "story";
   const tag = tagOf(article.title || "");
-  if (AUTOMATION_TAG.test(tag) || PACKAGE_PATH_TAG.test(tag) || PRERELEASE_MARKER.test(tag)) return "build";
+  if (AUTOMATION_TAG.test(tag) || PACKAGE_PATH_TAG.test(tag) || PYTHON_PACKAGE_TAG.test(tag)
+    || PRERELEASE_MARKER.test(tag) || PACKAGE_TAG_SOURCES.has(article.source_key ?? "")) return "build";
   return "release";
 }
 

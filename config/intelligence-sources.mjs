@@ -106,7 +106,7 @@ export const entities = [
   entity('openrouter', 'OpenRouter', 'provider', 'https://openrouter.ai'),
   entity('ollama', 'Ollama', 'product', 'https://ollama.com'),
   entity('vllm', 'vLLM', 'product', 'https://vllm.ai'),
-  entity('llama-cpp', 'llama.cpp', 'product', 'https://github.com/ggml-org/llama.cpp'),
+  entity('llama-cpp', 'llama.cpp', 'product', 'https://github.com/ggml-org/llama.cpp', 'watchlist', 'Every merged commit publishes a numbered build, about seven a day, and no release carries a name.'),
   entity('reka', 'Reka', 'lab', 'https://reka.ai', 'watchlist', 'The news sitemap omits page dates and its article pages need a date parser.'),
   entity('midjourney', 'Midjourney', 'provider', 'https://www.midjourney.com', 'watchlist', 'The updates feed asks readers to sign in.'),
   entity('safe-superintelligence', 'Safe Superintelligence', 'lab', 'https://ssi.inc', 'watchlist', 'The public site has no verified dated feed or sitemap.'),
@@ -546,7 +546,6 @@ export const sources = [
     ['openrouter-typescript', 'openrouter', 'OpenRouter TypeScript SDK', 'OpenRouterTeam/typescript-sdk'],
     ['ollama', 'ollama', 'Ollama', 'ollama/ollama'],
     ['vllm', 'vllm', 'vLLM', 'vllm-project/vllm'],
-    ['llama-cpp', 'llama-cpp', 'llama.cpp', 'ggml-org/llama.cpp'],
   ].map(([key, entitySlug, name, repo, itemType]) => source({
     sourceKey: key + '-releases',
     entitySlug,

@@ -1,6 +1,6 @@
 import { describe, expect, test } from "bun:test";
 import { feedDayLabel, groupFeedDays, groupFeedRows, rowExcerpt, utcClockTime } from "./feedRows.js";
-import { buildGroupLabel, isReleaseRecord, recordDisplayTitle, recordKind, recordKindLabel } from "./releaseKind.js";
+import { buildFlavor, buildGroupLabel, isReleaseRecord, recordDisplayTitle, recordKind, recordKindLabel } from "./releaseKind.js";
 import type { Article } from "../types/article.js";
 
 function article(id: string, publishedAt: string, company: string, title: string, sourceKey = "example-news"): Article {
@@ -64,6 +64,20 @@ describe("record kinds", () => {
     expect(buildGroupLabel([pkg, pkg])).toBe("2 package releases");
     expect(buildGroupLabel([alpha, alpha, alpha])).toBe("3 pre-release builds");
     expect(buildGroupLabel([pkg, alpha])).toBe("2 builds and package releases");
+  });
+
+  test.each(["langchain-core==1.2.0", "sdk==0.4.15"])("folds the Python package tag %s as a package release", (title) => {
+    const pkg = release("py", "2026-12-08T10:00:00Z", "LangChain", title);
+    expect(recordKind(pkg)).toBe("build");
+    expect(buildFlavor(pkg)).toBe("package");
+  });
+
+  test("folds every tag from a monorepo that tags each package", () => {
+    for (const title of ["ai@7.1.4", "@ai-sdk/openai@3.0.2"]) {
+      const pkg = { ...release("v", "2026-12-08T10:00:00Z", "Vercel AI SDK", title), source_key: "vercel-ai-sdk-releases" };
+      expect(recordKind(pkg)).toBe("build");
+      expect(buildFlavor(pkg)).toBe("package");
+    }
   });
 
   test("names the project in labels when the release tag alone would not", () => {

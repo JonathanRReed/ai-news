@@ -461,9 +461,9 @@
       "slug": "llama-cpp",
       "name": "llama.cpp",
       "entityType": "product",
-      "status": "active",
+      "status": "watchlist",
       "homepageUrl": "https://github.com/ggml-org/llama.cpp",
-      "summary": ""
+      "summary": "Every merged commit publishes a numbered build, about seven a day, and no release carries a name."
     },
     {
       "slug": "reka",
@@ -1666,24 +1666,6 @@
       "name": "vLLM Releases",
       "officialUrl": "https://github.com/vllm-project/vllm",
       "endpointUrl": "https://github.com/vllm-project/vllm/releases.atom",
-      "transportType": "atom",
-      "sourceRole": "releases",
-      "parserKey": "atom",
-      "sourceType": "rss_official",
-      "itemType": "other",
-      "active": true,
-      "archiveOnly": false,
-      "required": false,
-      "verifiedAt": "2026-12-09",
-      "includePaths": [],
-      "allowedHosts": []
-    },
-    {
-      "sourceKey": "llama-cpp-releases",
-      "entitySlug": "llama-cpp",
-      "name": "llama.cpp Releases",
-      "officialUrl": "https://github.com/ggml-org/llama.cpp",
-      "endpointUrl": "https://github.com/ggml-org/llama.cpp/releases.atom",
       "transportType": "atom",
       "sourceRole": "releases",
       "parserKey": "atom",
