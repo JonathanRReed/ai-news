@@ -6,6 +6,8 @@ import sitemap from "@astrojs/sitemap";
 import tailwindcss from "@tailwindcss/vite";
 import { articleSourceIdentity } from "./src/lib/articleSourceIdentity.mjs";
 import { admittedArticles } from "./src/lib/articleAdmission.ts";
+import { articleInSitemap, articlePageSeoPlan } from "./src/lib/articlePageSeo.ts";
+import { selfArticlePages } from "./src/lib/articlePages.ts";
 
 const SITE = "https://ai-news.helloworldfirm.com";
 
@@ -18,6 +20,13 @@ const canonicalArticles = admittedArticles(providerArticles);
 const legacyArticles = JSON.parse(
   readFileSync(new URL("./src/data/legacy-article-records.json", import.meta.url), "utf8")
 );
+// Article pages that are thin (noindex) or name another record as canonical stay out of the sitemap.
+const articleSeoPlan = articlePageSeoPlan(selfArticlePages(providerArticles, legacyArticles));
+const ARTICLE_PREFIX = `${SITE}/article/`;
+function articleUrlInSitemap(page) {
+  const id = page.slice(ARTICLE_PREFIX.length).replace(/\/$/, "");
+  return articleLastmod.has(page) && articleInSitemap(articleSeoPlan.get(id), id);
+}
 const articleLastmod = new Map();
 const weekLastmod = new Map();
 const currentSourceIds = new Set(canonicalArticles.map((article) => articleSourceIdentity(article.url)));
@@ -50,7 +59,7 @@ export default defineConfig({
       }
     }),
     sitemap({
-      filter: (page) => !page.startsWith(`${SITE}/article/`) || articleLastmod.has(page),
+      filter: (page) => !page.startsWith(ARTICLE_PREFIX) || articleUrlInSitemap(page),
       serialize(item) {
         const lastmod = articleLastmod.get(item.url) ?? weekLastmod.get(item.url);
         if (lastmod) item.lastmod = lastmod;

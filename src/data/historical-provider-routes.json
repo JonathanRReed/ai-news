@@ -1,0 +1,3656 @@
+[
+  {
+    "id": "provider-002e28ea09ef00f396",
+    "company": "IBM Research",
+    "url": "https://research.ibm.com/blog/building-the-future-of-computing-together?utm_medium=rss&utm_source=rss",
+    "title": "Building the future of computing, together",
+    "published_at": "2026-04-29T11:00:00.000Z"
+  },
+  {
+    "id": "provider-0190bdbd95db1ec7bb",
+    "company": "NVIDIA AI",
+    "url": "https://developer.nvidia.com/blog/multi-agent-warehouse-ai-command-layer-enables-operational-excellence-and-supply-chain-intelligence/",
+    "title": "Multi-Agent Warehouse AI Command Layer Enables Operational Excellence and Supply Chain Intelligence",
+    "published_at": "2026-01-09T14:00:00.000Z"
+  },
+  {
+    "id": "provider-02cc600aaf2b18ebf0",
+    "company": "Amazon AI",
+    "url": "https://aws.amazon.com/blogs/machine-learning/aws-recognized-as-a-leader-in-the-forrester-wave-ai-infrastructure-solutions-q4-2025/",
+    "title": "AWS recognized as a Leader in The Forrester Wave: AI Infrastructure Solutions, Q4 2025",
+    "published_at": "2026-08-31T19:50:12.000Z"
+  },
+  {
+    "id": "provider-0336dc2118776d9ee6",
+    "company": "Google DeepMind",
+    "url": "https://deepmind.google/blog/gemini-robotics-15-brings-ai-agents-into-the-physical-world/",
+    "title": "Gemini Robotics 1.5 brings AI agents into the physical world",
+    "published_at": "2025-10-23T23:33:58.000Z"
+  },
+  {
+    "id": "provider-03f976edc46a4b9bdb",
+    "company": "Amazon AI",
+    "url": "https://aws.amazon.com/blogs/machine-learning/simplify-model-selection-in-amazon-bedrock-with-the-open-source-model-profiler/",
+    "title": "Simplify model selection in Amazon Bedrock with the open source Model Profiler",
+    "published_at": "2026-07-01T17:46:54.000Z"
+  },
+  {
+    "id": "provider-058c13c5f4ca05814c",
+    "company": "Amazon AI",
+    "url": "https://www.amazon.science/blog/customizing-multiturn-ai-agents-with-reinforcement-learning",
+    "title": "Customizing multiturn AI agents with reinforcement learning",
+    "published_at": "2026-01-13T21:50:01.000Z"
+  },
+  {
+    "id": "provider-060aee7df531c93b2b",
+    "company": "IBM Research",
+    "url": "https://research.ibm.com/blog/qcsc-reference-architecture?utm_medium=rss&utm_source=rss",
+    "title": "Realizing Feynman’s vision for the future of simulation",
+    "published_at": "2026-03-12T04:00:00.000Z"
+  },
+  {
+    "id": "provider-0617b6a24c5354f0d8",
+    "company": "NVIDIA AI",
+    "url": "https://developer.nvidia.com/blog/delivering-massive-performance-leaps-for-mixture-of-experts-inference-on-nvidia-blackwell/",
+    "title": "Delivering Massive Performance Leaps for Mixture of Experts Inference on NVIDIA Blackwell",
+    "published_at": "2026-01-08T19:43:16.000Z"
+  },
+  {
+    "id": "provider-0622d6977177725f6b",
+    "company": "OpenAI",
+    "url": "https://openai.com/academy/customer-success",
+    "title": "ChatGPT for customer success teams",
+    "published_at": "2026-04-10T00:00:00.000Z"
+  },
+  {
+    "id": "provider-071b0ae90f22d46e0e",
+    "company": "NVIDIA AI",
+    "url": "https://developer.nvidia.com/blog/build-ai-ready-knowledge-systems-using-5-essential-multimodal-rag-capabilities/",
+    "title": "Build AI-Ready Knowledge Systems Using 5 Essential Multimodal RAG Capabilities",
+    "published_at": "2026-02-17T18:00:00.000Z"
+  },
+  {
+    "id": "provider-07246156606e32b8ce",
+    "company": "NVIDIA AI",
+    "url": "https://developer.nvidia.com/blog/automating-and-optimizing-financial-signal-discovery-with-multi-agent-systems/",
+    "title": "Automating and Optimizing Financial Signal Discovery with Multi-Agent Systems",
+    "published_at": "2026-05-21T18:31:56.000Z"
+  },
+  {
+    "id": "provider-07a22df592d25943ce",
+    "company": "IBM Research",
+    "url": "https://research.ibm.com/blog/signal-threema-quantum-safe?utm_medium=rss&utm_source=rss",
+    "title": "IBM is working today to secure communication from tomorrow’s quantum risks",
+    "published_at": "2026-03-09T13:00:00.000Z"
+  },
+  {
+    "id": "provider-08069a1c3f7a5ba210",
+    "company": "Amazon AI",
+    "url": "https://aws.amazon.com/blogs/machine-learning/best-practices-for-multi-turn-reinforcement-learning-in-amazon-sagemaker-ai/",
+    "title": "Best practices for multi-turn reinforcement learning in Amazon SageMaker AI",
+    "published_at": "2026-07-02T17:50:23.000Z"
+  },
+  {
+    "id": "provider-086c2686884921241a",
+    "company": "Hugging Face",
+    "url": "https://huggingface.co/blog/CohereLabs/introducing-north-mini-code",
+    "title": "Introducing North Mini Code: Cohere’s First Model For Developers",
+    "published_at": "2026-06-09T15:56:23.000Z"
+  },
+  {
+    "id": "provider-08e5a53b4df9914cee",
+    "company": "NVIDIA AI",
+    "url": "https://developer.nvidia.com/blog/building-for-the-rising-complexity-of-agentic-systems-with-extreme-co-design/",
+    "title": "Building for the Rising Complexity of Agentic Systems with Extreme Co-Design",
+    "published_at": "2026-05-05T15:52:15.000Z"
+  },
+  {
+    "id": "provider-0919ba2eb91128b91e",
+    "company": "IBM Research",
+    "url": "https://research.ibm.com/blog/2025-turing-award?utm_medium=rss&utm_source=rss",
+    "title": "IBM’s Charles H. Bennett earns ACM Turing award",
+    "published_at": "2026-03-18T04:00:00.000Z"
+  },
+  {
+    "id": "provider-093d6f542ec5477596",
+    "company": "Google DeepMind",
+    "url": "https://deepmind.google/blog/try-deep-think-in-the-gemini-app/",
+    "title": "Try Deep Think in the Gemini app",
+    "published_at": "2025-10-23T18:54:19.000Z"
+  },
+  {
+    "id": "provider-09f09c2f53970118e8",
+    "company": "Amazon AI",
+    "url": "https://aws.amazon.com/blogs/machine-learning/embed-a-live-ai-browser-agent-in-your-react-app-with-amazon-bedrock-agentcore/",
+    "title": "Embed a live AI browser agent in your React app with Amazon Bedrock AgentCore",
+    "published_at": "2026-04-09T17:06:07.000Z"
+  },
+  {
+    "id": "provider-0a13b5ee8d1950172d",
+    "company": "NVIDIA AI",
+    "url": "https://developer.nvidia.com/blog/accelerating-llm-and-vlm-inference-for-automotive-and-robotics-with-nvidia-tensorrt-edge-llm/",
+    "title": "Accelerating LLM and VLM Inference for Automotive and Robotics with NVIDIA TensorRT Edge-LLM",
+    "published_at": "2026-01-08T17:28:49.000Z"
+  },
+  {
+    "id": "provider-0ca17fee9d30d3304c",
+    "company": "IBM Research",
+    "url": "https://research.ibm.com/blog/ibm-eth-zurich-next-chapter?utm_medium=rss&utm_source=rss",
+    "title": "IBM Research and ETH Zurich open a new era of innovation",
+    "published_at": "2026-03-31T18:00:00.000Z"
+  },
+  {
+    "id": "provider-0cefece1dcb5c97e36",
+    "company": "NVIDIA AI",
+    "url": "https://developer.nvidia.com/blog/accelerating-data-processing-with-nvidia-multi-instance-gpu-and-numa-node-localization/",
+    "title": "Accelerating Data Processing with NVIDIA Multi-Instance GPU and Locality Domains",
+    "published_at": "2026-02-19T17:30:00.000Z"
+  },
+  {
+    "id": "provider-0d40118f9a43c8f970",
+    "company": "OpenAI",
+    "url": "https://openai.com/index/ai-first-hire-small-business",
+    "title": "AI is becoming a first hire for small businesses",
+    "published_at": "2026-05-25T00:00:00.000Z"
+  },
+  {
+    "id": "provider-0dd51ea16349f6aa86",
+    "company": "NVIDIA AI",
+    "url": "https://developer.nvidia.com/blog/how-to-build-license-compliant-synthetic-data-pipelines-for-ai-model-distillation/",
+    "title": "How to Build License-Compliant Synthetic Data Pipelines for AI Model Distillation",
+    "published_at": "2026-02-05T18:00:00.000Z"
+  },
+  {
+    "id": "provider-0e36102686fe52190e",
+    "company": "Google DeepMind",
+    "url": "https://deepmind.google/blog/how-were-supporting-better-tropical-cyclone-prediction-with-ai/",
+    "title": "How we're supporting better tropical cyclone prediction with AI",
+    "published_at": "2025-06-12T15:00:00.000Z"
+  },
+  {
+    "id": "provider-0eabf24943603e535d",
+    "company": "Google DeepMind",
+    "url": "https://deepmind.google/blog/introducing-codemender-an-ai-agent-for-code-security/",
+    "title": "Introducing CodeMender: an AI agent for code security",
+    "published_at": "2025-10-23T23:05:51.000Z"
+  },
+  {
+    "id": "provider-0ee99f94f238e506f8",
+    "company": "Google DeepMind",
+    "url": "https://deepmind.google/blog/rethinking-how-we-measure-ai-intelligence/",
+    "title": "Rethinking how we measure AI intelligence",
+    "published_at": "2025-10-23T18:52:06.000Z"
+  },
+  {
+    "id": "provider-0ff5dad3187d36b5ee",
+    "company": "Hugging Face",
+    "url": "https://huggingface.co/blog/ibm-granite/granite-4-vision",
+    "title": "Granite 4.0 3B Vision: Compact Multimodal Intelligence for Enterprise Documents",
+    "published_at": "2026-03-31T15:10:41.000Z"
+  },
+  {
+    "id": "provider-101f6e22ba7b31b005",
+    "company": "NVIDIA AI",
+    "url": "https://blogs.nvidia.com/blog/openai-codex-gpt-5-5-ai-agents/",
+    "title": "OpenAI’s New GPT-5.5 Powers Codex on NVIDIA Infrastructure — and NVIDIA Is Already Putting It to Work",
+    "published_at": "2026-04-23T18:57:55.000Z"
+  },
+  {
+    "id": "provider-10c3822bb2c35d6d52",
+    "company": "Amazon AI",
+    "url": "https://aws.amazon.com/blogs/machine-learning/improve-contract-search-accuracy-with-auto-generated-filters-in-amazon-bedrock/",
+    "title": "Improve contract search accuracy with auto-generated filters in Amazon Bedrock",
+    "published_at": "2026-08-18T17:02:52.000Z"
+  },
+  {
+    "id": "provider-1178de48ffffa40365",
+    "company": "NVIDIA AI",
+    "url": "https://developer.nvidia.com/blog/run-nvidia-bionemo-nim-microservices-for-protein-structure-prediction-in-claude-science/",
+    "title": "Run NVIDIA BioNeMo NIM Microservices for Protein Structure Prediction in Claude Science",
+    "published_at": "2026-08-31T16:30:00.000Z"
+  },
+  {
+    "id": "provider-1205d99a4cc08d3a86",
+    "company": "OpenAI",
+    "url": "https://openai.com/index/gpt-5-immunology-mystery",
+    "title": "How GPT-5 helped immunologist Derya Unutmaz solve a 3-year-old mystery",
+    "published_at": "2026-06-23T17:00:00.000Z"
+  },
+  {
+    "id": "provider-12945ebb2ce73c1944",
+    "company": "Amazon AI",
+    "url": "https://aws.amazon.com/blogs/machine-learning/how-cara-pioneers-domain-specific-ai-for-enterprise-insurance-brokerages-with-aws/",
+    "title": "How Cara pioneers domain-specific AI for enterprise insurance brokerages with AWS",
+    "published_at": "2026-06-26T14:42:20.000Z"
+  },
+  {
+    "id": "provider-12964ed1f9c3c42342",
+    "company": "Hugging Face",
+    "url": "https://huggingface.co/blog/custom-cuda-kernels-agent-skills",
+    "title": "Custom Kernels for All from Codex and Claude",
+    "published_at": "2026-02-13T00:00:00.000Z"
+  },
+  {
+    "id": "provider-142defe3e758c26ccd",
+    "company": "NVIDIA AI",
+    "url": "https://blogs.nvidia.com/blog/geforce-now-thursday-samson-a-tyndalston-story/",
+    "title": "Strength and Destiny Collide: ‘Samson: A Tyndalston Story’ Arrives in the Cloud",
+    "published_at": "2026-04-09T13:00:57.000Z"
+  },
+  {
+    "id": "provider-16090863778c305690",
+    "company": "OpenAI",
+    "url": "https://openai.com/index/scaling-codex-to-enterprises-worldwide",
+    "title": "Scaling Codex to enterprises worldwide",
+    "published_at": "2026-04-21T00:00:00.000Z"
+  },
+  {
+    "id": "provider-16689d5f303ca12b3f",
+    "company": "NVIDIA AI",
+    "url": "https://developer.nvidia.com/blog/optimizing-inference-for-long-context-and-large-batch-sizes-with-nvfp4-kv-cache/",
+    "title": "Optimizing Inference for Long Context and Large Batch Sizes with NVFP4 KV Cache",
+    "published_at": "2025-12-08T17:00:00.000Z"
+  },
+  {
+    "id": "provider-16fdf130d880e91186",
+    "company": "NVIDIA AI",
+    "url": "https://blogs.nvidia.com/blog/geforce-now-thursday-steam-summer-sale-2026/",
+    "title": "The Ultimate Summer Sale Pairing: Steam Sale Meets GeForce NOW Discounts",
+    "published_at": "2026-06-25T13:00:34.000Z"
+  },
+  {
+    "id": "provider-173ba251bf3a757979",
+    "company": "OpenAI",
+    "url": "https://openai.com/index/industrial-policy-for-the-intelligence-age",
+    "title": "Industrial policy for the Intelligence Age",
+    "published_at": "2026-06-09T00:00:00.000Z"
+  },
+  {
+    "id": "provider-1797b3f6359c2c5a1d",
+    "company": "Amazon AI",
+    "url": "https://aws.amazon.com/blogs/machine-learning/disaggregated-prefill-and-decode-for-llm-inference-on-sagemaker-hyperpod/",
+    "title": "Disaggregated prefill and decode for LLM inference on SageMaker HyperPod",
+    "published_at": "2026-07-10T15:20:16.000Z"
+  },
+  {
+    "id": "provider-1937c1ac2cbad12d83",
+    "company": "Amazon AI",
+    "url": "https://aws.amazon.com/blogs/machine-learning/build-self-service-aws-health-analytics-to-find-actionable-health-insights-with-ai-agents-powered-by-amazon-bedrock/",
+    "title": "Build self-service AWS Health analytics to find actionable health insights with AI agents powered by Amazon Bedrock",
+    "published_at": "2026-06-25T16:38:12.000Z"
+  },
+  {
+    "id": "provider-193e662e905df72018",
+    "company": "OpenAI",
+    "url": "https://openai.com/index/introducing-new-capabilities-to-gpt-rosalind",
+    "title": "Introducing new capabilities to GPT-Rosalind",
+    "published_at": "2026-06-03T13:15:00.000Z"
+  },
+  {
+    "id": "provider-198bb1d0f6b421aefa",
+    "company": "OpenAI",
+    "url": "https://openai.com/academy/skills",
+    "title": "Using skills",
+    "published_at": "2026-04-10T00:00:00.000Z"
+  },
+  {
+    "id": "provider-1a10764ca4406caba1",
+    "company": "NVIDIA AI",
+    "url": "https://blogs.nvidia.com/blog/power-flexible-ai-factories-energy-grid/",
+    "title": "Blowing Off Steam: How Power-Flexible AI Factories Can Stabilize the Global Energy Grid",
+    "published_at": "2026-03-25T11:00:00.000Z"
+  },
+  {
+    "id": "provider-1a1b2f19c27df407ab",
+    "company": "Amazon AI",
+    "url": "https://aws.amazon.com/blogs/machine-learning/how-amazon-bedrock-catches-ai-generated-phishing/",
+    "title": "How Amazon Bedrock catches AI-generated phishing",
+    "published_at": "2026-07-02T17:55:41.000Z"
+  },
+  {
+    "id": "provider-1b5a523e380dcdf850",
+    "company": "NVIDIA AI",
+    "url": "https://blogs.nvidia.com/blog/financial-institutions-transaction-foundation-models/",
+    "title": "Why Financial Institutions Are Converging on Transaction Foundation Models to Build Their Own Intelligence",
+    "published_at": "2026-06-02T06:00:36.000Z"
+  },
+  {
+    "id": "provider-1b88f6e3b855c42fcc",
+    "company": "Amazon AI",
+    "url": "https://aws.amazon.com/blogs/machine-learning/enrich-your-datasets-with-business-context-migrating-from-legacy-topics-to-semantic-datasets-in-amazon-quick/",
+    "title": "Enrich your datasets with business context: Migrating from legacy Topics to semantic datasets in Amazon Quick",
+    "published_at": "2026-07-07T17:07:57.000Z"
+  },
+  {
+    "id": "provider-1c1f7887b9e378047d",
+    "company": "Hugging Face",
+    "url": "https://huggingface.co/blog/flux-2",
+    "title": "Diffusers welcomes FLUX-2",
+    "published_at": "2025-11-25T00:00:00.000Z"
+  },
+  {
+    "id": "provider-1c820c5224bb61fe0e",
+    "company": "NVIDIA AI",
+    "url": "https://developer.nvidia.com/blog/nvidia-kaggle-grandmasters-win-artificial-general-intelligence-competition/",
+    "title": "NVIDIA Kaggle Grandmasters Win Artificial General Intelligence Competition",
+    "published_at": "2025-12-05T18:00:00.000Z"
+  },
+  {
+    "id": "provider-1ccf1f9ca93e383674",
+    "company": "OpenAI",
+    "url": "https://openai.com/index/choco",
+    "title": "Choco automates food distribution with AI agents",
+    "published_at": "2026-04-27T00:00:00.000Z"
+  },
+  {
+    "id": "provider-1d1e46cdeab5bafe1b",
+    "company": "OpenAI",
+    "url": "https://openai.com/index/advanced-account-security",
+    "title": "Introducing Advanced Account Security",
+    "published_at": "2026-04-30T00:00:00.000Z"
+  },
+  {
+    "id": "provider-1d23e94539b1d41d45",
+    "company": "NVIDIA AI",
+    "url": "https://blogs.nvidia.com/blog/google-cloud-agentic-physical-ai-factories/",
+    "title": "NVIDIA and Google Cloud Collaborate to Advance Agentic and Physical AI",
+    "published_at": "2026-04-22T12:00:42.000Z"
+  },
+  {
+    "id": "provider-1e807cc51d6e0564f0",
+    "company": "OpenAI",
+    "url": "https://openai.com/academy/marketing",
+    "title": "ChatGPT for marketing teams",
+    "published_at": "2026-04-10T00:00:00.000Z"
+  },
+  {
+    "id": "provider-1f3eca02952c97572e",
+    "company": "OpenAI",
+    "url": "https://openai.com/index/introducing-trusted-contact-in-chatgpt",
+    "title": "Introducing Trusted Contact in ChatGPT",
+    "published_at": "2026-05-07T00:00:00.000Z"
+  },
+  {
+    "id": "provider-1f44b7a670b47e8ad6",
+    "company": "Hugging Face",
+    "url": "https://huggingface.co/blog/Tavily/tavily-deep-research",
+    "title": "Building Deep Research: How we Achieved State of the Art",
+    "published_at": "2025-11-24T17:40:14.000Z"
+  },
+  {
+    "id": "provider-1f468797ae6f779d6c",
+    "company": "NVIDIA AI",
+    "url": "https://developer.nvidia.com/blog/nvidia-blackwell-enables-3x-faster-training-and-nearly-2x-training-performance-per-dollar-than-previous-gen-architecture/",
+    "title": "NVIDIA Blackwell Enables 3x Faster Training and Nearly 2x Training Performance Per Dollar than Previous-Gen Architecture",
+    "published_at": "2025-12-11T19:20:31.000Z"
+  },
+  {
+    "id": "provider-1fa83f268f108e5aa5",
+    "company": "Amazon AI",
+    "url": "https://aws.amazon.com/blogs/machine-learning/how-to-build-effective-reward-functions-with-aws-lambda-for-amazon-nova-model-customization/",
+    "title": "How to build effective reward functions with AWS Lambda for Amazon Nova model customization",
+    "published_at": "2026-04-13T16:01:18.000Z"
+  },
+  {
+    "id": "provider-208d46326dc0baa7b0",
+    "company": "Google DeepMind",
+    "url": "https://deepmind.google/blog/using-ai-to-perceive-the-universe-in-greater-depth/",
+    "title": "Using AI to perceive the universe in greater depth",
+    "published_at": "2025-10-24T02:21:07.000Z"
+  },
+  {
+    "id": "provider-211e3d25f80b0b6e82",
+    "company": "Amazon AI",
+    "url": "https://aws.amazon.com/blogs/machine-learning/how-guidesly-built-ai-generated-trip-reports-for-outdoor-guides-on-aws/",
+    "title": "How Guidesly built AI-generated trip reports for outdoor guides on AWS",
+    "published_at": "2026-04-14T18:02:56.000Z"
+  },
+  {
+    "id": "provider-219e429a1dd9ad272e",
+    "company": "NVIDIA AI",
+    "url": "https://developer.nvidia.com/blog/build-with-deepseek-v4-using-nvidia-blackwell-and-gpu-accelerated-endpoints/",
+    "title": "Build with DeepSeek V4 Using NVIDIA Blackwell and GPU-Accelerated Endpoints",
+    "published_at": "2026-04-24T23:29:56.000Z"
+  },
+  {
+    "id": "provider-227eab9fe505f36b1f",
+    "company": "NVIDIA AI",
+    "url": "https://blogs.nvidia.com/blog/nvidia-cloudxr-apple-vision-pro/",
+    "title": "More Than Meets the Eye: NVIDIA RTX-Accelerated Computers Now Connect Directly to Apple Vision Pro",
+    "published_at": "2026-03-17T17:00:58.000Z"
+  },
+  {
+    "id": "provider-2330b6a2d601df8c7e",
+    "company": "Amazon AI",
+    "url": "https://www.amazon.science/nova-ai-challenge/engaging-the-ai-community-through-building-research-and-shared-learning",
+    "title": "Engaging the AI community through building, research, and shared learning",
+    "published_at": "2026-02-02T19:51:40.000Z"
+  },
+  {
+    "id": "provider-23459f10c48e96aa94",
+    "company": "IBM Research",
+    "url": "https://research.ibm.com/blog/ponder-this-april-2026?utm_medium=rss&utm_source=rss",
+    "title": "Ponder This Challenge - April 2026 - The Unlabeled Clock",
+    "published_at": "2026-03-31T22:00:00.000Z"
+  },
+  {
+    "id": "provider-23e81826c8831c08b2",
+    "company": "NVIDIA AI",
+    "url": "https://developer.nvidia.com/blog/nvidia-verified-agent-skills-provide-capability-governance-for-ai-agents/",
+    "title": "NVIDIA-Verified Agent Skills Provide Capability Governance for AI Agents",
+    "published_at": "2026-05-19T23:40:45.000Z"
+  },
+  {
+    "id": "provider-24760c3328b4fb1f17",
+    "company": "NVIDIA AI",
+    "url": "https://blogs.nvidia.com/blog/spectrum-x-ethernet-mrc/",
+    "title": "NVIDIA Spectrum-X — the Open, AI-Native Ethernet Fabric — Sets the Standard for Gigascale AI, Now With MRC",
+    "published_at": "2026-05-06T11:30:20.000Z"
+  },
+  {
+    "id": "provider-249122d80d285ad170",
+    "company": "Google DeepMind",
+    "url": "https://deepmind.google/blog/introducing-veo-31-and-advanced-creative-capabilities/",
+    "title": "Introducing Veo 3.1 and advanced creative capabilities",
+    "published_at": "2025-10-23T18:38:55.000Z"
+  },
+  {
+    "id": "provider-24acf98cf907a4b1b5",
+    "company": "OpenAI",
+    "url": "https://openai.com/academy/responsible-and-safe-use",
+    "title": "Responsible and safe use of AI",
+    "published_at": "2026-04-10T00:00:00.000Z"
+  },
+  {
+    "id": "provider-251155d7eb6515df65",
+    "company": "OpenAI",
+    "url": "https://openai.com/index/cybersecurity-in-the-intelligence-age",
+    "title": "Cybersecurity in the Intelligence Age",
+    "published_at": "2026-04-29T04:00:00.000Z"
+  },
+  {
+    "id": "provider-2552a45546c9c6aea8",
+    "company": "OpenAI",
+    "url": "https://openai.com/academy/brainstorming",
+    "title": "Brainstorming with ChatGPT",
+    "published_at": "2026-04-10T00:00:00.000Z"
+  },
+  {
+    "id": "provider-256bfba08685205325",
+    "company": "Amazon AI",
+    "url": "https://aws.amazon.com/blogs/machine-learning/deploying-multi-turn-rl-infrastructure-for-amazon-nova-on-amazon-sagemaker-hyperpod/",
+    "title": "Deploying Multi-Turn RL Infrastructure for Amazon Nova on Amazon SageMaker HyperPod",
+    "published_at": "2026-07-06T16:58:13.000Z"
+  },
+  {
+    "id": "provider-25c94c4871b76fa23e",
+    "company": "OpenAI",
+    "url": "https://openai.com/index/mrc-supercomputer-networking",
+    "title": "Unlocking large scale AI training networks with MRC (Multipath Reliable Connection)",
+    "published_at": "2026-05-05T10:00:00.000Z"
+  },
+  {
+    "id": "provider-26183130f5fff47b79",
+    "company": "Amazon AI",
+    "url": "https://aws.amazon.com/blogs/machine-learning/building-and-connecting-a-production-ready-ecommerce-mcp-server-using-amazon-bedrock-agentcore-and-mistral-ai-studio/",
+    "title": "Building and connecting a production-ready ecommerce MCP server using Amazon Bedrock AgentCore and Mistral AI Studio",
+    "published_at": "2026-07-08T16:51:35.000Z"
+  },
+  {
+    "id": "provider-262660405e68f09a36",
+    "company": "Amazon AI",
+    "url": "https://aws.amazon.com/blogs/machine-learning/introducing-claude-sonnet-5-on-aws-anthropics-most-capable-sonnet-model/",
+    "title": "Introducing Claude Sonnet 5 on AWS: Anthropic’s most capable Sonnet model",
+    "published_at": "2026-06-30T18:40:09.000Z"
+  },
+  {
+    "id": "provider-2629dba74e71e99aa1",
+    "company": "Hugging Face",
+    "url": "https://huggingface.co/blog/deepseekv4",
+    "title": "DeepSeek-V4: a million-token context that agents can actually use",
+    "published_at": "2026-04-24T00:00:00.000Z"
+  },
+  {
+    "id": "provider-26ee2c34775027eab4",
+    "company": "Amazon AI",
+    "url": "https://aws.amazon.com/blogs/machine-learning/monitoring-discriminative-ml-models-using-amazon-sagemaker-ai-with-mlflow/",
+    "title": "Monitoring discriminative ML models using Amazon SageMaker AI with MLflow",
+    "published_at": "2026-07-07T16:49:09.000Z"
+  },
+  {
+    "id": "provider-27a12d1637655edccc",
+    "company": "NVIDIA AI",
+    "url": "https://blogs.nvidia.com/blog/nvidia-and-partners-build-in-america-for-america/",
+    "title": "NVIDIA and Partners Build in America, for America",
+    "published_at": "2026-08-05T13:00:47.000Z"
+  },
+  {
+    "id": "provider-288a392308aaa11f7f",
+    "company": "Amazon AI",
+    "url": "https://aws.amazon.com/blogs/machine-learning/how-ktern-ai-built-agentic-ai-for-sap-on-amazon-bedrock-agentcore/",
+    "title": "How KTern.AI built agentic AI for SAP on Amazon Bedrock AgentCore",
+    "published_at": "2026-07-10T15:23:25.000Z"
+  },
+  {
+    "id": "provider-28cd714600ef629662",
+    "company": "NVIDIA AI",
+    "url": "https://blogs.nvidia.com/blog/lowest-token-cost-ai-factories/",
+    "title": "Rethinking AI TCO: Why Cost per Token Is the Only Metric That Matters",
+    "published_at": "2026-04-15T15:00:26.000Z"
+  },
+  {
+    "id": "provider-28dcaaba9a7c6867a2",
+    "company": "NVIDIA AI",
+    "url": "https://developer.nvidia.com/blog/24-7-simulation-loops-how-agentic-ai-keeps-subsurface-engineering-moving/",
+    "title": "24/7 Simulation Loops: How Agentic AI Keeps Subsurface Engineering Moving",
+    "published_at": "2026-04-28T15:00:00.000Z"
+  },
+  {
+    "id": "provider-28ffae92c26d3dd500",
+    "company": "OpenAI",
+    "url": "https://openai.com/index/singular-bank",
+    "title": "Singular Bank helps bankers move fast with ChatGPT and Codex",
+    "published_at": "2026-05-06T00:00:00.000Z"
+  },
+  {
+    "id": "provider-290f63d136af753ab5",
+    "company": "OpenAI",
+    "url": "https://openai.com/index/travelers",
+    "title": "Travelers deploys AI-powered claims countrywide with OpenAI",
+    "published_at": "2026-06-02T12:00:00.000Z"
+  },
+  {
+    "id": "provider-2c2d96b4d131e4ff40",
+    "company": "Hugging Face",
+    "url": "https://huggingface.co/blog/liberate-your-openclaw",
+    "title": "Liberate your OpenClaw",
+    "published_at": "2026-03-27T00:00:00.000Z"
+  },
+  {
+    "id": "provider-2c3232e839c399c351",
+    "company": "NVIDIA AI",
+    "url": "https://blogs.nvidia.com/blog/geforce-now-thursday-pragmata/",
+    "title": "No Need for Space Gear — Capcom’s ‘PRAGMATA’ Joins GeForce NOW on Launch Day",
+    "published_at": "2026-04-16T13:00:11.000Z"
+  },
+  {
+    "id": "provider-2c4e069977abfc77a6",
+    "company": "Hugging Face",
+    "url": "https://huggingface.co/blog/safetensors-joins-pytorch-foundation",
+    "title": "Safetensors is Joining the PyTorch Foundation",
+    "published_at": "2026-04-08T00:00:00.000Z"
+  },
+  {
+    "id": "provider-2c692b140c8b4635c4",
+    "company": "Google DeepMind",
+    "url": "https://deepmind.google/blog/gemini-25-updates-to-our-family-of-thinking-models/",
+    "title": "Gemini 2.5: Updates to our family of thinking models",
+    "published_at": "2025-06-17T16:00:00.000Z"
+  },
+  {
+    "id": "provider-2d6a36c378664dc2a6",
+    "company": "Amazon AI",
+    "url": "https://aws.amazon.com/blogs/machine-learning/accelerate-protein-design-with-boltzgen-on-amazon-sagemaker-ai/",
+    "title": "Accelerate protein design with BoltzGen on Amazon SageMaker AI",
+    "published_at": "2026-07-01T17:44:08.000Z"
+  },
+  {
+    "id": "provider-2d6c62dcc6dae49240",
+    "company": "Amazon AI",
+    "url": "https://aws.amazon.com/blogs/machine-learning/building-agentic-ai-applications-with-a-modern-data-mesh-strategy-on-aws/",
+    "title": "Building agentic AI applications with a modern data mesh strategy on AWS",
+    "published_at": "2026-06-25T16:35:07.000Z"
+  },
+  {
+    "id": "provider-2e943a65230d35782b",
+    "company": "Hugging Face",
+    "url": "https://huggingface.co/blog/tiiuae/emirati-benchmarks",
+    "title": "Alyah ⭐️: Toward Robust Evaluation of Emirati Dialect Capabilities in Arabic LLMs",
+    "published_at": "2026-01-27T10:26:42.000Z"
+  },
+  {
+    "id": "provider-2f0edb64ffa01a1d74",
+    "company": "Amazon AI",
+    "url": "https://aws.amazon.com/blogs/machine-learning/embed-the-world-multimodal-ai-for-searchable-aerial-imagery-at-scale/",
+    "title": "Embed the world: Multimodal AI for searchable aerial imagery at scale",
+    "published_at": "2026-06-22T16:32:15.000Z"
+  },
+  {
+    "id": "provider-2f84dc8ba78b47d4b1",
+    "company": "Amazon AI",
+    "url": "https://aws.amazon.com/blogs/machine-learning/build-an-agentic-ai-healthcare-claims-pipeline-with-amazon-bedrock-and-aws-healthlake/",
+    "title": "Build an agentic AI healthcare claims pipeline with Amazon Bedrock and AWS HealthLake",
+    "published_at": "2026-06-29T17:36:34.000Z"
+  },
+  {
+    "id": "provider-2f9edb7852e110ee09",
+    "company": "NVIDIA AI",
+    "url": "https://developer.nvidia.com/blog/open-source-ai-tool-upgrades-speed-up-llm-and-diffusion-models-on-nvidia-rtx-pcs/",
+    "title": "Open Source AI Tool Upgrades Speed Up LLM and Diffusion Models on NVIDIA RTX PCs",
+    "published_at": "2026-01-06T05:30:00.000Z"
+  },
+  {
+    "id": "provider-2fcff6535203747d1c",
+    "company": "NVIDIA AI",
+    "url": "https://developer.nvidia.com/blog/how-nvidia-extreme-hardware-software-co-design-delivered-a-large-inference-boost-for-sarvam-ais-sovereign-models/",
+    "title": "How NVIDIA Extreme Hardware-Software Co-Design Delivered a Large Inference Boost for Sarvam AI’s Sovereign Models",
+    "published_at": "2026-02-18T16:00:00.000Z"
+  },
+  {
+    "id": "provider-304054e631c6bfda65",
+    "company": "NVIDIA AI",
+    "url": "https://blogs.nvidia.com/blog/nvidia-aws-ai-production-scale/",
+    "title": "NVIDIA and AWS Collaborate to Bring AI to Production at Scale",
+    "published_at": "2026-06-24T00:05:37.000Z"
+  },
+  {
+    "id": "provider-30df7d25061c4087f0",
+    "company": "OpenAI",
+    "url": "https://openai.com/index/introducing-gpt-rosalind",
+    "title": "Introducing GPT-Rosalind for life sciences research",
+    "published_at": "2026-04-16T01:00:00.000Z"
+  },
+  {
+    "id": "provider-31720d6e42a3e1d3bb",
+    "company": "Amazon AI",
+    "url": "https://aws.amazon.com/blogs/machine-learning/automating-customer-retention-workflows-in-amazon-quick/",
+    "title": "Automating customer retention workflows in Amazon Quick",
+    "published_at": "2026-07-29T15:24:21.000Z"
+  },
+  {
+    "id": "provider-317dbeb8a0686da399",
+    "company": "Google DeepMind",
+    "url": "https://deepmind.google/blog/how-a-gemma-model-helped-discover-a-new-potential-cancer-therapy-pathway/",
+    "title": "How a Gemma model helped discover a new potential cancer therapy pathway",
+    "published_at": "2025-10-23T18:22:55.000Z"
+  },
+  {
+    "id": "provider-31b2735b7d5939a7ac",
+    "company": "Amazon AI",
+    "url": "https://aws.amazon.com/blogs/machine-learning/control-agent-behaviors-and-cost-beyond-a-single-action-new-capabilities-in-amazon-bedrock-agentcore/",
+    "title": "Control agent behaviors and cost beyond a single action: new capabilities in Amazon Bedrock AgentCore",
+    "published_at": "2026-08-06T16:43:19.000Z"
+  },
+  {
+    "id": "provider-32563ca1a926ba3e20",
+    "company": "NVIDIA AI",
+    "url": "https://blogs.nvidia.com/blog/cvpr-research-grasping-driving-agent-training/",
+    "title": "NVIDIA Research Unlocks Advanced Grasping, Smarter Autonomous Driving and Agent Training at Scale",
+    "published_at": "2026-06-03T15:00:57.000Z"
+  },
+  {
+    "id": "provider-326cab39e546ba6bd5",
+    "company": "NVIDIA AI",
+    "url": "https://blogs.nvidia.com/blog/nairr-scientific-research-ai-infrastructure/",
+    "title": "NAIRR Science Program Reshapes Scientific Research, Powered by NVIDIA AI Infrastructure",
+    "published_at": "2026-06-22T13:00:38.000Z"
+  },
+  {
+    "id": "provider-336c88982301da159c",
+    "company": "Amazon AI",
+    "url": "https://aws.amazon.com/blogs/machine-learning/evaluate-your-amazon-nova-sonic-voice-agent-at-scale-no-microphone-required/",
+    "title": "Evaluate your Amazon Nova Sonic voice agent at scale, no microphone required",
+    "published_at": "2026-06-08T15:57:45.000Z"
+  },
+  {
+    "id": "provider-341e4bd598e9443ff0",
+    "company": "Hugging Face",
+    "url": "https://huggingface.co/blog/ggml-org/model-management-in-llamacpp",
+    "title": "New in llama.cpp: Model Management",
+    "published_at": "2025-12-11T15:47:44.000Z"
+  },
+  {
+    "id": "provider-3484066e5926245d9b",
+    "company": "OpenAI",
+    "url": "https://openai.com/index/codex-maxxing-long-running-work",
+    "title": "Codex-maxxing for long-running work",
+    "published_at": "2026-06-22T00:00:00.000Z"
+  },
+  {
+    "id": "provider-3542079a5b168561e4",
+    "company": "NVIDIA AI",
+    "url": "https://developer.nvidia.com/blog/new-software-and-model-optimizations-supercharge-nvidia-dgx-spark/",
+    "title": "New Software and Model Optimizations Supercharge NVIDIA DGX Spark",
+    "published_at": "2026-01-05T22:50:43.000Z"
+  },
+  {
+    "id": "provider-35510e9c8b4ca3847f",
+    "company": "Amazon AI",
+    "url": "https://aws.amazon.com/blogs/machine-learning/how-outpost-vfx-uses-aws-to-accelerate-ai-model-training-for-visual-effects/",
+    "title": "How Outpost VFX Uses AWS to Accelerate AI Model Training for Visual Effects",
+    "published_at": "2026-06-30T16:37:09.000Z"
+  },
+  {
+    "id": "provider-357eb4ea51606c2e94",
+    "company": "Amazon AI",
+    "url": "https://aws.amazon.com/blogs/machine-learning/build-an-agentic-incident-triage-assistant-with-amazon-quick-and-new-relic/",
+    "title": "Build an agentic incident triage assistant with Amazon Quick and New Relic",
+    "published_at": "2026-06-09T16:10:37.000Z"
+  },
+  {
+    "id": "provider-35b5d4155de72a3c4e",
+    "company": "OpenAI",
+    "url": "https://openai.com/academy/codex-settings",
+    "title": "Codex settings",
+    "published_at": "2026-04-23T10:00:00.000Z"
+  },
+  {
+    "id": "provider-3605f5b5aacd32c091",
+    "company": "Amazon AI",
+    "url": "https://aws.amazon.com/blogs/machine-learning/halliburton-enhances-seismic-workflow-creation-with-amazon-bedrock-and-generative-ai/",
+    "title": "Halliburton enhances seismic workflow creation with Amazon Bedrock and Generative AI",
+    "published_at": "2026-05-08T13:20:30.000Z"
+  },
+  {
+    "id": "provider-363abff33901e27e34",
+    "company": "Hugging Face",
+    "url": "https://huggingface.co/blog/tiiuae/falcon-perception",
+    "title": "Falcon Perception",
+    "published_at": "2026-04-01T07:13:20.000Z"
+  },
+  {
+    "id": "provider-3715cf7f58bfe36b10",
+    "company": "Google DeepMind",
+    "url": "https://deepmind.google/blog/alphagenome-ai-for-better-understanding-the-genome/",
+    "title": "AlphaGenome: AI for better understanding the genome",
+    "published_at": "2025-06-25T13:59:00.000Z"
+  },
+  {
+    "id": "provider-37626dff59575ae14d",
+    "company": "IBM Research",
+    "url": "https://research.ibm.com/blog/dallara-ai-accelerated-simulation?utm_medium=rss&utm_source=rss",
+    "title": "AI-powered design comes to high-speed racing",
+    "published_at": "2026-04-30T10:00:00.000Z"
+  },
+  {
+    "id": "provider-3764de8d24abb27b1d",
+    "company": "Amazon AI",
+    "url": "https://aws.amazon.com/blogs/machine-learning/streaming-benchmark-and-recommendation-results-to-mlflow-with-amazon-sagemaker-ai/",
+    "title": "Streaming benchmark and recommendation results to MLflow with Amazon SageMaker AI",
+    "published_at": "2026-07-06T16:53:38.000Z"
+  },
+  {
+    "id": "provider-37c7e34e69f50d2eec",
+    "company": "OpenAI",
+    "url": "https://openai.com/index/supporting-california-bill-advance-ai-youth-safety",
+    "title": "OpenAI supports California’s bill to advance youth AI safety",
+    "published_at": "2026-08-31T07:00:00.000Z"
+  },
+  {
+    "id": "provider-398c2d570b7836dddc",
+    "company": "IBM Research",
+    "url": "https://research.ibm.com/blog/donating-llm-d-to-the-cloud-native-computing-foundation?utm_medium=rss&utm_source=rss",
+    "title": "Donating llm-d to the Cloud Native Computing Foundation",
+    "published_at": "2026-03-24T08:00:00.000Z"
+  },
+  {
+    "id": "provider-39f735ce16de389900",
+    "company": "Amazon AI",
+    "url": "https://aws.amazon.com/blogs/machine-learning/nova-forge-sdk-series-part-2-practical-guide-to-fine-tune-nova-models-using-data-mixing-capabilities/",
+    "title": "Nova Forge SDK series part 2: Practical guide to fine-tune Nova models using data mixing capabilities",
+    "published_at": "2026-04-17T17:27:40.000Z"
+  },
+  {
+    "id": "provider-3a52c932bb52523b4b",
+    "company": "OpenAI",
+    "url": "https://openai.com/index/endava-frontiers",
+    "title": "How Endava is redesigning software delivery around AI agents",
+    "published_at": "2026-06-04T12:00:00.000Z"
+  },
+  {
+    "id": "provider-3bbbcbb111fb651fe3",
+    "company": "Amazon AI",
+    "url": "https://aws.amazon.com/blogs/machine-learning/optimize-blueprint-extraction-accuracy-in-amazon-bedrock-data-automation/",
+    "title": "Optimize blueprint extraction accuracy in Amazon Bedrock Data Automation",
+    "published_at": "2026-06-11T15:11:56.000Z"
+  },
+  {
+    "id": "provider-3c8c97672aa19501f7",
+    "company": "Hugging Face",
+    "url": "https://huggingface.co/blog/waypoint-1",
+    "title": "Introducing Waypoint-1: Real-time interactive video diffusion from Overworld",
+    "published_at": "2026-01-20T00:00:00.000Z"
+  },
+  {
+    "id": "provider-3d4b2d4fa1d50dd9c4",
+    "company": "OpenAI",
+    "url": "https://openai.com/index/introducing-chatgpt-images-2-0",
+    "title": "Introducing ChatGPT Images 2.0",
+    "published_at": "2026-04-21T12:00:00.000Z"
+  },
+  {
+    "id": "provider-3dd0f9e8d1806b69f7",
+    "company": "Amazon AI",
+    "url": "https://www.amazon.science/blog/how-ai-is-changing-the-nature-of-mathematical-research",
+    "title": "How AI is changing the nature of mathematical research",
+    "published_at": "2026-03-09T17:55:47.000Z"
+  },
+  {
+    "id": "provider-3e7aa9bec8c0cb22da",
+    "company": "OpenAI",
+    "url": "https://openai.com/academy/codex-automations",
+    "title": "Automations",
+    "published_at": "2026-04-23T10:00:00.000Z"
+  },
+  {
+    "id": "provider-3fd7ffcbcba4b0ce19",
+    "company": "Google DeepMind",
+    "url": "https://deepmind.google/blog/mapping-modeling-and-understanding-nature-with-ai/",
+    "title": "Mapping, modeling, and understanding nature with AI",
+    "published_at": "2025-11-05T16:59:46.000Z"
+  },
+  {
+    "id": "provider-40c5c27c0e71d12bd4",
+    "company": "Amazon AI",
+    "url": "https://aws.amazon.com/blogs/machine-learning/create-rich-custom-tooltips-in-amazon-quick-sight/",
+    "title": "Create rich, custom tooltips in Amazon Quick Sight",
+    "published_at": "2026-04-15T15:22:53.000Z"
+  },
+  {
+    "id": "provider-41122b3642227f6529",
+    "company": "NVIDIA AI",
+    "url": "https://blogs.nvidia.com/blog/eco-wave-power-ai-digital-twins/",
+    "title": "Eco Wave Power Turns Waves Into Watts With NVIDIA AI Infrastructure and Digital Twins",
+    "published_at": "2026-06-22T13:00:13.000Z"
+  },
+  {
+    "id": "provider-413b6224c8f2540224",
+    "company": "OpenAI",
+    "url": "https://openai.com/index/core-dump-epidemiology-data-infrastructure-bug",
+    "title": "Core dump epidemiology: fixing an 18-year-old bug",
+    "published_at": "2026-06-30T00:00:00.000Z"
+  },
+  {
+    "id": "provider-423a14fda4666bfb62",
+    "company": "Amazon AI",
+    "url": "https://aws.amazon.com/blogs/machine-learning/build-observable-enterprise-agentic-retrieval-using-managed-amazon-bedrock-knowledge-base-with-aws-cloudformation/",
+    "title": "Build observable enterprise agentic retrieval using Managed Amazon Bedrock Knowledge Base with AWS CloudFormation",
+    "published_at": "2026-08-31T19:08:45.000Z"
+  },
+  {
+    "id": "provider-42510b507e24ee4189",
+    "company": "Amazon AI",
+    "url": "https://aws.amazon.com/blogs/machine-learning/introducing-os-level-actions-in-amazon-bedrock-agentcore-browser/",
+    "title": "Introducing OS Level Actions in Amazon Bedrock AgentCore Browser",
+    "published_at": "2026-05-05T16:54:35.000Z"
+  },
+  {
+    "id": "provider-4277e51261d55d6a5c",
+    "company": "Amazon AI",
+    "url": "https://aws.amazon.com/blogs/machine-learning/introducing-claude-platform-on-aws-anthropics-native-platform-through-your-aws-account/",
+    "title": "Introducing Claude Platform on AWS: Anthropic’s native platform, through your AWS account",
+    "published_at": "2026-05-11T18:43:03.000Z"
+  },
+  {
+    "id": "provider-43088e8d0e046e767d",
+    "company": "Amazon AI",
+    "url": "https://aws.amazon.com/blogs/machine-learning/build-a-serverless-image-editing-agent-with-amazon-bedrock-agentcore-harness/",
+    "title": "Build a serverless image editing agent with Amazon Bedrock AgentCore harness",
+    "published_at": "2026-07-07T16:51:29.000Z"
+  },
+  {
+    "id": "provider-43722fa141362bf1b0",
+    "company": "OpenAI",
+    "url": "https://openai.com/index/hyatt-advances-ai-with-chatgpt-enterprise",
+    "title": "OpenAI helps Hyatt advance AI among colleagues",
+    "published_at": "2026-04-20T00:00:00.000Z"
+  },
+  {
+    "id": "provider-43ccbeec5e332d14f0",
+    "company": "Amazon AI",
+    "url": "https://www.amazon.science/blog/why-a-12-year-old-forecasting-paper-has-stood-the-test-of-time",
+    "title": "Why a 12-year-old forecasting paper has stood the test of time",
+    "published_at": "2026-02-17T14:00:00.000Z"
+  },
+  {
+    "id": "provider-47bf7e22d29459f96a",
+    "company": "OpenAI",
+    "url": "https://openai.com/index/daybreak-securing-the-world",
+    "title": "Daybreak: Tools for securing every organization in the world",
+    "published_at": "2026-06-22T10:00:00.000Z"
+  },
+  {
+    "id": "provider-48a3ec70dd638088ab",
+    "company": "Amazon AI",
+    "url": "https://aws.amazon.com/blogs/machine-learning/securing-ai-agents-how-aws-and-cisco-ai-defense-scale-mcp-and-a2a-deployments/",
+    "title": "Securing AI agents: How AWS and Cisco AI Defense scale MCP and A2A deployments",
+    "published_at": "2026-05-13T17:33:16.000Z"
+  },
+  {
+    "id": "provider-48fd67c531c5a84779",
+    "company": "OpenAI",
+    "url": "https://openai.com/academy/search-and-deep-research",
+    "title": "Research with ChatGPT",
+    "published_at": "2026-04-10T00:00:00.000Z"
+  },
+  {
+    "id": "provider-49c338e18f5ac6bbbc",
+    "company": "NVIDIA AI",
+    "url": "https://blogs.nvidia.com/blog/liquid-cooling-ai-factories/",
+    "title": "Hotter Than a Hot Tub: The 45°C Breakthrough to Cool AI’s Biggest Machines",
+    "published_at": "2026-06-22T05:00:22.000Z"
+  },
+  {
+    "id": "provider-4a18d3ad9f4b7d707a",
+    "company": "Hugging Face",
+    "url": "https://huggingface.co/blog/nvidia/nemotron-3-nano-evaluation-recipe",
+    "title": "The Open Evaluation Standard: Benchmarking NVIDIA Nemotron 3 Nano with NeMo Evaluator",
+    "published_at": "2025-12-17T13:22:18.000Z"
+  },
+  {
+    "id": "provider-4ad03184eee4ac1b97",
+    "company": "OpenAI",
+    "url": "https://openai.com/academy/working-with-files",
+    "title": "Working with files in ChatGPT",
+    "published_at": "2026-04-10T00:00:00.000Z"
+  },
+  {
+    "id": "provider-4b57d2f7068b1dea36",
+    "company": "Amazon AI",
+    "url": "https://aws.amazon.com/blogs/machine-learning/spring-ai-sdk-for-amazon-bedrock-agentcore-is-now-generally-available/",
+    "title": "Spring AI SDK for Amazon Bedrock AgentCore is now Generally Available",
+    "published_at": "2026-04-14T12:40:47.000Z"
+  },
+  {
+    "id": "provider-4c49a1dbecf8578096",
+    "company": "OpenAI",
+    "url": "https://openai.com/index/economic-research-exchange",
+    "title": "Introducing the OpenAI Economic Research Exchange",
+    "published_at": "2026-06-08T00:00:00.000Z"
+  },
+  {
+    "id": "provider-4d1b154784510023c0",
+    "company": "OpenAI",
+    "url": "https://openai.com/index/notion",
+    "title": "What Codex unlocks for Notion",
+    "published_at": "2026-06-09T10:00:00.000Z"
+  },
+  {
+    "id": "provider-4e0491b0f0ae0995eb",
+    "company": "Amazon AI",
+    "url": "https://aws.amazon.com/blogs/machine-learning/fine-tune-amazon-nova-models-for-accurate-email-data-extraction/",
+    "title": "Fine-tune Amazon Nova models for accurate email data extraction",
+    "published_at": "2026-06-30T16:26:48.000Z"
+  },
+  {
+    "id": "provider-4eb81fd7834d9b7b1e",
+    "company": "Amazon AI",
+    "url": "https://aws.amazon.com/blogs/machine-learning/overcoming-reward-signal-challenges-verifiable-rewards-based-reinforcement-learning-with-grpo-on-sagemaker-ai/",
+    "title": "Overcoming reward signal challenges: Verifiable rewards-based reinforcement learning with GRPO on SageMaker AI",
+    "published_at": "2026-05-07T15:53:30.000Z"
+  },
+  {
+    "id": "provider-4f8da8f6df1c7f8266",
+    "company": "IBM Research",
+    "url": "https://research.ibm.com/blog/granite-4-1-ai-foundation-models?utm_medium=rss&utm_source=rss",
+    "title": "Introducing the IBM Granite 4.1 family of models",
+    "published_at": "2026-04-29T15:00:00.000Z"
+  },
+  {
+    "id": "provider-505b5bfc40647c9493",
+    "company": "NVIDIA AI",
+    "url": "https://developer.nvidia.com/blog/topping-the-gpu-mode-kernel-leaderboard-with-nvidia-cuda-compute/",
+    "title": "Topping the GPU MODE Kernel Leaderboard with NVIDIA cuda.compute",
+    "published_at": "2026-02-18T17:00:00.000Z"
+  },
+  {
+    "id": "provider-50b1b9a59e7239fc84",
+    "company": "Hugging Face",
+    "url": "https://huggingface.co/blog/trl-v1",
+    "title": "TRL v1.0: Post-Training Library Built to Move with the Field",
+    "published_at": "2026-03-31T00:00:00.000Z"
+  },
+  {
+    "id": "provider-50b9a17ad2d950da45",
+    "company": "Amazon AI",
+    "url": "https://aws.amazon.com/blogs/machine-learning/best-practices-to-run-inference-on-amazon-sagemaker-hyperpod/",
+    "title": "Best practices to run inference on Amazon SageMaker HyperPod",
+    "published_at": "2026-04-14T18:09:22.000Z"
+  },
+  {
+    "id": "provider-511ab3a14c077aa0bc",
+    "company": "OpenAI",
+    "url": "https://openai.com/index/using-codex-to-simulate-black-holes",
+    "title": "How an astrophysicist uses Codex to help simulate black holes",
+    "published_at": "2026-06-11T00:00:00.000Z"
+  },
+  {
+    "id": "provider-51202cf84b2250b36e",
+    "company": "NVIDIA AI",
+    "url": "https://blogs.nvidia.com/blog/nvidia-vera-cpu-los-alamos-national-laboratory/",
+    "title": "NVIDIA Vera CPU Opens the Way for Agentic Scientific AI at Los Alamos National Laboratory",
+    "published_at": "2026-06-22T13:00:20.000Z"
+  },
+  {
+    "id": "provider-51faa8bcba3f4bd95d",
+    "company": "Amazon AI",
+    "url": "https://aws.amazon.com/blogs/machine-learning/manufacturing-intelligence-with-amazon-nova-multimodal-embeddings/",
+    "title": "Manufacturing intelligence with Amazon Nova Multimodal Embeddings",
+    "published_at": "2026-05-11T17:08:24.000Z"
+  },
+  {
+    "id": "provider-5202409428c6a145ba",
+    "company": "NVIDIA AI",
+    "url": "https://developer.nvidia.com/blog/unlock-massive-token-throughput-with-gpu-fractioning-in-nvidia-runai/",
+    "title": "Unlock Massive Token Throughput with GPU Fractioning in NVIDIA Run:ai",
+    "published_at": "2026-02-18T18:00:00.000Z"
+  },
+  {
+    "id": "provider-523dc051af6d76b53f",
+    "company": "Hugging Face",
+    "url": "https://huggingface.co/blog/nvidia/open-data-for-agents",
+    "title": "Data for Agents",
+    "published_at": "2026-07-08T17:16:05.000Z"
+  },
+  {
+    "id": "provider-52a34287dd0f48e7f0",
+    "company": "NVIDIA AI",
+    "url": "https://developer.nvidia.com/blog/ai-factories-physical-ai-and-advances-in-models-agents-and-infrastructure-that-shaped-2025/",
+    "title": "AI Factories, Physical AI, and Advances in Models, Agents, and Infrastructure That Shaped 2025",
+    "published_at": "2025-12-31T17:30:00.000Z"
+  },
+  {
+    "id": "provider-52db343d6ae8daac4d",
+    "company": "Hugging Face",
+    "url": "https://huggingface.co/blog/microsoft/diff-attn-v2",
+    "title": "Differential Transformer V2",
+    "published_at": "2026-01-20T03:20:57.000Z"
+  },
+  {
+    "id": "provider-552cca0417c5359c6f",
+    "company": "OpenAI",
+    "url": "https://openai.com/index/introducing-gpt-5-5",
+    "title": "Introducing GPT-5.5",
+    "published_at": "2026-04-23T11:00:00.000Z"
+  },
+  {
+    "id": "provider-5594786344a6b11a7b",
+    "company": "OpenAI",
+    "url": "https://openai.com/index/how-chatgpt-protects-privacy",
+    "title": "How ChatGPT learns about the world while protecting privacy",
+    "published_at": "2026-05-06T08:00:00.000Z"
+  },
+  {
+    "id": "provider-5597f70a8d2e48453c",
+    "company": "OpenAI",
+    "url": "https://openai.com/academy/healthcare",
+    "title": "Healthcare",
+    "published_at": "2026-04-10T00:00:00.000Z"
+  },
+  {
+    "id": "provider-55c0d35312b3d7a96b",
+    "company": "OpenAI",
+    "url": "https://openai.com/index/introducing-openai-privacy-filter",
+    "title": "Introducing OpenAI Privacy Filter",
+    "published_at": "2026-04-22T00:00:00.000Z"
+  },
+  {
+    "id": "provider-568499860d9e6b09eb",
+    "company": "NVIDIA AI",
+    "url": "https://blogs.nvidia.com/blog/vision-ai-agent-skills-omniverse-metropolis/",
+    "title": "Into the Omniverse: Three Workflows for Improving Vision AI Agent Accuracy With Synthetic Data and Fine-Tuning",
+    "published_at": "2026-06-30T13:00:27.000Z"
+  },
+  {
+    "id": "provider-5686b86e0924457be6",
+    "company": "OpenAI",
+    "url": "https://openai.com/index/genebench-pro/case-studies",
+    "title": "Inside Genebench-Pro",
+    "published_at": "2026-06-30T00:00:00.000Z"
+  },
+  {
+    "id": "provider-571e95ccf7287f6600",
+    "company": "OpenAI",
+    "url": "https://openai.com/index/introducing-genebench-pro",
+    "title": "Introducing GeneBench-Pro",
+    "published_at": "2026-06-30T00:00:00.000Z"
+  },
+  {
+    "id": "provider-5752961b2eee180939",
+    "company": "NVIDIA AI",
+    "url": "https://developer.nvidia.com/blog/how-the-nvidia-vera-rubin-platform-is-solving-agentic-ais-scale-up-problem/",
+    "title": "How the NVIDIA Vera Rubin Platform is Solving Agentic AI’s Scale-Up Problem",
+    "published_at": "2026-05-14T19:24:35.000Z"
+  },
+  {
+    "id": "provider-5843fc0255a43279c3",
+    "company": "Amazon AI",
+    "url": "https://aws.amazon.com/blogs/machine-learning/huntington-bank-redacting-sensitive-data-from-400m-documents-with-aws/",
+    "title": "Huntington Bank: Redacting sensitive data from 400M+ documents with AWS",
+    "published_at": "2026-06-24T18:24:50.000Z"
+  },
+  {
+    "id": "provider-5862cb52bf0f35cbf1",
+    "company": "Amazon AI",
+    "url": "https://www.amazon.science/blog/the-10-most-viewed-blog-posts-of-2025",
+    "title": "The 10 most viewed blog posts of 2025",
+    "published_at": "2025-12-29T16:27:55.000Z"
+  },
+  {
+    "id": "provider-593158240fd19d97ef",
+    "company": "NVIDIA AI",
+    "url": "https://developer.nvidia.com/blog/how-to-build-a-voice-agent-with-rag-and-safety-guardrails/",
+    "title": "How to Build a Voice Agent with RAG and Safety Guardrails",
+    "published_at": "2026-01-05T22:06:06.000Z"
+  },
+  {
+    "id": "provider-59c3f73234f4bbb89c",
+    "company": "Amazon AI",
+    "url": "https://aws.amazon.com/blogs/machine-learning/deploying-kimi-k3-on-aws/",
+    "title": "Deploying Kimi K3 on AWS",
+    "published_at": "2026-07-30T17:22:32.000Z"
+  },
+  {
+    "id": "provider-59f7b21670d78e57f5",
+    "company": "Amazon AI",
+    "url": "https://aws.amazon.com/blogs/machine-learning/hipporag-neurobiologically-inspired-rag-using-amazon-bedrock-amazon-neptune-and-personalized-pagerank/",
+    "title": "HippoRAG: Neurobiologically inspired RAG using Amazon Bedrock, Amazon Neptune, and personalized PageRank",
+    "published_at": "2026-07-01T18:01:32.000Z"
+  },
+  {
+    "id": "provider-5a2568ccd091a6be8b",
+    "company": "Hugging Face",
+    "url": "https://huggingface.co/blog/nvidia/nemotron-3-nano-omni-multimodal-intelligence",
+    "title": "Introducing NVIDIA Nemotron 3 Nano Omni: Long-Context Multimodal Intelligence for Documents, Audio and Video Agents",
+    "published_at": "2026-04-28T15:58:57.000Z"
+  },
+  {
+    "id": "provider-5a3dc9e026df370211",
+    "company": "NVIDIA AI",
+    "url": "https://developer.nvidia.com/blog/ensuring-balanced-gpu-allocation-in-kubernetes-clusters-with-time-based-fairshare/",
+    "title": "Ensuring Balanced GPU Allocation in Kubernetes Clusters with Time-Based Fairshare",
+    "published_at": "2026-01-28T17:00:00.000Z"
+  },
+  {
+    "id": "provider-5a6180f6d5b0241833",
+    "company": "Amazon AI",
+    "url": "https://www.amazon.science/blog/how-catastrophic-is-your-llm",
+    "title": "How catastrophic is your LLM?",
+    "published_at": "2026-04-27T19:01:26.000Z"
+  },
+  {
+    "id": "provider-5ad23b3448237a96f1",
+    "company": "Amazon AI",
+    "url": "https://www.amazon.science/news/aws-gray-lab-johns-hopkins-announce-groundbreaking-database-for-ai-ml-antibody-design",
+    "title": "AWS and Hopkins Engineering announce groundbreaking database for AI/ML antibody design",
+    "published_at": "2026-04-14T14:00:00.000Z"
+  },
+  {
+    "id": "provider-5b0880a0181eb5212a",
+    "company": "NVIDIA AI",
+    "url": "https://developer.nvidia.com/blog/automating-inference-optimizations-with-nvidia-tensorrt-llm-autodeploy/",
+    "title": "Automating Inference Optimizations with NVIDIA TensorRT LLM AutoDeploy",
+    "published_at": "2026-02-09T18:30:00.000Z"
+  },
+  {
+    "id": "provider-5b15c1e3b49b3da0b2",
+    "company": "IBM Research",
+    "url": "https://research.ibm.com/blog/pytorch-support-ibm-spyre?utm_medium=rss&utm_source=rss",
+    "title": "Building PyTorch-native support for the IBM Spyre Accelerator",
+    "published_at": "2026-03-06T12:00:00.000Z"
+  },
+  {
+    "id": "provider-5b2d7990d391208185",
+    "company": "NVIDIA AI",
+    "url": "https://developer.nvidia.com/blog/using-nvfp4-low-precision-model-training-for-higher-throughput-without-losing-accuracy/",
+    "title": "Using NVFP4 Low-Precision Model Training for Higher Throughput Without Losing Accuracy",
+    "published_at": "2026-02-23T18:00:00.000Z"
+  },
+  {
+    "id": "provider-5bc0f6254a01b2014e",
+    "company": "Google DeepMind",
+    "url": "https://deepmind.google/blog/image-editing-in-gemini-just-got-a-major-upgrade/",
+    "title": "Image editing in Gemini just got a major upgrade",
+    "published_at": "2025-10-23T18:48:30.000Z"
+  },
+  {
+    "id": "provider-5c0a9a03ec0d69f9f5",
+    "company": "Amazon AI",
+    "url": "https://www.amazon.science/blog/a-decade-of-nfl-next-gen-stats-innovation",
+    "title": "A decade of NFL Next Gen Stats innovation",
+    "published_at": "2026-02-02T14:00:00.000Z"
+  },
+  {
+    "id": "provider-5c0b8f7b8f3c3acfda",
+    "company": "Hugging Face",
+    "url": "https://huggingface.co/blog/open-asr-leaderboard",
+    "title": "Open ASR Leaderboard: Trends and Insights with New Multilingual & Long-Form Tracks",
+    "published_at": "2025-11-21T00:00:00.000Z"
+  },
+  {
+    "id": "provider-5c3846f81fad432361",
+    "company": "OpenAI",
+    "url": "https://openai.com/academy/top-10-use-cases-codex-for-work",
+    "title": "Top 10 uses for Codex at work",
+    "published_at": "2026-04-23T10:00:00.000Z"
+  },
+  {
+    "id": "provider-5c54d28f51cae37aa2",
+    "company": "NVIDIA AI",
+    "url": "https://blogs.nvidia.com/blog/cvpr-physical-ai-research-agent-skills/",
+    "title": "NVIDIA Enables the Next Era Of Physical AI Research With Agent Skills For Autonomous Vehicles, Robotics And Vision AI",
+    "published_at": "2026-06-03T15:00:35.000Z"
+  },
+  {
+    "id": "provider-5c618060295949f840",
+    "company": "IBM Research",
+    "url": "https://research.ibm.com/blog/terrastackai?utm_medium=rss&utm_source=rss",
+    "title": "TerraStackAI: Bringing Earth and space AI to Red Hat and the world",
+    "published_at": "2026-03-03T15:00:00.000Z"
+  },
+  {
+    "id": "provider-5cc727651688b6bad6",
+    "company": "OpenAI",
+    "url": "https://openai.com/index/prc-linked-influence-operations-ai-debates",
+    "title": "PRC-linked influence operations are targeting AI debates in the US",
+    "published_at": "2026-06-10T12:00:00.000Z"
+  },
+  {
+    "id": "provider-5d3a4c03b6310f1b61",
+    "company": "NVIDIA AI",
+    "url": "https://developer.nvidia.com/blog/accelerating-diffusion-models-with-an-open-plug-and-play-offering/",
+    "title": "Accelerating Diffusion Models with an Open, Plug-and-Play Offering",
+    "published_at": "2026-01-27T19:00:00.000Z"
+  },
+  {
+    "id": "provider-5d65913e44cc44c1db",
+    "company": "Amazon AI",
+    "url": "https://aws.amazon.com/blogs/machine-learning/securing-amazon-bedrock-agentcore-runtime-with-aws-waf/",
+    "title": "Securing Amazon Bedrock AgentCore Runtime with AWS WAF",
+    "published_at": "2026-07-08T15:57:33.000Z"
+  },
+  {
+    "id": "provider-5d9e093bb8a4b21c40",
+    "company": "Amazon AI",
+    "url": "https://aws.amazon.com/blogs/machine-learning/amazon-quick-arns-cross-account-migration-and-namespace-permissions/",
+    "title": "Amazon Quick ARNs: Cross-account migration and namespace permissions",
+    "published_at": "2026-06-08T16:07:29.000Z"
+  },
+  {
+    "id": "provider-5da75f04fb2fd84147",
+    "company": "Amazon AI",
+    "url": "https://aws.amazon.com/blogs/machine-learning/teaching-models-to-forget-selective-unlearning-with-amazon-nova/",
+    "title": "Teaching models to forget: Selective unlearning with Amazon Nova",
+    "published_at": "2026-07-06T22:23:45.000Z"
+  },
+  {
+    "id": "provider-5e989b0e0d4d350279",
+    "company": "Amazon AI",
+    "url": "https://aws.amazon.com/blogs/machine-learning/the-future-of-managing-agents-at-scale-aws-agent-registry-now-in-preview/",
+    "title": "The future of managing agents at scale: AWS Agent Registry now in preview",
+    "published_at": "2026-04-09T17:28:20.000Z"
+  },
+  {
+    "id": "provider-5ebcb508bc956b7290",
+    "company": "Amazon AI",
+    "url": "https://aws.amazon.com/blogs/machine-learning/connect-an-agentcore-runtime-hosted-mcp-server-to-amazon-quick/",
+    "title": "Connect an AgentCore Runtime hosted MCP server to Amazon Quick",
+    "published_at": "2026-08-31T22:47:53.000Z"
+  },
+  {
+    "id": "provider-5fc69a11d271148ba4",
+    "company": "Amazon AI",
+    "url": "https://aws.amazon.com/blogs/machine-learning/how-frontier-teams-are-reinventing-ai-native-development/",
+    "title": "How frontier teams are reinventing AI-native development",
+    "published_at": "2026-06-11T00:54:42.000Z"
+  },
+  {
+    "id": "provider-604d5a38bb2f7a7238",
+    "company": "IBM Research",
+    "url": "https://research.ibm.com/blog/quantum-centric-supercomputing-system-reference-architecture?utm_medium=rss&utm_source=rss",
+    "title": "Unveiling the first reference architecture for quantum-centric supercomputing",
+    "published_at": "2026-03-12T10:00:00.000Z"
+  },
+  {
+    "id": "provider-6060633b2146dbd969",
+    "company": "Amazon AI",
+    "url": "https://aws.amazon.com/blogs/machine-learning/pair-nova-2-lite-with-claude-for-cost-optimized-document-processing/",
+    "title": "Pair Nova 2 Lite with Claude for cost-optimized document processing",
+    "published_at": "2026-06-29T17:52:33.000Z"
+  },
+  {
+    "id": "provider-623757991a20f4569f",
+    "company": "Amazon AI",
+    "url": "https://aws.amazon.com/blogs/machine-learning/scaling-agentic-workflows-with-native-case-management-in-amazon-quick-automate/",
+    "title": "Scaling agentic workflows with native case management in Amazon Quick Automate",
+    "published_at": "2026-07-10T15:28:54.000Z"
+  },
+  {
+    "id": "provider-6252b2095e36702552",
+    "company": "NVIDIA AI",
+    "url": "https://developer.nvidia.com/blog/building-token-metered-ai-services-on-telco-ai-factories/",
+    "title": "Building Token‑Metered AI Services on Telco AI Factories",
+    "published_at": "2026-05-21T15:30:00.000Z"
+  },
+  {
+    "id": "provider-625f90f3f78785918b",
+    "company": "OpenAI",
+    "url": "https://openai.com/index/polimill",
+    "title": "Polimill builds Japan's next-generation public AI infrastructure",
+    "published_at": "2026-08-31T07:00:00.000Z"
+  },
+  {
+    "id": "provider-6335afefe8f36509b5",
+    "company": "NVIDIA AI",
+    "url": "https://developer.nvidia.com/blog/how-to-train-an-ai-agent-for-command-line-tasks-with-synthetic-data-and-reinforcement-learning/",
+    "title": "How to Train an AI Agent for Command-Line Tasks with Synthetic Data and Reinforcement Learning",
+    "published_at": "2026-01-15T16:00:00.000Z"
+  },
+  {
+    "id": "provider-633b675b910bd2e83c",
+    "company": "Hugging Face",
+    "url": "https://huggingface.co/blog/nvidia/nvidia-cosmos-reason-2-brings-advanced-reasoning",
+    "title": "NVIDIA Cosmos Reason 2 Brings Advanced Reasoning To Physical AI",
+    "published_at": "2026-01-05T22:56:51.000Z"
+  },
+  {
+    "id": "provider-6368440b4de5a76c79",
+    "company": "Google DeepMind",
+    "url": "https://deepmind.google/blog/were-expanding-our-gemini-25-family-of-models/",
+    "title": "We’re expanding our Gemini 2.5 family of models",
+    "published_at": "2025-06-17T16:00:00.000Z"
+  },
+  {
+    "id": "provider-63f346a55b86c60333",
+    "company": "Amazon AI",
+    "url": "https://aws.amazon.com/blogs/machine-learning/build-a-unified-semantic-layer-across-datasets-with-multi-dataset-topics-in-amazon-quick/",
+    "title": "Build a unified semantic layer across datasets with multi-dataset Topics in Amazon Quick",
+    "published_at": "2026-07-07T17:07:22.000Z"
+  },
+  {
+    "id": "provider-647c8983e5512a2d72",
+    "company": "Amazon AI",
+    "url": "https://aws.amazon.com/blogs/machine-learning/power-video-semantic-search-with-amazon-nova-multimodal-embeddings/",
+    "title": "Power video semantic search with Amazon Nova Multimodal Embeddings",
+    "published_at": "2026-04-17T19:43:35.000Z"
+  },
+  {
+    "id": "provider-647cda03cedeeb94b6",
+    "company": "Hugging Face",
+    "url": "https://huggingface.co/blog/nvidia/cosmos3edge",
+    "title": "Introducing Cosmos 3 Edge",
+    "published_at": "2026-07-20T15:58:51.000Z"
+  },
+  {
+    "id": "provider-648119985bbb53b0d5",
+    "company": "OpenAI",
+    "url": "https://openai.com/index/advancing-youth-safety-in-emea",
+    "title": "Advancing youth safety and wellbeing in EMEA",
+    "published_at": "2026-05-05T00:00:00.000Z"
+  },
+  {
+    "id": "provider-658e0a357fab1837cf",
+    "company": "Hugging Face",
+    "url": "https://huggingface.co/blog/ibm-research/vakra-benchmark-analysis",
+    "title": "Inside VAKRA: Reasoning, Tool Use, and Failure Modes of Agents",
+    "published_at": "2026-04-15T12:07:25.000Z"
+  },
+  {
+    "id": "provider-666f99e3d1b704d972",
+    "company": "Amazon AI",
+    "url": "https://aws.amazon.com/blogs/machine-learning/structured-memory-filtering-with-metadata-in-agentcore-memory/",
+    "title": "Structured memory filtering with metadata in AgentCore Memory",
+    "published_at": "2026-07-01T18:03:10.000Z"
+  },
+  {
+    "id": "provider-66f56ec0f6efc52480",
+    "company": "OpenAI",
+    "url": "https://openai.com/index/gpt-5-5-instant",
+    "title": "GPT-5.5 Instant: smarter, clearer, and more personalized",
+    "published_at": "2026-05-05T10:00:00.000Z"
+  },
+  {
+    "id": "provider-673b3e7abe8acf3abd",
+    "company": "Hugging Face",
+    "url": "https://huggingface.co/blog/tiiuae/falcon-h1-arabic",
+    "title": "Introducing Falcon-H1-Arabic: Pushing the Boundaries of Arabic Language AI with Hybrid Architecture",
+    "published_at": "2026-01-05T09:16:51.000Z"
+  },
+  {
+    "id": "provider-67e18547757a34734f",
+    "company": "IBM Research",
+    "url": "https://research.ibm.com/blog/hanhee-paik-interview-on-qcsc-algorithms?utm_medium=rss&utm_source=rss",
+    "title": "IBM's Hanhee Paik on the new IBM-UIUC agreement",
+    "published_at": "2026-04-21T17:00:00.000Z"
+  },
+  {
+    "id": "provider-67e86af58f4d6bd5e4",
+    "company": "NVIDIA AI",
+    "url": "https://blogs.nvidia.com/blog/rtx-ai-garage-nab-adobe-premiere-color-mode/",
+    "title": "New Adobe Premiere Color Grading Mode Accelerated on NVIDIA GPUs",
+    "published_at": "2026-04-15T13:00:38.000Z"
+  },
+  {
+    "id": "provider-690b84faafddfc36bb",
+    "company": "NVIDIA AI",
+    "url": "https://developer.nvidia.com/blog/mastering-agentic-techniques-ai-agent-evaluation/",
+    "title": "Mastering Agentic Techniques: AI Agent Evaluation",
+    "published_at": "2026-05-19T20:00:00.000Z"
+  },
+  {
+    "id": "provider-6a4a2fbd5c05b06c2f",
+    "company": "Hugging Face",
+    "url": "https://huggingface.co/blog/LinkedIn/gpt-oss-agentic-rl",
+    "title": "Unlocking Agentic RL Training for GPT-OSS: A Practical Retrospective",
+    "published_at": "2026-01-27T01:53:15.000Z"
+  },
+  {
+    "id": "provider-6a5a5a1e04bad4a80d",
+    "company": "Amazon AI",
+    "url": "https://aws.amazon.com/blogs/machine-learning/asynchronous-patterns-for-calling-amazon-bedrock-agentcore-agents-in-serverless-pipelines/",
+    "title": "Asynchronous patterns for calling Amazon Bedrock AgentCore agents in serverless pipelines",
+    "published_at": "2026-08-19T22:06:09.000Z"
+  },
+  {
+    "id": "provider-6a61b9b771cc8ef37c",
+    "company": "Hugging Face",
+    "url": "https://huggingface.co/blog/huggingface/one-year-since-the-deepseek-moment",
+    "title": "One Year Since the “DeepSeek Moment”",
+    "published_at": "2026-01-20T15:02:10.000Z"
+  },
+  {
+    "id": "provider-6aa12266fcef37b4fe",
+    "company": "Google DeepMind",
+    "url": "https://deepmind.google/blog/gemini-achieves-gold-medal-level-at-the-international-collegiate-programming-contest-world-finals/",
+    "title": "Gemini achieves gold-medal level at the International Collegiate Programming Contest World Finals",
+    "published_at": "2025-10-24T00:22:10.000Z"
+  },
+  {
+    "id": "provider-6ac6c84c99d018d06b",
+    "company": "Amazon AI",
+    "url": "https://aws.amazon.com/blogs/machine-learning/better-decisions-at-scale-how-mathematical-optimization-delivers-where-intuition-fails/",
+    "title": "Better decisions at scale: How mathematical optimization delivers where intuition fails",
+    "published_at": "2026-06-08T16:31:17.000Z"
+  },
+  {
+    "id": "provider-6b2b235d205b184b21",
+    "company": "Amazon AI",
+    "url": "https://aws.amazon.com/blogs/machine-learning/from-hugging-face-to-amazon-sagemaker-studio-in-one-click-2/",
+    "title": "From Hugging Face to Amazon SageMaker Studio in one click",
+    "published_at": "2026-07-06T22:35:55.000Z"
+  },
+  {
+    "id": "provider-6b45da215c922c7846",
+    "company": "OpenAI",
+    "url": "https://openai.com/index/supporting-eu-trustworthy-ai-ecosystem",
+    "title": "Supporting Europe’s work in ensuring a trustworthy AI ecosystem",
+    "published_at": "2026-06-11T00:00:00.000Z"
+  },
+  {
+    "id": "provider-6b53485fb7d895367c",
+    "company": "OpenAI",
+    "url": "https://openai.com/academy/codex-how-to-start",
+    "title": "How to get started with Codex",
+    "published_at": "2026-04-23T10:00:00.000Z"
+  },
+  {
+    "id": "provider-6b63391251a570d5a8",
+    "company": "Google DeepMind",
+    "url": "https://deepmind.google/blog/vaultgemma-the-worlds-most-capable-differentially-private-llm/",
+    "title": "VaultGemma: The world's most capable differentially private LLM",
+    "published_at": "2025-10-23T18:42:54.000Z"
+  },
+  {
+    "id": "provider-6c14f0cc33c52a81fd",
+    "company": "Amazon AI",
+    "url": "https://www.amazon.science/news/how-academic-collaboration-delivers-real-world-security-to-amazon-customers",
+    "title": "How academic collaboration delivers real-world security to Amazon customers",
+    "published_at": "2026-02-04T14:00:00.000Z"
+  },
+  {
+    "id": "provider-6ca16cf2c23677ceeb",
+    "company": "Amazon AI",
+    "url": "https://aws.amazon.com/blogs/machine-learning/run-minimax-models-on-amazon-bedrock/",
+    "title": "Run MiniMax models on Amazon Bedrock",
+    "published_at": "2026-07-06T17:00:44.000Z"
+  },
+  {
+    "id": "provider-6d4b4b8505b12a9d5e",
+    "company": "NVIDIA AI",
+    "url": "https://blogs.nvidia.com/blog/firefly-aerospace-nvidia-jetson-lunar-orbit/",
+    "title": "Firefly Aerospace Operates NVIDIA Jetson in Lunar Orbit for the First Time",
+    "published_at": "2026-06-29T15:00:04.000Z"
+  },
+  {
+    "id": "provider-6e1b52543d7f482104",
+    "company": "NVIDIA AI",
+    "url": "https://blogs.nvidia.com/blog/ineffable-intelligence-reinforcement-learning-infrastructure/",
+    "title": "NVIDIA, Ineffable Intelligence Team Up to Build the Future of Reinforcement Learning Infrastructure",
+    "published_at": "2026-05-13T13:00:57.000Z"
+  },
+  {
+    "id": "provider-6e3c953c40bd738fb3",
+    "company": "Amazon AI",
+    "url": "https://aws.amazon.com/blogs/machine-learning/build-interactive-pdf-text-extraction-from-amazon-s3/",
+    "title": "Build interactive PDF text extraction from Amazon S3",
+    "published_at": "2026-06-26T14:47:45.000Z"
+  },
+  {
+    "id": "provider-6f7f03b38b2ee1cea9",
+    "company": "Amazon AI",
+    "url": "https://aws.amazon.com/blogs/machine-learning/how-hapag-lloyd-uses-amazon-bedrock-to-transform-customer-feedback-into-actionable-insights/",
+    "title": "How Hapag-Lloyd uses Amazon Bedrock to transform customer feedback into actionable insights",
+    "published_at": "2026-05-05T16:55:42.000Z"
+  },
+  {
+    "id": "provider-6fbedb4b9dbc948e83",
+    "company": "NVIDIA AI",
+    "url": "https://developer.nvidia.com/blog/reimagining-llm-memory-using-context-as-training-data-unlocks-models-that-learn-at-test-time/",
+    "title": "Reimagining LLM Memory: Using Context as Training Data Unlocks Models That Learn at Test-Time",
+    "published_at": "2026-01-09T16:58:31.000Z"
+  },
+  {
+    "id": "provider-703533c4aca291fc52",
+    "company": "Amazon AI",
+    "url": "https://aws.amazon.com/blogs/machine-learning/simplify-multi-account-access-to-amazon-bedrock-models-with-managed-entitlements/",
+    "title": "Simplify multi-account access to Amazon Bedrock models with managed entitlements",
+    "published_at": "2026-06-30T16:42:49.000Z"
+  },
+  {
+    "id": "provider-708431a5c531758ec0",
+    "company": "OpenAI",
+    "url": "https://openai.com/index/the-next-evolution-of-the-agents-sdk",
+    "title": "The next evolution of the Agents SDK",
+    "published_at": "2026-04-15T10:00:00.000Z"
+  },
+  {
+    "id": "provider-719c7c7f262ed2f922",
+    "company": "Amazon AI",
+    "url": "https://aws.amazon.com/blogs/machine-learning/ai-powered-bi-with-snowflake-and-amazon-quick/",
+    "title": "AI-powered BI with Snowflake and Amazon Quick",
+    "published_at": "2026-06-24T18:19:35.000Z"
+  },
+  {
+    "id": "provider-721de73cb01206bd5b",
+    "company": "Google DeepMind",
+    "url": "https://deepmind.google/blog/how-ai-is-helping-advance-the-science-of-bioacoustics-to-save-endangered-species/",
+    "title": "How AI is helping advance the science of bioacoustics to save endangered species",
+    "published_at": "2025-10-24T02:30:54.000Z"
+  },
+  {
+    "id": "provider-724c9f9a6b8e5e21a7",
+    "company": "NVIDIA AI",
+    "url": "https://developer.nvidia.com/blog/accelerating-long-context-model-training-in-jax-and-xla/",
+    "title": "Accelerating Long-Context Model Training in JAX and XLA",
+    "published_at": "2026-02-03T17:30:00.000Z"
+  },
+  {
+    "id": "provider-7390096358bd721a64",
+    "company": "NVIDIA AI",
+    "url": "https://blogs.nvidia.com/blog/nvidia-agent-toolkit-open-models-tools-skills-secure-runtime-ai-agents/",
+    "title": "How Businesses Are Building Specialized AI They Can Trust",
+    "published_at": "2026-06-23T13:00:07.000Z"
+  },
+  {
+    "id": "provider-7391b1c6f62d1357fd",
+    "company": "Amazon AI",
+    "url": "https://aws.amazon.com/blogs/machine-learning/build-real-time-voice-streaming-applications-with-amazon-nova-sonic-and-webrtc/",
+    "title": "Build real-time voice streaming applications with Amazon Nova Sonic and WebRTC",
+    "published_at": "2026-05-13T17:46:19.000Z"
+  },
+  {
+    "id": "provider-7393f046c345547472",
+    "company": "NVIDIA AI",
+    "url": "https://developer.nvidia.com/blog/build-efficient-financial-data-workflows-with-ai-model-distillation/",
+    "title": "Build Efficient Financial Data Workflows with AI Model Distillation",
+    "published_at": "2025-12-01T22:00:17.000Z"
+  },
+  {
+    "id": "provider-73a82966a67f25cc8b",
+    "company": "NVIDIA AI",
+    "url": "https://blogs.nvidia.com/blog/energy-secretary-chris-wright-ian-buck/",
+    "title": "Powering the Next American Century: US Energy Secretary Chris Wright and NVIDIA’s Ian Buck on the Genesis Mission",
+    "published_at": "2026-05-07T19:14:38.000Z"
+  },
+  {
+    "id": "provider-7539bfdceeffd463d1",
+    "company": "NVIDIA AI",
+    "url": "https://blogs.nvidia.com/blog/national-robotics-week-2026/",
+    "title": "National Robotics Week — Latest Physical AI Research, Breakthroughs and Resources",
+    "published_at": "2026-04-10T19:40:59.000Z"
+  },
+  {
+    "id": "provider-75812e50608c13d8b8",
+    "company": "OpenAI",
+    "url": "https://openai.com/academy/image-generation",
+    "title": "Creating images with ChatGPT",
+    "published_at": "2026-04-10T00:00:00.000Z"
+  },
+  {
+    "id": "provider-7589bf409dcc420d86",
+    "company": "NVIDIA AI",
+    "url": "https://blogs.nvidia.com/blog/ai-cloud-ecosystem/",
+    "title": "NVIDIA AI Cloud Ecosystem Expands Worldwide to Meet Global AI Compute Demand",
+    "published_at": "2026-06-01T05:00:56.000Z"
+  },
+  {
+    "id": "provider-76295d0405641d5eaf",
+    "company": "Hugging Face",
+    "url": "https://huggingface.co/blog/rapidfireai",
+    "title": "20x Faster TRL Fine-tuning with RapidFire AI",
+    "published_at": "2025-11-21T00:00:00.000Z"
+  },
+  {
+    "id": "provider-764319e7681a007e5b",
+    "company": "Amazon AI",
+    "url": "https://aws.amazon.com/blogs/machine-learning/cost-efficient-custom-text-to-sql-using-amazon-nova-micro-and-amazon-bedrock-on-demand-inference/",
+    "title": "Cost-efficient custom text-to-SQL using Amazon Nova Micro and Amazon Bedrock on-demand inference",
+    "published_at": "2026-04-16T17:43:03.000Z"
+  },
+  {
+    "id": "provider-76b4195f74bb6d9c92",
+    "company": "OpenAI",
+    "url": "https://openai.com/index/frontier-safety-blueprint",
+    "title": "A blueprint for democratic governance of frontier AI",
+    "published_at": "2026-06-03T10:00:00.000Z"
+  },
+  {
+    "id": "provider-76cbc6a64ee2236e6c",
+    "company": "NVIDIA AI",
+    "url": "https://developer.nvidia.com/blog/optimize-data-center-efficiency-for-ai-and-hpc-workloads-with-power-profiles/",
+    "title": "Optimize Data Center Efficiency for AI and HPC Workloads with Power Profiles",
+    "published_at": "2025-12-04T17:00:00.000Z"
+  },
+  {
+    "id": "provider-76f75debc032161cb5",
+    "company": "Amazon AI",
+    "url": "https://www.amazon.science/blog/autogluon-assistant-zero-code-automl-through-multiagent-collaboration",
+    "title": "AutoGluon assistant: Zero-code AutoML through multiagent collaboration",
+    "published_at": "2025-12-05T15:24:42.000Z"
+  },
+  {
+    "id": "provider-7720631648441a85c5",
+    "company": "Amazon AI",
+    "url": "https://aws.amazon.com/blogs/machine-learning/automatically-sort-and-prioritize-your-mailboxes-by-using-amazon-bedrock/",
+    "title": "Automatically sort and prioritize your mailboxes by using Amazon Bedrock",
+    "published_at": "2026-07-08T16:55:48.000Z"
+  },
+  {
+    "id": "provider-772597dd587615c6eb",
+    "company": "Hugging Face",
+    "url": "https://huggingface.co/blog/continuous_batching",
+    "title": "Continuous batching from first principles",
+    "published_at": "2025-11-25T00:00:00.000Z"
+  },
+  {
+    "id": "provider-77f1fa873dcea82b94",
+    "company": "OpenAI",
+    "url": "https://openai.com/index/uber",
+    "title": "Uber uses OpenAI to help people earn smarter and book faster",
+    "published_at": "2026-05-06T00:00:00.000Z"
+  },
+  {
+    "id": "provider-78ea82c817d2c0f264",
+    "company": "OpenAI",
+    "url": "https://openai.com/index/where-the-goblins-came-from",
+    "title": "Where the goblins came from",
+    "published_at": "2026-04-29T20:00:00.000Z"
+  },
+  {
+    "id": "provider-790aaaba99e34246da",
+    "company": "OpenAI",
+    "url": "https://openai.com/index/wasmer",
+    "title": "How Wasmer used Codex to build a Node.js runtime for the edge",
+    "published_at": "2026-06-03T12:00:00.000Z"
+  },
+  {
+    "id": "provider-790eeb487020bfae23",
+    "company": "NVIDIA AI",
+    "url": "https://developer.nvidia.com/blog/synthesize-realistic-3d-medical-images-at-scale-to-ship-pre-trained-models/",
+    "title": "Synthesize Realistic 3D Medical Images at Scale to Ship Pre‑Trained Models",
+    "published_at": "2026-05-22T16:00:00.000Z"
+  },
+  {
+    "id": "provider-790fdad727cf1ec5ca",
+    "company": "Hugging Face",
+    "url": "https://huggingface.co/blog/hf-skills-training-codex",
+    "title": "Codex is Open Sourcing AI models",
+    "published_at": "2025-12-11T00:00:00.000Z"
+  },
+  {
+    "id": "provider-7935dafecf7e3aa5b2",
+    "company": "OpenAI",
+    "url": "https://openai.com/index/openai-pwc-finance-collaboration",
+    "title": "OpenAI and PwC collaborate to reimagine the office of the CFO",
+    "published_at": "2026-05-04T21:00:00.000Z"
+  },
+  {
+    "id": "provider-79ca72cb4b01d3cd93",
+    "company": "OpenAI",
+    "url": "https://openai.com/index/scaling-trusted-access-for-cyber-defense",
+    "title": "Trusted access for the next era of cyber defense",
+    "published_at": "2026-04-14T00:00:00.000Z"
+  },
+  {
+    "id": "provider-79dee550c848714f84",
+    "company": "OpenAI",
+    "url": "https://openai.com/index/codex-for-almost-everything",
+    "title": "Codex for (almost) everything",
+    "published_at": "2026-04-16T10:00:00.000Z"
+  },
+  {
+    "id": "provider-7a69fc116d384ead61",
+    "company": "Amazon AI",
+    "url": "https://aws.amazon.com/blogs/machine-learning/navigating-eu-ai-act-requirements-for-llm-fine-tuning-on-amazon-sagemaker-ai/",
+    "title": "Navigating EU AI Act requirements for LLM fine-tuning on Amazon SageMaker AI",
+    "published_at": "2026-05-12T15:48:52.000Z"
+  },
+  {
+    "id": "provider-7ad163e26ff75dd092",
+    "company": "NVIDIA AI",
+    "url": "https://blogs.nvidia.com/blog/nvidia-at-kubecon-2026/",
+    "title": "Advancing Open Source AI, NVIDIA Donates Dynamic Resource Allocation Driver for GPUs to Kubernetes Community",
+    "published_at": "2026-03-24T08:00:12.000Z"
+  },
+  {
+    "id": "provider-7b03378cafcb21fe46",
+    "company": "Amazon AI",
+    "url": "https://aws.amazon.com/blogs/machine-learning/running-comfyui-workflows-on-amazon-sagemaker-ai-processing-jobs/",
+    "title": "Running ComfyUI workflows on Amazon SageMaker AI processing jobs",
+    "published_at": "2026-06-22T16:28:46.000Z"
+  },
+  {
+    "id": "provider-7b1e03c07c460f0f52",
+    "company": "Amazon AI",
+    "url": "https://www.amazon.science/nova-ai-challenge/amazon-nova-ai-challenge-returns-with-nova-forge-access-for-competing-teams",
+    "title": "Amazon Nova AI Challenge returns with Nova Forge access for competing teams",
+    "published_at": "2026-02-02T19:53:06.000Z"
+  },
+  {
+    "id": "provider-7b676373c0d387eed4",
+    "company": "Amazon AI",
+    "url": "https://aws.amazon.com/blogs/machine-learning/configure-rate-limits-for-ai-traffic-on-agentcore-gateway/",
+    "title": "Configure rate limits for AI traffic on AgentCore gateway",
+    "published_at": "2026-08-06T17:50:42.000Z"
+  },
+  {
+    "id": "provider-7b99d306c554785993",
+    "company": "NVIDIA AI",
+    "url": "https://developer.nvidia.com/blog/practical-security-guidance-for-sandboxing-agentic-workflows-and-managing-execution-risk/",
+    "title": "Practical Security Guidance for Sandboxing Agentic Workflows and Managing Execution Risk",
+    "published_at": "2026-01-30T16:13:00.000Z"
+  },
+  {
+    "id": "provider-7bab0a6bbcb23662f8",
+    "company": "IBM Research",
+    "url": "https://research.ibm.com/blog/q4bio-finalists?utm_medium=rss&utm_source=rss",
+    "title": "How IBM Quantum is enabling healthcare and biology research",
+    "published_at": "2026-04-16T12:00:00.000Z"
+  },
+  {
+    "id": "provider-7cc3fe13a4a48d81be",
+    "company": "OpenAI",
+    "url": "https://openai.com/index/introducing-chatgpt-futures-class-of-2026",
+    "title": "Introducing ChatGPT Futures: Class of 2026",
+    "published_at": "2026-05-06T00:00:00.000Z"
+  },
+  {
+    "id": "provider-7ccee260261c536790",
+    "company": "NVIDIA AI",
+    "url": "https://blogs.nvidia.com/blog/gtc-2026-virtual-worlds-physical-ai/",
+    "title": "Into the Omniverse: NVIDIA GTC Showcases Virtual Worlds Powering the Physical AI Era",
+    "published_at": "2026-03-26T15:00:56.000Z"
+  },
+  {
+    "id": "provider-7ceee5bc36f6926302",
+    "company": "Amazon AI",
+    "url": "https://aws.amazon.com/blogs/machine-learning/stop-hand-tuning-kernels-how-neuron-agentic-development-accelerates-aws-trainium-optimizations/",
+    "title": "Stop hand-tuning kernels: How Neuron Agentic Development accelerates AWS Trainium optimizations",
+    "published_at": "2026-06-10T15:26:45.000Z"
+  },
+  {
+    "id": "provider-7d3ca09b070dedadce",
+    "company": "OpenAI",
+    "url": "https://openai.com/index/gpt-5-5-bio-bug-bounty",
+    "title": "GPT-5.5 Bio Bug Bounty",
+    "published_at": "2026-04-23T00:00:00.000Z"
+  },
+  {
+    "id": "provider-7d66b54fb36747665a",
+    "company": "NVIDIA AI",
+    "url": "https://blogs.nvidia.com/blog/geforce-now-thursday-screamer/",
+    "title": "Game On: Five New Titles Now Streaming on GeForce NOW",
+    "published_at": "2026-03-26T13:00:47.000Z"
+  },
+  {
+    "id": "provider-7f2fc7acc27f3a1364",
+    "company": "OpenAI",
+    "url": "https://openai.com/index/mapping-ai-jobs-transition-eu",
+    "title": "Mapping Europe’s AI Workforce Opportunity",
+    "published_at": "2026-06-29T07:00:00.000Z"
+  },
+  {
+    "id": "provider-7f5765910d3f85a962",
+    "company": "NVIDIA AI",
+    "url": "https://developer.nvidia.com/blog/making-softmax-more-efficient-with-nvidia-blackwell-ultra/",
+    "title": "Making Softmax More Efficient with NVIDIA Blackwell Ultra",
+    "published_at": "2026-02-25T17:00:00.000Z"
+  },
+  {
+    "id": "provider-7fdf4a2b5530a4ce4a",
+    "company": "NVIDIA AI",
+    "url": "https://blogs.nvidia.com/blog/jetson-agentic-ai-physical-world/",
+    "title": "NVIDIA Jetson Brings Agentic AI to the Physical World",
+    "published_at": "2026-06-02T02:00:40.000Z"
+  },
+  {
+    "id": "provider-80cb68804e19f010f5",
+    "company": "Amazon AI",
+    "url": "https://aws.amazon.com/blogs/machine-learning/build-financial-document-processing-with-pulse-ai-and-amazon-bedrock/",
+    "title": "Build financial document processing with Pulse AI and Amazon Bedrock",
+    "published_at": "2026-05-13T18:00:06.000Z"
+  },
+  {
+    "id": "provider-8193e2372780ac2ad8",
+    "company": "Amazon AI",
+    "url": "https://aws.amazon.com/blogs/machine-learning/safely-releasing-frontier-models-to-customers/",
+    "title": "Safely Releasing Frontier Models to Customers",
+    "published_at": "2026-07-01T03:13:19.000Z"
+  },
+  {
+    "id": "provider-82634334e01fe66a6d",
+    "company": "OpenAI",
+    "url": "https://openai.com/academy/what-is-codex",
+    "title": "What is Codex?",
+    "published_at": "2026-04-23T10:00:00.000Z"
+  },
+  {
+    "id": "provider-82a6ff9e0dedae084e",
+    "company": "Amazon AI",
+    "url": "https://aws.amazon.com/blogs/machine-learning/beyond-rag-task-aware-knowledge-compression-for-enterprise-ai-on-aws/",
+    "title": "Beyond RAG: Task-aware knowledge compression for enterprise AI on AWS",
+    "published_at": "2026-07-27T16:11:32.000Z"
+  },
+  {
+    "id": "provider-82f6534f654ea12b80",
+    "company": "OpenAI",
+    "url": "https://openai.com/academy/financial-services",
+    "title": "Financial services",
+    "published_at": "2026-04-10T00:00:00.000Z"
+  },
+  {
+    "id": "provider-8303c1055d3d4f22f9",
+    "company": "NVIDIA AI",
+    "url": "https://blogs.nvidia.com/blog/geforce-now-thursday-virtual-reality-update/",
+    "title": "Smooth Moves: 90 Frames-Per-Second Virtual Reality Arrives on GeForce NOW",
+    "published_at": "2026-03-19T13:00:09.000Z"
+  },
+  {
+    "id": "provider-83b38146f2a0855a1d",
+    "company": "NVIDIA AI",
+    "url": "https://developer.nvidia.com/blog/enabling-horizontal-autoscaling-of-enterprise-rag-components-on-kubernetes/",
+    "title": "Enabling Horizontal Autoscaling of Enterprise RAG Components on Kubernetes",
+    "published_at": "2025-12-12T21:00:00.000Z"
+  },
+  {
+    "id": "provider-840a9e3b7d9494a631",
+    "company": "OpenAI",
+    "url": "https://openai.com/academy/what-is-ai",
+    "title": "AI fundamentals",
+    "published_at": "2026-04-10T00:00:00.000Z"
+  },
+  {
+    "id": "provider-841a0ba44b074e039f",
+    "company": "Amazon AI",
+    "url": "https://aws.amazon.com/blogs/machine-learning/introducing-claude-apps-gateway-for-aws/",
+    "title": "Introducing Claude apps gateway for AWS",
+    "published_at": "2026-07-08T19:49:22.000Z"
+  },
+  {
+    "id": "provider-844d8aa0470fcb264b",
+    "company": "Amazon AI",
+    "url": "https://aws.amazon.com/blogs/machine-learning/introducing-claude-opus-5-on-aws-anthropics-most-capable-opus-model/",
+    "title": "Introducing Claude Opus 5 on AWS: Anthropic’s most capable Opus model",
+    "published_at": "2026-07-24T17:59:03.000Z"
+  },
+  {
+    "id": "provider-847ff86b7c894fcf5f",
+    "company": "Amazon AI",
+    "url": "https://aws.amazon.com/blogs/machine-learning/build-visibility-for-codex-on-amazon-bedrock-with-opentelemetry-and-amazon-cloudwatch/",
+    "title": "Build visibility for Codex on Amazon Bedrock with OpenTelemetry and Amazon CloudWatch",
+    "published_at": "2026-08-06T16:30:47.000Z"
+  },
+  {
+    "id": "provider-84d2be054225fe08ab",
+    "company": "OpenAI",
+    "url": "https://openai.com/index/open-source-codex-orchestration-symphony",
+    "title": "An open-source spec for orchestration: Symphony",
+    "published_at": "2026-04-27T00:00:00.000Z"
+  },
+  {
+    "id": "provider-84d71760a07a2ee36f",
+    "company": "Amazon AI",
+    "url": "https://aws.amazon.com/blogs/machine-learning/automatically-redact-pii-in-images-with-amazon-nova/",
+    "title": "Automatically redact PII in images with Amazon Nova",
+    "published_at": "2026-07-06T16:55:02.000Z"
+  },
+  {
+    "id": "provider-85307722ca2fd459db",
+    "company": "NVIDIA AI",
+    "url": "https://developer.nvidia.com/blog/real-time-decoding-algorithmic-gpu-decoders-and-ai-inference-enhancements-in-nvidia-cuda-q-qec/",
+    "title": "Real-Time Decoding, Algorithmic GPU Decoders, and AI Inference Enhancements in NVIDIA CUDA-Q QEC",
+    "published_at": "2025-12-17T21:32:50.000Z"
+  },
+  {
+    "id": "provider-8589eec0fbc059db86",
+    "company": "Google DeepMind",
+    "url": "https://deepmind.google/blog/discovering-new-solutions-to-century-old-problems-in-fluid-dynamics/",
+    "title": "Discovering new solutions to century-old problems in fluid dynamics",
+    "published_at": "2025-10-24T00:02:06.000Z"
+  },
+  {
+    "id": "provider-858d65f03da5f5be4b",
+    "company": "NVIDIA AI",
+    "url": "https://developer.nvidia.com/blog/accelerate-ai-inference-for-edge-and-robotics-with-nvidia-jetson-t4000-and-nvidia-jetpack-7-1/",
+    "title": "Accelerate AI Inference for Edge and Robotics with NVIDIA Jetson T4000 and NVIDIA JetPack 7.1",
+    "published_at": "2026-01-05T22:10:52.000Z"
+  },
+  {
+    "id": "provider-860a6a5c0eb5a85a12",
+    "company": "Amazon AI",
+    "url": "https://aws.amazon.com/blogs/machine-learning/how-miro-uses-amazon-bedrock-to-boost-software-bug-routing-accuracy-and-improve-time-to-resolution-from-days-to-hours/",
+    "title": "How Miro uses Amazon Bedrock to boost software bug routing accuracy and improve time-to-resolution from days to hours",
+    "published_at": "2026-05-11T17:03:00.000Z"
+  },
+  {
+    "id": "provider-868f096e04d19a6da0",
+    "company": "NVIDIA AI",
+    "url": "https://developer.nvidia.com/blog/advancing-gpu-programming-with-the-cuda-tile-ir-backend-for-openai-triton/",
+    "title": "Advancing GPU Programming with the CUDA Tile IR Backend for OpenAI Triton",
+    "published_at": "2026-01-30T20:01:47.000Z"
+  },
+  {
+    "id": "provider-8868759a3e1c237633",
+    "company": "Hugging Face",
+    "url": "https://huggingface.co/blog/hf-skills-training",
+    "title": "We Got Claude to Fine-Tune an Open Source LLM",
+    "published_at": "2025-12-04T00:00:00.000Z"
+  },
+  {
+    "id": "provider-888d98188465a0e221",
+    "company": "NVIDIA AI",
+    "url": "https://developer.nvidia.com/blog/nvidia-nemotron-3-nano-omni-powers-multimodal-agent-reasoning-in-a-single-efficient-open-model/",
+    "title": "NVIDIA Nemotron 3 Nano Omni Powers Multimodal Agent Reasoning in a Single Efficient Open Model",
+    "published_at": "2026-04-28T16:01:12.000Z"
+  },
+  {
+    "id": "provider-88a668e9663d708168",
+    "company": "IBM Research",
+    "url": "https://research.ibm.com/blog/quantum-computers-take-a-step-into-real-materials-science?utm_medium=rss&utm_source=rss",
+    "title": "Quantum computers take a step into real materials science",
+    "published_at": "2026-03-26T10:00:00.000Z"
+  },
+  {
+    "id": "provider-8a20657a1ab7f18944",
+    "company": "Hugging Face",
+    "url": "https://huggingface.co/blog/allenai/hybrid-token-prediction",
+    "title": "Which tokens does a hybrid model predict better?",
+    "published_at": "2026-06-25T16:11:42.000Z"
+  },
+  {
+    "id": "provider-8a4e39c8d90af70cc1",
+    "company": "NVIDIA AI",
+    "url": "https://developer.nvidia.com/blog/simulate-robotic-environments-faster-with-nvidia-isaac-sim-and-world-labs-marble/",
+    "title": "Simulate Robotic Environments Faster with NVIDIA Isaac Sim and World Labs Marble",
+    "published_at": "2025-12-17T17:00:00.000Z"
+  },
+  {
+    "id": "provider-8a4ed06d3849601c28",
+    "company": "Amazon AI",
+    "url": "https://www.amazon.science/blog/customized-amazon-nova-models-improve-molecular-property-prediction-in-drug-discovery",
+    "title": "Customized Amazon Nova models improve molecular-property prediction in drug discovery",
+    "published_at": "2026-04-15T16:10:55.000Z"
+  },
+  {
+    "id": "provider-8a66f2128d98f9c2d3",
+    "company": "Amazon AI",
+    "url": "https://aws.amazon.com/blogs/machine-learning/determining-playoff-clinching-scenarios-in-the-nhl-using-constraint-programming/",
+    "title": "Determining playoff clinching scenarios in the NHL using constraint programming",
+    "published_at": "2026-08-07T16:21:00.000Z"
+  },
+  {
+    "id": "provider-8ad5da5844b8f31d1d",
+    "company": "Amazon AI",
+    "url": "https://aws.amazon.com/blogs/machine-learning/build-a-protein-research-copilot-with-amazon-bedrock-agentcore/",
+    "title": "Build a protein research copilot with Amazon Bedrock AgentCore",
+    "published_at": "2026-06-23T16:39:34.000Z"
+  },
+  {
+    "id": "provider-8b1965f13dee34cd04",
+    "company": "Hugging Face",
+    "url": "https://huggingface.co/blog/nvidia/nemotron-3-embed-wins-rteb",
+    "title": "NVIDIA Nemotron 3 Embed Ranks #1 Overall on RTEB, Advancing Agentic Retrieval",
+    "published_at": "2026-07-16T16:01:21.000Z"
+  },
+  {
+    "id": "provider-8b83a4af9ef40e8304",
+    "company": "Google DeepMind",
+    "url": "https://deepmind.google/blog/introducing-google-antigravity/",
+    "title": "Introducing Google Antigravity",
+    "published_at": "2025-11-18T16:06:32.000Z"
+  },
+  {
+    "id": "provider-8be45ff11679d8ad88",
+    "company": "Hugging Face",
+    "url": "https://huggingface.co/blog/swift-huggingface",
+    "title": "Introducing swift-huggingface: The Complete Swift Client for Hugging Face",
+    "published_at": "2025-12-05T00:00:00.000Z"
+  },
+  {
+    "id": "provider-8bf1159f57c609d9f2",
+    "company": "Amazon AI",
+    "url": "https://aws.amazon.com/blogs/machine-learning/build-multi-tenant-agentic-chat-applications-on-enterprise-data-with-amazon-bedrock-managed-knowledge-base/",
+    "title": "Build multi-tenant agentic chat applications on enterprise data with Amazon Bedrock Managed Knowledge Base",
+    "published_at": "2026-08-31T18:56:12.000Z"
+  },
+  {
+    "id": "provider-8c12652f8c9f86c7da",
+    "company": "Hugging Face",
+    "url": "https://huggingface.co/blog/allenai/olmo-eval",
+    "title": "olmo-eval: An evaluation workbench for the model development loop",
+    "published_at": "2026-06-12T15:56:10.000Z"
+  },
+  {
+    "id": "provider-8c15b2d80193587974",
+    "company": "NVIDIA AI",
+    "url": "https://blogs.nvidia.com/blog/ai-gpu-early-universe-astronomy/",
+    "title": "Making Sense of the Early Universe",
+    "published_at": "2026-04-23T13:00:22.000Z"
+  },
+  {
+    "id": "provider-8c98a0a7ebd4e264cf",
+    "company": "Amazon AI",
+    "url": "https://aws.amazon.com/blogs/machine-learning/implement-a-backup-strategy-for-amazon-quick-sight-bi-assets/",
+    "title": "Implement a backup strategy for Amazon Quick Sight BI assets",
+    "published_at": "2026-06-29T18:15:14.000Z"
+  },
+  {
+    "id": "provider-8cd6d14a94f551a86c",
+    "company": "Hugging Face",
+    "url": "https://huggingface.co/blog/introducing-gradio-server",
+    "title": "Any Custom Frontend with Gradio's Backend",
+    "published_at": "2026-04-01T00:00:00.000Z"
+  },
+  {
+    "id": "provider-8ceb48da6896d4720d",
+    "company": "Amazon AI",
+    "url": "https://aws.amazon.com/blogs/machine-learning/build-a-semantic-layer-for-agentic-ai-on-aws-with-stardog-and-amazon-bedrock-agentcore/",
+    "title": "Build a semantic layer for agentic AI on AWS with Stardog and Amazon Bedrock AgentCore",
+    "published_at": "2026-07-10T15:31:12.000Z"
+  },
+  {
+    "id": "provider-8e46b992cdc8b9625d",
+    "company": "NVIDIA AI",
+    "url": "https://blogs.nvidia.com/blog/earth-day-2026-ai-accelerated-computing/",
+    "title": "From Rainforests to Recycling Plants: 5 Ways NVIDIA AI Is Protecting the Planet",
+    "published_at": "2026-04-22T13:00:42.000Z"
+  },
+  {
+    "id": "provider-8e861555f29ef30026",
+    "company": "OpenAI",
+    "url": "https://openai.com/index/our-principles",
+    "title": "Our principles",
+    "published_at": "2026-04-26T16:00:00.000Z"
+  },
+  {
+    "id": "provider-8f40e1547794faf033",
+    "company": "NVIDIA AI",
+    "url": "https://blogs.nvidia.com/blog/energy-efficiency-ai-factories-grid/",
+    "title": "Efficiency at Scale: NVIDIA, Energy Leaders Accelerating Power‑Flexible AI Factories to Fortify the Grid",
+    "published_at": "2026-03-31T15:00:51.000Z"
+  },
+  {
+    "id": "provider-8f56487ce735112480",
+    "company": "OpenAI",
+    "url": "https://openai.com/index/public-policy-agenda",
+    "title": "OpenAI public policy agenda",
+    "published_at": "2026-06-03T10:00:00.000Z"
+  },
+  {
+    "id": "provider-900a67a5c2a24c226d",
+    "company": "OpenAI",
+    "url": "https://openai.com/academy/working-with-codex",
+    "title": "Working with Codex",
+    "published_at": "2026-04-23T10:00:00.000Z"
+  },
+  {
+    "id": "provider-904fe2d7862bb21767",
+    "company": "Hugging Face",
+    "url": "https://huggingface.co/blog/ibm-research/assetopsbench-playground-on-hugging-face",
+    "title": "AssetOpsBench: Bridging the Gap Between AI Agent Benchmarks and Industrial Reality",
+    "published_at": "2026-01-21T06:25:31.000Z"
+  },
+  {
+    "id": "provider-90c39ff4cd8b01d521",
+    "company": "OpenAI",
+    "url": "https://openai.com/index/cisco",
+    "title": "Cisco and OpenAI redefine enterprise engineering with Codex",
+    "published_at": "2026-05-27T11:00:00.000Z"
+  },
+  {
+    "id": "provider-9325ec6a81117dfe97",
+    "company": "Amazon AI",
+    "url": "https://aws.amazon.com/blogs/machine-learning/agents-that-transact-introducing-amazon-bedrock-agentcore-payments-built-with-coinbase-and-stripe/",
+    "title": "Agents that transact: Introducing Amazon Bedrock AgentCore payments, built with Coinbase and Stripe",
+    "published_at": "2026-05-07T12:55:17.000Z"
+  },
+  {
+    "id": "provider-95133cd9eac33225fe",
+    "company": "NVIDIA AI",
+    "url": "https://developer.nvidia.com/blog/how-to-build-privacy-preserving-evaluation-benchmarks-with-synthetic-data/",
+    "title": "How to Build Privacy-Preserving Evaluation Benchmarks with Synthetic Data",
+    "published_at": "2025-12-12T16:33:59.000Z"
+  },
+  {
+    "id": "provider-955ee412238730f56f",
+    "company": "NVIDIA AI",
+    "url": "https://blogs.nvidia.com/blog/ai-future-open-and-proprietary/",
+    "title": "The Future of AI Is Open and Proprietary",
+    "published_at": "2026-03-25T19:00:04.000Z"
+  },
+  {
+    "id": "provider-95923c049ecd80a080",
+    "company": "Amazon AI",
+    "url": "https://aws.amazon.com/blogs/machine-learning/fine-tune-llm-with-databricks-unity-catalog-and-amazon-sagemaker-ai/",
+    "title": "Fine-tune LLM with Databricks Unity Catalog and Amazon SageMaker AI",
+    "published_at": "2026-05-13T17:22:42.000Z"
+  },
+  {
+    "id": "provider-963f338a28ce2c768c",
+    "company": "NVIDIA AI",
+    "url": "https://blogs.nvidia.com/blog/telecom-ai-agents-dtw-ignite-2026/",
+    "title": "NVIDIA Brings Trusted, 24/7 AI Agents to Telecom Operations",
+    "published_at": "2026-06-23T06:00:09.000Z"
+  },
+  {
+    "id": "provider-965a85a4ed20cbe368",
+    "company": "NVIDIA AI",
+    "url": "https://developer.nvidia.com/blog/accelerating-long-context-inference-with-skip-softmax-in-nvidia-tensorrt-llm/",
+    "title": "Accelerating Long-Context Inference with Skip Softmax in NVIDIA TensorRT LLM",
+    "published_at": "2025-12-16T21:00:00.000Z"
+  },
+  {
+    "id": "provider-969012eab174fd6a0a",
+    "company": "OpenAI",
+    "url": "https://openai.com/academy/codex-plugins-and-skills",
+    "title": "Plugins and skills",
+    "published_at": "2026-04-23T10:00:00.000Z"
+  },
+  {
+    "id": "provider-96abf18d808f7b10cd",
+    "company": "Amazon AI",
+    "url": "https://aws.amazon.com/blogs/machine-learning/automate-document-processing-with-quick-automate-and-the-idp-accelerator/",
+    "title": "Automate Document Processing with Quick Automate and the IDP Accelerator",
+    "published_at": "2026-08-19T22:09:56.000Z"
+  },
+  {
+    "id": "provider-9710e9869142bd92d1",
+    "company": "OpenAI",
+    "url": "https://openai.com/index/delivering-low-latency-voice-ai-at-scale",
+    "title": "How OpenAI delivers low-latency voice AI at scale",
+    "published_at": "2026-05-04T00:00:00.000Z"
+  },
+  {
+    "id": "provider-97290314069a8d43aa",
+    "company": "Amazon AI",
+    "url": "https://aws.amazon.com/blogs/machine-learning/end-to-end-encrypted-ml-inference-with-amazon-sagemaker-ai-and-fhe/",
+    "title": "End-to-end encrypted ML inference with Amazon SageMaker AI and FHE",
+    "published_at": "2026-06-08T16:14:14.000Z"
+  },
+  {
+    "id": "provider-97ef2206cda09a511e",
+    "company": "NVIDIA AI",
+    "url": "https://blogs.nvidia.com/blog/nemotron-3-nano-omni-multimodal-ai-agents/",
+    "title": "NVIDIA Launches Nemotron 3 Nano Omni Model, Unifying Vision, Audio and Language for up to 9x More Efficient AI Agents",
+    "published_at": "2026-04-28T16:00:28.000Z"
+  },
+  {
+    "id": "provider-9a9751b28dd3588bd0",
+    "company": "NVIDIA AI",
+    "url": "https://developer.nvidia.com/blog/adaptive-inference-in-nvidia-tensorrt-for-rtx-enables-automatic-optimization/",
+    "title": "Adaptive Inference in NVIDIA TensorRT for RTX Enables Automatic Optimization",
+    "published_at": "2026-01-26T21:00:00.000Z"
+  },
+  {
+    "id": "provider-9aede5ea47efda9880",
+    "company": "Amazon AI",
+    "url": "https://aws.amazon.com/blogs/machine-learning/data-modeling-best-practices-for-amazon-quick-sight-multi-dataset-relationships/",
+    "title": "Data modeling best practices for Amazon Quick Sight multi-dataset relationships",
+    "published_at": "2026-07-07T17:07:49.000Z"
+  },
+  {
+    "id": "provider-9c0c836607d76d0c7c",
+    "company": "NVIDIA AI",
+    "url": "https://developer.nvidia.com/blog/how-to-build-run-and-scale-high-quality-creator-workflows-in-comfyui/",
+    "title": "How to Build, Run, and Scale High-Quality Creator Workflows in ComfyUI",
+    "published_at": "2026-04-30T16:16:04.000Z"
+  },
+  {
+    "id": "provider-9c9b6043137a7cd89c",
+    "company": "NVIDIA AI",
+    "url": "https://developer.nvidia.com/blog/building-autonomous-vehicles-that-reason-with-nvidia-alpamayo/",
+    "title": "Building Autonomous Vehicles That Reason with NVIDIA Alpamayo",
+    "published_at": "2026-01-05T21:49:24.000Z"
+  },
+  {
+    "id": "provider-9d27c4911d5d94791e",
+    "company": "Amazon AI",
+    "url": "https://aws.amazon.com/blogs/machine-learning/amazon-quick-accelerating-the-path-from-enterprise-data-to-ai-powered-decisions/",
+    "title": "Amazon Quick: Accelerating the path from enterprise data to AI-powered decisions",
+    "published_at": "2026-05-11T15:56:33.000Z"
+  },
+  {
+    "id": "provider-9d2fbb3fb709772f80",
+    "company": "OpenAI",
+    "url": "https://openai.com/index/building-the-compute-infrastructure-for-the-intelligence-age",
+    "title": "Building the compute infrastructure for the Intelligence Age",
+    "published_at": "2026-04-29T15:00:00.000Z"
+  },
+  {
+    "id": "provider-9d610609ecbd36c368",
+    "company": "IBM Research",
+    "url": "https://research.ibm.com/blog/international-year-of-quantum?utm_medium=rss&utm_source=rss",
+    "title": "A look back at the International Year of Quantum",
+    "published_at": "2026-03-04T05:00:00.000Z"
+  },
+  {
+    "id": "provider-9df1b966092bcd6b2c",
+    "company": "Hugging Face",
+    "url": "https://huggingface.co/blog/waypoint-1-5",
+    "title": "Waypoint-1.5: Higher-Fidelity Interactive Worlds for Everyday GPUs",
+    "published_at": "2026-04-09T00:00:00.000Z"
+  },
+  {
+    "id": "provider-9e7d17246036d932c2",
+    "company": "Amazon AI",
+    "url": "https://aws.amazon.com/blogs/machine-learning/build-a-no-code-ml-workflow-with-snowflake-amazon-sagemaker-canvas-and-amazon-quick-part-2-data-preparation-and-model-building-with-amazon-sagemaker-canvas/",
+    "title": "Build a no-code ML workflow with Snowflake, Amazon SageMaker Canvas and Amazon Quick – Part 2: Data preparation and model building with Amazon SageMaker Canvas",
+    "published_at": "2026-08-20T21:23:29.000Z"
+  },
+  {
+    "id": "provider-9eacb96c3e0e833edb",
+    "company": "Hugging Face",
+    "url": "https://huggingface.co/blog/cybersecurity-openness",
+    "title": "AI and the Future of Cybersecurity: Why Openness Matters",
+    "published_at": "2026-04-21T00:00:00.000Z"
+  },
+  {
+    "id": "provider-9eb7e4af7bb903a168",
+    "company": "Hugging Face",
+    "url": "https://huggingface.co/blog/allenai/emo",
+    "title": "EMO: Pretraining mixture of experts for emergent modularity",
+    "published_at": "2026-05-08T16:03:50.000Z"
+  },
+  {
+    "id": "provider-9ebac2fe7079e530f0",
+    "company": "OpenAI",
+    "url": "https://openai.com/index/bio-bug-bounty",
+    "title": "GPT-5.5 Bio Bug Bounty",
+    "published_at": "2026-07-09T10:00:00.000Z"
+  },
+  {
+    "id": "provider-a0058a450986476b63",
+    "company": "Amazon AI",
+    "url": "https://aws.amazon.com/blogs/machine-learning/cost-effective-deployment-of-vision-language-models-for-pet-behavior-detection-on-aws-inferentia2/",
+    "title": "Cost effective deployment of vision-language models for pet behavior detection on AWS Inferentia2",
+    "published_at": "2026-05-06T15:37:08.000Z"
+  },
+  {
+    "id": "provider-a08497fd4fe84e6910",
+    "company": "Amazon AI",
+    "url": "https://aws.amazon.com/blogs/machine-learning/building-an-agentic-app-deployer-with-amazon-bedrock-and-aws-lambda/",
+    "title": "Building an agentic app deployer with Amazon Bedrock and AWS Lambda",
+    "published_at": "2026-08-06T16:11:13.000Z"
+  },
+  {
+    "id": "provider-a10b10c47befee766e",
+    "company": "Amazon AI",
+    "url": "https://aws.amazon.com/blogs/machine-learning/how-aws-finance-teams-reclaimed-hundreds-of-hours-with-amazon-quick/",
+    "title": "How AWS Finance teams reclaimed hundreds of hours with Amazon Quick",
+    "published_at": "2026-07-07T16:43:11.000Z"
+  },
+  {
+    "id": "provider-a1f4a3ac31126256af",
+    "company": "Amazon AI",
+    "url": "https://aws.amazon.com/blogs/machine-learning/implementing-resilience-patterns-with-amazon-bedrock-and-llm-gateway/",
+    "title": "Implementing resilience patterns with Amazon Bedrock and LLM gateway",
+    "published_at": "2026-06-30T16:40:47.000Z"
+  },
+  {
+    "id": "provider-a2bca45b39826335f6",
+    "company": "NVIDIA AI",
+    "url": "https://developer.nvidia.com/blog/3-ways-nvfp4-accelerates-ai-training-and-inference/",
+    "title": "3 Ways NVFP4 Accelerates AI Training and Inference",
+    "published_at": "2026-02-06T16:00:00.000Z"
+  },
+  {
+    "id": "provider-a47437d6bb509d0286",
+    "company": "NVIDIA AI",
+    "url": "https://developer.nvidia.com/blog/transform-video-into-instantly-searchable-actionable-intelligence-with-ai-agents-and-skills/",
+    "title": "Transform Video Into Instantly Searchable, Actionable Intelligence with AI Agents and Skills",
+    "published_at": "2026-05-13T18:00:00.000Z"
+  },
+  {
+    "id": "provider-a55bdac3cd011c7727",
+    "company": "Amazon AI",
+    "url": "https://aws.amazon.com/blogs/machine-learning/production-grade-ai-agents-for-financial-compliance-lessons-from-stripe/",
+    "title": "Production-grade AI agents for financial compliance: Lessons from Stripe",
+    "published_at": "2026-06-26T14:38:01.000Z"
+  },
+  {
+    "id": "provider-a5fa31ad53ff9f053f",
+    "company": "Amazon AI",
+    "url": "https://aws.amazon.com/blogs/machine-learning/manage-ai-applications-on-mac-with-jamf-ai-governance-and-amazon-bedrock/",
+    "title": "Manage AI applications on Mac with Jamf’s AI Governance and Amazon Bedrock",
+    "published_at": "2026-07-08T15:53:08.000Z"
+  },
+  {
+    "id": "provider-a6271731a960190f97",
+    "company": "Hugging Face",
+    "url": "https://huggingface.co/blog/tokenizers",
+    "title": "Tokenization in Transformers v5: Simpler, Clearer, and More Modular",
+    "published_at": "2025-12-18T00:00:00.000Z"
+  },
+  {
+    "id": "provider-a6fd4eef859d02922e",
+    "company": "IBM Research",
+    "url": "https://research.ibm.com/blog/ponder-this-september-2026?utm_medium=rss&utm_source=rss",
+    "title": "Ponder This Challenge - September 2026 - Loeschian Arithmetic Progressions",
+    "published_at": "2026-09-01T05:30:00.000Z"
+  },
+  {
+    "id": "provider-a725b436b37571f612",
+    "company": "Amazon AI",
+    "url": "https://aws.amazon.com/blogs/machine-learning/deploying-quantized-models-on-amazon-sagemaker-ai-with-unsloth/",
+    "title": "Deploying quantized models on Amazon SageMaker AI with Unsloth",
+    "published_at": "2026-07-10T15:26:05.000Z"
+  },
+  {
+    "id": "provider-a7f716254eca47a661",
+    "company": "OpenAI",
+    "url": "https://openai.com/index/braintrust",
+    "title": "How Braintrust turns customer requests into code with Codex",
+    "published_at": "2026-05-29T12:00:00.000Z"
+  },
+  {
+    "id": "provider-a8024e403abb928f46",
+    "company": "OpenAI",
+    "url": "https://openai.com/index/next-phase-of-microsoft-partnership",
+    "title": "The next phase of the Microsoft OpenAI partnership",
+    "published_at": "2026-04-27T06:00:00.000Z"
+  },
+  {
+    "id": "provider-a8c846e11fe14e6249",
+    "company": "IBM Research",
+    "url": "https://research.ibm.com/blog/qiskit-2-4-release-summary?utm_medium=rss&utm_source=rss",
+    "title": "Release News: Qiskit v2.4 is here!",
+    "published_at": "2026-04-20T04:00:00.000Z"
+  },
+  {
+    "id": "provider-a8d773242483102c91",
+    "company": "Amazon AI",
+    "url": "https://aws.amazon.com/blogs/machine-learning/enhancing-enterprise-inference-on-amazon-sagemaker-hyperpod-with-data-capture-hugging-face-nvme-and-route-53-integration/",
+    "title": "Enhancing enterprise inference on Amazon SageMaker HyperPod with data capture, Hugging Face, NVMe, and Route 53 integration",
+    "published_at": "2026-07-09T16:38:11.000Z"
+  },
+  {
+    "id": "provider-a9748ef231a2f39aab",
+    "company": "Hugging Face",
+    "url": "https://huggingface.co/blog/ibm-research/cuga-apps",
+    "title": "Build real agentic apps using CUGA: two dozen working examples on a lightweight harness",
+    "published_at": "2026-06-23T12:51:55.000Z"
+  },
+  {
+    "id": "provider-a98a3d96db108a01bc",
+    "company": "NVIDIA AI",
+    "url": "https://blogs.nvidia.com/blog/build-ai-with-nvidia-jetson/",
+    "title": "Powerful Compute So Compact, It’s Clutch — Build AI Anywhere With NVIDIA Jetson",
+    "published_at": "2026-07-28T15:00:19.000Z"
+  },
+  {
+    "id": "provider-a99d61e005108f8ca2",
+    "company": "Amazon AI",
+    "url": "https://aws.amazon.com/blogs/machine-learning/optimize-model-training-on-amazon-sagemaker-ai-with-nvidia-blackwell/",
+    "title": "Optimize model training on Amazon SageMaker AI with NVIDIA Blackwell",
+    "published_at": "2026-06-25T16:41:47.000Z"
+  },
+  {
+    "id": "provider-a9a1cc2d9e503a58f8",
+    "company": "Hugging Face",
+    "url": "https://huggingface.co/blog/train-multimodal-sentence-transformers",
+    "title": "Training and Finetuning Multimodal Embedding & Reranker Models with Sentence Transformers",
+    "published_at": "2026-04-16T00:00:00.000Z"
+  },
+  {
+    "id": "provider-a9bf3976a5118635d2",
+    "company": "NVIDIA AI",
+    "url": "https://blogs.nvidia.com/blog/rtx-ai-garage-open-models-google-gemma-4/",
+    "title": "From RTX to Spark: NVIDIA Accelerates Gemma 4 for Local Agentic AI",
+    "published_at": "2026-04-02T16:15:58.000Z"
+  },
+  {
+    "id": "provider-aa2775e71c2f4ab0a8",
+    "company": "NVIDIA AI",
+    "url": "https://blogs.nvidia.com/blog/geforce-now-thursday-june-2026-games-list/",
+    "title": "Forecast: Fun Ahead — 18 Games Join in June to Stream on GeForce NOW",
+    "published_at": "2026-06-04T13:00:27.000Z"
+  },
+  {
+    "id": "provider-aa9d0b19b35338837b",
+    "company": "NVIDIA AI",
+    "url": "https://blogs.nvidia.com/blog/industrial-software-leaders-secure-autonomous-ai-engineers-nemoclaw/",
+    "title": "Industrial Software Leaders Build Secure, Autonomous AI Engineers With NVIDIA NemoClaw",
+    "published_at": "2026-06-02T22:00:58.000Z"
+  },
+  {
+    "id": "provider-ac8375e62e9cc07be9",
+    "company": "NVIDIA AI",
+    "url": "https://developer.nvidia.com/blog/how-to-build-a-document-processing-pipeline-for-rag-with-nemotron/",
+    "title": "How to Build a Document Processing Pipeline for RAG with Nemotron",
+    "published_at": "2026-02-04T16:00:00.000Z"
+  },
+  {
+    "id": "provider-ad67bf15f6fcdca58c",
+    "company": "OpenAI",
+    "url": "https://openai.com/index/gpt-5-5-system-card",
+    "title": "GPT-5.5 System Card",
+    "published_at": "2026-04-23T11:00:00.000Z"
+  },
+  {
+    "id": "provider-ad7beaa3e201044b3e",
+    "company": "Amazon AI",
+    "url": "https://aws.amazon.com/blogs/machine-learning/from-hours-to-minutes-how-agentic-ai-gave-marketers-time-back-for-what-matters/",
+    "title": "From hours to minutes: How Agentic AI gave marketers time back for what matters",
+    "published_at": "2026-04-17T17:12:10.000Z"
+  },
+  {
+    "id": "provider-ad7dee740c589a56f9",
+    "company": "Amazon AI",
+    "url": "https://aws.amazon.com/blogs/machine-learning/multi-dataset-topic-best-practices-for-amazon-quick-chat/",
+    "title": "Multi-dataset Topic best practices for Amazon Quick Chat",
+    "published_at": "2026-07-07T17:07:31.000Z"
+  },
+  {
+    "id": "provider-adc392e8f2a486d9bd",
+    "company": "Amazon AI",
+    "url": "https://aws.amazon.com/blogs/machine-learning/unlocking-ai-flexibility-in-europe-a-guide-to-cross-region-inference-for-eu-data-processing-and-model-access/",
+    "title": "Unlocking AI flexibility in Europe: A guide to cross-region inference for EU data processing and model access",
+    "published_at": "2026-06-08T16:40:34.000Z"
+  },
+  {
+    "id": "provider-ae10c9617396061da2",
+    "company": "OpenAI",
+    "url": "https://openai.com/index/chatgpt-memory-dreaming",
+    "title": "Dreaming: Better memory for a more helpful ChatGPT",
+    "published_at": "2026-06-04T09:00:00.000Z"
+  },
+  {
+    "id": "provider-ae4770f52ea5096a41",
+    "company": "Amazon AI",
+    "url": "https://aws.amazon.com/blogs/machine-learning/building-pay-per-intelligence-for-ai-agents-how-ampersend-uses-amazon-bedrock-agentcore-payments/",
+    "title": "Building pay-per-intelligence for AI agents: How Ampersend uses Amazon Bedrock AgentCore Payments",
+    "published_at": "2026-06-22T17:53:40.000Z"
+  },
+  {
+    "id": "provider-aefc6226ac517966e8",
+    "company": "OpenAI",
+    "url": "https://openai.com/index/making-chatgpt-better-for-clinicians",
+    "title": "Making ChatGPT better for clinicians",
+    "published_at": "2026-04-22T15:00:00.000Z"
+  },
+  {
+    "id": "provider-b051a264e98955613f",
+    "company": "NVIDIA AI",
+    "url": "https://developer.nvidia.com/blog/how-to-build-in-vehicle-ai-agents-with-nvidia-from-cloud-to-car/",
+    "title": "How to Build In-Vehicle AI Agents with NVIDIA: From Cloud to Car",
+    "published_at": "2026-05-05T16:00:00.000Z"
+  },
+  {
+    "id": "provider-b1532df60077316b80",
+    "company": "OpenAI",
+    "url": "https://openai.com/index/introducing-workspace-agents-in-chatgpt",
+    "title": "Introducing workspace agents in ChatGPT",
+    "published_at": "2026-04-22T10:00:00.000Z"
+  },
+  {
+    "id": "provider-b1c25a51bee12a4858",
+    "company": "Hugging Face",
+    "url": "https://huggingface.co/blog/intel-deepmath",
+    "title": "DeepMath: A lightweight math reasoning Agent with smolagents",
+    "published_at": "2025-12-04T00:00:00.000Z"
+  },
+  {
+    "id": "provider-b2b790408afafab1f5",
+    "company": "OpenAI",
+    "url": "https://openai.com/index/gpt-5-6-preferred-model-microsoft-365-copilot",
+    "title": "GPT-5.6 is now the preferred model in Microsoft 365 Copilot",
+    "published_at": "2026-07-09T13:00:00.000Z"
+  },
+  {
+    "id": "provider-b3bf7f1edee6195493",
+    "company": "OpenAI",
+    "url": "https://openai.com/index/boston-childrens-hospital",
+    "title": "Boston Children’s uses AI to unlock new diagnoses",
+    "published_at": "2026-05-29T12:00:00.000Z"
+  },
+  {
+    "id": "provider-b50400b1f454a1ec86",
+    "company": "NVIDIA AI",
+    "url": "https://developer.nvidia.com/blog/speeding-up-variable-length-training-with-dynamic-context-parallelism-and-nvidia-megatron-core/",
+    "title": "Speeding Up Variable-Length Training with Dynamic Context Parallelism and NVIDIA Megatron Core",
+    "published_at": "2026-01-28T16:28:06.000Z"
+  },
+  {
+    "id": "provider-b62bc775fd93986212",
+    "company": "OpenAI",
+    "url": "https://openai.com/academy/research",
+    "title": "ChatGPT for research",
+    "published_at": "2026-04-10T00:00:00.000Z"
+  },
+  {
+    "id": "provider-b64c3d0d428fe47142",
+    "company": "IBM Research",
+    "url": "https://research.ibm.com/blog/granite-speech-for-improved-patient-care?utm_medium=rss&utm_source=rss",
+    "title": "An AI solution that doesn't leave patient care up in the air",
+    "published_at": "2026-03-20T12:00:00.000Z"
+  },
+  {
+    "id": "provider-b75346c17b8fe5005d",
+    "company": "OpenAI",
+    "url": "https://openai.com/academy/writing",
+    "title": "Writing with ChatGPT",
+    "published_at": "2026-04-10T00:00:00.000Z"
+  },
+  {
+    "id": "provider-b7e87e107d5af65cea",
+    "company": "Amazon AI",
+    "url": "https://aws.amazon.com/blogs/machine-learning/build-an-ai-powered-aws-support-companion-with-amazon-bedrock-agentcore/",
+    "title": "Build an AI-powered AWS support companion with Amazon Bedrock AgentCore",
+    "published_at": "2026-07-07T16:46:43.000Z"
+  },
+  {
+    "id": "provider-b7f23e85d4d6d9cf30",
+    "company": "IBM Research",
+    "url": "https://research.ibm.com/blog/time-series-ai-enterprise?utm_medium=rss&utm_source=rss",
+    "title": "IBM has a time-series model for every task",
+    "published_at": "2026-03-31T14:15:00.000Z"
+  },
+  {
+    "id": "provider-b82726ae0bfe30da3b",
+    "company": "NVIDIA AI",
+    "url": "https://blogs.nvidia.com/blog/what-openclaw-agents-mean-for-every-organization/",
+    "title": "Nemotron Labs: What OpenClaw Agents Mean for Every Organization",
+    "published_at": "2026-04-30T20:00:39.000Z"
+  },
+  {
+    "id": "provider-b830eaa056e5945f14",
+    "company": "NVIDIA AI",
+    "url": "https://blogs.nvidia.com/blog/anthropic-nvidia-gb300-blackwell-ultra-microsoft-azure/",
+    "title": "Claude Meets Blackwell Ultra: Anthropic’s Models Now Run on NVIDIA GB300 in Azure",
+    "published_at": "2026-06-29T17:00:19.000Z"
+  },
+  {
+    "id": "provider-b8c0a90e614f56a175",
+    "company": "Amazon AI",
+    "url": "https://aws.amazon.com/blogs/machine-learning/build-generative-ui-for-ai-agents-on-amazon-bedrock-agentcore-with-the-ag-ui-protocol/",
+    "title": "Build generative UI for AI agents on Amazon Bedrock AgentCore with the AG-UI protocol",
+    "published_at": "2026-06-30T16:46:17.000Z"
+  },
+  {
+    "id": "provider-b8eb146ec4aa41c257",
+    "company": "Amazon AI",
+    "url": "https://aws.amazon.com/blogs/machine-learning/optimize-video-semantic-search-intent-with-amazon-nova-model-distillation-on-amazon-bedrock/",
+    "title": "Optimize video semantic search intent with Amazon Nova Model Distillation on Amazon Bedrock",
+    "published_at": "2026-04-17T19:43:38.000Z"
+  },
+  {
+    "id": "provider-b904518fcd35f73afd",
+    "company": "Amazon AI",
+    "url": "https://aws.amazon.com/blogs/machine-learning/building-a-serverless-a2a-gateway-for-agent-discovery-routing-and-access-control/",
+    "title": "Building a serverless A2A gateway for agent discovery, routing, and access control",
+    "published_at": "2026-07-01T18:07:06.000Z"
+  },
+  {
+    "id": "provider-b9d72378bf9957e039",
+    "company": "Google DeepMind",
+    "url": "https://deepmind.google/blog/genie-3-a-new-frontier-for-world-models/",
+    "title": "Genie 3: A new frontier for world models",
+    "published_at": "2025-10-24T02:54:30.000Z"
+  },
+  {
+    "id": "provider-ba0440f8b1a237fa5b",
+    "company": "Amazon AI",
+    "url": "https://aws.amazon.com/blogs/machine-learning/mcp-tool-design-practical-approaches-and-tradeoffs/",
+    "title": "MCP tool design: Practical approaches and tradeoffs",
+    "published_at": "2026-07-09T16:40:16.000Z"
+  },
+  {
+    "id": "provider-ba1ef86e49235f39f9",
+    "company": "Amazon AI",
+    "url": "https://aws.amazon.com/blogs/machine-learning/powering-scientific-discovery-byokg-and-graphrag-for-intelligent-pharmaceutical-research/",
+    "title": "Powering scientific discovery: BYOKG and GraphRAG for intelligent pharmaceutical research",
+    "published_at": "2026-07-08T16:57:12.000Z"
+  },
+  {
+    "id": "provider-bace89891f76326d03",
+    "company": "NVIDIA AI",
+    "url": "https://developer.nvidia.com/blog/run-step-3-7-flash-on-nvidia-gpus-with-enterprise-ready-multimodal-ai/",
+    "title": "Run Step 3.7 Flash on NVIDIA GPUs with Enterprise-Ready Multimodal AI",
+    "published_at": "2026-05-29T00:07:11.000Z"
+  },
+  {
+    "id": "provider-bae534d6481113a2c5",
+    "company": "Hugging Face",
+    "url": "https://huggingface.co/blog/OVHcloud/inference-providers-ovhcloud",
+    "title": "OVHcloud on Hugging Face Inference Providers 🔥",
+    "published_at": "2025-11-24T16:08:47.000Z"
+  },
+  {
+    "id": "provider-bb5b7b8b2a7f103f9a",
+    "company": "NVIDIA AI",
+    "url": "https://developer.nvidia.com/blog/scaling-power-efficient-ai-factories-with-nvidia-spectrum-x-ethernet-photonics/",
+    "title": "Scaling Power-Efficient AI Factories with NVIDIA Spectrum-X Ethernet Photonics",
+    "published_at": "2026-01-06T16:59:00.000Z"
+  },
+  {
+    "id": "provider-bbd3565a9548c348bb",
+    "company": "Google DeepMind",
+    "url": "https://deepmind.google/blog/strengthening-our-frontier-safety-framework/",
+    "title": "Strengthening our Frontier Safety Framework",
+    "published_at": "2025-10-23T23:44:10.000Z"
+  },
+  {
+    "id": "provider-bc618bc423cdc4cb00",
+    "company": "Amazon AI",
+    "url": "https://aws.amazon.com/blogs/machine-learning/accelerating-decode-heavy-llm-inference-with-speculative-decoding-on-aws-trainium-and-vllm/",
+    "title": "Accelerating decode-heavy LLM inference with speculative decoding on AWS Trainium and vLLM",
+    "published_at": "2026-04-15T15:20:58.000Z"
+  },
+  {
+    "id": "provider-bd76b9d3e35b95cfd6",
+    "company": "Amazon AI",
+    "url": "https://aws.amazon.com/blogs/machine-learning/how-inscribe-uses-amazon-bedrock-to-stop-document-fraud-in-seconds/",
+    "title": "How Inscribe uses Amazon Bedrock to stop document fraud in seconds",
+    "published_at": "2026-07-01T17:53:16.000Z"
+  },
+  {
+    "id": "provider-bd8ad5dcedc23917c9",
+    "company": "NVIDIA AI",
+    "url": "https://developer.nvidia.com/blog/inside-the-nvidia-rubin-platform-six-new-chips-one-ai-supercomputer/",
+    "title": "Inside the NVIDIA Vera Rubin Platform: Six New Chips, One AI Supercomputer",
+    "published_at": "2026-01-05T22:20:12.000Z"
+  },
+  {
+    "id": "provider-be11ea0297d784219c",
+    "company": "NVIDIA AI",
+    "url": "https://developer.nvidia.com/blog/optimizing-communication-for-mixture-of-experts-training-with-hybrid-expert-parallel/",
+    "title": "Optimizing Communication for Mixture-of-Experts Training with Hybrid Expert Parallel",
+    "published_at": "2026-02-02T18:43:08.000Z"
+  },
+  {
+    "id": "provider-be19df9b0acabad73c",
+    "company": "IBM Research",
+    "url": "https://research.ibm.com/blog/whats-new-q1-2026?utm_medium=rss&utm_source=rss",
+    "title": "What's new at IBM Quantum Q1 2026",
+    "published_at": "2026-04-20T04:00:00.000Z"
+  },
+  {
+    "id": "provider-be3ddd088975ffe9e6",
+    "company": "NVIDIA AI",
+    "url": "https://developer.nvidia.com/blog/build-and-run-secure-data-driven-ai-agents/",
+    "title": "Build and Run Secure, Data-Driven AI Agents",
+    "published_at": "2025-11-24T19:49:12.000Z"
+  },
+  {
+    "id": "provider-be50ff26c293176ab8",
+    "company": "NVIDIA AI",
+    "url": "https://developer.nvidia.com/blog/build-an-ai-catalog-system-that-delivers-localized-interactive-product-experiences/",
+    "title": "Build an AI Catalog System That Delivers Localized, Interactive Product Experiences",
+    "published_at": "2026-01-09T14:00:00.000Z"
+  },
+  {
+    "id": "provider-be76c97c2661866750",
+    "company": "Google DeepMind",
+    "url": "https://deepmind.google/blog/were-expanding-our-presence-in-singapore-to-advance-ai-in-the-asia-pacific-region/",
+    "title": "We’re expanding our presence in Singapore to advance AI in the Asia-Pacific region",
+    "published_at": "2025-11-18T17:00:00.000Z"
+  },
+  {
+    "id": "provider-be97b5548274b25e22",
+    "company": "Amazon AI",
+    "url": "https://aws.amazon.com/blogs/machine-learning/building-web-search-enabled-agents-with-strands-and-exa/",
+    "title": "Building web search-enabled agents with Strands and Exa",
+    "published_at": "2026-05-11T21:58:16.000Z"
+  },
+  {
+    "id": "provider-bedccf11b2427abca5",
+    "company": "OpenAI",
+    "url": "https://openai.com/index/our-commitment-to-community-safety",
+    "title": "Our commitment to community safety",
+    "published_at": "2026-04-28T00:00:00.000Z"
+  },
+  {
+    "id": "provider-bf0b22e763b1339f08",
+    "company": "IBM Research",
+    "url": "https://research.ibm.com/blog/allstate-quantum-insurance-portfolio?utm_medium=rss&utm_source=rss",
+    "title": "Allstate explores quantum computing for insurance portfolios",
+    "published_at": "2026-06-18T04:00:00.000Z"
+  },
+  {
+    "id": "provider-bf35ce507ad0453993",
+    "company": "OpenAI",
+    "url": "https://openai.com/index/openai-available-at-fedramp-moderate",
+    "title": "OpenAI available at FedRAMP Moderate",
+    "published_at": "2026-04-27T14:00:00.000Z"
+  },
+  {
+    "id": "provider-bf72a7e0cbc42ef654",
+    "company": "Amazon AI",
+    "url": "https://aws.amazon.com/blogs/machine-learning/how-guardoc-transforms-medical-document-processing-with-amazon-nova-models/",
+    "title": "How Guardoc transforms medical document processing with Amazon Nova models",
+    "published_at": "2026-07-27T16:05:00.000Z"
+  },
+  {
+    "id": "provider-bfe7506cef78def557",
+    "company": "Amazon AI",
+    "url": "https://aws.amazon.com/blogs/machine-learning/build-specialized-agent-workflows-for-your-business-with-amazon-quick-and-nvidia-nemo-agent-toolkit/",
+    "title": "Build specialized agent workflows for your business with Amazon Quick and NVIDIA NeMo Agent Toolkit",
+    "published_at": "2026-07-20T17:01:32.000Z"
+  },
+  {
+    "id": "provider-bfef3233ce77784155",
+    "company": "IBM Research",
+    "url": "https://research.ibm.com/blog/ai-bill-of-materials?utm_medium=rss&utm_source=rss",
+    "title": "Toward a transparent supply chain for AI",
+    "published_at": "2026-03-26T18:00:00.000Z"
+  },
+  {
+    "id": "provider-c14b471ffcd85d456a",
+    "company": "Amazon AI",
+    "url": "https://aws.amazon.com/blogs/machine-learning/shared-infrastructure-isolated-tenants-pool-model-multi-tenancy-with-amazon-bedrock-agentcore/",
+    "title": "Shared infrastructure, isolated tenants: Pool model multi-tenancy with Amazon Bedrock AgentCore",
+    "published_at": "2026-06-23T15:43:59.000Z"
+  },
+  {
+    "id": "provider-c179d2a313295db544",
+    "company": "Amazon AI",
+    "url": "https://aws.amazon.com/blogs/machine-learning/building-bilingual-ner-for-cargo-logistics-with-amazon-bedrock/",
+    "title": "Building bilingual NER for cargo logistics with Amazon Bedrock",
+    "published_at": "2026-06-30T16:33:46.000Z"
+  },
+  {
+    "id": "provider-c184b982987e0b0127",
+    "company": "Amazon AI",
+    "url": "https://www.amazon.science/blog/fine-tuning-vision-language-models-on-memory-constrained-devices",
+    "title": "Fine-tuning vision-language models on memory-constrained devices",
+    "published_at": "2026-01-08T16:41:08.000Z"
+  },
+  {
+    "id": "provider-c1c1a3f7cd01fb8e44",
+    "company": "Amazon AI",
+    "url": "https://aws.amazon.com/blogs/machine-learning/how-automated-reasoning-checks-in-amazon-bedrock-transform-generative-ai-compliance/",
+    "title": "How Automated Reasoning checks in Amazon Bedrock transform generative AI compliance",
+    "published_at": "2026-04-16T17:34:42.000Z"
+  },
+  {
+    "id": "provider-c228ce4622da8ac819",
+    "company": "Amazon AI",
+    "url": "https://aws.amazon.com/blogs/machine-learning/implementing-super-resolution-by-deploying-seedvr2-on-amazon-sagemaker-ai/",
+    "title": "Implementing super resolution by deploying SeedVR2 on Amazon SageMaker AI",
+    "published_at": "2026-06-25T16:40:13.000Z"
+  },
+  {
+    "id": "provider-c36fc1384513e1eb6c",
+    "company": "NVIDIA AI",
+    "url": "https://blogs.nvidia.com/blog/secure-autonomous-ai-agents-openshell/",
+    "title": "How Autonomous AI Agents Become Secure by Design With NVIDIA OpenShell",
+    "published_at": "2026-03-23T15:00:03.000Z"
+  },
+  {
+    "id": "provider-c3b46adbd75246b447",
+    "company": "Amazon AI",
+    "url": "https://aws.amazon.com/blogs/machine-learning/nvidia-nemotron-3-5-lightning-now-available-in-amazon-sagemaker-jumpstart/",
+    "title": "NVIDIA Nemotron 3.5 Lightning now available in Amazon SageMaker JumpStart",
+    "published_at": "2026-08-17T18:06:33.000Z"
+  },
+  {
+    "id": "provider-c40fb5d14685ca4c18",
+    "company": "NVIDIA AI",
+    "url": "https://blogs.nvidia.com/blog/jupiter-exascale-supercomputing-science/",
+    "title": "At ISC, JUPITER Shows What Exascale Science Looks Like",
+    "published_at": "2026-06-22T13:00:48.000Z"
+  },
+  {
+    "id": "provider-c4210a8e11e8a9b5ed",
+    "company": "Hugging Face",
+    "url": "https://huggingface.co/blog/ibm-research/cuga-on-hugging-face",
+    "title": "CUGA on Hugging Face: Democratizing Configurable AI Agents",
+    "published_at": "2025-12-15T16:01:04.000Z"
+  },
+  {
+    "id": "provider-c4e445fecbae95ec28",
+    "company": "OpenAI",
+    "url": "https://openai.com/index/deutsche-telekom",
+    "title": "How Deutsche Telekom is rewiring telecommunications with AI",
+    "published_at": "2026-07-10T07:00:00.000Z"
+  },
+  {
+    "id": "provider-c529d4b4125dac3ef2",
+    "company": "NVIDIA AI",
+    "url": "https://developer.nvidia.com/blog/updating-classifier-evasion-for-vision-language-models/",
+    "title": "Updating Classifier Evasion for Vision Language Models",
+    "published_at": "2026-01-28T16:19:12.000Z"
+  },
+  {
+    "id": "provider-c52bf22ea90433ff97",
+    "company": "Amazon AI",
+    "url": "https://aws.amazon.com/blogs/machine-learning/scale-robot-reinforcement-learning-with-nvidia-isaac-lab-on-amazon-sagemaker-ai/",
+    "title": "Scale Robot Reinforcement Learning with NVIDIA Isaac Lab on Amazon SageMaker AI",
+    "published_at": "2026-06-09T20:07:24.000Z"
+  },
+  {
+    "id": "provider-c548c2098d24caca58",
+    "company": "OpenAI",
+    "url": "https://openai.com/index/speeding-up-agentic-workflows-with-websockets",
+    "title": "Speeding up agentic workflows with WebSockets in the Responses API",
+    "published_at": "2026-04-22T10:00:00.000Z"
+  },
+  {
+    "id": "provider-c7dc333075e7708e04",
+    "company": "Amazon AI",
+    "url": "https://aws.amazon.com/blogs/machine-learning/retrofit-dont-rebuild-agentic-overlays-for-transforming-legacy-enterprise-services/",
+    "title": "Retrofit, don’t rebuild: Agentic overlays for transforming legacy enterprise services",
+    "published_at": "2026-06-25T17:55:10.000Z"
+  },
+  {
+    "id": "provider-c83bb4abc44ec4894d",
+    "company": "Google DeepMind",
+    "url": "https://deepmind.google/blog/gemini-robotics-on-device-brings-ai-to-local-robotic-devices/",
+    "title": "Gemini Robotics On-Device brings AI to local robotic devices",
+    "published_at": "2025-06-24T14:00:00.000Z"
+  },
+  {
+    "id": "provider-cb2bc5a7385e863664",
+    "company": "NVIDIA AI",
+    "url": "https://developer.nvidia.com/blog/optimize-supply-chain-decision-systems-using-nvidia-cuopt-agent-skills/",
+    "title": "Optimize Supply Chain Decision Systems Using NVIDIA cuOpt Agent Skills",
+    "published_at": "2026-05-04T20:55:05.000Z"
+  },
+  {
+    "id": "provider-cb60740477659f37c2",
+    "company": "Amazon AI",
+    "url": "https://aws.amazon.com/blogs/machine-learning/automate-schema-generation-for-intelligent-document-processing/",
+    "title": "Automate schema generation for intelligent document processing",
+    "published_at": "2026-05-12T15:54:08.000Z"
+  },
+  {
+    "id": "provider-cc2fb4f80d96ad94fd",
+    "company": "NVIDIA AI",
+    "url": "https://developer.nvidia.com/blog/train-small-orchestration-agents-to-solve-big-problems/",
+    "title": "Train Small Orchestration Agents to Solve Big Problems",
+    "published_at": "2025-12-01T23:25:36.000Z"
+  },
+  {
+    "id": "provider-cc93b8938c3cf34f58",
+    "company": "Amazon AI",
+    "url": "https://aws.amazon.com/blogs/machine-learning/its-safe-to-close-your-laptop-now-hosting-coding-agents-on-amazon-bedrock-agentcore/",
+    "title": "It’s safe to close your laptop now: Hosting coding agents on Amazon Bedrock AgentCore",
+    "published_at": "2026-06-08T16:35:02.000Z"
+  },
+  {
+    "id": "provider-cd9f8d8d27486df287",
+    "company": "NVIDIA AI",
+    "url": "https://developer.nvidia.com/blog/mastering-agentic-techniques-ai-agent-customization/",
+    "title": "Mastering Agentic Techniques: AI Agent Customization",
+    "published_at": "2026-05-20T20:00:00.000Z"
+  },
+  {
+    "id": "provider-cde541c2e44d9930bf",
+    "company": "OpenAI",
+    "url": "https://openai.com/index/expanding-access-to-ai-with-chatgpt-ads",
+    "title": "A milestone in expanding access to AI",
+    "published_at": "2026-08-31T04:00:00.000Z"
+  },
+  {
+    "id": "provider-ce7cfef9c2fa7bf935",
+    "company": "Amazon AI",
+    "url": "https://www.amazon.science/blog/developing-provably-correct-rust-code-with-verus",
+    "title": "Developing provably correct Rust code with Verus",
+    "published_at": "2026-08-31T15:35:33.000Z"
+  },
+  {
+    "id": "provider-ceece6528b1b6e8fe2",
+    "company": "OpenAI",
+    "url": "https://openai.com/index/simplex",
+    "title": "Simplex rethinks software development with Codex",
+    "published_at": "2026-05-07T00:00:00.000Z"
+  },
+  {
+    "id": "provider-cf7b13e4fc7e1f2b70",
+    "company": "NVIDIA AI",
+    "url": "https://developer.nvidia.com/blog/improving-bash-generation-in-small-language-models-with-grammar-constrained-decoding/",
+    "title": "Improving Bash Generation in Small Language Models with Grammar-Constrained Decoding",
+    "published_at": "2026-05-08T17:13:33.000Z"
+  },
+  {
+    "id": "provider-cf8b45a0998ea2b08c",
+    "company": "NVIDIA AI",
+    "url": "https://blogs.nvidia.com/blog/top500-green500-supercomputers-isc-2026/",
+    "title": "NVIDIA Powers Over 400 of the World’s 500 Fastest Supercomputers",
+    "published_at": "2026-06-23T09:00:38.000Z"
+  },
+  {
+    "id": "provider-d0014e336d046d52b7",
+    "company": "Google DeepMind",
+    "url": "https://deepmind.google/blog/a-new-era-of-intelligence-with-gemini-3/",
+    "title": "A new era of intelligence with Gemini 3",
+    "published_at": "2025-11-18T16:06:41.000Z"
+  },
+  {
+    "id": "provider-d0844890529921fb0a",
+    "company": "IBM Research",
+    "url": "https://research.ibm.com/blog/bringing-the-power-of-semantic-ai-to-ibm-db2?utm_medium=rss&utm_source=rss",
+    "title": "Introducing SQL Data Insights Pro",
+    "published_at": "2026-06-08T15:00:00.000Z"
+  },
+  {
+    "id": "provider-d1f6f770a087c69ce1",
+    "company": "NVIDIA AI",
+    "url": "https://developer.nvidia.com/blog/nvidia-blackwell-sets-stac-ai-record-for-llm-inference-in-finance/",
+    "title": "NVIDIA Blackwell Sets STAC-AI Record for LLM Inference in Finance",
+    "published_at": "2026-05-27T20:00:00.000Z"
+  },
+  {
+    "id": "provider-d2303627a7701c4383",
+    "company": "NVIDIA AI",
+    "url": "https://developer.nvidia.com/blog/nvidia-dynamo-snapshot-fast-startup-for-inference-workloads-on-kubernetes/",
+    "title": "NVIDIA Dynamo Snapshot: Fast Startup for Inference Workloads on Kubernetes",
+    "published_at": "2026-05-27T23:09:52.000Z"
+  },
+  {
+    "id": "provider-d274354520a55aca22",
+    "company": "OpenAI",
+    "url": "https://openai.com/index/lseg",
+    "title": "From data to decisions: how LSEG is scaling trusted AI",
+    "published_at": "2026-06-10T00:00:00.000Z"
+  },
+  {
+    "id": "provider-d27567b9dd1278a1d3",
+    "company": "NVIDIA AI",
+    "url": "https://developer.nvidia.com/blog/how-to-train-scientific-agents-with-reinforcement-learning/",
+    "title": "How to Train Scientific Agents with Reinforcement Learning",
+    "published_at": "2025-12-15T14:00:00.000Z"
+  },
+  {
+    "id": "provider-d2c15eb0efff6e3648",
+    "company": "Hugging Face",
+    "url": "https://huggingface.co/blog/ServiceNow-AI/aprielguard",
+    "title": "AprielGuard: A Guardrail for Safety and Adversarial Robustness in Modern LLM Systems",
+    "published_at": "2025-12-23T14:07:35.000Z"
+  },
+  {
+    "id": "provider-d2dfe175b97e9af755",
+    "company": "Hugging Face",
+    "url": "https://huggingface.co/blog/OpenMed/training-mrna-models-25-species",
+    "title": "Training mRNA Language Models Across 25 Species for $165",
+    "published_at": "2026-03-31T08:23:44.000Z"
+  },
+  {
+    "id": "provider-d327c5d8bad020a8ee",
+    "company": "Amazon AI",
+    "url": "https://aws.amazon.com/blogs/machine-learning/amazon-bedrock-agentcore-payments-is-now-generally-available-enabling-agents-to-transact-safely-and-autonomously-at-scale/",
+    "title": "Amazon Bedrock AgentCore payments is now generally available: Enabling agents to transact safely and autonomously at scale",
+    "published_at": "2026-08-18T18:56:14.000Z"
+  },
+  {
+    "id": "provider-d3371e52cd55eaa508",
+    "company": "Amazon AI",
+    "url": "https://aws.amazon.com/blogs/machine-learning/building-a-restaurant-telephony-ai-host-with-amazon-bedrock-agentcore-and-amazon-nova-2-sonic/",
+    "title": "Building a restaurant telephony AI host with Amazon Bedrock AgentCore and Amazon Nova 2 Sonic",
+    "published_at": "2026-07-16T15:50:52.000Z"
+  },
+  {
+    "id": "provider-d35984f92bdeae83f8",
+    "company": "IBM Research",
+    "url": "https://research.ibm.com/blog/ponder-this-july-2026?utm_medium=rss&utm_source=rss",
+    "title": "Ponder This Challenge - July 2026 - Return of the Superheroes",
+    "published_at": "2026-07-01T15:00:00.000Z"
+  },
+  {
+    "id": "provider-d42121194f307c55cc",
+    "company": "Google DeepMind",
+    "url": "https://deepmind.google/blog/introducing-the-gemini-25-computer-use-model/",
+    "title": "Introducing the Gemini 2.5 Computer Use model",
+    "published_at": "2025-10-23T18:40:34.000Z"
+  },
+  {
+    "id": "provider-d42ea7aa93dde1464f",
+    "company": "NVIDIA AI",
+    "url": "https://blogs.nvidia.com/blog/manufacturing-simulation-first/",
+    "title": "Into the Omniverse: Manufacturing’s Simulation-First Era Has Arrived",
+    "published_at": "2026-04-28T13:00:33.000Z"
+  },
+  {
+    "id": "provider-d4b0ab0d0429f817ba",
+    "company": "Amazon AI",
+    "url": "https://aws.amazon.com/blogs/machine-learning/how-jumio-built-a-real-time-feature-store-on-aws/",
+    "title": "How Jumio built a real-time feature store on AWS",
+    "published_at": "2026-08-18T17:05:48.000Z"
+  },
+  {
+    "id": "provider-d5432cfd5b27e235b7",
+    "company": "NVIDIA AI",
+    "url": "https://blogs.nvidia.com/blog/gtc-2026-news/",
+    "title": "NVIDIA GTC 2026: Live Updates on What’s Next in AI",
+    "published_at": "2026-03-20T00:15:17.000Z"
+  },
+  {
+    "id": "provider-d5f643cfa4a44b09d5",
+    "company": "Amazon AI",
+    "url": "https://aws.amazon.com/blogs/machine-learning/domain-and-publish-date-filters-for-web-search-on-agentcore/",
+    "title": "Domain and publish date filters for Web Search on AgentCore",
+    "published_at": "2026-08-19T22:13:20.000Z"
+  },
+  {
+    "id": "provider-d60d6d3061bd972c9b",
+    "company": "Amazon AI",
+    "url": "https://aws.amazon.com/blogs/machine-learning/how-amazon-finance-streamlines-regulatory-inquiries-by-using-generative-ai-on-aws/",
+    "title": "How Amazon Finance streamlines regulatory inquiries by using generative AI on AWS",
+    "published_at": "2026-05-12T16:41:33.000Z"
+  },
+  {
+    "id": "provider-d75288b8b41f6ab7a9",
+    "company": "Amazon AI",
+    "url": "https://aws.amazon.com/blogs/machine-learning/hands-free-first-notice-of-loss-using-strands-agents-and-amazon-bedrock-agentcore-browser-tool-for-intelligent-claims-intake/",
+    "title": "Hands-free first notice of loss: Using Strands Agents and Amazon Bedrock AgentCore Browser Tool for intelligent claims intake",
+    "published_at": "2026-06-09T16:43:28.000Z"
+  },
+  {
+    "id": "provider-d8a2414e25ccef2704",
+    "company": "NVIDIA AI",
+    "url": "https://blogs.nvidia.com/blog/ai-for-science-software-cuda/",
+    "title": "From Materials Simulation to Experimental Astronomy, New NVIDIA AI Software Unlocks Scientific Discoveries",
+    "published_at": "2026-06-22T13:00:20.000Z"
+  },
+  {
+    "id": "provider-d944aa1e925730c079",
+    "company": "NVIDIA AI",
+    "url": "https://blogs.nvidia.com/blog/palantir-secure-ai-us-agencies-nemotron-open-models/",
+    "title": "Open Models, Closed Environments: Palantir Brings Secure AI to US Agencies With NVIDIA Nemotron",
+    "published_at": "2026-06-29T10:59:38.000Z"
+  },
+  {
+    "id": "provider-d961da14bafdeb4fb0",
+    "company": "OpenAI",
+    "url": "https://openai.com/index/samsung-electronics-chatgpt-codex-deployment",
+    "title": "Samsung Electronics brings ChatGPT and Codex to employees",
+    "published_at": "2026-06-21T23:00:00.000Z"
+  },
+  {
+    "id": "provider-d962b1e60858543e3e",
+    "company": "Google DeepMind",
+    "url": "https://deepmind.google/blog/aeneas-transforms-how-historians-connect-the-past/",
+    "title": "Aeneas transforms how historians connect the past",
+    "published_at": "2025-10-24T02:58:37.000Z"
+  },
+  {
+    "id": "provider-da6c9075b4ac6ccf03",
+    "company": "Amazon AI",
+    "url": "https://aws.amazon.com/blogs/machine-learning/build-a-healthcare-appointment-agent-with-amazon-nova-2-sonic/",
+    "title": "Build a healthcare appointment agent with Amazon Nova 2 Sonic",
+    "published_at": "2026-06-24T18:20:27.000Z"
+  },
+  {
+    "id": "provider-db3a309db67dd8ad6f",
+    "company": "Amazon AI",
+    "url": "https://aws.amazon.com/blogs/machine-learning/introducing-granular-cost-attribution-for-amazon-bedrock/",
+    "title": "Introducing granular cost attribution for Amazon Bedrock",
+    "published_at": "2026-04-17T22:04:15.000Z"
+  },
+  {
+    "id": "provider-db4693ca945f3697c8",
+    "company": "Amazon AI",
+    "url": "https://aws.amazon.com/blogs/machine-learning/secure-short-term-gpu-capacity-for-ml-workloads-with-ec2-capacity-blocks-for-ml-and-sagemaker-training-plans/",
+    "title": "Secure short-term GPU capacity for ML workloads with EC2 Capacity Blocks for ML and SageMaker training plans",
+    "published_at": "2026-05-07T15:59:50.000Z"
+  },
+  {
+    "id": "provider-db67cc5f3613b1a7b6",
+    "company": "OpenAI",
+    "url": "https://openai.com/index/introducing-b2b-signals",
+    "title": "How frontier firms are pulling ahead",
+    "published_at": "2026-05-06T00:00:00.000Z"
+  },
+  {
+    "id": "provider-dc822c67f87b3bbfd5",
+    "company": "Hugging Face",
+    "url": "https://huggingface.co/blog/open-responses",
+    "title": "Open Responses: What you need to know",
+    "published_at": "2026-01-15T00:00:00.000Z"
+  },
+  {
+    "id": "provider-dc99460d7943fe91d4",
+    "company": "OpenAI",
+    "url": "https://openai.com/index/cloudflare-openai-agent-cloud",
+    "title": "Enterprises power agentic workflows in Cloudflare Agent Cloud with OpenAI",
+    "published_at": "2026-04-13T06:00:00.000Z"
+  },
+  {
+    "id": "provider-dd5638e9c2c0c93c3c",
+    "company": "NVIDIA AI",
+    "url": "https://developer.nvidia.com/blog/build-with-kimi-k2-5-multimodal-vlm-using-nvidia-gpu-accelerated-endpoints/",
+    "title": "Build with Kimi K2.5 Multimodal VLM Using NVIDIA GPU-Accelerated Endpoints",
+    "published_at": "2026-02-04T19:46:33.000Z"
+  },
+  {
+    "id": "provider-dd5fc7aa372fc869db",
+    "company": "Amazon AI",
+    "url": "https://aws.amazon.com/blogs/machine-learning/navigating-the-generative-ai-journey-the-path-to-value-framework-from-aws/",
+    "title": "Navigating the generative AI journey: The Path-to-Value framework from AWS",
+    "published_at": "2026-04-14T18:19:43.000Z"
+  },
+  {
+    "id": "provider-dd7ff4fbb5c6856015",
+    "company": "NVIDIA AI",
+    "url": "https://blogs.nvidia.com/blog/geforce-now-thursday-in-app-labels/",
+    "title": "Tag, You’re It: GeForce NOW Levels Up Game Discovery With Xbox Game Pass and Ubisoft+ Labels",
+    "published_at": "2026-04-23T13:00:51.000Z"
+  },
+  {
+    "id": "provider-ddbc43b5c4898dfa16",
+    "company": "Amazon AI",
+    "url": "https://www.amazon.science/blog/improving-quality-and-robustness-in-llm-based-text-to-speech-systems",
+    "title": "Improving quality and robustness in LLM-based text-to-speech systems",
+    "published_at": "2026-04-01T18:13:19.000Z"
+  },
+  {
+    "id": "provider-de0c870e1b11c4c07e",
+    "company": "Hugging Face",
+    "url": "https://huggingface.co/blog/transformersjs-chrome-extension",
+    "title": "How to Use Transformers.js in a Chrome Extension",
+    "published_at": "2026-04-23T00:00:00.000Z"
+  },
+  {
+    "id": "provider-ded40b4929ff625894",
+    "company": "Amazon AI",
+    "url": "https://aws.amazon.com/blogs/machine-learning/ai-teammates-how-monday-com-runs-production-ai-agents-on-amazon-bedrock/",
+    "title": "AI Teammates: how monday.com runs production AI agents on Amazon Bedrock",
+    "published_at": "2026-07-22T15:54:28.000Z"
+  },
+  {
+    "id": "provider-df41e6eca17655b0b9",
+    "company": "OpenAI",
+    "url": "https://openai.com/index/deployment-simulation",
+    "title": "Predicting model behavior before release by simulating deployment",
+    "published_at": "2026-06-16T00:00:00.000Z"
+  },
+  {
+    "id": "provider-df6c19c28db41ba60c",
+    "company": "OpenAI",
+    "url": "https://openai.com/index/accelerating-cyber-defense-ecosystem",
+    "title": "Accelerating the cyber defense ecosystem that protects us all",
+    "published_at": "2026-04-16T00:00:00.000Z"
+  },
+  {
+    "id": "provider-dfd6e4d5dcac71cb73",
+    "company": "NVIDIA AI",
+    "url": "https://developer.nvidia.com/blog/nvidia-vera-cpu-sets-a-new-standard-for-agentic-workloads-in-ai-factories/",
+    "title": "NVIDIA Vera CPU Sets a New Standard for Agentic Workloads in AI Factories",
+    "published_at": "2026-06-01T03:59:15.000Z"
+  },
+  {
+    "id": "provider-e1082308cb7f70ea70",
+    "company": "OpenAI",
+    "url": "https://openai.com/academy/managers",
+    "title": "ChatGPT for managers",
+    "published_at": "2026-04-10T00:00:00.000Z"
+  },
+  {
+    "id": "provider-e198123a63b8aa2da5",
+    "company": "Amazon AI",
+    "url": "https://www.amazon.science/blog/verifying-and-optimizing-post-quantum-cryptography-at-amazon",
+    "title": "Verifying and optimizing post-quantum cryptography at Amazon",
+    "published_at": "2026-04-07T15:00:00.000Z"
+  },
+  {
+    "id": "provider-e1cc2632d25835a004",
+    "company": "NVIDIA AI",
+    "url": "https://developer.nvidia.com/blog/add-a-specialized-deep-research-skill-to-agent-harnesses/",
+    "title": "Add a Specialized Deep Research Skill to Agent Harnesses",
+    "published_at": "2026-05-20T16:00:00.000Z"
+  },
+  {
+    "id": "provider-e238a18941fced860f",
+    "company": "OpenAI",
+    "url": "https://openai.com/academy/workspace-agents",
+    "title": "Workspace agents",
+    "published_at": "2026-04-22T10:00:00.000Z"
+  },
+  {
+    "id": "provider-e24742f437445b7dd5",
+    "company": "Amazon AI",
+    "url": "https://aws.amazon.com/blogs/machine-learning/run-nvidia-nemotron-and-openai-gpt-oss-models-on-amazon-bedrock-in-aws-govcloud-us/",
+    "title": "Run NVIDIA Nemotron and OpenAI GPT OSS models on Amazon Bedrock in AWS GovCloud (US)",
+    "published_at": "2026-07-01T18:14:34.000Z"
+  },
+  {
+    "id": "provider-e2790f4d5ae27a7b40",
+    "company": "OpenAI",
+    "url": "https://openai.com/academy/projects",
+    "title": "Using projects in ChatGPT",
+    "published_at": "2026-04-10T00:00:00.000Z"
+  },
+  {
+    "id": "provider-e2fdd7de383fe86702",
+    "company": "OpenAI",
+    "url": "https://openai.com/index/new-ways-to-buy-chatgpt-ads",
+    "title": "New ways to buy ChatGPT ads",
+    "published_at": "2026-05-05T00:00:00.000Z"
+  },
+  {
+    "id": "provider-e33c2f750dc21b36dc",
+    "company": "NVIDIA AI",
+    "url": "https://blogs.nvidia.com/blog/rtx-ai-garage-hermes-agent-dgx-spark/",
+    "title": "Hermes Unlocks Self-Improving AI Agents, Powered by NVIDIA RTX PCs and DGX Spark",
+    "published_at": "2026-05-13T13:00:10.000Z"
+  },
+  {
+    "id": "provider-e35bc47dcb570363d2",
+    "company": "Amazon AI",
+    "url": "https://aws.amazon.com/blogs/machine-learning/how-loka-built-a-natural-low-latency-voice-agent-with-amazon-nova-2-sonic/",
+    "title": "How Loka Built a Natural, Low-Latency Voice Agent with Amazon Nova 2 Sonic",
+    "published_at": "2026-06-24T16:56:24.000Z"
+  },
+  {
+    "id": "provider-e37319bbbd9de8936d",
+    "company": "Google DeepMind",
+    "url": "https://deepmind.google/blog/advanced-audio-dialog-and-generation-with-gemini-25/",
+    "title": "Advanced audio dialog and generation with Gemini 2.5",
+    "published_at": "2025-06-03T17:15:47.000Z"
+  },
+  {
+    "id": "provider-e44e60b01ef80568ec",
+    "company": "NVIDIA AI",
+    "url": "https://developer.nvidia.com/blog/how-to-enhance-3d-gaussian-reconstruction-quality-for-simulation/",
+    "title": "How to Enhance 3D Gaussian Reconstruction Quality for Simulation",
+    "published_at": "2025-12-03T17:30:00.000Z"
+  },
+  {
+    "id": "provider-e4a01cfaf7591ab0a6",
+    "company": "Hugging Face",
+    "url": "https://huggingface.co/blog/transformers-v5",
+    "title": "Transformers v5: Simple model definitions powering the AI ecosystem",
+    "published_at": "2025-12-01T00:00:00.000Z"
+  },
+  {
+    "id": "provider-e4f1ecb7270363b55f",
+    "company": "Amazon AI",
+    "url": "https://aws.amazon.com/blogs/machine-learning/multi-tenant-llm-analytics-with-row-level-security-how-we-built-a-secure-agent-on-aws/",
+    "title": "Multi-tenant LLM analytics with row-level security: How we built a secure agent on AWS",
+    "published_at": "2026-06-29T17:39:29.000Z"
+  },
+  {
+    "id": "provider-e5110602cbef16e44e",
+    "company": "Amazon AI",
+    "url": "https://aws.amazon.com/blogs/machine-learning/debugging-production-agents-with-amazon-bedrock-agentcore-observability/",
+    "title": "Debugging production agents with Amazon Bedrock AgentCore Observability",
+    "published_at": "2026-06-29T17:25:21.000Z"
+  },
+  {
+    "id": "provider-e53435e3d1f20effa7",
+    "company": "IBM Research",
+    "url": "https://research.ibm.com/blog/cas-100-billion-vector-storage-ai?utm_medium=rss&utm_source=rss",
+    "title": "IBM demonstrates extreme scale with a 100B vector database",
+    "published_at": "2026-04-13T16:00:00.000Z"
+  },
+  {
+    "id": "provider-e5388aca0a330b4a0f",
+    "company": "Google DeepMind",
+    "url": "https://deepmind.google/blog/bringing-ai-to-the-next-generation-of-fusion-energy/",
+    "title": "Bringing AI to the next generation of fusion energy",
+    "published_at": "2025-10-23T22:04:14.000Z"
+  },
+  {
+    "id": "provider-e55e406cb8ea0995bb",
+    "company": "Amazon AI",
+    "url": "https://www.amazon.science/blog/intelligence-isnt-about-parameter-count-its-about-time",
+    "title": "Intelligence isn’t about parameter count. It’s about time.",
+    "published_at": "2026-02-25T13:59:12.000Z"
+  },
+  {
+    "id": "provider-e5887b07e39a6b42f6",
+    "company": "Google DeepMind",
+    "url": "https://deepmind.google/blog/introducing-gemma-3-270m-the-compact-model-for-hyper-efficient-ai/",
+    "title": "Introducing Gemma 3 270M: The compact model for hyper-efficient AI",
+    "published_at": "2025-10-23T18:50:11.000Z"
+  },
+  {
+    "id": "provider-e639c8b48c733048b2",
+    "company": "Amazon AI",
+    "url": "https://aws.amazon.com/blogs/machine-learning/data-modeling-patterns-for-amazon-quick-sight-multi-dataset-relationships/",
+    "title": "Data modeling patterns for Amazon Quick Sight multi-dataset relationships",
+    "published_at": "2026-07-07T17:07:39.000Z"
+  },
+  {
+    "id": "provider-e6547ed276acd69e3e",
+    "company": "Hugging Face",
+    "url": "https://huggingface.co/blog/Hcompany/holotab",
+    "title": "Meet HoloTab by HCompany. Your AI browser companion.",
+    "published_at": "2026-04-15T09:25:20.000Z"
+  },
+  {
+    "id": "provider-e66cb61dbe902b1bec",
+    "company": "Amazon AI",
+    "url": "https://aws.amazon.com/blogs/machine-learning/manage-agents-tools-and-skills-at-scale-with-aws-agent-registry/",
+    "title": "Manage agents, tools and skills at scale with AWS Agent Registry",
+    "published_at": "2026-08-31T19:18:09.000Z"
+  },
+  {
+    "id": "provider-e6bea2620948b51f17",
+    "company": "Amazon AI",
+    "url": "https://aws.amazon.com/blogs/machine-learning/streamlining-generative-ai-development-with-mlflow-v3-10-on-amazon-sagemaker-ai/",
+    "title": "Streamlining generative AI development with MLflow v3.10 on Amazon SageMaker AI",
+    "published_at": "2026-05-05T16:55:18.000Z"
+  },
+  {
+    "id": "provider-e6bfb57f418ac07cba",
+    "company": "Hugging Face",
+    "url": "https://huggingface.co/blog/openai-privacy-filter-web-apps",
+    "title": "How to build scalable web apps with OpenAI's Privacy Filter",
+    "published_at": "2026-04-27T00:00:00.000Z"
+  },
+  {
+    "id": "provider-e78573a7b1cc37bc4e",
+    "company": "Hugging Face",
+    "url": "https://huggingface.co/blog/ecom-rlve",
+    "title": "Ecom-RLVE: Adaptive Verifiable Environments for E-Commerce Conversational Agents",
+    "published_at": "2026-04-16T00:00:00.000Z"
+  },
+  {
+    "id": "provider-e97a1ccecf5abee5fd",
+    "company": "NVIDIA AI",
+    "url": "https://blogs.nvidia.com/blog/sap-specialized-agents/",
+    "title": "NVIDIA and SAP Bring Trust to Specialized Agents",
+    "published_at": "2026-05-12T12:30:56.000Z"
+  },
+  {
+    "id": "provider-ea33d39d39f0e2b0ab",
+    "company": "IBM Research",
+    "url": "https://research.ibm.com/blog/mid-training-for-better-ai-reasoning?utm_medium=rss&utm_source=rss",
+    "title": "Mid-training is essential for LLM reasoning, IBM study shows",
+    "published_at": "2026-04-15T13:30:00.000Z"
+  },
+  {
+    "id": "provider-ea380937cc9158ca43",
+    "company": "NVIDIA AI",
+    "url": "https://blogs.nvidia.com/blog/geforce-now-thursday-may-2026-games-list/",
+    "title": "It’s Gonna Be May: 16 Games Hit the Cloud This Month, With More NVIDIA GeForce RTX 5080 Power",
+    "published_at": "2026-04-30T13:00:47.000Z"
+  },
+  {
+    "id": "provider-eb77f61deceba17627",
+    "company": "Amazon AI",
+    "url": "https://www.amazon.science/blog/how-amazon-uses-agentic-ai-for-vulnerability-detection-at-global-scale",
+    "title": "How Amazon uses agentic AI for vulnerability detection at global scale",
+    "published_at": "2026-04-08T16:17:20.000Z"
+  },
+  {
+    "id": "provider-eb8d4732f2262a8a94",
+    "company": "NVIDIA AI",
+    "url": "https://developer.nvidia.com/blog/model-quantization-post-training-quantization-using-nvidia-model-optimizer/",
+    "title": "Model Quantization: Post-Training Quantization Using NVIDIA Model Optimizer",
+    "published_at": "2026-05-07T21:18:06.000Z"
+  },
+  {
+    "id": "provider-ec7b605996456b208a",
+    "company": "NVIDIA AI",
+    "url": "https://developer.nvidia.com/blog/how-to-eliminate-pipeline-friction-in-ai-model-serving/",
+    "title": "How to Eliminate Pipeline Friction in AI Model Serving",
+    "published_at": "2026-05-12T18:00:00.000Z"
+  },
+  {
+    "id": "provider-ecc6248a84e13bb862",
+    "company": "NVIDIA AI",
+    "url": "https://blogs.nvidia.com/blog/geforce-now-thursday-gaijin-sso/",
+    "title": "Linked and Loaded: Gaijin Single Sign-On Now Available on GeForce NOW",
+    "published_at": "2026-05-07T13:00:27.000Z"
+  },
+  {
+    "id": "provider-ecf47d2084db500153",
+    "company": "Amazon AI",
+    "url": "https://aws.amazon.com/blogs/machine-learning/llm-optimization-integration-for-amazon-sagemaker-python-sdk/",
+    "title": "LLM optimization integration for Amazon SageMaker Python SDK",
+    "published_at": "2026-08-06T16:08:12.000Z"
+  },
+  {
+    "id": "provider-ed1591016fce314e5e",
+    "company": "NVIDIA AI",
+    "url": "https://developer.nvidia.com/blog/unlock-exascale-performance-on-nvidia-gb200-nvl72-with-slurm-topology-aware-job-scheduling/",
+    "title": "Unlock Exascale Performance on NVIDIA GB200 NVL72 with Slurm Topology-Aware Job Scheduling",
+    "published_at": "2026-05-21T17:32:56.000Z"
+  },
+  {
+    "id": "provider-ed1666455a0bdce0fc",
+    "company": "OpenAI",
+    "url": "https://openai.com/index/academy-courses-applying-ai-at-work",
+    "title": "New OpenAI Academy courses for the next era of work",
+    "published_at": "2026-06-12T10:00:00.000Z"
+  },
+  {
+    "id": "provider-ed5c6ccbeadc96a394",
+    "company": "Hugging Face",
+    "url": "https://huggingface.co/blog/tiiuae/qimma-arabic-leaderboard",
+    "title": "QIMMA قِمّة ⛰: A Quality-First Arabic LLM Leaderboard",
+    "published_at": "2026-04-21T10:09:58.000Z"
+  },
+  {
+    "id": "provider-edc12956bf27630b8f",
+    "company": "NVIDIA AI",
+    "url": "https://developer.nvidia.com/blog/inside-nvidia-nemotron-3-techniques-tools-and-data-that-make-it-efficient-and-accurate/",
+    "title": "Inside NVIDIA Nemotron 3: Techniques, Tools, and Data That Make It Efficient and Accurate",
+    "published_at": "2025-12-15T14:00:00.000Z"
+  },
+  {
+    "id": "provider-edcbc1d87d79185b4e",
+    "company": "NVIDIA AI",
+    "url": "https://blogs.nvidia.com/blog/build-robots-with-ai/",
+    "title": "From Simulation to Production: How to Build Robots With AI",
+    "published_at": "2026-03-18T13:00:13.000Z"
+  },
+  {
+    "id": "provider-ede321a5a77cdbb3ee",
+    "company": "Amazon AI",
+    "url": "https://aws.amazon.com/blogs/machine-learning/transform-retail-with-aws-generative-ai-services/",
+    "title": "Transform retail with AWS generative AI services",
+    "published_at": "2026-04-16T17:39:56.000Z"
+  },
+  {
+    "id": "provider-f01b0f09c7c4ed8e77",
+    "company": "Amazon AI",
+    "url": "https://aws.amazon.com/blogs/machine-learning/rede-mater-dei-de-saude-monitoring-ai-agents-in-the-revenue-cycle-with-amazon-bedrock-agentcore/",
+    "title": "Rede Mater Dei de Saúde: Monitoring AI agents in the revenue cycle with Amazon Bedrock AgentCore",
+    "published_at": "2026-04-15T15:15:23.000Z"
+  },
+  {
+    "id": "provider-f06fa5ffabd8b64f1a",
+    "company": "NVIDIA AI",
+    "url": "https://blogs.nvidia.com/blog/adobe-ai-agents-nvidia-wpp/",
+    "title": "Autonomous AI at Scale: Adobe Agents Unlock Breakthrough Creative Intelligence With NVIDIA and WPP",
+    "published_at": "2026-04-20T13:00:50.000Z"
+  },
+  {
+    "id": "provider-f0d9ac05987fa20264",
+    "company": "NVIDIA AI",
+    "url": "https://blogs.nvidia.com/blog/geforce-now-thursday-april-2026-games-list/",
+    "title": "Press Start on April: GeForce NOW Brings 10 Games to the Cloud",
+    "published_at": "2026-04-02T13:00:09.000Z"
+  },
+  {
+    "id": "provider-f106ddf3222f727a87",
+    "company": "OpenAI",
+    "url": "https://openai.com/index/gpt-5-5-instant-system-card",
+    "title": "GPT-5.5 Instant System Card",
+    "published_at": "2026-05-05T10:00:00.000Z"
+  },
+  {
+    "id": "provider-f139949bdb45ea075f",
+    "company": "Amazon AI",
+    "url": "https://aws.amazon.com/blogs/machine-learning/use-case-based-deployments-on-sagemaker-jumpstart/",
+    "title": "Use-case based deployments on SageMaker JumpStart",
+    "published_at": "2026-04-14T18:14:54.000Z"
+  },
+  {
+    "id": "provider-f1b1716b81e760f6b2",
+    "company": "Amazon AI",
+    "url": "https://www.amazon.science/blog/the-unseen-work-of-building-reliable-ai-agents",
+    "title": "The unseen work of building reliable AI agents",
+    "published_at": "2026-01-07T17:04:36.000Z"
+  },
+  {
+    "id": "provider-f1e8c969371d069a80",
+    "company": "OpenAI",
+    "url": "https://openai.com/index/preply",
+    "title": "How Preply combines AI and human tutors to personalize learning",
+    "published_at": "2026-06-12T00:00:00.000Z"
+  },
+  {
+    "id": "provider-f3321cb621025da349",
+    "company": "OpenAI",
+    "url": "https://openai.com/index/openai-on-aws",
+    "title": "OpenAI models, Codex, and Managed Agents come to AWS",
+    "published_at": "2026-04-28T00:00:00.000Z"
+  },
+  {
+    "id": "provider-f4034fdb72c37ca4a6",
+    "company": "IBM Research",
+    "url": "https://research.ibm.com/blog/half-mobius-molecule?utm_medium=rss&utm_source=rss",
+    "title": "Quantum simulates properties of the first-ever half-Möbius molecule, designed by IBM and researchers",
+    "published_at": "2026-03-05T19:00:00.000Z"
+  },
+  {
+    "id": "provider-f4c384923355e0e070",
+    "company": "OpenAI",
+    "url": "https://openai.com/index/gpt-5-6",
+    "title": "GPT-5.6: Frontier intelligence that scales with your ambition",
+    "published_at": "2026-07-09T10:00:00.000Z"
+  },
+  {
+    "id": "provider-f4dd5696346b7d4ad4",
+    "company": "Amazon AI",
+    "url": "https://aws.amazon.com/blogs/machine-learning/build-an-ai-powered-equipment-repair-assistant-using-amazon-bedrock-agentcore/",
+    "title": "Build an AI-Powered Equipment Repair Assistant Using Amazon Bedrock AgentCore",
+    "published_at": "2026-06-10T15:21:35.000Z"
+  },
+  {
+    "id": "provider-f54be8a0b0db508ba4",
+    "company": "OpenAI",
+    "url": "https://openai.com/index/biodefense-in-the-intelligence-age",
+    "title": "Biodefense in the Intelligence Age",
+    "published_at": "2026-06-04T00:00:00.000Z"
+  },
+  {
+    "id": "provider-f555a54ddd2943f07f",
+    "company": "Amazon AI",
+    "url": "https://www.amazon.science/blog/the-10-most-viewed-publications-of-2025",
+    "title": "The 10 most viewed publications of 2025",
+    "published_at": "2025-12-29T16:28:15.000Z"
+  },
+  {
+    "id": "provider-f6183b4d37730938a5",
+    "company": "Amazon AI",
+    "url": "https://www.amazon.science/blog/dialogue-boost-how-amazon-is-using-ai-to-enhance-tv-and-movie-dialogue",
+    "title": "Dialogue Boost: How Amazon is using AI to enhance TV and movie dialogue",
+    "published_at": "2025-12-10T15:22:15.000Z"
+  },
+  {
+    "id": "provider-f6bdf1bff160aeebfb",
+    "company": "Amazon AI",
+    "url": "https://aws.amazon.com/blogs/machine-learning/how-fanatics-betting-and-gaming-built-a-multi-agent-customer-support-system/",
+    "title": "How Fanatics Betting and Gaming built a multi-agent customer support system",
+    "published_at": "2026-08-19T20:40:45.000Z"
+  },
+  {
+    "id": "provider-f78cfc7bd2697a7b42",
+    "company": "Amazon AI",
+    "url": "https://aws.amazon.com/blogs/machine-learning/understanding-amazon-bedrock-model-lifecycle/",
+    "title": "Understanding Amazon Bedrock model lifecycle",
+    "published_at": "2026-04-09T17:33:28.000Z"
+  },
+  {
+    "id": "provider-f7e92e0abe0068751e",
+    "company": "OpenAI",
+    "url": "https://openai.com/index/improving-health-intelligence-in-chatgpt",
+    "title": "Improving health intelligence in ChatGPT",
+    "published_at": "2026-06-18T11:00:00.000Z"
+  },
+  {
+    "id": "provider-f7f6fa86a7869eef19",
+    "company": "NVIDIA AI",
+    "url": "https://blogs.nvidia.com/blog/microsoft-build-windows-local-cloud-devices/",
+    "title": "NVIDIA Partners With Microsoft on Unified Stack for Agentic AI Deployment, From Windows Devices to Cloud to Local",
+    "published_at": "2026-06-02T19:00:08.000Z"
+  },
+  {
+    "id": "provider-f83c72116929f70754",
+    "company": "IBM Research",
+    "url": "https://research.ibm.com/blog/fusion-plasma-ai-model?utm_medium=rss&utm_source=rss",
+    "title": "A new AI model for probing fusion plasma behavior",
+    "published_at": "2026-04-23T14:00:00.000Z"
+  },
+  {
+    "id": "provider-f8b7cee5b9bff67d28",
+    "company": "NVIDIA AI",
+    "url": "https://developer.nvidia.com/blog/nvidia-accelerated-mistral-3-open-models-deliver-efficiency-accuracy-at-any-scale/",
+    "title": "NVIDIA-Accelerated Mistral 3 Open Models Deliver Efficiency, Accuracy at Any Scale",
+    "published_at": "2025-12-02T18:10:02.000Z"
+  },
+  {
+    "id": "provider-f8e8220fe90c08e6c8",
+    "company": "OpenAI",
+    "url": "https://openai.com/academy/custom-gpts",
+    "title": "Using custom GPTs",
+    "published_at": "2026-04-10T00:00:00.000Z"
+  },
+  {
+    "id": "provider-fa5eca28c96119d411",
+    "company": "Hugging Face",
+    "url": "https://huggingface.co/blog/nvidia-reachy-mini",
+    "title": "NVIDIA brings agents to life with DGX Spark and Reachy Mini",
+    "published_at": "2026-01-05T00:00:00.000Z"
+  },
+  {
+    "id": "provider-fb0ec87d11eda5df38",
+    "company": "Amazon AI",
+    "url": "https://www.amazon.science/blog/amazon-nova-forge-open-training-paradigm-that-empowers-everyone-to-build-their-own-frontier-ai",
+    "title": "Amazon Nova Forge: \\\"Open training” paradigm that empowers everyone to build their own frontier AI",
+    "published_at": "2025-12-08T19:41:50.000Z"
+  },
+  {
+    "id": "provider-fb45656f0a42c904f9",
+    "company": "IBM Research",
+    "url": "https://research.ibm.com/blog/cleveland-clinic-protein-qcsc?utm_medium=rss&utm_source=rss",
+    "title": "Cleveland Clinic & IBM debut new quantum simulation workflow",
+    "published_at": "2026-03-23T04:00:00.000Z"
+  },
+  {
+    "id": "provider-fddfc1f7a8501c3996",
+    "company": "NVIDIA AI",
+    "url": "https://blogs.nvidia.com/blog/nvidia-ceo-carnegie-mellon-commencement-address/",
+    "title": "‘Your Career Starts at the Beginning of the AI Revolution,’ NVIDIA CEO Tells Graduates",
+    "published_at": "2026-05-10T22:00:50.000Z"
+  },
+  {
+    "id": "provider-fe596e8aae1b4ee4e7",
+    "company": "NVIDIA AI",
+    "url": "https://blogs.nvidia.com/blog/servicenow-autonomous-ai-agents-enterprises/",
+    "title": "NVIDIA and ServiceNow Partner on New Autonomous AI Agents for Enterprises",
+    "published_at": "2026-05-05T17:00:40.000Z"
+  },
+  {
+    "id": "provider-fea6490d849c7ff65c",
+    "company": "IBM Research",
+    "url": "https://research.ibm.com/blog/open-plan-updates?utm_medium=rss&utm_source=rss",
+    "title": "Doubling down on open-access quantum computing",
+    "published_at": "2026-03-16T13:00:00.000Z"
+  }
+]
