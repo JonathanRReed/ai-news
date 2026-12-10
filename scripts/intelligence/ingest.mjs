@@ -212,10 +212,10 @@ function statusFromResults(results) {
   return failed.some(({ required }) => required) ? 'failed' : 'partial';
 }
 
-function maxPublishedAt(items) {
+function maxPublishedAt(items, previous) {
   return items.reduce((latest, item) => (
     !latest || Date.parse(item.published_at) > Date.parse(latest) ? item.published_at : latest
-  ), null);
+  ), previous ?? null);
 }
 
 async function* fetchActiveSources(activeSources, previousByKey, { fetchSourceImpl, fetchImpl, sourceTimeoutMs, startedAt }) {
@@ -226,7 +226,7 @@ async function* fetchActiveSources(activeSources, previousByKey, { fetchSourceIm
       const signal = globalThis.AbortSignal.timeout(sourceTimeoutMs);
       let fetchResult;
       try {
-        fetchResult = await withAbort(signal, () => fetchSourceImpl(source, {
+        const fetchOptions = {
           fetchImpl,
           signal,
           previousState: {
@@ -235,7 +235,11 @@ async function* fetchActiveSources(activeSources, previousByKey, { fetchSourceIm
             lastModified: previous.consecutive_failures > 0 ? null : previous.last_modified ?? null,
           },
           now: startedAt,
-        }));
+        };
+        // The built-in adapter handles aborts itself so it can return completed sitemap pages.
+        fetchResult = await (fetchSourceImpl === fetchSource
+          ? fetchSource(source, fetchOptions)
+          : withAbort(signal, () => fetchSourceImpl(source, fetchOptions)));
       } catch {
         fetchResult = {
           status: 'failed',
@@ -299,7 +303,7 @@ export async function runIngestion({
     let normalizedItems = [];
     let reissuedItems = 0;
     let identityConflicts = 0;
-    if (fetchResult.status === 'success') {
+    if (fetchResult.items.length) {
       try {
         const candidates = fetchResult.items.map((item) => normalizeItem(item, {
           ...source,
@@ -339,7 +343,15 @@ export async function runIngestion({
           }];
         });
         for (const itemRow of itemRows) {
-          if (existingContentByUrl.has(itemRow.canonical_url)) continue;
+          const stored = existingContentByUrl.get(itemRow.canonical_url);
+          if (stored) {
+            if (stored.source_id === sourceRow.id && stored.external_id === null && itemRow.external_id) {
+              await client.patchRows('content_items', { id: `eq.${stored.id}`, external_id: 'is.null' }, {
+                external_id: itemRow.external_id,
+              });
+            }
+            continue;
+          }
           existingContentByUrl.set(itemRow.canonical_url, itemRow);
           if (itemRow.external_id) existingContentByExternalId.set(
             externalIdentityKey(itemRow.source_id, itemRow.external_id), itemRow,
@@ -406,9 +418,9 @@ export async function runIngestion({
       last_modified: status === 'failed' ? previous.last_modified ?? null : fetchResult.lastModified ?? previous.last_modified ?? null,
       consecutive_failures: consecutiveFailures,
     };
-    if (status !== 'failed') {
-      healthPatch.last_success_at = completedAt;
-      healthPatch.last_item_at = maxPublishedAt(normalizedItems) ?? previous.last_item_at ?? null;
+    if (status !== 'failed') healthPatch.last_success_at = completedAt;
+    if (status !== 'failed' || normalizedItems.length) {
+      healthPatch.last_item_at = maxPublishedAt(normalizedItems, previous.last_item_at);
     }
     await client.patchRows('sources', { id: `eq.${sourceRow.id}` }, healthPatch);
     await client.rpc('record_intelligence_source_run', {

@@ -323,6 +323,36 @@ describe('source-scoped publisher identity', () => {
       .toBe(originalClient.calls.upserts.find(({table}) => table === 'events').rows[0].id);
   });
 
+  test('records a legacy GUID before the publisher moves the article', async () => {
+    const legacy = { ...historical, external_id: null, title: 'Original headline' };
+    const stored = [legacy];
+    const client = fakeClient({ existingContentItems: stored });
+    const { upsertRows, patchRows } = client;
+    client.upsertRows = async (table, rows, options) => {
+      await upsertRows(table, rows, options);
+      if (table !== 'content_items') return;
+      for (const row of rows) {
+        if (!stored.some(({ canonical_url }) => canonical_url === row.canonical_url)) stored.push(row);
+      }
+    };
+    client.patchRows = async (table, filters, values) => {
+      await patchRows(table, filters, values);
+      if (table !== 'content_items') return;
+      const index = stored.findIndex((row) => filters.id === `eq.${row.id}` && row.external_id === null);
+      if (index !== -1) stored[index] = { ...stored[index], ...values };
+    };
+
+    await ingest(client, [{ ...validItem, external_id: 'publisher-guid' }]);
+    await ingest(client, [{ ...validItem, url: `${validItem.url}-updated`, external_id: 'publisher-guid' }]);
+
+    expect(stored).toEqual([{ ...legacy, external_id: 'publisher-guid' }]);
+    expect(client.calls.patches.filter(({ table }) => table === 'content_items')).toEqual([{
+      table: 'content_items',
+      filters: { id: 'eq.historical-id', external_id: 'is.null' },
+      values: { external_id: 'publisher-guid' },
+    }]);
+  });
+
   test('conflicting URL and GUID matches fail before content writes', async () => {
     const client = fakeClient({ existingContentItems: [historical, {
       ...historical, id: 'other-id', canonical_url: `${validItem.url}-other`, external_id: 'other-guid',
@@ -537,5 +567,64 @@ describe('runSummary', () => {
     expect(sanitizedLogError('x'.repeat(500))).toHaveLength(160);
     expect(sanitizedLogError(null)).toBeNull();
     expect(sanitizedLogError('  ')).toBeNull();
+  });
+});
+
+const sitemapManifest = { ...manifest, sources: [{
+  ...manifest.sources[0], endpointUrl: 'https://example.com/sitemap.xml',
+  transportType: 'sitemap', parserKey: 'sitemap', includePaths: ['/news/'],
+}] };
+const sitemapPages = ['https://example.com/news/first', 'https://example.com/news/second'];
+const sitemapXml = `<urlset>${sitemapPages.map((url) => `<url><loc>${url}</loc></url>`).join('')}</urlset>`;
+const pageHtml = '<title>Example model release</title><meta property="article:published_time" content="2026-08-29">';
+const sitemapHeaders = { etag: '"fresh"', 'last-modified': 'Sat, 29 Aug 2026 12:00:00 GMT' };
+
+test.each(['failed page', 'source deadline'])('a sitemap scan preserves completed pages and retries after a %s', async (failure) => {
+  const [source] = sitemapManifest.sources;
+  const { sourceRows } = manifestRows(sitemapManifest);
+  const prior = {
+    id: sourceRows[0].id,
+    source_key: source.sourceKey,
+    etag: '"previous"',
+    last_modified: 'Fri, 28 Aug 2026 12:00:00 GMT',
+    consecutive_failures: 0,
+  };
+  const client = fakeClient({ existingSources: [prior] });
+  const validatorRequests = [];
+  let recovering = false;
+  const fetchImpl = async (url, { headers }) => {
+    if (url === source.endpointUrl) {
+      validatorRequests.push([headers['if-none-match'], headers['if-modified-since']]);
+      return headers['if-none-match'] === sitemapHeaders.etag
+        ? new Response(null, { status: 304 })
+        : new Response(sitemapXml, { headers: sitemapHeaders });
+    }
+    if (url === sitemapPages[1] && !recovering) {
+      if (failure === 'source deadline') return new Promise(() => {});
+      return new Response(null, { status: 404 });
+    }
+    return new Response(pageHtml);
+  };
+  const run = () => runIngestion({
+    manifest: sitemapManifest, client, fetchImpl, sourceTimeoutMs: 150,
+  });
+
+  const incomplete = await run();
+  const firstWrite = client.calls.upserts.find(({ table }) => table === 'content_items');
+  expect(firstWrite?.rows.map(({ canonical_url }) => canonical_url)).toEqual(sitemapPages.slice(0, 1));
+  const { values } = client.calls.patches[0];
+  expect(values).toMatchObject({ etag: prior.etag, last_modified: prior.last_modified });
+  expect(incomplete.sources[0]).toMatchObject({ status: 'failed', itemCount: 1 });
+  expect(values.last_item_at).toBe('2026-08-29T00:00:00.000Z');
+
+  Object.assign(prior, values);
+  recovering = true;
+  const recovered = await run();
+  expect(validatorRequests).toEqual([
+    ['"previous"', 'Fri, 28 Aug 2026 12:00:00 GMT'], [undefined, undefined],
+  ]);
+  expect(recovered.sources[0]).toMatchObject({ status: 'success', itemCount: 2 });
+  expect(client.calls.patches.at(-1).values).toMatchObject({
+    etag: sitemapHeaders.etag, last_modified: sitemapHeaders['last-modified'],
   });
 });

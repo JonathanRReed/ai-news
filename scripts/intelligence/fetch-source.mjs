@@ -42,8 +42,8 @@ function isoNow(value) {
   return Number.isNaN(date.getTime()) ? new Date().toISOString() : date.toISOString();
 }
 
-function failedResult({ fetchedAt, httpStatus = null, error, etag = null, lastModified = null }) {
-  return { status: 'failed', items: [], httpStatus, fetchedAt, etag, lastModified, error };
+function failedResult({ items = [], fetchedAt, httpStatus = null, error, etag = null, lastModified = null }) {
+  return { status: 'failed', items, httpStatus, fetchedAt, etag, lastModified, error };
 }
 
 async function requestSource(source, url, { fetchImpl, headers, maxBytes, signal, requestTimeoutMs }) {
@@ -70,14 +70,16 @@ async function fetchSitemapItems(source, request, initialXml, parsePage, signal)
   const discovered = parseSitemap(source, initialXml);
   const sitemapQueue = discovered.filter(({ isSitemap }) => isSitemap).slice(0, MAX_SITEMAPS);
   const pages = discovered.filter(({ isSitemap }) => !isSitemap);
+  let incomplete = false;
 
   for (const entry of sitemapQueue) {
     try {
       const { response, body } = await request(entry.url, requestHeaders(source), MAX_SITEMAP_BYTES);
-      if (!response.ok) continue;
-      pages.push(...parseSitemap(source, body).filter(({ isSitemap }) => !isSitemap));
+      if (response.ok) pages.push(...parseSitemap(source, body).filter(({ isSitemap }) => !isSitemap));
+      else incomplete = true;
     } catch {
-      signal.throwIfAborted();
+      incomplete = true;
+      if (signal.aborted) return { items: [], error: SOURCE_TIMEOUT_ERROR };
     }
   }
 
@@ -102,14 +104,18 @@ async function fetchSitemapItems(source, request, initialXml, parsePage, signal)
         requestHeaders(source, {}, 'text/html, application/xhtml+xml;q=0.9'),
         MAX_HTML_BYTES,
       );
-      if (!response.ok) continue;
-      items.push(...parsePage(body, page));
+      if (response.ok) items.push(...parsePage(body, page));
+      else incomplete = true;
     } catch {
-      signal.throwIfAborted();
+      incomplete = true;
+      if (signal.aborted) break;
     }
   }
 
-  return items;
+  return {
+    items,
+    error: signal.aborted ? SOURCE_TIMEOUT_ERROR : incomplete ? 'sitemap scan incomplete' : null,
+  };
 }
 
 export async function fetchSource(source, options = {}) {
@@ -156,15 +162,16 @@ export async function fetchSource(source, options = {}) {
     let items;
     if (source.parserKey === 'rss') items = parseRss(source, body);
     else if (source.parserKey === 'atom') items = parseAtom(source, body);
-    else if (source.parserKey === 'sitemap') {
-      items = await fetchSitemapItems(source, request, body, (html, page) => {
+    else if (source.parserKey === 'sitemap' || source.parserKey === 'sitemap_changelog') {
+      const scan = await fetchSitemapItems(source, request, body, (html, page) => {
+        if (source.parserKey === 'sitemap_changelog') return parseChangelogSections(source, html, page.url);
         const item = parsePageMetadata(source, html, page.url, { lastModified: page.lastModified });
         return item ? [item] : [];
       }, signal);
-    } else if (source.parserKey === 'sitemap_changelog') {
-      items = await fetchSitemapItems(source, request, body, (html, page) => (
-        parseChangelogSections(source, html, page.url)
-      ), signal);
+      items = scan.items;
+      if (scan.error) {
+        return failedResult({ items, fetchedAt, httpStatus: response.status, etag, lastModified, error: scan.error });
+      }
     } else {
       return failedResult({
         fetchedAt,
