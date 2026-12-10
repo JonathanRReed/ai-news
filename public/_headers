@@ -66,6 +66,12 @@
 /data/mcp-index.json
   X-Robots-Tag: noindex
 
+/data/mcp-recent.json
+  X-Robots-Tag: noindex
+
+/data/mcp-records/*
+  X-Robots-Tag: noindex
+
 /feed/*.ics
   Content-Type: text/calendar; charset=utf-8
 

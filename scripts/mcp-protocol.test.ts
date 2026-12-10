@@ -1,7 +1,7 @@
 import { expect, test } from "bun:test";
 import { Client, StreamableHTTPClientTransport } from "@modelcontextprotocol/client";
 import { onRequest } from "../functions/mcp.js";
-import { buildMcpIndex } from "../src/lib/mcpIndex.js";
+import { buildMcpIndex, mcpLookupIndexes, recentMcpIndex } from "../src/lib/mcpIndex.js";
 
 const url = new URL("https://ai-news.helloworldfirm.com/mcp");
 const index = buildMcpIndex([{
@@ -9,21 +9,32 @@ const index = buildMcpIndex([{
   url: "https://openai.com/index/gpt-6/", published_at: "2026-12-09T01:45:00Z",
   source_key: "openai-news", item_type: "model_release",
 }]);
-let assetReads = 0;
-const env = { ASSETS: { async fetch(input: URL) {
-  expect(input.pathname).toBe("/data/mcp-index.json");
-  assetReads++;
-  return Response.json(index);
-} } };
+const assets = new Map<string, unknown>([
+  ["/data/mcp-index.json", { records: index.records, publishers: index.publishers }],
+  ["/data/mcp-recent.json", recentMcpIndex(index)],
+]);
+for (const [bucket, records] of mcpLookupIndexes(index).entries()) {
+  assets.set(`/data/mcp-records/${bucket}.json`, records);
+}
+
+function assetReader(assetReads: string[] = []) {
+  return { ASSETS: { async fetch(input: URL) {
+    assetReads.push(input.pathname);
+    return assets.has(input.pathname) ? Response.json(assets.get(input.pathname)) : new Response(null, { status: 404 });
+  } } };
+}
 
 for (const mode of ["legacy", "auto"] as const) {
   test(`official SDK connects in ${mode} mode, lists and calls without a session`, async () => {
+    const { onRequest: serve } = await import(`../functions/mcp.js?protocol=${mode}`) as typeof import("../functions/mcp.js");
+    const assetReads: string[] = [];
+    const env = assetReader(assetReads);
     const methods: string[] = [];
     const transport = new StreamableHTTPClientTransport(url, {
       fetch: async (input, init) => {
         const request = new Request(input, init);
         if (request.method === "POST") methods.push((await request.clone().json()).method);
-        const response = await onRequest({ request, env });
+        const response = await serve({ request, env });
         expect(response.headers.get("Mcp-Session-Id")).toBeNull();
         return response;
       },
@@ -32,7 +43,7 @@ for (const mode of ["legacy", "auto"] as const) {
       versionNegotiation: { mode },
     });
     try {
-      const readsBeforeConnect = assetReads;
+      const readsBeforeConnect = assetReads.length;
       await client.connect(transport);
       expect(client.getServerVersion()?.name).toBe("ai-news");
       const { tools } = await client.listTools();
@@ -41,9 +52,20 @@ for (const mode of ["legacy", "auto"] as const) {
       ]);
       expect(tools.every(({ annotations }) => annotations?.readOnlyHint)).toBe(true);
       if (mode === "legacy") await client.ping();
-      expect(assetReads).toBe(readsBeforeConnect);
+      expect(assetReads).toHaveLength(readsBeforeConnect);
+      const latest = await client.callTool({ name: "latest_records", arguments: {} });
+      expect(latest.structuredContent).toMatchObject({ records: [{ id: "news" }] });
+      const major = await client.callTool({ name: "major_updates", arguments: {} });
+      expect(major.structuredContent).toMatchObject({ records: [{ id: "news" }] });
+      const publishers = await client.callTool({ name: "list_publishers", arguments: {} });
+      expect(publishers.structuredContent).toMatchObject({ publishers: expect.arrayContaining([expect.objectContaining({ slug: "openai" })]) });
+      expect(assetReads).toEqual(["/data/mcp-recent.json"]);
       const result = await client.callTool({ name: "get_record", arguments: { id: "news" } });
       expect(result.structuredContent).toMatchObject({ record: { id: "news", publisher: "OpenAI" } });
+      expect(assetReads).toEqual(["/data/mcp-recent.json", "/data/mcp-records/3.json"]);
+      const search = await client.callTool({ name: "search_records", arguments: { query: "gpt" } });
+      expect(search.structuredContent).toMatchObject({ records: [{ id: "news" }] });
+      expect(assetReads).toEqual(["/data/mcp-recent.json", "/data/mcp-records/3.json", "/data/mcp-index.json"]);
       expect(methods[0]).toBe(mode === "legacy" ? "initialize" : "server/discover");
       expect(methods).toContain("tools/list");
       expect(methods).toContain("tools/call");
@@ -55,6 +77,7 @@ for (const mode of ["legacy", "auto"] as const) {
 }
 
 test("MCP preflight, invalid requests and unsupported methods have appropriate responses", async () => {
+  const env = assetReader();
   const headers = { Origin: "https://client.example", Accept: "application/json, text/event-stream", "Content-Type": "application/json" };
   const send = (init: RequestInit) => onRequest({ request: new Request(url, init), env });
   const preflight = await send({ method: "OPTIONS", headers: {

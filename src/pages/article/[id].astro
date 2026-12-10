@@ -7,21 +7,15 @@ import PublisherText from "../../components/PublisherText.astro";
 import providerArticles from "../../../public/data/provider-articles.json";
 import routeAliases from "../../../public/data/route-aliases.json";
 import legacyArticles from "../../data/legacy-article-records.json";
-import { admittedArticles, admittedRouteArticles, articleSourceRouteIds } from "../../lib/articleAdmission.js";
-import { duplicateArticleTargets } from "../../lib/duplicateArticleRoutes.js";
-import { isPublisherSectionIndex } from "../../lib/publisherSectionIndexes.mjs";
+import { admittedArticles, articleSourceRouteIds } from "../../lib/articleAdmission.js";
 import { articleExcerpt } from "../../lib/articleExcerpt.js";
 import { cleanText, articleMetaDescription, articlePublicationDateLabel } from "../../lib/articleSeo.js";
 import { articlePageSeoPlan, INDEXABLE_ROBOTS } from "../../lib/articlePageSeo.js";
-import { selfArticlePages } from "../../lib/articlePages.js";
-import { articleSourceIdentity } from "../../lib/articleSourceIdentity.mjs";
+import { articleStaticPaths, selfArticlePages } from "../../lib/articlePages.js";
 import { modelPagePath, modelPagesNamedIn } from "../../lib/modelPages.js";
 import { siteModelIndex } from "../../lib/siteModels.js";
 import { unavailableArticleSource } from "../../lib/articleSourceAvailability.mjs";
-import {
-  articlePath as safeArticlePath,
-  isSafeArticleRouteId,
-} from "../../lib/articleRoutes.js";
+import { articlePath as safeArticlePath } from "../../lib/articleRoutes.js";
 import { companyLogoAlt, resolveCompanyLogo } from "../../lib/companyCatalog.js";
 import { itemTypeLabel, sourceRoleLabel } from "../../lib/itemTypes.js";
 import { displayHeadline } from "../../lib/displayHeadline.js";
@@ -31,49 +25,7 @@ import { readingMinutes } from "../../lib/articleTags.js";
 import type { Article } from "../../types/article.js";
 
 export function getStaticPaths() {
-  const articles = admittedArticles(providerArticles as Article[]);
-  const routeArticles = admittedRouteArticles(providerArticles as Article[]);
-  const currentById = new Map(articles.map((article) => [article.id, article]));
-  const articleBySource = new Map(articles.map((article) => [articleSourceIdentity(article.url), article]));
-  for (const article of routeArticles) {
-    const target = currentById.get(duplicateArticleTargets.get(article.id) ?? "");
-    if (target) articleBySource.set(articleSourceIdentity(article.url), target);
-  }
-  const articleById = new Map(routeArticles.map((article) => [
-    article.id,
-    articleBySource.get(articleSourceIdentity(article.url)) ?? article,
-  ]));
-  const paths = new Map<string, { params: { id: string }; props: { article: Article; archived?: boolean } }>(
-    articles.map((article) => [
-      article.id,
-      { params: { id: article.id }, props: { article } },
-    ]),
-  );
-  for (const article of routeArticles) {
-    if (paths.has(article.id)) continue;
-    const canonical = articleBySource.get(articleSourceIdentity(article.url)) ?? article;
-    paths.set(article.id, { params: { id: article.id }, props: { article: canonical, archived: isPublisherSectionIndex(article.url) } });
-  }
-  for (const alias of routeAliases as Array<{ legacy_id: string; destination_path: string }>) {
-    if (!isSafeArticleRouteId(alias.legacy_id)) continue;
-    const match = alias.destination_path.match(/^\/article\/([^/]+)\/?$/);
-    const targetId = match && isSafeArticleRouteId(match[1]) ? match[1] : null;
-    const article = targetId ? articleById.get(targetId) : null;
-    if (article && !paths.has(alias.legacy_id)) {
-      paths.set(alias.legacy_id, { params: { id: alias.legacy_id }, props: { article } });
-    }
-  }
-  // These source records once had public routes but left the refreshed cache.
-  // Keep the old URL working; use the current article when the source URL matches.
-  for (const legacyArticle of admittedArticles(legacyArticles as Article[])) {
-    if (paths.has(legacyArticle.id)) continue;
-    const currentArticle = articleBySource.get(articleSourceIdentity(legacyArticle.url));
-    paths.set(legacyArticle.id, {
-      params: { id: legacyArticle.id },
-      props: { article: currentArticle ?? legacyArticle, archived: !currentArticle },
-    });
-  }
-  return [...paths.values()];
+  return articleStaticPaths(providerArticles as Article[], legacyArticles as Article[], routeAliases);
 }
 
 const { article, archived = false } = Astro.props as { article: Article; archived?: boolean };

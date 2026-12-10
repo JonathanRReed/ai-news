@@ -1,6 +1,5 @@
 import { createMcpHandler, McpServer } from "@modelcontextprotocol/server";
-import { createMcpTools, mcpToolSchemas } from "../src/lib/mcpTools.js";
-import type { McpIndex } from "../src/lib/mcpIndex.js";
+import { createMcpTools, mcpRecordBucket, mcpToolSchemas } from "../src/lib/mcpTools.js";
 
 interface Context {
   request: Request;
@@ -25,15 +24,18 @@ const toolDescriptions = {
 };
 
 const loopbackHosts = new Set(["localhost", "127.0.0.1", "[::1]"]);
-let cachedTools: ReturnType<typeof createMcpTools> | undefined;
+const cachedTools = new Map<string, ReturnType<typeof createMcpTools>>();
 
-async function loadTools({ env, request }: Context) {
-  if (cachedTools) return cachedTools;
-  const response = await env.ASSETS.fetch(new URL("/data/mcp-index.json", request.url));
+async function loadTools({ env, request }: Context, path: string) {
+  const cached = cachedTools.get(path);
+  if (cached) return cached;
+  const response = await env.ASSETS.fetch(new URL(path, request.url));
   if (!response.ok) throw new Error("The published AI News index is unavailable.");
-  const index: McpIndex = await response.json();
+  const data: Parameters<typeof createMcpTools>[0] = await response.json();
   // Cache the parsed data, never another request's I/O.
-  return cachedTools ??= createMcpTools(index);
+  const tools = cachedTools.get(path) ?? createMcpTools(data);
+  cachedTools.set(path, tools);
+  return tools;
 }
 
 function result<T extends object>(structuredContent: T) {
@@ -68,15 +70,15 @@ export async function onRequest(context: Context) {
     const server = new McpServer({ name: "ai-news", title: "AI News", version: "1.0.0" });
     const config = { annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false } };
     server.registerTool("get_record", { ...config, description: toolDescriptions.get_record, inputSchema: mcpToolSchemas.get_record },
-      async (args) => result((await loadTools(context)).get_record(args)));
+      async (args) => result((await loadTools(context, `/data/mcp-records/${mcpRecordBucket(args.id)}.json`)).get_record(args)));
     server.registerTool("latest_records", { ...config, description: toolDescriptions.latest_records, inputSchema: mcpToolSchemas.latest_records },
-      async (args) => result((await loadTools(context)).latest_records(args)));
+      async (args) => result((await loadTools(context, "/data/mcp-recent.json")).latest_records(args)));
     server.registerTool("list_publishers", { ...config, description: toolDescriptions.list_publishers, inputSchema: mcpToolSchemas.list_publishers },
-      async (args) => result((await loadTools(context)).list_publishers(args)));
+      async (args) => result((await loadTools(context, "/data/mcp-recent.json")).list_publishers(args)));
     server.registerTool("major_updates", { ...config, description: toolDescriptions.major_updates, inputSchema: mcpToolSchemas.major_updates },
-      async (args) => result((await loadTools(context)).major_updates(args)));
+      async (args) => result((await loadTools(context, "/data/mcp-recent.json")).major_updates(args)));
     server.registerTool("search_records", { ...config, description: toolDescriptions.search_records, inputSchema: mcpToolSchemas.search_records },
-      async (args) => result((await loadTools(context)).search_records(args)));
+      async (args) => result((await loadTools(context, "/data/mcp-index.json")).search_records(args)));
     return server;
   }, { maxRequestBodySize: 16_384 });
 

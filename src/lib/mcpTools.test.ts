@@ -1,6 +1,10 @@
 import { expect, test } from "bun:test";
-import { buildMcpIndex } from "./mcpIndex.js";
-import { createMcpTools, mcpToolSchemas } from "./mcpTools.js";
+import providerArticles from "../../public/data/provider-articles.json";
+import routeAliases from "../../public/data/route-aliases.json";
+import legacyArticles from "../data/legacy-article-records.json";
+import { duplicateArticleTargets } from "./duplicateArticleRoutes.js";
+import { buildMcpIndex, mcpLookupIndexes, recentMcpIndex } from "./mcpIndex.js";
+import { createMcpTools, mcpRecordBucket, mcpToolSchemas } from "./mcpTools.js";
 import type { Article } from "../types/article.js";
 
 const news: Article = {
@@ -85,4 +89,50 @@ test("record lists and publisher text have a fixed size limit", () => {
   for (const limit of [0, 26, 1.5]) {
     expect(mcpToolSchemas.latest_records.safeParse({ limit }).success).toBe(false);
   }
+});
+
+test("get_record resolves permanent duplicate, alias, legacy and route-only IDs", () => {
+  const index = buildMcpIndex();
+  const published = createMcpTools(index);
+  const buckets = mcpLookupIndexes(index).map(createMcpTools);
+  for (const [id, canonicalId] of duplicateArticleTargets) {
+    expect(published.get_record({ id })).toEqual({
+      record: { ...published.get_record({ id: canonicalId }).record!, canonicalId },
+    });
+    expect(published.get_record({ id }).record?.id).toBe(canonicalId);
+    expect(buckets[mcpRecordBucket(id)].get_record({ id })).toEqual(published.get_record({ id }));
+  }
+
+  const alias = routeAliases.find(({ legacy_id }) => legacy_id === "5666ddb7-5d5a-54cd-b454-6c01a40cf9bc")!;
+  const destination = alias.destination_path.split("/")[2];
+  const target = published.get_record({ id: destination }).record!;
+  expect(buckets[mcpRecordBucket(alias.legacy_id)].get_record({ id: alias.legacy_id }).record).toMatchObject({
+    id: target.id, canonicalId: target.id, permalink: target.permalink,
+  });
+
+  const legacy = legacyArticles.find(({ id }) => !providerArticles.some((row) => row.id === id))!;
+  expect(buckets[mcpRecordBucket(legacy.id)].get_record({ id: legacy.id }).record).toMatchObject({ id: legacy.id });
+
+  const routeOnly = providerArticles.find(({ url }) => url.includes("/releases/tag/release-publish"))!;
+  expect(buckets[mcpRecordBucket(routeOnly.id)].get_record({ id: routeOnly.id }).record).toMatchObject({ id: routeOnly.id });
+  expect(published.latest_records({ type: "builds" }).records.some(({ id }) => id === routeOnly.id)).toBe(false);
+});
+
+test("the recent index preserves tool results for every publisher and release type", () => {
+  const full = buildMcpIndex();
+  const recent = recentMcpIndex(full);
+  expect(JSON.stringify(recent).length).toBeLessThan(JSON.stringify(full).length / 3);
+  const original = createMcpTools(full);
+  const compact = createMcpTools(recent);
+  const publishers = new Set([undefined, "missing", ...full.records.flatMap((row) => [row.publisher.toUpperCase(), row.publisherSlug])]);
+  for (const publisher of publishers) {
+    for (const type of [undefined, "news", "releases", "builds"] as const) {
+      const args = { publisher, type, limit: 25 };
+      expect(compact.latest_records(args)).toEqual(original.latest_records(args));
+    }
+  }
+  for (const since of [undefined, "2026-12-08", "2026-12-09T03:00:00+01:00"]) {
+    expect(compact.major_updates({ since, limit: 25 })).toEqual(original.major_updates({ since, limit: 25 }));
+  }
+  expect(compact.list_publishers({ offset: 7 })).toEqual(original.list_publishers({ offset: 7 }));
 });
