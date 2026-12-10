@@ -1,0 +1,53 @@
+---
+interface Props {
+  label: string;
+  pageNumber: number;
+  pageCount: number;
+  pageUrl: (page: number) => string;
+  previousLabel: string;
+  nextLabel: string;
+}
+
+const { label, pageNumber, pageCount, pageUrl, previousLabel, nextLabel } = Astro.props;
+const firstNearby = Math.max(1, pageNumber - 2);
+const lastNearby = Math.min(pageCount, pageNumber + 2);
+const nearbyPages = Array.from({ length: lastNearby - firstNearby + 1 }, (_, index) => firstNearby + index);
+const pages = [...new Set([1, ...nearbyPages, pageCount])];
+// The archive hub links to every page. Other pages keep the numbered links compact.
+const morePages = pageNumber === 1
+  ? Array.from({ length: Math.max(0, pageCount - lastNearby - 1) }, (_, index) => lastNearby + index + 1)
+  : [];
+const numberClass = "inline-flex min-h-11 min-w-11 items-center justify-center border px-2 text-sm tabular-nums";
+const linkClass = `${numberClass} border-white/25 text-white hover:bg-white/10 focus-industrial`;
+---
+
+{pageCount > 1 && (
+  <nav aria-label={label} class="mt-6 grid gap-3">
+    <div class="flex flex-wrap items-center gap-3">
+      {pageNumber > 1 && <a href={pageUrl(pageNumber - 1)} rel="prev" class="ghost-button focus-industrial">{previousLabel}</a>}
+      <ol class="flex flex-wrap items-center gap-2">
+        {pages.map((page, index) => (
+          <li class="flex items-center gap-2">
+            {index > 0 && page - pages[index - 1] > 1 && <span aria-hidden="true" class="text-muted">…</span>}
+            {page === pageNumber ? (
+              <span aria-current="page" class={`${numberClass} border-white/50 bg-white/10 font-bold text-white`}><span class="sr-only">Page </span>{page}</span>
+            ) : (
+              <a href={pageUrl(page)} aria-label={`Page ${page}`} class={linkClass}>{page}</a>
+            )}
+          </li>
+        ))}
+      </ol>
+      {pageNumber < pageCount && <a href={pageUrl(pageNumber + 1)} rel="next" class="ghost-button focus-industrial">{nextLabel}</a>}
+    </div>
+    {morePages.length > 0 && (
+      <details>
+        <summary class="w-fit cursor-pointer py-2 text-sm font-semibold text-white focus-industrial">More pages</summary>
+        <ol class="mt-2 flex flex-wrap gap-2">
+          {morePages.map((page) => (
+            <li><a href={pageUrl(page)} aria-label={`Page ${page}`} class={linkClass}>{page}</a></li>
+          ))}
+        </ol>
+      </details>
+    )}
+  </nav>
+)}

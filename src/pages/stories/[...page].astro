@@ -1,5 +1,6 @@
 ---
 import Layout from "../../layouts/Layout.astro";
+import ArchivePagination from "../../components/ArchivePagination.astro";
 import { articlePath } from "../../lib/articleRoutes.js";
 import { displayHeadline } from "../../lib/displayHeadline.js";
 import { allArticles, SITE_URL, STORY_PAGE_SIZE as PAGE_SIZE } from "../../lib/feeds.js";
@@ -20,17 +21,16 @@ const { pageNumber } = Astro.props;
 const articles = allArticles();
 const pageCount = Math.max(1, Math.ceil(articles.length / PAGE_SIZE));
 const pageArticles = articles.slice((pageNumber - 1) * PAGE_SIZE, pageNumber * PAGE_SIZE);
-const canonicalUrl = pageNumber === 1 ? `${SITE_URL}/stories/` : `${SITE_URL}/stories/${pageNumber}/`;
+const pageUrl = (page: number) => page === 1 ? "/stories/" : `/stories/${page}/`;
+const canonicalUrl = `${SITE_URL}${pageUrl(pageNumber)}`;
 const title = pageNumber === 1
   ? "All Primary-Source AI Stories | AI News Hub"
   : `AI News Stories, Page ${pageNumber} | AI News Hub`;
 const description = pageNumber === 1
   ? "Browse every primary-source AI lab, model-provider, research and infrastructure story tracked by AI News Hub, ordered by date with publisher attribution."
   : `Browse primary-source AI news stories on page ${pageNumber} of ${pageCount}, ordered by publication date with publisher names and source details.`;
-const previousUrl = pageNumber > 1
-  ? pageNumber === 2 ? "/stories/" : `/stories/${pageNumber - 1}/`
-  : undefined;
-const nextUrl = pageNumber < pageCount ? `/stories/${pageNumber + 1}/` : undefined;
+const previousUrl = pageNumber > 1 ? pageUrl(pageNumber - 1) : undefined;
+const nextUrl = pageNumber < pageCount ? pageUrl(pageNumber + 1) : undefined;
 const formatDate = (value: string) => {
   const date = new Date(value);
   return Number.isNaN(date.getTime())
@@ -88,11 +88,7 @@ const structuredData = {
         ))}
       </ol>
 
-      <nav class="mt-8 grid grid-cols-2 gap-3 sm:flex sm:items-center sm:justify-between sm:gap-4" aria-label="Story index pagination">
-        <div>{previousUrl ? <a class="ghost-button w-full justify-center sm:w-auto" href={previousUrl}>Previous stories</a> : null}</div>
-        <span class="micro-label col-span-2 row-start-1 text-center text-text-2 sm:col-auto sm:row-auto">{pageNumber} / {pageCount}</span>
-        <div class="text-right">{nextUrl ? <a class="signal-button w-full justify-center sm:w-auto" href={nextUrl}>Next stories</a> : null}</div>
-      </nav>
+      <ArchivePagination label="Story index pagination" {pageNumber} {pageCount} {pageUrl} previousLabel="Previous stories" nextLabel="Next stories" />
     </section>
   </main>
 </Layout>

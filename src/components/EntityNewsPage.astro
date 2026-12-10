@@ -1,9 +1,11 @@
 ---
 import Layout from "../layouts/Layout.astro";
+import ArchivePagination from "./ArchivePagination.astro";
 import StoryRows from "../components/StoryRows.astro";
 import EntityWatchButton from "../components/EntityWatchButton.tsx";
 import SourceHealthReceipt from "../components/SourceHealthReceipt.tsx";
 import { ENTITY_PAGE_SIZE as pageSize, SITE_URL } from "../lib/feeds.js";
+import { articlePublicationDateLabel } from "../lib/articleSeo.js";
 import {
   entityTypeLabel,
   isEntityCovered,
@@ -23,10 +25,20 @@ const { entity, sources, articles, pageNumber = 1 } = Astro.props as Props;
 const covered = isEntityCovered(entity.slug);
 const activeSources = sources.filter((source) => source.active);
 const publicType = entity.entityType === "harness" ? "Agent tool" : entityTypeLabel(entity.entityType);
-const description = `Tracked ${entity.name} news, releases, research, source status, RSS, JSON, and a free local watchlist.`;
 const pageCount = Math.max(1, Math.ceil(articles.length / pageSize));
 const pageUrl = (page: number) => page === 1 ? `/entities/${entity.slug}/` : `/entities/${entity.slug}/page/${page}/`;
-const rows = articles.slice((pageNumber - 1) * pageSize, pageNumber * pageSize).map((article) => ({ article }));
+const pageArticles = articles.slice((pageNumber - 1) * pageSize, pageNumber * pageSize);
+const newest = pageArticles[0];
+const oldest = pageArticles.at(-1);
+const firstDate = oldest && articlePublicationDateLabel(oldest.published_at, "short");
+const lastDate = newest && articlePublicationDateLabel(newest.published_at, "short");
+const archivePage = `Page ${pageNumber} of the AI News Hub archive.`;
+const description = firstDate && lastDate
+  ? firstDate === lastDate
+    ? `Browse ${entity.name} updates published on ${lastDate}. ${archivePage} Open a headline to see its source details.`
+    : `Browse ${entity.name} updates published from ${firstDate} to ${lastDate}. ${archivePage} Newest updates appear first.`
+  : `No updates for ${entity.name} are listed on this page. ${archivePage} See the official site and source coverage.`;
+const rows = pageArticles.map((article) => ({ article }));
 
 ---
 
@@ -83,15 +95,7 @@ const rows = articles.slice((pageNumber - 1) * pageSize, pageNumber * pageSize).
         <span class="micro-label text-text-2">Newest first</span>
       </div>
       <StoryRows rows={rows} headingLevel={3} hidePublisher flush emptyMessage="No updates are available from these sources yet. Check the source status above or open the official site." />
-      {pageCount > 1 && (
-        <nav aria-label="Update pages" class="mt-6 flex flex-wrap items-center justify-between gap-4">
-          <span class="micro-label text-text-2">Page {pageNumber} of {pageCount} · {articles.length.toLocaleString()} updates</span>
-          <div class="flex flex-wrap gap-3">
-            {pageNumber > 1 && <a href={pageUrl(pageNumber - 1)} rel="prev" class="ghost-button">Newer updates</a>}
-            {pageNumber < pageCount && <a href={pageUrl(pageNumber + 1)} rel="next" class="ghost-button">Older updates</a>}
-          </div>
-        </nav>
-      )}
+      <ArchivePagination label="Update pages" {pageNumber} {pageCount} {pageUrl} previousLabel="Newer updates" nextLabel="Older updates" />
     </section>
   </main>
 </Layout>
