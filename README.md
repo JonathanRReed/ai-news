@@ -61,6 +61,45 @@ All feeds are public and need no key.
 | --- | --- |
 | `/feed.xml`, `/articles.json` | Latest 50 RSS items and latest 300 JSON records from the public cache |
 | `/feed/major.xml` | Major Updates |
+| `/feed/major.ics` | Major Updates as all-day calendar events on their UTC publication dates |
 | `/feed/labs.xml`, `/feed/harnesses.xml` | Section feeds |
-| `/feed/entity/{slug}.xml`, `/feed/entity/{slug}.json` | Per-entity records |
+| `/feed/entity/{slug}.xml`, `/feed/entity/{slug}.json`, `/feed/entity/{slug}.ics` | Per-entity records |
 | `/feed/topic/{slug}.xml` | Topic records |
+| `/today.txt`, `/digest/daily/{date}.txt` | Latest published UTC day and dated plain-text editions |
+| `/mcp` | Read-only MCP tools over Streamable HTTP |
+
+Each text edition puts Major Updates first and orders each group newest first. To reconstruct a URL that wraps, join the indented continuation lines without spaces.
+
+### Connect an MCP client
+
+Claude Code:
+
+```sh
+claude mcp add --transport http ai-news https://ai-news.helloworldfirm.com/mcp
+```
+
+In Claude's Connectors settings, add `https://ai-news.helloworldfirm.com/mcp` as a custom connector. In other clients, choose Streamable HTTP and use the same URL. For Copilot in VS Code, add this to `.mcp.json` at the workspace root:
+
+```json
+{
+  "mcpServers": {
+    "ai-news": {
+      "type": "http",
+      "url": "https://ai-news.helloworldfirm.com/mcp",
+      "tools": ["*"]
+    }
+  }
+}
+```
+
+| Tool | Arguments |
+| --- | --- |
+| `latest_records` | Optional `limit`, `publisher`, `type` (`news` or `releases`) |
+| `search_records` | Required `query`. Optional `publisher`, `from`, `to`, `limit`. Dates are inclusive UTC days in `YYYY-MM-DD` format. |
+| `major_updates` | Optional `limit` and inclusive `since` as a UTC date or ISO timestamp with a timezone |
+| `get_record` | Required `id` from a permanent article URL |
+| `list_publishers` | Optional `limit` and zero-based `offset`. Use `nextOffset` to continue. |
+
+Record lists default to 10 and return up to 25. Publisher lists default to 100 and return up to 100 per call. Publisher filters accept exact names or slugs, ignoring case. Search matches a substring within a publisher's title or excerpt.
+
+MCP queries the same first-party cache as the static feeds. Each record includes its permanent AI News URL, original source URL, UTC publication time, publisher, record type, and stored excerpt. Publisher results count active sources represented in the cache and show their latest publication date. Live source health is marked unknown.
