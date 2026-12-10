@@ -13,7 +13,7 @@ export function companySlug(name: string): string {
   return name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
 }
 
-function escapeXml(value: string): string {
+export function escapeXml(value: string): string {
   return (value || "")
     .replace(/&/g, "&amp;")
     .replace(/</g, "&lt;")

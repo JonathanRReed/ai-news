@@ -1,0 +1,107 @@
+---
+import Layout from "../layouts/Layout.astro";
+import { getEntity } from "../lib/intelligenceCatalog.js";
+import { SITE_URL } from "../lib/feeds.js";
+import {
+  CHANGE_LABEL, CHANGES_DESCRIPTION, CHANGES_FEED, CHANGES_PATH,
+  changeId, newestChanges, snapshotHistory,
+} from "../lib/pageChanges.js";
+import { watchedPages } from "../../config/page-watch.mjs";
+
+const changes = newestChanges();
+const byPublisher = Map.groupBy(watchedPages, (page) => page.entity);
+const dateLabel = new Intl.DateTimeFormat("en-US", {
+  month: "short", day: "numeric", year: "numeric", timeZone: "UTC",
+});
+---
+
+<Layout title="Official page changes | AI News" description={CHANGES_DESCRIPTION} canonical={SITE_URL + CHANGES_PATH}>
+  <link slot="head" rel="alternate" type="application/rss+xml" title="Official page changes | AI News" href={CHANGES_FEED} />
+  <main id="main-content" class="industrial-shell flex-1">
+    <div class="industrial-container py-10 md:py-14">
+      <div class="mb-8 flex flex-wrap items-end justify-between gap-x-8 gap-y-5">
+        <div>
+          <h1 class="macro-heading">Official page changes</h1>
+          <p class="mt-4 max-w-prose text-lg text-text-2">{CHANGES_DESCRIPTION}</p>
+        </div>
+        <a class="ghost-button focus-industrial" href={CHANGES_FEED}>Changes RSS</a>
+      </div>
+
+      {changes.length ? (
+        <ol class="border-t border-white/25" aria-label="AI News observations">
+          {changes.map((change) => (
+            <li id={changeId(change)} class="change-row border-b border-white/15 py-5">
+              <time class="pt-1 font-mono text-xs text-text-2" datetime={change.detected_at}>{dateLabel.format(new Date(change.detected_at))} UTC</time>
+              <div class="min-w-0">
+                <p class="text-sm font-semibold text-text-2">{change.publisher}</p>
+                <h2 class="text-2xl font-bold">{change.name}</h2>
+                <p class="mt-1 text-sm text-text-2">{CHANGE_LABEL} by {change.observer}.</p>
+                <div class="mt-4 grid gap-3 md:grid-cols-2">
+                  {[{ label: "Removed", lines: change.removed }, { label: "Added", lines: change.added }].map(({ label, lines }) => lines.length > 0 && (
+                    <div class="min-w-0 border-l border-white/25 pl-3">
+                      <h3 class="mb-1 text-sm font-semibold">{label}</h3>
+                      <ul class="grid gap-2 font-mono text-xs leading-relaxed [overflow-wrap:anywhere]">
+                        {lines.map((line) => <li>{line}</li>)}
+                      </ul>
+                    </div>
+                  ))}
+                </div>
+                {change.truncated && <p class="mt-3 text-sm text-text-2">See snapshot history for the full diff.</p>}
+                <div class="mt-2 flex flex-wrap gap-x-5 text-sm">
+                  <a class="ledger-link focus-industrial" href={change.url} aria-label={`Live page for ${change.publisher} ${change.name}`}>Live page</a>
+                  <a class="ledger-link focus-industrial" href={snapshotHistory(change.key)} aria-label={`Snapshot history for ${change.publisher} ${change.name}`}>Snapshot history</a>
+                </div>
+              </div>
+            </li>
+          ))}
+        </ol>
+      ) : (
+        <p class="border-y border-white/25 py-5 text-text-2">AI News has yet to confirm a page change.</p>
+      )}
+
+      <section class="mt-10 max-w-4xl" aria-labelledby="watched-pages">
+        <h2 id="watched-pages" class="mb-3 text-2xl font-bold">Watched pages</h2>
+        <ul class="border-t border-white/25">
+          {[...byPublisher].map(([publisher, pages]) => (
+            <li class="watch-row border-b border-white/15 py-1">
+              <h3 class="self-center pt-2 text-sm font-semibold md:pt-0">{getEntity(publisher)?.name ?? publisher}</h3>
+              <ul class="flex flex-wrap gap-x-5 text-sm">
+                {pages.map((page) => <li><a class="ledger-link focus-industrial" href={page.url}>{page.name}</a></li>)}
+              </ul>
+            </li>
+          ))}
+        </ul>
+      </section>
+    </div>
+  </main>
+</Layout>
+
+<style>
+  .change-row, .watch-row {
+    display: grid;
+  }
+
+  .change-row {
+    gap: 0.5rem;
+  }
+
+  .ledger-link {
+    display: inline-flex;
+    min-height: 44px;
+    align-items: center;
+    text-decoration: underline;
+    text-decoration-color: var(--ink-2);
+    text-underline-offset: 0.2em;
+  }
+
+  .ledger-link:hover {
+    text-decoration-color: var(--signal);
+  }
+
+  @media (min-width: 48rem) {
+    .change-row, .watch-row {
+      grid-template-columns: 10rem minmax(0, 1fr);
+      column-gap: 1rem;
+    }
+  }
+</style>

@@ -16,7 +16,7 @@ concurrency:
 jobs:
   refresh:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 22
     steps:
       - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
 
@@ -81,6 +81,19 @@ jobs:
             git push
           else
             echo "No intelligence cache changes."
+          fi
+
+      - name: Watch official pages
+        if: github.ref_name == github.event.repository.default_branch
+        continue-on-error: true
+        timeout-minutes: 2
+        run: |
+          bun scripts/intelligence/watch-pages.mjs
+          git add -A -- data/page-watch src/data/page-changes.json
+          if ! git diff --cached --quiet -- data/page-watch src/data/page-changes.json; then
+            git -c user.name="github-actions[bot]" -c user.email="github-actions[bot]@users.noreply.github.com" \
+              commit --only -m "chore: refresh official page watch" -- data/page-watch src/data/page-changes.json
+            git push
           fi
 
       - name: Report a failed required source
