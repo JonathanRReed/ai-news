@@ -197,7 +197,7 @@ describe('fetchSource', () => {
       },
     });
 
-    expect(result).toMatchObject({ status: 'failed', error: 'sitemap scan incomplete' });
+    expect(result).toMatchObject({ status: 'success', incomplete: false });
     expect(result.items).toHaveLength(1);
     expect(result.items[0].url).toBe('https://example.com/news/model-release');
   });

@@ -411,11 +411,12 @@ export async function runIngestion({
     };
     results.push(sourceResult);
 
+    const keepValidators = status === 'failed' || fetchResult.incomplete === true;
     const healthPatch = {
       last_checked_at: completedAt,
-      // Failed writes must retry the same content rather than accepting a later 304.
-      etag: status === 'failed' ? previous.etag ?? null : fetchResult.etag ?? previous.etag ?? null,
-      last_modified: status === 'failed' ? previous.last_modified ?? null : fetchResult.lastModified ?? previous.last_modified ?? null,
+      // Failed writes and incomplete sitemap scans must refetch rather than accept a later 304.
+      etag: keepValidators ? previous.etag ?? null : fetchResult.etag ?? previous.etag ?? null,
+      last_modified: keepValidators ? previous.last_modified ?? null : fetchResult.lastModified ?? previous.last_modified ?? null,
       consecutive_failures: consecutiveFailures,
     };
     if (status !== 'failed') healthPatch.last_success_at = completedAt;

@@ -46,6 +46,16 @@ function failedResult({ items = [], fetchedAt, httpStatus = null, error, etag = 
   return { status: 'failed', items, httpStatus, fetchedAt, etag, lastModified, error };
 }
 
+function isTransientStatus(status) {
+  return status === 408 || status === 429 || status >= 500;
+}
+
+// A page that is gone or blocked is skipped for good. Only a failure that can
+// pass on its own leaves the scan incomplete, so the next refresh tries again.
+function isTransientError(error) {
+  return !(error instanceof SourceUrlPolicyError || error instanceof SourceResponseSizeError);
+}
+
 async function requestSource(source, url, { fetchImpl, headers, maxBytes, signal, requestTimeoutMs }) {
   for (let attempt = 0; ; attempt++) {
     signal.throwIfAborted();
@@ -56,8 +66,7 @@ async function requestSource(source, url, { fetchImpl, headers, maxBytes, signal
         return { response, body: await readBoundedText(response, maxBytes, attemptSignal) };
       }
       cancelResponseBody(response);
-      const retryable = response.status === 408 || response.status === 429 || response.status >= 500;
-      if (attempt || !retryable) return { response, body: '' };
+      if (attempt || !isTransientStatus(response.status)) return { response, body: '' };
     } catch (error) {
       if (attempt || signal.aborted || error instanceof SourceUrlPolicyError
         || error instanceof SourceResponseSizeError) throw error;
@@ -76,10 +85,10 @@ async function fetchSitemapItems(source, request, initialXml, parsePage, signal)
     try {
       const { response, body } = await request(entry.url, requestHeaders(source), MAX_SITEMAP_BYTES);
       if (response.ok) pages.push(...parseSitemap(source, body).filter(({ isSitemap }) => !isSitemap));
-      else incomplete = true;
-    } catch {
-      incomplete = true;
-      if (signal.aborted) return { items: [], error: SOURCE_TIMEOUT_ERROR };
+      else if (isTransientStatus(response.status)) incomplete = true;
+    } catch (error) {
+      if (signal.aborted) return { items: [], timedOut: true, incomplete: true };
+      if (isTransientError(error)) incomplete = true;
     }
   }
 
@@ -105,17 +114,14 @@ async function fetchSitemapItems(source, request, initialXml, parsePage, signal)
         MAX_HTML_BYTES,
       );
       if (response.ok) items.push(...parsePage(body, page));
-      else incomplete = true;
-    } catch {
-      incomplete = true;
+      else if (isTransientStatus(response.status)) incomplete = true;
+    } catch (error) {
       if (signal.aborted) break;
+      if (isTransientError(error)) incomplete = true;
     }
   }
 
-  return {
-    items,
-    error: signal.aborted ? SOURCE_TIMEOUT_ERROR : incomplete ? 'sitemap scan incomplete' : null,
-  };
+  return { items, timedOut: signal.aborted, incomplete: incomplete || signal.aborted };
 }
 
 export async function fetchSource(source, options = {}) {
@@ -160,6 +166,7 @@ export async function fetchSource(source, options = {}) {
       });
     }
     let items;
+    let incomplete = false;
     if (source.parserKey === 'rss') items = parseRss(source, body);
     else if (source.parserKey === 'atom') items = parseAtom(source, body);
     else if (source.parserKey === 'sitemap' || source.parserKey === 'sitemap_changelog') {
@@ -169,8 +176,9 @@ export async function fetchSource(source, options = {}) {
         return item ? [item] : [];
       }, signal);
       items = scan.items;
-      if (scan.error) {
-        return failedResult({ items, fetchedAt, httpStatus: response.status, etag, lastModified, error: scan.error });
+      incomplete = scan.incomplete;
+      if (scan.timedOut) {
+        return failedResult({ items, fetchedAt, httpStatus: response.status, etag, lastModified, error: SOURCE_TIMEOUT_ERROR });
       }
     } else {
       return failedResult({
@@ -195,6 +203,7 @@ export async function fetchSource(source, options = {}) {
     return {
       status: 'success',
       items,
+      incomplete,
       httpStatus: response.status,
       fetchedAt,
       etag,

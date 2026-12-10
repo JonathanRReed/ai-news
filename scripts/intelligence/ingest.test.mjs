@@ -579,7 +579,10 @@ const sitemapXml = `<urlset>${sitemapPages.map((url) => `<url><loc>${url}</loc><
 const pageHtml = '<title>Example model release</title><meta property="article:published_time" content="2026-08-29">';
 const sitemapHeaders = { etag: '"fresh"', 'last-modified': 'Sat, 29 Aug 2026 12:00:00 GMT' };
 
-test.each(['failed page', 'source deadline'])('a sitemap scan preserves completed pages and retries after a %s', async (failure) => {
+test.each([
+  ['failed page', 'success'],
+  ['source deadline', 'failed'],
+])('a sitemap scan preserves completed pages and retries after a %s', async (failure, firstStatus) => {
   const [source] = sitemapManifest.sources;
   const { sourceRows } = manifestRows(sitemapManifest);
   const prior = {
@@ -601,12 +604,12 @@ test.each(['failed page', 'source deadline'])('a sitemap scan preserves complete
     }
     if (url === sitemapPages[1] && !recovering) {
       if (failure === 'source deadline') return new Promise(() => {});
-      return new Response(null, { status: 404 });
+      return new Response(null, { status: 503 });
     }
     return new Response(pageHtml);
   };
   const run = () => runIngestion({
-    manifest: sitemapManifest, client, fetchImpl, sourceTimeoutMs: 150,
+    manifest: sitemapManifest, client, fetchImpl, sourceTimeoutMs: failure === 'source deadline' ? 150 : 5_000,
   });
 
   const incomplete = await run();
@@ -614,17 +617,39 @@ test.each(['failed page', 'source deadline'])('a sitemap scan preserves complete
   expect(firstWrite?.rows.map(({ canonical_url }) => canonical_url)).toEqual(sitemapPages.slice(0, 1));
   const { values } = client.calls.patches[0];
   expect(values).toMatchObject({ etag: prior.etag, last_modified: prior.last_modified });
-  expect(incomplete.sources[0]).toMatchObject({ status: 'failed', itemCount: 1 });
+  expect(incomplete.sources[0]).toMatchObject({ status: firstStatus, itemCount: 1 });
   expect(values.last_item_at).toBe('2026-08-29T00:00:00.000Z');
 
   Object.assign(prior, values);
   recovering = true;
   const recovered = await run();
+  // The kept validators predate the changed sitemap, so the retry gets a full response, not a 304.
+  // A failed run sends none at all.
+  const retryValidators = firstStatus === 'failed'
+    ? [undefined, undefined]
+    : ['"previous"', 'Fri, 28 Aug 2026 12:00:00 GMT'];
   expect(validatorRequests).toEqual([
-    ['"previous"', 'Fri, 28 Aug 2026 12:00:00 GMT'], [undefined, undefined],
+    ['"previous"', 'Fri, 28 Aug 2026 12:00:00 GMT'], retryValidators,
   ]);
   expect(recovered.sources[0]).toMatchObject({ status: 'success', itemCount: 2 });
   expect(client.calls.patches.at(-1).values).toMatchObject({
     etag: sitemapHeaders.etag, last_modified: sitemapHeaders['last-modified'],
   });
+});
+
+test('a sitemap page that is gone does not hold the scan open', async () => {
+  const [source] = sitemapManifest.sources;
+  const { sourceRows } = manifestRows(sitemapManifest);
+  const client = fakeClient({ existingSources: [{
+    id: sourceRows[0].id, source_key: source.sourceKey, etag: '"previous"', consecutive_failures: 0,
+  }] });
+  const fetchImpl = async (url) => {
+    if (url === source.endpointUrl) return new Response(sitemapXml, { headers: sitemapHeaders });
+    if (url === sitemapPages[1]) return new Response(null, { status: 404 });
+    return new Response(pageHtml);
+  };
+
+  const receipt = await runIngestion({ manifest: sitemapManifest, client, fetchImpl });
+  expect(receipt.sources[0]).toMatchObject({ status: 'success', itemCount: 1, consecutiveFailures: 0 });
+  expect(client.calls.patches[0].values).toMatchObject({ etag: sitemapHeaders.etag });
 });
