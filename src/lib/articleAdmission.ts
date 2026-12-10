@@ -1,4 +1,7 @@
 import { correctedPublicationDate } from "./publicationCorrections.mjs";
+import { correctedTitleFields } from "./titleCorrections.mjs";
+import { duplicateArticleIdsByTarget, duplicateArticleTargets } from "./duplicateArticleRoutes.js";
+import { isPublisherSectionIndex, publisherSectionIndexes } from "./publisherSectionIndexes.mjs";
 import { getEntity, intelligenceSources } from "./intelligenceCatalog.js";
 import type { IntelligenceSource } from "./intelligenceCatalog.js";
 import type { Article } from "../types/article.js";
@@ -8,6 +11,7 @@ import { decodePublisherPunctuation } from "./publisherText.js";
 import { classifyRecordType } from "./recordClassification.js";
 import deepMindSourceUrls from "../data/deepmind-source-urls.json";
 import duplicateSourceUrls from "../data/duplicate-source-urls.json";
+import verifiedDuplicates from "../data/duplicate-article-routes.json";
 
 const verifiedSourceById = new Map(
   [
@@ -23,6 +27,7 @@ const verifiedSourceById = new Map(
   }]),
 );
 const duplicateSourceIds = new Set(duplicateSourceUrls.map(({ id }) => id));
+const hiddenPublisherUrls = [...verifiedDuplicates.map(({ url }) => url), ...publisherSectionIndexes];
 const verifiedRouteSources = [...verifiedSourceById].map(([id, mapping]) => ({
   id,
   source: `${mapping.sourceKey}:${articleSourceIdentity(mapping.to)}`,
@@ -131,9 +136,11 @@ export function admittedRouteArticles(articles: Article[]): Article[] {
     const current = currentPublisherUrl(article);
     const source = sourceForArticle(current);
     if (!source || !admittedCanonicalUrl(source, current.url)) return [];
+    const corrected = correctedTitleFields(source.sourceKey, article.url, article.title);
     const decoded = {
       ...current,
-      title: decodePublisherPunctuation(current.title),
+      ...corrected,
+      title: decodePublisherPunctuation(corrected.title),
       ...(current.summary ? { summary: decodePublisherPunctuation(current.summary) } : {}),
       ...(current.content ? { content: decodePublisherPunctuation(current.content) } : {}),
     };
@@ -184,7 +191,11 @@ export function admittedArticles(articles: Article[], options: { includeInternal
 }
 
 function computeAdmittedArticles(articles: Article[], options: { includeInternalBuilds?: boolean }): Article[] {
-  const routes = admittedRouteArticles(articles).filter(article => options.includeInternalBuilds || !isInternalReleaseBuild(article));
+  const routes = admittedRouteArticles(articles).filter((article) => (
+    !duplicateArticleTargets.has(article.id)
+    && !isPublisherSectionIndex(article.url)
+    && (options.includeInternalBuilds || !isInternalReleaseBuild(article))
+  ));
   const preferred = new Map<string, Article>();
   for (const article of routes) {
     const source = dedupKey(article);
@@ -225,6 +236,9 @@ export function articleSourceRouteIndex(loadedArticles: Article[]): Map<string, 
     if (ids && (!loadedById.has(id) || sourceById.get(id) === source)) ids.add(id);
   }
   return new Map([...loadedById.keys()].map((id) => {
+    const target = duplicateArticleTargets.get(id) ?? id;
+    const duplicates = duplicateArticleIdsByTarget.get(target);
+    if (duplicates && isArticleAdmitted(loadedById.get(id)!)) return [id, [target, ...duplicates]];
     const source = sourceById.get(id);
     return [id, source ? [...idsBySource.get(source)!] : [id]];
   }));
@@ -232,12 +246,16 @@ export function articleSourceRouteIndex(loadedArticles: Article[]): Map<string, 
 
 /** Known published route IDs that represent this same admitted source record. */
 export function articleSourceRouteIds(article: Article, loadedArticles: Article[] = []): string[] {
-  if (!isArticleAdmitted(article) || !dedupKey(currentPublisherUrl(article))) return [article.id];
+  if (!isArticleAdmitted(article) || !(
+    duplicateArticleTargets.has(article.id) || duplicateArticleIdsByTarget.has(article.id) || dedupKey(currentPublisherUrl(article))
+  )) return [article.id];
   return articleSourceRouteIndex([article, ...loadedArticles]).get(article.id) ?? [article.id];
 }
 
-/** Apply operational-build exclusions before the server chooses a page. */
-export function applyPublicReleaseFilters(params: URLSearchParams): void {
+/** Exclude route-only records before the server pages or counts the public feed. */
+export function applyPublicArticleFilters(params: URLSearchParams): void {
+  // The database has a unique constraint on canonical_url.
+  params.append('canonical_url', `not.in.(${hiddenPublisherUrls.map((url) => JSON.stringify(url)).join(',')})`);
   for (const tag of ['release-publish*', 'abandoned-rc*', '*canary*', '*nightly*']) {
     params.append('canonical_url', `not.ilike.https://github.com/*/releases/tag/${tag}`);
   }

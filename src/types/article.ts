@@ -2,6 +2,7 @@ export interface Article {
   id: string;
   company: string;
   title: string;
+  stored_title?: string;
   url: string;
   published_at: string;
   item_type?: string;

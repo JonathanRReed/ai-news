@@ -1,6 +1,6 @@
 /* global AbortSignal */
 import { deriveTopics } from './articleTags.js';
-import { sourceKeyForArticle, isInternalReleaseBuild, applyPublicReleaseFilters } from './articleAdmission.js';
+import { sourceKeyForArticle, isInternalReleaseBuild, applyPublicArticleFilters } from './articleAdmission.js';
 import { intelligenceEntities } from './intelligenceCatalog.js';
 import { isSafeArticleRouteId } from './articleRoutes.js';
 import type { Article } from '../types/article.js';
@@ -356,7 +356,7 @@ async function livePage(
     order: 'published_at.desc,id.desc',
     limit: String(scanLimit),
   });
-  applyPublicReleaseFilters(params);
+  applyPublicArticleFilters(params);
   if (filters.company && filters.company !== 'All') params.set('entity_name', `eq.${filters.company}`);
   if (cursor) params.set('or', cursorFilter(cursor));
   const searchFilter = qFilter(filters.q);

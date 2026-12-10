@@ -3,6 +3,7 @@ import { admittedArticles, admittedRouteArticles } from "./articleAdmission.js";
 import { articleSourceIdentity } from "./articleSourceIdentity.mjs";
 import { articlePath } from "./articleRoutes.js";
 import { selfArticlePages } from "./articlePages.js";
+import { duplicateArticleTargets } from "./duplicateArticleRoutes.js";
 import type { ArticlePageSeo } from "./articlePageSeo.js";
 
 /** Route IDs from the original provider cache: `provider-` and 18 hex characters of sha256(company:url). */
@@ -55,13 +56,18 @@ export function providerRouteTable({
   const pageIds = new Set(pages.map((article) => article.id));
   const current = admittedArticles(providerArticles);
   const currentBySource = new Map(current.map((article) => [articleSourceIdentity(article.url), article.id]));
+  const routeArticles = admittedRouteArticles(providerArticles);
+  for (const article of routeArticles) {
+    const target = duplicateArticleTargets.get(article.id);
+    if (target) currentBySource.set(articleSourceIdentity(article.url), target);
+  }
   const currentByTitle = new Map<string, string[]>();
   for (const article of current) {
     const key = titleKey(article.company, article.title);
     currentByTitle.set(key, [...(currentByTitle.get(key) ?? []), article.id]);
   }
   // Duplicate-route records render the record that won deduplication for the same source.
-  const routeTarget = new Map(admittedRouteArticles(providerArticles).map((article) => [
+  const routeTarget = new Map(routeArticles.map((article) => [
     article.id,
     currentBySource.get(articleSourceIdentity(article.url)) ?? article.id,
   ]));

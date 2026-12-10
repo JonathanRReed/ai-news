@@ -327,7 +327,12 @@ test('operational GitHub builds are excluded before static pagination and in liv
     supabaseUrl: 'https://example.supabase.co', anonKey: 'public-test-key', staticArticles: [], pageSize: 2,
     fetchImpl: async (input) => { query = new URL(String(input)).searchParams; return new Response(JSON.stringify(regular)); },
   });
-  expect(query.getAll('canonical_url')).toEqual([
+  const [hiddenRecords, ...releaseFilters] = query.getAll('canonical_url');
+  expect(hiddenRecords).toStartWith('not.in.(');
+  expect(hiddenRecords).toContain('"https://grok.com/news/grok-bot-1-0"');
+  expect(hiddenRecords).toContain('"https://api-docs.deepseek.com/news/news260813"');
+  expect(hiddenRecords).not.toContain('"https://api-docs.deepseek.com/news/news260813/"');
+  expect(releaseFilters).toEqual([
     'not.ilike.https://github.com/*/releases/tag/release-publish*',
     'not.ilike.https://github.com/*/releases/tag/abandoned-rc*',
     'not.ilike.https://github.com/*/releases/tag/*canary*',

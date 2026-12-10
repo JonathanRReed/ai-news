@@ -1,0 +1,170 @@
+[
+  {
+    "id": "6cb22dbf-3a63-5bfe-9807-a6f9ac89f9c8",
+    "sourceKey": "xai-grok-news-sitemap",
+    "url": "https://grok.com/news/grok-bot-1-0",
+    "canonicalId": "ab3c8aaf-f6d7-5ab5-8a3c-cb49dad4ead0",
+    "publisherUrl": "https://grok.com/news/grok-bot-1-0",
+    "verified": "2026-12-10"
+  },
+  {
+    "id": "a571822b-ab41-57ad-b4c2-1218f3c0d0cc",
+    "sourceKey": "deepseek-api-news",
+    "url": "https://api-docs.deepseek.com/news/news0725",
+    "canonicalId": "b47220a3-7574-5833-b753-d5d8be2b1806",
+    "publisherUrl": "https://api-docs.deepseek.com/news/news0725/",
+    "verified": "2026-12-10"
+  },
+  {
+    "id": "019eb18f-909e-558b-b917-612e4c7ca08d",
+    "sourceKey": "deepseek-api-news",
+    "url": "https://api-docs.deepseek.com/news/news0802",
+    "canonicalId": "e7144dcd-875f-5877-b66a-c55230060c8c",
+    "publisherUrl": "https://api-docs.deepseek.com/news/news0802/",
+    "verified": "2026-12-10"
+  },
+  {
+    "id": "c01eb4c3-eea9-5f09-ba0e-5cd722de7537",
+    "sourceKey": "deepseek-api-news",
+    "url": "https://api-docs.deepseek.com/news/news0905",
+    "canonicalId": "5d89f8da-58de-5788-8bb4-3806f3b7df19",
+    "publisherUrl": "https://api-docs.deepseek.com/news/news0905/",
+    "verified": "2026-12-10"
+  },
+  {
+    "id": "6deadf85-b4a8-5a4c-83ea-8cab6246d252",
+    "sourceKey": "deepseek-api-news",
+    "url": "https://api-docs.deepseek.com/news/news1120",
+    "canonicalId": "89862295-4279-538a-b932-27f0a6d28c36",
+    "publisherUrl": "https://api-docs.deepseek.com/news/news1120/",
+    "verified": "2026-12-10"
+  },
+  {
+    "id": "95cfdd5a-2545-56a7-9b22-369788756637",
+    "sourceKey": "deepseek-api-news",
+    "url": "https://api-docs.deepseek.com/news/news1210",
+    "canonicalId": "e66701f8-2994-5864-9945-5c1be628b488",
+    "publisherUrl": "https://api-docs.deepseek.com/news/news1210/",
+    "verified": "2026-12-10"
+  },
+  {
+    "id": "0bffed3e-2c31-59e7-9e67-8ccf7a949363",
+    "sourceKey": "deepseek-api-news",
+    "url": "https://api-docs.deepseek.com/news/news1226",
+    "canonicalId": "42c21061-8fcc-5761-a5c8-963a89a60518",
+    "publisherUrl": "https://api-docs.deepseek.com/news/news1226/",
+    "verified": "2026-12-10"
+  },
+  {
+    "id": "be1ad3eb-cc12-514f-8077-497015a7786a",
+    "sourceKey": "deepseek-api-news",
+    "url": "https://api-docs.deepseek.com/news/news250115",
+    "canonicalId": "fce67aea-046c-5f96-aebb-71a099e0cae8",
+    "publisherUrl": "https://api-docs.deepseek.com/news/news250115/",
+    "verified": "2026-12-10"
+  },
+  {
+    "id": "41ec9a4a-1d22-5a36-bae0-e16f710d3c74",
+    "sourceKey": "deepseek-api-news",
+    "url": "https://api-docs.deepseek.com/news/news250120",
+    "canonicalId": "8c118c2f-eff9-551e-9da9-9c87492c1711",
+    "publisherUrl": "https://api-docs.deepseek.com/news/news250120/",
+    "verified": "2026-12-10"
+  },
+  {
+    "id": "d5c41aaa-7cd9-5ecf-ac77-c14303bf486f",
+    "sourceKey": "deepseek-api-news",
+    "url": "https://api-docs.deepseek.com/news/news250325",
+    "canonicalId": "e81481f8-6538-5d38-ab94-e1404f4bc691",
+    "publisherUrl": "https://api-docs.deepseek.com/news/news250325/",
+    "verified": "2026-12-10"
+  },
+  {
+    "id": "4848d370-2dd0-5bd4-b94c-240cc2c77d61",
+    "sourceKey": "deepseek-api-news",
+    "url": "https://api-docs.deepseek.com/news/news250528",
+    "canonicalId": "791fe913-69d7-5e0e-8708-f745e5faf0c2",
+    "publisherUrl": "https://api-docs.deepseek.com/news/news250528/",
+    "verified": "2026-12-10"
+  },
+  {
+    "id": "956e3b29-522d-5cdf-928c-8630a4c02bde",
+    "sourceKey": "deepseek-api-news",
+    "url": "https://api-docs.deepseek.com/news/news250821",
+    "canonicalId": "79047dcb-cf48-5e44-a454-40fc1c4d9e55",
+    "publisherUrl": "https://api-docs.deepseek.com/news/news250821/",
+    "verified": "2026-12-10"
+  },
+  {
+    "id": "fd5a3b5b-b071-57f7-82f0-0c86b969c3c3",
+    "sourceKey": "deepseek-api-news",
+    "url": "https://api-docs.deepseek.com/news/news250922",
+    "canonicalId": "0dc6cf79-e379-5f50-a36b-5ff202a5de6a",
+    "publisherUrl": "https://api-docs.deepseek.com/news/news250922/",
+    "verified": "2026-12-10"
+  },
+  {
+    "id": "39fc5a5b-c390-56a0-aaa2-59af9ee54d9c",
+    "sourceKey": "deepseek-api-news",
+    "url": "https://api-docs.deepseek.com/news/news250929",
+    "canonicalId": "ccfe4c95-2200-57ef-9710-6511a96111c5",
+    "publisherUrl": "https://api-docs.deepseek.com/news/news250929/",
+    "verified": "2026-12-10"
+  },
+  {
+    "id": "0dcd246f-ab79-5d69-ac10-b9c67604e7f5",
+    "sourceKey": "deepseek-api-news",
+    "url": "https://api-docs.deepseek.com/news/news251201",
+    "canonicalId": "230b82a9-abca-586a-94cb-5f9a87337597",
+    "publisherUrl": "https://api-docs.deepseek.com/news/news251201/",
+    "verified": "2026-12-10"
+  },
+  {
+    "id": "19797c26-ac9d-5758-9663-902a4761d216",
+    "sourceKey": "deepseek-api-news",
+    "url": "https://api-docs.deepseek.com/news/news260424",
+    "canonicalId": "6ca5384b-7229-533c-aae8-f7bd1655d93e",
+    "publisherUrl": "https://api-docs.deepseek.com/news/news260424/",
+    "verified": "2026-12-10"
+  },
+  {
+    "id": "7adb4618-10ac-5941-9ee8-c540481ccd69",
+    "sourceKey": "deepseek-api-news",
+    "url": "https://api-docs.deepseek.com/news/news260813",
+    "canonicalId": "757f0cbf-7c60-5405-9bd5-629a9f41a570",
+    "publisherUrl": "https://api-docs.deepseek.com/news/news260813/",
+    "verified": "2026-12-10"
+  },
+  {
+    "id": "e5431b19-01b6-5fd0-b657-54ea334e9b6a",
+    "sourceKey": "deepseek-api-news",
+    "url": "https://api-docs.deepseek.com/news/news260821",
+    "canonicalId": "6c980e43-dcb9-53d3-b5c1-c6bd47477744",
+    "publisherUrl": "https://api-docs.deepseek.com/news/news260821/",
+    "verified": "2026-12-10"
+  },
+  {
+    "id": "97efab82-ddac-5bce-9627-362bdae73d67",
+    "sourceKey": "deepseek-api-news",
+    "url": "https://api-docs.deepseek.com/news/news260910",
+    "canonicalId": "db381c6e-e057-5fcc-b3ba-1497a5dd457c",
+    "publisherUrl": "https://api-docs.deepseek.com/news/news260910/",
+    "verified": "2026-12-10"
+  },
+  {
+    "id": "0e554145-473a-5bf5-8a75-7b1a25635122",
+    "sourceKey": "deepseek-api-news",
+    "url": "https://api-docs.deepseek.com/news/news261017",
+    "canonicalId": "e91350ff-b21d-5036-8b1c-4460976dc9e5",
+    "publisherUrl": "https://api-docs.deepseek.com/news/news261017/",
+    "verified": "2026-12-10"
+  },
+  {
+    "id": "9929f393-67d9-5f7a-a12a-891740d55c7d",
+    "sourceKey": "deepseek-api-news",
+    "url": "https://api-docs.deepseek.com/news/news261113",
+    "canonicalId": "a5fda17b-d7c0-549b-a23f-9713c5e7844a",
+    "publisherUrl": "https://api-docs.deepseek.com/news/news261113/",
+    "verified": "2026-12-10"
+  }
+]

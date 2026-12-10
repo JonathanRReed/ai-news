@@ -2,6 +2,7 @@ import { URL } from 'node:url';
 import { feedParserInternals } from './parse-feed.mjs';
 import { admittedHttpsUrl } from './source-policy.mjs';
 import { isSourceBoilerplate } from '../../src/lib/sourceBoilerplate.mjs';
+import { isPublisherSectionIndex } from '../../src/lib/publisherSectionIndexes.mjs';
 
 const { blocks, decodeXml, stripMarkup, tagValue } = feedParserInternals;
 
@@ -150,7 +151,7 @@ function canonicalLink(html) {
   return canonical ? attribute(canonical, 'href') : '';
 }
 
-function structuredPublicationDate(source, html, canonical) {
+function* structuredArticles(source, html, canonical) {
   for (const match of html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script\s*>/gi)) {
     if (attribute(match[1], 'type').toLowerCase() !== 'application/ld+json') continue;
     let data;
@@ -174,22 +175,56 @@ function structuredPublicationDate(source, html, canonical) {
         pageUrl.hash = '';
         if (articleUrl.toString() !== pageUrl.toString()) continue;
       }
-      const date = typeof item.datePublished === 'string' ? normalizeDate(item.datePublished) : null;
-      if (date) return date;
+      yield item;
     }
   }
+}
+
+function structuredPublicationDate(source, html, canonical) {
+  for (const item of structuredArticles(source, html, canonical)) {
+    const date = typeof item.datePublished === 'string' ? normalizeDate(item.datePublished) : null;
+    if (date) return date;
+  }
   return null;
+}
+
+const SECTION_TITLE = /^(?:home(?:page)?|blog|(?:latest )?(?:news|updates)|newsroom|research(?: papers)?|publications|announcements|press(?: releases)?|changelog|releases?|release notes)$/i;
+
+export function parsePageTitle(source, html, canonical) {
+  const siteName = metaContent(html, 'og:site_name').toLowerCase();
+  const articleTitle = (value) => {
+    const title = titleWithoutSuffix(source, stripMarkup(value));
+    if (!title || title.toLowerCase() === siteName || SECTION_TITLE.test(title)) return '';
+    const parts = title.split(/\s+(?:\||[-–—])\s+/);
+    if (parts.length === 2 && (
+      (SECTION_TITLE.test(parts[0]) && (!siteName || parts[1].toLowerCase() === siteName))
+      || (parts[0].toLowerCase() === siteName && SECTION_TITLE.test(parts[1]))
+    )) return '';
+    return title;
+  };
+
+  const social = metaContent(html, 'og:title');
+  const socialTitle = articleTitle(social);
+  if (socialTitle) return socialTitle;
+  const documentTitle = articleTitle(tagValue(html, 'title'));
+  if (!social && documentTitle) return documentTitle;
+  for (const item of structuredArticles(source, html, canonical)) {
+    const headline = typeof item.headline === 'string' ? articleTitle(item.headline) : '';
+    if (headline) return headline;
+  }
+  return articleTitle(tagValue(html, 'h1')) || documentTitle;
 }
 
 export function parsePageMetadata(source, html, requestUrl, options = {}) {
   const rawCanonical = canonicalLink(html);
   const canonical = rawCanonical ? webUrl(source, rawCanonical) : webUrl(source, requestUrl);
   if (!canonical || (source.pageDatesOnly && !includedPath(source, canonical.pathname))) return null;
+  if (isPublisherSectionIndex(canonical.toString())) return null;
+  if (source.includePaths?.some((prefix) => (
+    prefix.endsWith('/') && canonical.pathname.replace(/\/$/, '') === prefix.slice(0, -1)
+  ))) return null;
 
-  const title = titleWithoutSuffix(
-    source,
-    stripMarkup(metaContent(html, 'og:title') || tagValue(html, 'title')),
-  );
+  const title = parsePageTitle(source, html, canonical);
   const extractedSummary = stripMarkup(
     metaContent(html, 'og:description') || metaContent(html, 'description'),
   );
