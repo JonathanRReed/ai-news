@@ -296,7 +296,7 @@ Total |  | $0.428 USD
 Additional pricing considerations
 Cost optimization strategies
 When building agents with Claude:
-Use appropriate models: Choose Haiku for simple tasks, Sonnet for most production workloads, and Opus for the most complex reasoning.
+Use appropriate models: Start with Claude Opus 5.5 for most workloads. Then, try a lower effort <https://platform.claude.com/docs/en/build-with-claude/effort> level, Claude Sonnet 5.5, or Claude Haiku 5.5, and compare cost per completed task. See Optimizing for cost and intelligence <https://platform.claude.com/docs/en/about-claude/models/optimizing-for-cost-and-intelligence>.
 Implement prompt caching: Reduce costs for repeated context.
 Batch operations: Use the Batch API for non-time-sensitive tasks.
 Monitor usage patterns: Track token consumption to identify optimization opportunities.

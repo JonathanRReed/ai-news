@@ -107,5 +107,53 @@
       "Specialized models for code generation, completion, and software engineering agents."
     ],
     "truncated": false
+  },
+  {
+    "key": "openai-deprecations",
+    "entity": "openai",
+    "publisher": "OpenAI",
+    "observer": "AI News",
+    "name": "API deprecations",
+    "url": "https://developers.openai.com/api/docs/deprecations",
+    "detected_at": "2026-12-11T06:38:19.901Z",
+    "extractor_version": 2,
+    "previous_hash": "987e860aae6f9015cdad7c9764ea7c5df62807644cf49e62ed84c9f2fc256a10",
+    "new_hash": "369701d22a02e923d3e7241685e6c0f28f157216a2924c226a382e57f1c8d4e2",
+    "added": [
+      "Dec 15, 2026 | Self-serve fine-tuning API and dashboard | Restricted access | See the fine-tuning timeline <https://developers.openai.com/api/docs/deprecations#update-to-openais-self-serve-fine-tuning>. | May 7, 2026",
+      "On December 15, 2026, OpenAI will stop accepting new self-serve fine-tuning jobs and remove the Fine-tuning tab from the Platform dashboard. This moves the cutoff for new jobs up from January 6, 2027.",
+      "Before December 15, submit any new jobs and save any job details, training events, or checkpoint metrics you’ll need. After the shutdown, you won’t be able to check job status or history in the dashboard or through the API.",
+      "The following endpoints under /v1/fine_tuning will shut down on December 15.",
+      "Endpoint | What changes",
+      "/jobs and its subpaths | You can no longer create jobs, look up past jobs, or list events and checkpoints by job ID.",
+      "/checkpoints/{fine_tuned_model_checkpoint}/permissions and its subpaths | Organization owners can no longer list, grant, or revoke checkpoint access across projects through the API. Existing permissions remain in place.",
+      "/alpha/graders/run and /alpha/graders/validate | You can no longer run or validate standalone fine-tuning graders."
+    ],
+    "removed": [
+      "Dec 15, 2026 | Self-serve fine-tuning job creation | Restricted access | See the fine-tuning timeline <https://developers.openai.com/api/docs/deprecations#update-to-openais-self-serve-fine-tuning>. | May 7, 2026",
+      "We previously announced January 6, 2027, as the cutoff for creating new self-serve fine-tuning jobs. We’re moving that cutoff up to December 15, 2026.",
+      "You can continue to run inference on each existing fine-tuned model until OpenAI retires its underlying base model.",
+      "Dec 15, 2026 | Starting on this date, no organization can create new self-serve fine-tuning jobs."
+    ],
+    "truncated": true
+  },
+  {
+    "key": "anthropic-pricing",
+    "entity": "anthropic",
+    "publisher": "Anthropic",
+    "observer": "AI News",
+    "name": "API pricing",
+    "url": "https://platform.claude.com/docs/en/about-claude/pricing",
+    "detected_at": "2026-12-11T06:38:19.901Z",
+    "extractor_version": 2,
+    "previous_hash": "e587e3986a6d4fc558903757189eca6764464151e3a801f395a78374e5582f1c",
+    "new_hash": "c4b2e31cb400471b8a324c105cc9d8f0392a6919a016e6aa783ff8cdcf0abc13",
+    "added": [
+      "Use appropriate models: Start with Claude Opus 5.5 for most workloads. Then, try a lower effort <https://platform.claude.com/docs/en/build-with-claude/effort> level, Claude Sonnet 5.5, or Claude Haiku 5.5, and compare cost per completed task. See Optimizing for cost and intelligence <https://platfor"
+    ],
+    "removed": [
+      "Use appropriate models: Choose Haiku for simple tasks, Sonnet for most production workloads, and Opus for the most complex reasoning."
+    ],
+    "truncated": true
   }
 ]
