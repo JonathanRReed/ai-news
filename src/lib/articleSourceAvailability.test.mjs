@@ -43,6 +43,27 @@ test("only verified missing URLs are recorded with their check dates", async () 
   ]) assert.equal(unavailableArticleSource(url), null);
 });
 
+test("percent-encoded release tag URLs match their recorded unavailable source", async () => {
+  const { unavailableArticleSource } = await import("./articleSourceAvailability.mjs");
+  const expected = "https://github.com/MoonshotAI/kimi-code/releases/tag/@moonshot-ai/kimi-code@0.0.0-dev.2";
+  assert.equal(
+    unavailableArticleSource("https://github.com/MoonshotAI/kimi-code/releases/tag/%40moonshot-ai%2Fkimi-code%400.0.0-dev.2")?.url,
+    expected,
+  );
+  assert.equal(
+    unavailableArticleSource("https://github.com/MoonshotAI/kimi-code/releases/tag/%40moonshot-ai%2fkimi-code%400.0.0-dev.2/#assets")?.url,
+    expected,
+  );
+  assert.equal(
+    unavailableArticleSource("https://github.com/MoonshotAI/kimi-code/releases/tag/%40moonshot-ai%2Fkimi-code%402.4.0"),
+    null,
+  );
+  assert.equal(
+    unavailableArticleSource("https://github.com/MoonshotAI/kimi-code/releases/tag/%ZZinvalid"),
+    null,
+  );
+});
+
 test("available-source metadata and real publisher excerpts remain unchanged", () => {
   assert.equal(
     articleMetaDescription({ title: "Recorded publisher title" }, "", "huggingface.co"),

@@ -9,7 +9,7 @@ test("links the official page changes ledger and its RSS from feeds and the foot
   await expect(page).toHaveURL(/\/changes\/$/);
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Official page changes");
   await expect(page.getByRole("heading", { name: "Watched pages" })).toBeVisible();
-  await expect(page.getByRole("link", { name: "Gemini API pricing" })).toHaveAttribute("href", "https://aistudio.google.com/docs/pricing");
+  await expect(page.getByRole("region", { name: "Watched pages" }).getByRole("link", { name: "Gemini API pricing", exact: true })).toHaveAttribute("href", "https://aistudio.google.com/docs/pricing");
   await expect(page.getByRole("link", { name: "Changes RSS" })).toHaveAttribute("href", "/feed/changes.xml");
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(await page.evaluate(() => window.innerWidth));
 
