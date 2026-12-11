@@ -1,4 +1,4 @@
-import changeLog from "../data/page-changes.json";
+import recordedChanges from "../data/page-changes.json";
 import { escapeXml, FEED_ITEM_LIMIT, SITE_URL } from "./feeds.js";
 
 export interface PageChange {
@@ -15,6 +15,12 @@ export interface PageChange {
   removed: string[];
   truncated: boolean;
 }
+
+const changeLog: PageChange[] = recordedChanges.map((change) => {
+  const { observer } = change;
+  if (observer !== "AI News") throw new Error(`Unexpected observer for ${change.key}`);
+  return { ...change, observer };
+});
 
 export const CHANGE_LABEL = "Observed change to an official page";
 export const CHANGES_PATH = "/changes/";
