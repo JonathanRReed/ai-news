@@ -114,8 +114,6 @@ State-of-the-art TTS with zero-shot and professional voice cloning, 35+ language
 Voxtral Small <https://docs.mistral.ai/models/voxtral-small-25-07>
 Voxtral Small
 Our first model with audio input capabilities for instruct use cases.
-Code models
-Specialized models for code generation, completion, and software engineering agents.
 Embedding models
 Models that turn text or code into vectors for retrieval and similarity search.
 Codestral Embed <https://docs.mistral.ai/models/codestral-embed-25-05>

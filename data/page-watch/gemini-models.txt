@@ -26,6 +26,7 @@ Try in AI Studio
 Gemini 4 Live
 Real-time multimodal audio model with fast default responses, optional configurable thinking levels, over 2,000 expressive voices, and Proactive Video.
 Model code gemini-4-live
+API Live API (WebSocket) only
 Context 128K tokens
 Max output 64K tokens
 Modalities Audio, Video, Image, Text
@@ -33,9 +34,10 @@ Try in AI Studio
 Gemini 4 Live Translate
 Real-time speech-to-speech translation across 70+ languages, starting in under two seconds with instant voice replication or over 2,000 preset voices.
 Model code gemini-4-live-translate
+API Live API (WebSocket) only
 Context 16K tokens
 Max output 32K tokens
-Modalities Audio (speech), Text (transcript)
+Modalities Audio input (speech); Audio & Text (transcript) output
 Try in AI Studio
 All Gemini 4 models
 gemini-4-argon is deprecated <https://aistudio.google.com/docs/deprecations#gemini-4-models>. Effective December 15, 2026, it will no longer be available to select in Google AI Studio. API requests to gemini-4-argon will automatically route to gemini-4-carbon <https://aistudio.google.com/docs/models/gemini-4-carbon> at Gemini 4 Carbon rates <https://aistudio.google.com/docs/pricing#gemini-4-carbon>. Update your model string to gemini-4-carbon, or use gemini-4-neon <https://aistudio.google.com/docs/models/gemini-4-neon> for faster responses. Review the Gemini 4 Carbon migration guide <https://aistudio.google.com/docs/whats-new-gemini-4-carbon#migrate-from-gemini-4-argon> or the Gemini 4 Neon migration guide <https://aistudio.google.com/docs/whats-new-gemini-4-neon#migrate-from-gemini-4> before December 15, 2026.
@@ -49,9 +51,9 @@ Gemini 4 Hydrogen <https://aistudio.google.com/docs/models/gemini-4-hydrogen>
 gemini-4-hydrogen
 Gemini 4 Argon <https://aistudio.google.com/docs/models/gemini-4-argon> (Deprecated)
 gemini-4-argon
-Gemini 4 Live <https://aistudio.google.com/docs/models/gemini-4-live>
+Gemini 4 Live <https://aistudio.google.com/docs/models/gemini-4-live> (Live API / WebSocket only)
 gemini-4-live
-Gemini 4 Live Translate <https://aistudio.google.com/docs/models/gemini-4-live-translate>
+Gemini 4 Live Translate <https://aistudio.google.com/docs/models/gemini-4-live-translate> (Live API / WebSocket only; audio input)
 gemini-4-live-translate
 Gemini 3
 Gemini 3.8 Flash
@@ -80,8 +82,12 @@ Nano Banana 2 Lite
 Ultra-low latency and cost-effective image generation and editing, designed for high-volume interactive use cases.
 Nano Banana Pro
 State-of-the-art image generation and editing models for highly contextual native image creation.
+Gemini Transcribe 1
+Speech-to-text model for pre-recorded audio up to 8 hours with word-level timestamps, speaker diarization, 1,000-term custom vocabulary, and Smart transcription.
+Gemini Transcribe Live 1
+Low-latency real-time streaming speech-to-text model on the Live API with 8 kHz telephony support, custom vocabulary, and Smart transcription.
 Gemini 3.5 Transcribe
-Low-latency speech-to-text model with utterance-based language detection, speaker diarization, and word timestamps.
+Previous-generation speech-to-text model. We recommend updating to Gemini Transcribe 1 or Gemini Transcribe Live 1.
 Gemini Omni Flash
 Generate and edit up to 15 seconds of video with native audio, keyframe interpolation, video extension, and character consistency.
 Genie 4
@@ -126,7 +132,7 @@ gemini-3-pro-image
 Gemini 3.5 Transcribe <https://aistudio.google.com/docs/models/gemini-3.5-transcribe>
 gemini-3.5-transcribe gemini-3.5-transcribe-live
 Gemini Omni Flash <https://aistudio.google.com/docs/models/gemini-omni-flash>
-gemini-omni-1.2-flash gemini-omni-1.1-flash
+gemini-omni-1.2-flash
 Gemini 3.1 Pro <https://aistudio.google.com/docs/models/gemini-3.1-pro-preview>
 gemini-3.1-pro-preview
 Gemini 3 Flash <https://aistudio.google.com/docs/models/gemini-3-flash-preview>
@@ -173,11 +179,17 @@ Model
 Description
 Endpoint
 Gemini 4 Live <https://aistudio.google.com/docs/models/gemini-4-live>
-Unified real-time multimodal audio model with fast default responses, configurable thinking levels, over 2,000 expressive voices, and Proactive Video.
+Unified real-time multimodal audio model with fast default responses, configurable thinking levels, over 2,000 expressive voices, and Proactive Video. Live API (WebSocket) only (BidiGenerateContent; does not support generateContent or the Interactions API).
 gemini-4-live
 Gemini 4 Live Translate <https://aistudio.google.com/docs/models/gemini-4-live-translate>
-Real-time speech-to-speech translation across 70+ languages, starting in under two seconds with instant voice replication or over 2,000 preset voices.
+Real-time speech-to-speech translation across 70+ languages, starting in under two seconds with instant voice replication or over 2,000 preset voices. Live API (WebSocket) only (BidiGenerateContent) with audio-only input; does not support generateContent or the Interactions API.
 gemini-4-live-translate
+Gemini Transcribe 1 <https://aistudio.google.com/docs/models/gemini-transcribe-1>
+Speech-to-text model for pre-recorded audio up to 8 hours with word-level timestamps, 8-speaker diarization, 1,000-term custom vocabulary, and Smart transcription across up to 93 languages.
+gemini-transcribe-1
+Gemini Transcribe Live 1 <https://aistudio.google.com/docs/models/gemini-transcribe-live-1>
+Low-latency streaming speech-to-text model on the Live API supporting 8 kHz and 16 kHz PCM audio, 1,000-term custom vocabulary, and Smart transcription across 88 languages.
+gemini-transcribe-live-1
 Gemini 3.8 Live <https://aistudio.google.com/docs/models/gemini-3.8-live>
 Previous-generation Live API model for low-latency voice agent experiences. We recommend updating to Gemini 4 Live.
 gemini-3.8-live
@@ -230,7 +242,7 @@ Real-time interactive world generation streaming 24 fps 16:9 video with synchron
 genie-4
 Gemini Omni Flash <https://aistudio.google.com/docs/models/gemini-omni-flash>
 Fast video generation and editing up to 15 seconds with native audio, keyframe interpolation, and video extension.
-gemini-omni-1.2-flash gemini-omni-1.1-flash
+gemini-omni-1.2-flash
 Nano Banana <https://aistudio.google.com/docs/models/gemini-2.5-flash-image>
 State-of-the-art native image generation and editing designed for fast, creative workflows.
 gemini-2.5-flash-image

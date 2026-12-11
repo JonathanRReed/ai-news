@@ -1,1 +1,111 @@
-[]
+[
+  {
+    "key": "gemini-models",
+    "entity": "google-deepmind",
+    "publisher": "Google DeepMind",
+    "observer": "AI News",
+    "name": "Gemini API models",
+    "url": "https://aistudio.google.com/docs/models",
+    "detected_at": "2026-12-11T00:47:56.122Z",
+    "extractor_version": 2,
+    "previous_hash": "a18945c0d1df37e127e14dd5640d50f4be5bdc60fac718e64d68a0c74ea58cc9",
+    "new_hash": "5880678757bee98634b55ad8460ac6db318a6241681051b51263899455cd1407",
+    "added": [
+      "API Live API (WebSocket) only",
+      "API Live API (WebSocket) only",
+      "Modalities Audio input (speech); Audio & Text (transcript) output",
+      "Gemini 4 Live <https://aistudio.google.com/docs/models/gemini-4-live> (Live API / WebSocket only)",
+      "Gemini 4 Live Translate <https://aistudio.google.com/docs/models/gemini-4-live-translate> (Live API / WebSocket only; audio input)",
+      "Gemini Transcribe 1",
+      "Speech-to-text model for pre-recorded audio up to 8 hours with word-level timestamps, speaker diarization, 1,000-term custom vocabulary, and Smart transcription.",
+      "Gemini Transcribe Live 1"
+    ],
+    "removed": [
+      "Modalities Audio (speech), Text (transcript)",
+      "Gemini 4 Live <https://aistudio.google.com/docs/models/gemini-4-live>",
+      "Gemini 4 Live Translate <https://aistudio.google.com/docs/models/gemini-4-live-translate>",
+      "Low-latency speech-to-text model with utterance-based language detection, speaker diarization, and word timestamps.",
+      "gemini-omni-1.2-flash gemini-omni-1.1-flash",
+      "Unified real-time multimodal audio model with fast default responses, configurable thinking levels, over 2,000 expressive voices, and Proactive Video.",
+      "Real-time speech-to-speech translation across 70+ languages, starting in under two seconds with instant voice replication or over 2,000 preset voices.",
+      "gemini-omni-1.2-flash gemini-omni-1.1-flash"
+    ],
+    "truncated": true
+  },
+  {
+    "key": "gemini-pricing",
+    "entity": "google-deepmind",
+    "publisher": "Google DeepMind",
+    "observer": "AI News",
+    "name": "Gemini API pricing",
+    "url": "https://aistudio.google.com/docs/pricing",
+    "detected_at": "2026-12-11T00:47:56.122Z",
+    "extractor_version": 2,
+    "previous_hash": "ae075eab2800a1d6279992a55371a5332b029f461fe3f497d99b53672072a9a1",
+    "new_hash": "bab0193c798d333eda58f9d89416753099c19084c39d56647e8b483717b0959d",
+    "added": [
+      "Gemini Transcribe 1",
+      "gemini-transcribe-1 <https://aistudio.google.com/docs/models/gemini-transcribe-1>",
+      "Try it in Google AI Studio",
+      "Speech-to-text model for pre-recorded audio up to 8 hours with word-level timestamps, 8-speaker diarization, 1,000-term custom vocabulary, and Smart transcription across up to 93 languages.",
+      "Standard",
+      "Feature | Free Tier | Paid Tier, per 1M tokens in USD",
+      "Input price | Free of charge | $1.25 or $0.0019/min* (audio)",
+      "Output price | Free of charge | $7.50 or $0.0013/min* (text)"
+    ],
+    "removed": [
+      "Gemini 3.5 Transcribe Live",
+      "gemini-3.5-transcribe-live <https://aistudio.google.com/docs/models/gemini-3.5-transcribe>",
+      "Try it in Google AI Studio",
+      "Our low-latency, real-time speech-to-text model for bidirectional streaming audio transcription over WebSockets.",
+      "Standard",
+      "Feature | Free Tier | Paid Tier, per 1M tokens in USD",
+      "Input price | Free of charge | $3.50 or $0.005/min* (audio)",
+      "Output price (including thinking tokens) | Free of charge | $21.00 or $0.004/min* (text)"
+    ],
+    "truncated": true
+  },
+  {
+    "key": "gemini-deprecations",
+    "entity": "google-deepmind",
+    "publisher": "Google DeepMind",
+    "observer": "AI News",
+    "name": "Gemini API deprecations",
+    "url": "https://aistudio.google.com/docs/deprecations",
+    "detected_at": "2026-12-11T00:47:56.122Z",
+    "extractor_version": 2,
+    "previous_hash": "760bb06ceab6d7be299fc4f123080f8333f0663470962961ff660ac3d7276392",
+    "new_hash": "4bc1fc37b95f8f456f7b0270352f4fff6f625e586f222426d3d024df96abc1c7",
+    "added": [
+      "gemini-transcribe-live-1 | December 10, 2026 | No shutdown date announced * |",
+      "gemini-3.5-transcribe-live | August 2026 | No shutdown date announced | gemini-transcribe-live-1",
+      "gemini-transcribe-1 | December 10, 2026 | No shutdown date announced * |",
+      "gemini-3.5-transcribe | August 2026 | No shutdown date announced | gemini-transcribe-1",
+      "gemini-omni-1.1-flash | August 27, 2026 | December 10, 2026 | gemini-omni-1.2-flash (gemini-omni-1.1-flash is no longer available in Google AI Studio. Effective December 10, 2026, API requests to gemini-omni-1.1-flash route to gemini-omni-1.2-flash.)"
+    ],
+    "removed": [
+      "gemini-3.5-transcribe-live | August 2026 | No shutdown date announced * |",
+      "gemini-3.5-transcribe | August 2026 | No shutdown date announced * |",
+      "gemini-omni-1.1-flash | August 27, 2026 | December 3, 2026 | gemini-omni-1.2-flash (Effective December 3, 2026, the endpoint is automatically routing API requests to gemini-omni-1.2-flash)"
+    ],
+    "truncated": false
+  },
+  {
+    "key": "mistral-models",
+    "entity": "mistral-ai",
+    "publisher": "Mistral AI",
+    "observer": "AI News",
+    "name": "Model catalog",
+    "url": "https://docs.mistral.ai/models",
+    "detected_at": "2026-12-11T00:47:56.122Z",
+    "extractor_version": 2,
+    "previous_hash": "c31b23191fc92a32c80bc48e9353bbd4060656956b845aa613aa7b19ae3c225e",
+    "new_hash": "13ce7ffe26a21402b278a8da4c26621070e8a7d4f00c3b9d7280e0d4361fea98",
+    "added": [],
+    "removed": [
+      "Code models",
+      "Specialized models for code generation, completion, and software engineering agents."
+    ],
+    "truncated": false
+  }
+]

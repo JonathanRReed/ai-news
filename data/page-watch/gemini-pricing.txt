@@ -158,6 +158,26 @@ Input price | Free of charge | $3.50 or $0.0053/min* (audio)
 Output price | Free of charge | $21.00 or $0.0315/min* (audio)
 Used to improve our products | Yes <https://aistudio.google.com/docs/terms> | No <https://aistudio.google.com/docs/terms>
 Billing is based on total input and output audio token consumption, calculated at a rate of 25 tokens per second of audio, equating to an effective price of approximately $0.0368 per minute.
+Gemini Transcribe 1
+gemini-transcribe-1 <https://aistudio.google.com/docs/models/gemini-transcribe-1>
+Try it in Google AI Studio
+Speech-to-text model for pre-recorded audio up to 8 hours with word-level timestamps, 8-speaker diarization, 1,000-term custom vocabulary, and Smart transcription across up to 93 languages.
+Standard
+Feature | Free Tier | Paid Tier, per 1M tokens in USD
+Input price | Free of charge | $1.25 or $0.0019/min* (audio)
+Output price | Free of charge | $7.50 or $0.0013/min* (text)
+Used to improve our products | Yes <https://aistudio.google.com/docs/terms> | No <https://aistudio.google.com/docs/terms>
+Estimated pricing is based on 25 audio tokens per second for input and 175 text tokens per minute for output, for an effective blended rate of approximately $0.0032 per min ($0.19 per hour) for Gemini Transcribe 1.
+Gemini Transcribe Live 1
+gemini-transcribe-live-1 <https://aistudio.google.com/docs/models/gemini-transcribe-live-1>
+Try it in Google AI Studio
+Low-latency streaming speech-to-text model on the Live API supporting 8 kHz and 16 kHz PCM audio, 1,000-term custom vocabulary, and Smart transcription across 88 languages.
+Standard
+Feature | Free Tier | Paid Tier, per 1M tokens in USD
+Input price | Free of charge | $2.50 or $0.0038/min* (audio)
+Output price | Free of charge | $15.00 or $0.0026/min* (text)
+Used to improve our products | Yes <https://aistudio.google.com/docs/terms> | No <https://aistudio.google.com/docs/terms>
+Estimated pricing is based on 25 audio tokens per second for input and 175 text tokens per minute for output, for an effective blended rate of approximately $0.0064 per min ($0.38 per hour) for Gemini Transcribe Live 1.
 Gemini 4 Argon
 gemini-4-argon <https://aistudio.google.com/docs/models/gemini-4-argon>
 Gemini 4 Argon (gemini-4-argon) is deprecated <https://aistudio.google.com/docs/deprecations#gemini-4-models>. Effective December 15, 2026, it will no longer be available to select in Google AI Studio. API requests to gemini-4-argon will automatically route to Gemini 4 Carbon (gemini-4-carbon) <https://aistudio.google.com/docs/models/gemini-4-carbon> at Gemini 4 Carbon rates <https://aistudio.google.com/docs/pricing#gemini-4-carbon>. For faster responses and lower per-turn token spend, consider Gemini 4 Neon (gemini-4-neon) <https://aistudio.google.com/docs/pricing#gemini-4-neon>.
@@ -274,21 +294,10 @@ Grounding with Google Maps | Not available** | 5,000 requests per month (free, s
 Used to improve our products | Yes <https://aistudio.google.com/docs/terms> | No <https://aistudio.google.com/docs/terms>
 A customer-submitted request to Gemini may result in one or more queries to Google Search. You will be charged for each individual search query performed.
 ** Can be tested in Google AI Studio.
-Gemini 3.5 Transcribe Live
-gemini-3.5-transcribe-live <https://aistudio.google.com/docs/models/gemini-3.5-transcribe>
-Try it in Google AI Studio
-Our low-latency, real-time speech-to-text model for bidirectional streaming audio transcription over WebSockets.
-Standard
-Feature | Free Tier | Paid Tier, per 1M tokens in USD
-Input price | Free of charge | $3.50 or $0.005/min* (audio)
-Output price (including thinking tokens) | Free of charge | $21.00 or $0.004/min* (text)
-Grounding with Google Search | Not Supported * |
-Used to improve our products | Yes <https://aistudio.google.com/docs/terms> | No <https://aistudio.google.com/docs/terms>
-Estimated pricing is based on 25 audio tokens per second for input and 175 text tokens per minute for output, for an effective blended rate of ~$0.009 per min for Live Transcribe.
 Gemini 3.5 Transcribe
 gemini-3.5-transcribe <https://aistudio.google.com/docs/models/gemini-3.5-transcribe>
 Try it in Google AI Studio
-Our speech-to-text model with automatic language detection, speaker diarization, word-level timestamps, and custom vocabulary biasing.
+Previous-generation speech-to-text model. We recommend upgrading to Gemini Transcribe 1 <https://aistudio.google.com/docs/pricing#gemini-transcribe-1>.
 Standard
 Feature | Free Tier | Paid Tier, per 1M tokens in USD
 Input price | Free of charge | $2.00 or $0.003/min* (audio)
@@ -296,6 +305,17 @@ Output price (including thinking tokens) | Free of charge | $12.00 or $0.002/min
 Grounding with Google Search | Not Supported * |
 Used to improve our products | Yes <https://aistudio.google.com/docs/terms> | No <https://aistudio.google.com/docs/terms>
 Estimated pricing is based on 25 audio tokens per second for input and 175 text tokens per minute for output, for an effective blended rate of ~$0.005 per min for Transcribe.
+Gemini 3.5 Transcribe Live
+gemini-3.5-transcribe-live <https://aistudio.google.com/docs/models/gemini-3.5-transcribe>
+Try it in Google AI Studio
+Previous-generation streaming speech-to-text model. We recommend upgrading to Gemini Transcribe Live 1 <https://aistudio.google.com/docs/pricing#gemini-transcribe-live-1>.
+Standard
+Feature | Free Tier | Paid Tier, per 1M tokens in USD
+Input price | Free of charge | $3.50 or $0.005/min* (audio)
+Output price (including thinking tokens) | Free of charge | $21.00 or $0.004/min* (text)
+Grounding with Google Search | Not Supported * |
+Used to improve our products | Yes <https://aistudio.google.com/docs/terms> | No <https://aistudio.google.com/docs/terms>
+Estimated pricing is based on 25 audio tokens per second for input and 175 text tokens per minute for output, for an effective blended rate of ~$0.009 per min for Live Transcribe.
 Gemini 3.5 Flash-Lite
 gemini-3.5-flash-lite <https://aistudio.google.com/docs/models/gemini-3.5-flash-lite>
 Try it in Google AI Studio
@@ -361,17 +381,6 @@ Input price | Not available | $1.50 (text / image / video)
 Output price (including thinking tokens) | Not available | $9.00 (text) $12.00 (video)*
 Used to improve our products | Yes <https://aistudio.google.com/docs/terms> | No <https://aistudio.google.com/docs/terms>
 Billing is based on total output token consumption, calculated at a rate of 5,792 tokens per second of 720p video. Under Standard pricing ($12.00 per 1M tokens), this equates to an effective price of approximately $0.07 per second (~$0.70 for a 10s clip, ~$1.04 for a 15s clip; $0.023/s for 360p at 1,931 tokens/s; $0.104/s for 1080p with upsampling at 8,688 tokens/s; and $0.209/s for 4K with upsampling at 17,376 tokens/s).
-Gemini Omni 1.1 Flash
-gemini-omni-1.1-flash <https://aistudio.google.com/docs/models/gemini-omni-flash#gemini-omni-1.1-flash>
-Try it in Google AI Studio
-Previous generation video generation and editing model.
-Effective December 3, 2026, all API requests to gemini-omni-1.1-flash automatically route to gemini-omni-1.2-flash <https://aistudio.google.com/docs/models/gemini-omni-flash#gemini-omni-1.2-flash> and are billed at gemini-omni-1.2-flash rates.
-Standard
-Feature | Free Tier | Paid Tier, per 1M tokens in USD
-Input price | Not available | $1.50 (text / image / video)
-Output price (including thinking tokens) | Not available | $9.00 (text) $17.50 (video)*
-Used to improve our products | Yes <https://aistudio.google.com/docs/terms> | No <https://aistudio.google.com/docs/terms>
-Billing is based on total output token consumption, calculated at a rate of 5,792 tokens per second of 720p video. Under Standard pricing, this equates to an effective price of approximately $0.10 per second.
 Gemini 3.8 Live, Gemini 3.8 Live Extended Thinking, and Gemini 3.1 Flash Live Preview
 gemini-3.8-live <https://aistudio.google.com/docs/models/gemini-3.8-live>, gemini-3.8-live-extended-thinking <https://aistudio.google.com/docs/models/gemini-3.8-live-extended-thinking>, gemini-3.1-flash-live-preview <https://aistudio.google.com/docs/models/gemini-3.1-flash-live-preview>
 Try it in Google AI Studio
