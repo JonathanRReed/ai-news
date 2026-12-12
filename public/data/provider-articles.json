@@ -1,5 +1,31 @@
 [
   {
+    "id": "d8dcb36a-2abb-54b2-bbb5-5d7a33cead3d",
+    "company": "Codex CLI",
+    "title": "0.178.0-alpha.4",
+    "url": "https://github.com/openai/codex/releases/tag/rust-v0.178.0-alpha.4",
+    "published_at": "2026-12-12T17:37:39+00:00",
+    "source_type": "rss_official",
+    "summary": "Release 0.178.0-alpha.4",
+    "content": "Release 0.178.0-alpha.4",
+    "source_url": "https://github.com/openai/codex/releases.atom",
+    "source_key": "codex-cli-releases",
+    "item_type": "harness_release"
+  },
+  {
+    "id": "7bee61fa-d008-5fa3-9868-c2dfe6e12b12",
+    "company": "OpenClaw",
+    "title": "release-publish/9daf0bc2937b-1797099779",
+    "url": "https://github.com/openclaw/openclaw/releases/tag/release-publish%2F9daf0bc2937b-1797099779",
+    "published_at": "2026-12-12T15:40:40+00:00",
+    "source_type": "rss_official",
+    "summary": "fix(ci): recognize the standalone WhatsApp contact follow-up proof in…",
+    "content": "fix(ci): recognize the standalone WhatsApp contact follow-up proof in…",
+    "source_url": "https://github.com/openclaw/openclaw/releases.atom",
+    "source_key": "openclaw-releases",
+    "item_type": "harness_release"
+  },
+  {
     "id": "416d7059-98dc-5259-9180-ac8b5d49aa31",
     "company": "OpenRouter",
     "title": "typescript - v1.5.217 - 2026-12-12 09:29:46",
