@@ -4,6 +4,7 @@ import { test } from "node:test";
 import { articleMetaDescription } from "./articleSeo.ts";
 
 const missingSources = [
+  "https://github.com/NousResearch/hermes-agent/releases/tag/rc.ab-b-v0",
   "https://huggingface.co/blog/nvidia/model-evaluation-skill",
   "https://huggingface.co/blog/build-small-hackathon/sponsors-vouchers",
 ];
@@ -31,6 +32,7 @@ test("only verified missing URLs are recorded with their check dates", async () 
     assert.equal(unavailableArticleSource(url + "/#comments")?.url, url);
   }
   for (const url of [
+    "https://github.com/NousResearch/hermes-agent/releases/tag/v1.0.2",
     "https://huggingface.co/blog/other-live-post",
     "https://github.com/NVIDIA-NeMo/Evaluator",
     "https://huggingface.co/blog/nvidia/model-evaluation-skill-extra",
