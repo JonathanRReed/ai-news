@@ -28,5 +28,10 @@
     "url": "https://www.metacareers.com/life/how-a-non-traditional-background-led-to-cutting-edge-xr-tech",
     "checked_at": "2026-12-10",
     "evidence": "Publisher URL redirected to the trailing-slash URL, which returned HTTP 404 on GET"
+  },
+  {
+    "url": "https://github.com/NousResearch/hermes-agent/releases/tag/rc.ab-b-v0",
+    "checked_at": "2026-12-12",
+    "evidence": "Publisher URL returned HTTP 404 on GET, and the tag is absent from the repository refs and the releases feed"
   }
 ]
