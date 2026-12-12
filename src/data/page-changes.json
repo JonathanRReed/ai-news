@@ -155,5 +155,22 @@
       "Use appropriate models: Choose Haiku for simple tasks, Sonnet for most production workloads, and Opus for the most complex reasoning."
     ],
     "truncated": true
+  },
+  {
+    "key": "gemini-pricing",
+    "entity": "google-deepmind",
+    "publisher": "Google DeepMind",
+    "observer": "AI News",
+    "name": "Gemini API pricing",
+    "url": "https://aistudio.google.com/docs/pricing",
+    "detected_at": "2026-12-12T00:47:36.776Z",
+    "extractor_version": 2,
+    "previous_hash": "bab0193c798d333eda58f9d89416753099c19084c39d56647e8b483717b0959d",
+    "new_hash": "064c027994877c95f9d043bebdf86038bc1f27938dc2cecae0c76c6d45a42e2a",
+    "added": [
+      "Starting January 12, 2027, cache writes on all Gemini 4 models cost 1.25x your service tier's base input rate. In exchange, prompt caching becomes more predictable with a default minimum 5-minute TTL for the 95% read discount (0.05x). You can opt out of cache writes ahead of time. See Upcoming Gemin"
+    ],
+    "removed": [],
+    "truncated": true
   }
 ]

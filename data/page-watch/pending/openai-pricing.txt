@@ -1,0 +1,125 @@
+# AI News watch extractor v2
+Flagship models
+Prices per 1M tokens.
+Standard
+ | Prompt caching
+Model | Input | Output | Cached input | 30m write | 12h write
+gpt-6.3-astra | $8.00 | $40.00 | $0.40 | $10.00 | $20.00
+gpt-6.2-sol | $2.00 | $10.00 | $0.10 | $2.50 | $5.00
+gpt-6.1-terra | $1.00 | $5.00 | $0.05 | $1.25 | $2.50
+gpt-6-luna | $0.10 | $0.50 | $0.01 | $0.125 | $0.25
+For GPT‑6.3 Astra, GPT‑6.2 Astra, GPT‑6.2 Sol, GPT‑6.1 Terra, and GPT‑6 Luna, model token rates for eligible background requests <https://developers.openai.com/api/docs/guides/background#use-discounted-completion-windows> are 30% below Standard for the 2‑hour completion window and 40% below Standard for the 8‑hour completion window.
+Fast
+ | Prompt caching
+Model | Input | Output | Cached input | 30m write | 12h write
+gpt-6.3-astra | $16.00 | $80.00 | $0.80 | $20.00 | $40.00
+gpt-6.2-sol | $4.00 | $20.00 | $0.20 | $5.00 | $10.00
+gpt-6.1-terra | $2.00 | $10.00 | $0.10 | $2.50 | $5.00
+gpt-6-luna | $0.20 | $1.00 | $0.02 | $0.25 | $0.50
+Priority processing was renamed Fast mode on July 30, 2026.
+Ultrafast
+ | Prompt caching
+Model | Input | Output | Cached input | 30m write | 12h write
+gpt-6.2-astra | $24.00 | $120.00 | $1.20 | $30.00 | $60.00
+gpt-6.2-sol | $6.00 | $30.00 | $0.30 | $7.50 | $15.00
+Promotional Ultrafast pricing for GPT-6.2 Astra and Sol ends February 28, 2027 (Pacific time). Starting March 1, Ultrafast costs 6× the Standard rate for these models.
+Batch
+For GPT‑6.3 Astra, GPT‑6.2 Astra, and GPT‑6.2 Sol, these rates apply only to the Batch API. These models don’t support Flex processing.
+ | Prompt caching
+Model | Input | Output | Cached input | 30m write | 12h write
+gpt-6.3-astra | $4.00 | $20.00 | $0.20 | $5.00 | $10.00
+gpt-6.2-sol | $1.00 | $5.00 | $0.05 | $1.25 | $2.50
+gpt-6.1-terra | $0.50 | $2.50 | $0.025 | $0.625 | $1.25
+gpt-6-luna | $0.05 | $0.25 | $0.005 | $0.0625 | $0.125
+Regional processing (data residency) adds 10% for models released on or after March 5, 2026. FedRAMP adds 10%. For GPT‑6.3 Astra, the total premium is 10% when both apply. Private Inference <https://openai.com/business/private-intelligence/> (alpha) adds 40% to standard token rates and uses confidential computing to help protect prompts and responses during processing.
+Multimodal models
+Prices per 1M tokens unless noted.
+Images
+Standard
+Model | Modality | Input | Output | Cached input <https://developers.openai.com/api/docs/guides/image-generation#cached-input-pricing>
+gpt-image-2.6-sunburst | Image | $8.00 | $30.00 | $2.00
+Text | $5.00 | - | $1.25
+gpt-image-2.6-flare | Image | $8.00 | $30.00 | $2.00
+Text | $5.00 | - | $1.25
+Batch
+Model | Modality | Input | Output | Cached input <https://developers.openai.com/api/docs/guides/image-generation#cached-input-pricing>
+gpt-image-2.6-sunburst | Image | $4.00 | $15.00 | $1.00
+Text | $2.50 | - | $0.625
+gpt-image-2.6-flare | Image | $4.00 | $15.00 | $1.00
+Text | $2.50 | - | $0.625
+For image generation cost estimates, use the calculator in the image generation guide <https://developers.openai.com/api/docs/guides/image-generation#calculating-costs>.
+OpenAI bills image generation API usage separately from your ChatGPT subscription. Check whether you can claim API credits <https://developers.openai.com/api/docs/guides/chatgpt-api-credits#eligibility>.
+Audio
+GPT-Live
+Model | Active rate | Standby rate
+gpt-live-1.1 | $0.05 / minute | $0.02 / minute
+GPT-Live bills voice sessions per second.
+GPT-Realtime
+Model | Modality | Input | Output | Cached input
+gpt-realtime-2.1 | Audio | $32.00 | $64.00 | $0.40
+Text | $4.00 | $24.00 | $0.40
+Image | $5.00 | - | $0.50
+gpt-realtime-2.1-mini | Audio | $10.00 | $20.00 | $0.30
+Text | $0.60 | $2.40 | $0.06
+Image | $0.80 | - | $0.08
+Speech and transcription
+Model | Details | Input | Output | Estimated cost
+gpt-realtime-translate | Live translation | - | - | $0.034 / minute
+gpt-live-transcribe | Live transcription | - | - | $0.017 / minute
+gpt-audio-1.5 | Audio | $32.00 | $64.00 | -
+Text | $2.50 | $10.00 | -
+Audio understanding
+Model | Modality | Input | Cached input
+gpt-6.3-astra | Audio | $8.00 | $0.40
+Audio understanding <https://developers.openai.com/api/docs/guides/audio-understanding> uses about 600 tokens of context per minute. OpenAI bills 20 input tokens per second, or 1,200 per minute. This count already includes the 2× audio multiplier. Prices are per 1M tokens at the Standard rate for short context <https://developers.openai.com/api/docs/pricing#text-tokens>.
+Specialized models
+Prices per 1M tokens.
+Standard
+ | Prompt caching
+Category | Model | Input | Output | Cached input | 30m write | 12h write
+CyberTrusted Access: Daybreak <https://openai.com/daybreak/> | gpt-6-cyber | $20.00 | $100.00 | $2.00 | $25.00 | $50.00
+Life SciencesTrusted Access: Rosalind <https://help.openai.com/en/articles/20001193-gpt-rosalind-for-life-sciences-research> | gpt-6-rosalind | $10.00 | $50.00 | $1.00 | $12.50 | $25.00
+Legal model configurations | gpt-6.2-astra-law | $8.00 | $40.00 | $0.40 | $10.00 | $20.00
+Healthcare model configurations | gpt-6.3-astra-healthcare | $8.00 | $40.00 | $0.40 | $10.00 | $20.00
+gpt-6.2-astra-healthcare | $8.00 | $40.00 | $0.40 | $10.00 | $20.00
+ChatGPT | chat-latest | $5.00 | $30.00 | $0.50 | - | -
+For GPT-6 Astra for Law, GPT-6.2 Astra for Law, GPT-6 Rosalind, and the Healthcare model configurations listed here, promotional pricing is available at least through December 31, 2026. Regional processing (data residency) endpoints are charged a 10% uplift for models released on or after March 5, 2026. For standalone FedRAMP endpoints, GPT-6 Rosalind rates are 10% above the corresponding global rates.
+Fast
+ | Prompt caching
+Category | Model | Input | Output | Cached input
+Healthcare model configurations | gpt-6.3-astra-healthcare | $16.00 | $80.00 | $0.80
+gpt-6.2-astra-healthcare | $16.00 | $80.00 | $0.80
+Regional processing (data residency) endpoints are charged a 10% uplift for models released on or after March 5, 2026.
+Tools
+Tool | Details | Pricing
+Web search | Web search (incl. images) | $10.00 / 1k calls + Search content tokens billed at model rates.
+Web search preview (reasoning models) | $10.00 / 1k calls + Search content tokens billed at model rates.
+Web search preview (other models) | $25.00 / 1k calls + Search content tokens are free.
+Containers | Hosted Shell and Code Interpreter | 1 GB $0.03, 4 GB $0.12, 16 GB $0.48, 64 GB $1.92 per 20-minute session per container
+Video understanding | Frames and audio | Model input rates No additional fee per call
+File search | Storage | $0.10 / GB per day 1 GB free
+Tool call | $2.50 / 1k calls
+Agent Kit | ChatKit file and image upload storage | $0.10 / GB-day 1 GB free
+Tokens used for built-in tools are billed at the chosen model’s per-token rates. GB refers to binary gigabytes (also known as gibibytes), where 1 GB is 2^30 bytes. Agent Kit’s free storage allowance applies per account per month.
+Web search content tokens are tokens retrieved from the search index and fed to the model alongside your prompt to generate an answer. For gpt-4o-mini and gpt-4.1-mini with the non-preview web search tool, search content tokens are billed as a fixed block of 8,000 input tokens per call.
+For video understanding <https://developers.openai.com/api/docs/guides/tools-video-understanding>, you pay for the frames and audio <https://developers.openai.com/api/docs/pricing#audio-understanding> the model processes. To estimate the cost <https://developers.openai.com/api/docs/guides/tools-video-understanding#estimate-cost>, use the number and resolution of the frames and the duration of the audio. Count repeated reads of the same segment.
+File search tool call pricing applies to the Responses API only. Container pricing includes Hosted Shell <https://developers.openai.com/api/docs/guides/tools-shell#hosted-shell-quickstart> and Code Interpreter <https://developers.openai.com/api/docs/guides/tools-code-interpreter>. Eligible container sessions will be billed by the minute, with a 5-minute minimum per session.
+Cloud platforms
+OpenAI models on Amazon Bedrock, Google Cloud Vertex AI, and Microsoft Azure are billed through those services.
+Amazon Bedrock pricing
+<https://aws.amazon.com/bedrock/pricing/>
+Google Vertex pricing
+<https://cloud.google.com/model-garden/partner-models/pricing#openais-models>
+Microsoft Azure pricing
+<https://azure.microsoft.com/en-us/pricing/details/azure-openai/>
+Fine-tuning
+Prices per 1M tokens.
+Fine-tuning is closed to new users. Existing users can continue training for the coming months. Fine-tuned models remain available for inference until their base models are deprecated. Deprecation timeline <https://developers.openai.com/api/docs/deprecations#update-to-openais-self-serve-fine-tuning>.
+Standard
+Model | Training | Input | Output | Cached input
+gpt-4.1-2025-04-14 Deprecated | $25.00 | $3.00 | $12.00 | $0.75
+gpt-4.1-mini-2025-04-14 Deprecated | $5.00 | $0.80 | $3.20 | $0.20
+Batch
+Model | Training | Input | Output | Cached input
+gpt-4.1-2025-04-14 Deprecated | $25.00 | $1.50 | $6.00 | $0.50
+gpt-4.1-mini-2025-04-14 Deprecated | $5.00 | $0.40 | $1.60 | $0.10
