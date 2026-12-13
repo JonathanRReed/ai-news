@@ -1,5 +1,31 @@
 [
   {
+    "id": "8ecc3892-30f7-5dc0-8b60-8122133e359d",
+    "company": "Moonshot AI",
+    "title": "Kimi Code Desktop 1.7.1-canary.20261213032516-2c23a7c",
+    "url": "https://github.com/MoonshotAI/kimi-code/releases/tag/kimi-code-desktop%401.7.1-canary.20261213032516-2c23a7c",
+    "published_at": "2026-12-13T03:46:08+00:00",
+    "source_type": "rss_official",
+    "summary": "目标版本：1.7.1；来源：main @ 2c23a7c 。CDN 需手动发布。 Windows Bash 源码",
+    "content": "目标版本：1.7.1；来源：main @ 2c23a7c 。CDN 需手动发布。 Windows Bash 源码",
+    "source_url": "https://github.com/MoonshotAI/kimi-code/releases.atom",
+    "source_key": "moonshot-kimi-code-releases",
+    "item_type": "harness_release"
+  },
+  {
+    "id": "2fdc7b04-6e0d-5719-ac88-1ed044d208b3",
+    "company": "Gemini CLI",
+    "title": "Release v0.75.0-nightly.20261213.g2ecf9dce4",
+    "url": "https://github.com/google-gemini/gemini-cli/releases/tag/v0.75.0-nightly.20261213.g2ecf9dce4",
+    "published_at": "2026-12-13T01:28:47+00:00",
+    "source_type": "rss_official",
+    "summary": "Full Changelog : v0.75.0-nightly.20261212.g2ecf9dce4...v0.75.0-nightly.20261213.g2ecf9dce4",
+    "content": "Full Changelog : v0.75.0-nightly.20261212.g2ecf9dce4...v0.75.0-nightly.20261213.g2ecf9dce4",
+    "source_url": "https://github.com/google-gemini/gemini-cli/releases.atom",
+    "source_key": "gemini-cli-releases",
+    "item_type": "harness_release"
+  },
+  {
     "id": "9e6ab285-a70a-5226-bbcb-68669f83a6de",
     "company": "OpenRouter",
     "title": "typescript - v1.5.218 - 2026-12-12 23:27:05",
