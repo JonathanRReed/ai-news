@@ -232,5 +232,38 @@
       "gpt-6.2-sol | $1.00 | $5.00 | $0.05 | $1.25 | $2.50"
     ],
     "truncated": true
+  },
+  {
+    "key": "openai-deprecations",
+    "entity": "openai",
+    "publisher": "OpenAI",
+    "observer": "AI News",
+    "name": "API deprecations",
+    "url": "https://developers.openai.com/api/docs/deprecations",
+    "detected_at": "2026-12-13T00:52:32.745Z",
+    "extractor_version": 2,
+    "previous_hash": "015872b783e5167c83c2e923732b6ed3600c4e39300260f062841743b5a04556",
+    "new_hash": "74fc384d37296c983540f455c2990afa90e308bfd044eaf5c6768950ba5e8009",
+    "added": [
+      "In Upcoming deprecations <https://developers.openai.com/api/docs/deprecations#upcoming-deprecations> and Past deprecations <https://developers.openai.com/api/docs/deprecations#past-deprecations>, look for the exact model ID from your request in the Affected model column. For a fine-tuned model, use ",
+      "Jan 14, 2027 | gpt-4o, gpt-4o-2024-08-06, gpt-4o-2024-11-20 | Deprecated | gpt-6-luna | Oct 14, 2026",
+      "Jan 14, 2027 | gpt-4o-mini, gpt-4o-mini-2024-07-18 | Deprecated | gpt-6-luna | Oct 14, 2026",
+      "Jan 14, 2027 | gpt-4.1, gpt-4.1-2025-04-14 | Deprecated | gpt-6-luna | Oct 14, 2026",
+      "Jan 14, 2027 | gpt-4.1-mini, gpt-4.1-mini-2025-04-14 | Deprecated | gpt-6-luna | Oct 14, 2026",
+      "In CI, retrieve each model <https://developers.openai.com/api/reference/resources/models/methods/retrieve> by its exact ID or list models <https://developers.openai.com/api/reference/resources/models/methods/list>. Check shutdown_date for both your current model and its proposed replacement. If the ",
+      "Check which parameters and tools the recommended replacement supports.",
+      "For gpt-6.2-sol, check the API and model parameters <https://developers.openai.com/api/docs/guides/latest-model?model=gpt-6.2-astra#update-api-and-model-parameters>."
+    ],
+    "removed": [
+      "In Upcoming deprecations <https://developers.openai.com/api/docs/deprecations#upcoming-deprecations>, look for your model ID in the Affected model column. For a fine-tuned model, use its base model ID. If you find a match, check the Shutdown date in that row.",
+      "Jan 14, 2027 | GPT-4o (gpt-4o-2024-08-06, gpt-4o-2024-11-20) | Deprecated | gpt-6-luna | Oct 14, 2026",
+      "Jan 14, 2027 | GPT-4o mini (gpt-4o-mini-2024-07-18) | Deprecated | gpt-6-luna | Oct 14, 2026",
+      "Jan 14, 2027 | GPT-4.1 (gpt-4.1-2025-04-14) | Deprecated | gpt-6-luna | Oct 14, 2026",
+      "Jan 14, 2027 | GPT-4.1 mini (gpt-4.1-mini-2025-04-14) | Deprecated | gpt-6-luna | Oct 14, 2026",
+      "To monitor model shutdowns programmatically, call the List models endpoint <https://developers.openai.com/api/reference/resources/models/methods/list> (GET /v1/models) and check each model’s optional shutdown_date field. The field is also available from the Retrieve a model endpoint <https://develop",
+      "See the GPT-6 migration guide <https://developers.openai.com/api/docs/guides/latest-model#gpt-6-astra-migration-quickstart>.",
+      "Run representative requests against both models. Compare outputs, latency, and cost before switching production traffic to the replacement."
+    ],
+    "truncated": true
   }
 ]
