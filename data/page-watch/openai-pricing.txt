@@ -53,7 +53,7 @@ Audio
 GPT-Live
 Model | Active rate | Standby rate
 gpt-live-1.1 | $0.05 / minute | $0.02 / minute
-GPT-Live bills voice sessions per second.
+GPT-Live bills voice sessions per second. To estimate the total cost <https://developers.openai.com/api/docs/guides/voice-latency-cost?api=live#estimate-conversation-costs>, add any backend model and tool charges separately.
 GPT-Realtime
 Model | Modality | Input | Output | Cached input
 gpt-realtime-2.1 | Audio | $32.00 | $64.00 | $0.40

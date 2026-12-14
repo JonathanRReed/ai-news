@@ -265,5 +265,24 @@
       "Run representative requests against both models. Compare outputs, latency, and cost before switching production traffic to the replacement."
     ],
     "truncated": true
+  },
+  {
+    "key": "openai-pricing",
+    "entity": "openai",
+    "publisher": "OpenAI",
+    "observer": "AI News",
+    "name": "API pricing",
+    "url": "https://developers.openai.com/api/docs/pricing",
+    "detected_at": "2026-12-14T00:52:00.537Z",
+    "extractor_version": 2,
+    "previous_hash": "ad5949a987e87c1ce3633d11ffc7d8c714c49411dea75ca1517cec30f5dde670",
+    "new_hash": "ed5424b6d7463f8aa322532c1006becf34b13e9bd2ac0fca35fce18e373172e4",
+    "added": [
+      "GPT-Live bills voice sessions per second. To estimate the total cost <https://developers.openai.com/api/docs/guides/voice-latency-cost?api=live#estimate-conversation-costs>, add any backend model and tool charges separately."
+    ],
+    "removed": [
+      "GPT-Live bills voice sessions per second."
+    ],
+    "truncated": false
   }
 ]
