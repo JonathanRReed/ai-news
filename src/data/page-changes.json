@@ -284,5 +284,26 @@
       "GPT-Live bills voice sessions per second."
     ],
     "truncated": false
+  },
+  {
+    "key": "openai-deprecations",
+    "entity": "openai",
+    "publisher": "OpenAI",
+    "observer": "AI News",
+    "name": "API deprecations",
+    "url": "https://developers.openai.com/api/docs/deprecations",
+    "detected_at": "2026-12-14T12:34:49.232Z",
+    "extractor_version": 2,
+    "previous_hash": "74fc384d37296c983540f455c2990afa90e308bfd044eaf5c6768950ba5e8009",
+    "new_hash": "55c3fa0a856383fec78327f042b6d6577f845d9206215f5dec68decff808f4cb",
+    "added": [
+      "Before switching production traffic, use the same tasks to compare quality, latency, and cost per successful task, including usage from retries and corrections. If the old model has shut down, use saved outputs, timings, and usage as your baseline.",
+      "Look for model IDs in your eval assertions, including nested ones. If you replace a grader, check how often the new grader agrees with human labels <https://developers.openai.com/api/docs/guides/evaluation-best-practices#llm-as-a-judge-and-model-graders>. Use the same grader and rubric to score save",
+      "If you have no saved results or only scores from a different grader, compare the replacement model against your application’s targets."
+    ],
+    "removed": [
+      "Before switching production traffic, use the same tasks to compare quality, latency, and cost per successful task, including usage from retries and corrections. If the old model has shut down, use saved outputs, timings, and usage as your baseline. If you have no saved results, compare the replaceme"
+    ],
+    "truncated": true
   }
 ]
