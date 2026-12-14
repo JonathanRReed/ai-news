@@ -305,5 +305,26 @@
       "Before switching production traffic, use the same tasks to compare quality, latency, and cost per successful task, including usage from retries and corrections. If the old model has shut down, use saved outputs, timings, and usage as your baseline. If you have no saved results, compare the replaceme"
     ],
     "truncated": true
+  },
+  {
+    "key": "deepseek-pricing",
+    "entity": "deepseek",
+    "publisher": "DeepSeek",
+    "observer": "AI News",
+    "name": "Models and pricing",
+    "url": "https://api-docs.deepseek.com/quick_start/pricing/",
+    "detected_at": "2026-12-14T18:28:03.010Z",
+    "extractor_version": 2,
+    "previous_hash": "7be9c48755c429767535c43c5b0a58fee5bc20c520a94cfb475efdc6fefc44af",
+    "new_hash": "1e745c627e2ebcdb41d7c99acc552f7e3124878f68077f60a6025838c65e27c2",
+    "added": [
+      "MODEL VERSION | DeepSeek-V4.1-Flash-1214 | DeepSeek-V4-Pro-0813",
+      "(1) Use deepseek-flash as the model name. It is now served by DeepSeek-V4.1-Flash-1214, and the calling method remains unchanged. The legacy names deepseek-v4-flash and deepseek-v4-flash-vision-exp are still accepted, but the corresponding models have been retired, their requests are served by the D"
+    ],
+    "removed": [
+      "MODEL VERSION | DeepSeek-V4.1-Flash-1017 | DeepSeek-V4-Pro-0813",
+      "(1) Use deepseek-flash as the model name. The legacy names deepseek-v4-flash and deepseek-v4-flash-vision-exp are still accepted, but the corresponding models have been retired, their requests are served by the DeepSeek-V4.1-Flash-1017 model and billed at the Flash price."
+    ],
+    "truncated": true
   }
 ]
