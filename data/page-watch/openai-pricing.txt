@@ -63,9 +63,10 @@ gpt-realtime-2.1-mini | Audio | $10.00 | $20.00 | $0.30
 Text | $0.60 | $2.40 | $0.06
 Image | $0.80 | - | $0.08
 Speech and transcription
-Model | Details | Input | Output | Estimated cost
-gpt-realtime-translate | Live translation | - | - | $0.034 / minute
-gpt-live-transcribe | Live transcription | - | - | $0.017 / minute
+Model | Use case | Audio input | Text input | Text output | Estimated cost
+gpt-realtime-translate | Live translation | - | - | - | $0.034 / minute
+gpt-live-transcribe | Live transcription | - | - | - | $0.017 / minute
+Model | Modality | Input | Output | Estimated cost
 gpt-audio-1.5 | Audio | $32.00 | $64.00 | -
 Text | $2.50 | $10.00 | -
 Audio understanding
@@ -114,7 +115,7 @@ Microsoft Azure pricing
 <https://azure.microsoft.com/en-us/pricing/details/azure-openai/>
 Fine-tuning
 Prices per 1M tokens.
-Fine-tuning is closed to new users. Existing users can continue training for the coming months. Fine-tuned models remain available for inference until their base models are deprecated. Deprecation timeline <https://developers.openai.com/api/docs/deprecations#update-to-openais-self-serve-fine-tuning>.
+Fine-tuning is closed to new users. Starting December 15, 2026, you can’t submit new self-serve fine-tuning jobs. Fine-tuned models remain available for inference until their base models shut down. Deprecation timeline <https://developers.openai.com/api/docs/deprecations#update-to-openais-self-serve-fine-tuning>.
 Standard
 Model | Training | Input | Output | Cached input
 gpt-4.1-2025-04-14 Deprecated | $25.00 | $3.00 | $12.00 | $0.75

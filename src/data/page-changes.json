@@ -326,5 +326,31 @@
       "(1) Use deepseek-flash as the model name. The legacy names deepseek-v4-flash and deepseek-v4-flash-vision-exp are still accepted, but the corresponding models have been retired, their requests are served by the DeepSeek-V4.1-Flash-1017 model and billed at the Flash price."
     ],
     "truncated": true
+  },
+  {
+    "key": "openai-pricing",
+    "entity": "openai",
+    "publisher": "OpenAI",
+    "observer": "AI News",
+    "name": "API pricing",
+    "url": "https://developers.openai.com/api/docs/pricing",
+    "detected_at": "2026-12-15T06:39:08.521Z",
+    "extractor_version": 2,
+    "previous_hash": "ed5424b6d7463f8aa322532c1006becf34b13e9bd2ac0fca35fce18e373172e4",
+    "new_hash": "c85d13411938ebc45039ffb88ed70a4d74b192ba27cb8c91ecb0bd24b1294289",
+    "added": [
+      "Model | Use case | Audio input | Text input | Text output | Estimated cost",
+      "gpt-realtime-translate | Live translation | - | - | - | $0.034 / minute",
+      "gpt-live-transcribe | Live transcription | - | - | - | $0.017 / minute",
+      "Model | Modality | Input | Output | Estimated cost",
+      "Fine-tuning is closed to new users. Starting December 15, 2026, you can’t submit new self-serve fine-tuning jobs. Fine-tuned models remain available for inference until their base models shut down. Deprecation timeline <https://developers.openai.com/api/docs/deprecations#update-to-openais-self-serve"
+    ],
+    "removed": [
+      "Model | Details | Input | Output | Estimated cost",
+      "gpt-realtime-translate | Live translation | - | - | $0.034 / minute",
+      "gpt-live-transcribe | Live transcription | - | - | $0.017 / minute",
+      "Fine-tuning is closed to new users. Existing users can continue training for the coming months. Fine-tuned models remain available for inference until their base models are deprecated. Deprecation timeline <https://developers.openai.com/api/docs/deprecations#update-to-openais-self-serve-fine-tuning>"
+    ],
+    "truncated": true
   }
 ]
