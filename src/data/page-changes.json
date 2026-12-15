@@ -352,5 +352,134 @@
       "Fine-tuning is closed to new users. Existing users can continue training for the coming months. Fine-tuned models remain available for inference until their base models are deprecated. Deprecation timeline <https://developers.openai.com/api/docs/deprecations#update-to-openais-self-serve-fine-tuning>"
     ],
     "truncated": true
+  },
+  {
+    "key": "openai-deprecations",
+    "entity": "openai",
+    "publisher": "OpenAI",
+    "observer": "AI News",
+    "name": "API deprecations",
+    "url": "https://developers.openai.com/api/docs/deprecations",
+    "detected_at": "2026-12-15T12:33:54.352Z",
+    "extractor_version": 2,
+    "previous_hash": "55c3fa0a856383fec78327f042b6d6577f845d9206215f5dec68decff808f4cb",
+    "new_hash": "b67bd6aa1b788a712d8d471a1041863be17519a1a60d50c913019e3abbece04d",
+    "added": [
+      "If you need training history, list each job’s events <https://developers.openai.com/api/reference/resources/fine_tuning/subresources/jobs/methods/list_events> and save them with the job’s id. While has_more is true, pass the last event’s id as after to get the next page.",
+      "Dec 11, 2026 | gpt-5, gpt-5-2025-08-07 | gpt-6.2-sol | Jun 11, 2026",
+      "Dec 11, 2026 | gpt-5-mini, gpt-5-mini-2025-08-07 | gpt-6.1-terra | Jun 11, 2026",
+      "Dec 11, 2026 | gpt-5-nano, gpt-5-nano-2025-08-07 | gpt-6-luna | Jun 11, 2026",
+      "Dec 11, 2026 | gpt-5-pro, gpt-5-pro-2025-10-06 | gpt-6.2-sol (reasoning.mode: pro) in the Responses API | Jun 11, 2026",
+      "Dec 11, 2026 | o3, o3-2025-04-16 | gpt-6.2-sol | Jun 11, 2026",
+      "Dec 11, 2026 | o3-pro, o3-pro-2025-06-10 | gpt-6.2-sol (reasoning.mode: pro) in the Responses API | Jun 11, 2026"
+    ],
+    "removed": [
+      "Dec 11, 2026 | gpt-5, gpt-5-2025-08-07 | Deprecated | gpt-6.2-sol | Jun 11, 2026",
+      "Dec 11, 2026 | gpt-5-mini, gpt-5-mini-2025-08-07 | Deprecated | gpt-6.1-terra | Jun 11, 2026",
+      "Dec 11, 2026 | gpt-5-nano, gpt-5-nano-2025-08-07 | Deprecated | gpt-6-luna | Jun 11, 2026",
+      "Dec 11, 2026 | gpt-5-pro, gpt-5-pro-2025-10-06 | Deprecated | gpt-6.2-sol (reasoning.mode: pro) in the Responses API | Jun 11, 2026",
+      "Dec 11, 2026 | o3, o3-2025-04-16 | Deprecated | gpt-6.2-sol | Jun 11, 2026",
+      "Dec 11, 2026 | o3-pro, o3-pro-2025-06-10 | Deprecated | gpt-6.2-sol (reasoning.mode: pro) in the Responses API | Jun 11, 2026"
+    ],
+    "truncated": false
+  },
+  {
+    "key": "gemini-models",
+    "entity": "google-deepmind",
+    "publisher": "Google DeepMind",
+    "observer": "AI News",
+    "name": "Gemini API models",
+    "url": "https://aistudio.google.com/docs/models",
+    "detected_at": "2026-12-15T12:33:54.352Z",
+    "extractor_version": 2,
+    "previous_hash": "5880678757bee98634b55ad8460ac6db318a6241681051b51263899455cd1407",
+    "new_hash": "6c0e17acc007dba94c9976fee22e0a17d46dc9306c261a7ce33edf83bfb645c5",
+    "added": [
+      "Gemini 4 {#gemini-4}",
+      "Gemini 4 Carbon — Our strongest reasoning model, built for complex software engineering, multimodal knowledge work, scientific reasoning, and cybersecurity defense.",
+      "Try in AI Studio <https://aistudio.google.com/prompts/new_chat?model=gemini-4-carbon> /docs/models/gemini-4-carbon <https://aistudio.google.com/docs/models/gemini-4-carbon>",
+      "Gemini 4 Neon — Frontier-level intelligence with fast end-to-end task completion across complex software engineering, knowledge work, and science workflows.",
+      "Try in AI Studio <https://aistudio.google.com/prompts/new_chat?model=gemini-4-neon> /docs/models/gemini-4-neon <https://aistudio.google.com/docs/models/gemini-4-neon>",
+      "Gemini 4 Hydrogen — Brings cutting-edge intelligence to everyone, with speed and efficiency for everyday coding and agentic workflows.",
+      "Try in AI Studio <https://aistudio.google.com/prompts/new_chat?model=gemini-4-hydrogen> /docs/models/gemini-4-hydrogen <https://aistudio.google.com/docs/models/gemini-4-hydrogen>",
+      "Gemini 4 Live — Real-time multimodal audio model with fast default responses, optional configurable thinking levels, over 2,000 expressive voices, and Proactive Video."
+    ],
+    "removed": [
+      "Gemini 4",
+      "Gemini 4 Carbon",
+      "Our strongest reasoning model, built for complex software engineering, multimodal knowledge work, scientific reasoning, and cybersecurity defense.",
+      "Try in AI Studio",
+      "Gemini 4 Neon",
+      "Frontier-level intelligence with fast end-to-end task completion across complex software engineering, knowledge work, and science workflows.",
+      "Try in AI Studio",
+      "Gemini 4 Hydrogen"
+    ],
+    "truncated": true
+  },
+  {
+    "key": "gemini-pricing",
+    "entity": "google-deepmind",
+    "publisher": "Google DeepMind",
+    "observer": "AI News",
+    "name": "Gemini API pricing",
+    "url": "https://aistudio.google.com/docs/pricing",
+    "detected_at": "2026-12-15T12:33:54.352Z",
+    "extractor_version": 2,
+    "previous_hash": "064c027994877c95f9d043bebdf86038bc1f27938dc2cecae0c76c6d45a42e2a",
+    "new_hash": "e5920c0485caa484f3c82204d8b51864c17c9048bddb7daf4ae05b6cb5b63789",
+    "added": [
+      "Get started for Free <https://aistudio.google.com/>",
+      "Upgrade to Paid <https://aistudio.google.com/api-keys>",
+      "Contact Sales <https://cloud.google.com/contact>",
+      "Warning:",
+      "Gemini 4 Carbon {#gemini-4-carbon}",
+      "Try it in Google AI Studio <https://aistudio.google.com/prompts/new_chat?model=gemini-4-carbon>",
+      "Note:",
+      "Gemini 4 Neon {#gemini-4-neon}"
+    ],
+    "removed": [
+      "Get started for Free",
+      "Upgrade to Paid",
+      "Contact Sales",
+      "Gemini 4 Carbon",
+      "Try it in Google AI Studio",
+      "Gemini 4 Neon",
+      "Try it in Google AI Studio",
+      "Gemini 4 Hydrogen"
+    ],
+    "truncated": true
+  },
+  {
+    "key": "gemini-deprecations",
+    "entity": "google-deepmind",
+    "publisher": "Google DeepMind",
+    "observer": "AI News",
+    "name": "Gemini API deprecations",
+    "url": "https://aistudio.google.com/docs/deprecations",
+    "detected_at": "2026-12-15T12:33:54.352Z",
+    "extractor_version": 2,
+    "previous_hash": "4bc1fc37b95f8f456f7b0270352f4fff6f625e586f222426d3d024df96abc1c7",
+    "new_hash": "5144be320c83854adc892cb7e2b1d6deafd9d93b7c74912a96013d11afef948b",
+    "added": [
+      "Gemini 4 models {#gemini-4-models}",
+      "Caution:",
+      "gemini-4-live | December 2, 2026 | No shutdown date announced |",
+      "gemini-4-live-translate | December 2, 2026 | No shutdown date announced |",
+      "gemini-4-neon | November 18, 2026 | No shutdown date announced |",
+      "gemini-4-hydrogen | November 12, 2026 | No shutdown date announced |",
+      "gemini-4-carbon | November 10, 2026 | No shutdown date announced |",
+      "Gemini 3 models {#gemini-3-models}"
+    ],
+    "removed": [
+      "Gemini 4 models",
+      "gemini-4-live | December 2, 2026 | No shutdown date announced * |",
+      "gemini-4-live-translate | December 2, 2026 | No shutdown date announced * |",
+      "gemini-4-neon | November 18, 2026 | No shutdown date announced * |",
+      "gemini-4-hydrogen | November 12, 2026 | No shutdown date announced * |",
+      "gemini-4-carbon | November 10, 2026 | No shutdown date announced * |",
+      "Gemini 3 models",
+      "gemini-3.8-flash-tts | September 22, 2026 | No shutdown date announced * |"
+    ],
+    "truncated": true
   }
 ]
