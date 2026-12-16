@@ -515,5 +515,123 @@
     ],
     "removed": [],
     "truncated": false
+  },
+  {
+    "key": "anthropic-models",
+    "entity": "anthropic",
+    "publisher": "Anthropic",
+    "observer": "AI News",
+    "name": "Models overview",
+    "url": "https://platform.claude.com/docs/en/models/overview",
+    "detected_at": "2026-12-16T06:28:37.069Z",
+    "extractor_version": 2,
+    "previous_hash": "998297e718a3dbc73c4211a4aab9689ed9e18c72b24527259e4b67c7f6c0cfd0",
+    "new_hash": "9933b3e0aedd4f20fb2d5cc27bc41be33f10e94f36c791bda52c3da61cfc73f7",
+    "added": [
+      "You can query model capabilities and token limits programmatically with the Models API <https://platform.claude.com/docs/en/api/models/list>. The response includes max_input_tokens <https://platform.claude.com/docs/en/api/models#model_info.max_input_tokens>, max_tokens <https://platform.claude.com/d",
+      "Each model in the response also has a line <https://platform.claude.com/docs/en/api/models#model_info.line> field, which names the model line it belongs to. Claude Opus 4.5 and Claude Opus 4.6 both report opus. Use line to group models, for example, in a model picker. line is null when a model belon",
+      "Each model’s capabilities object includes thinking.types.disabled <https://platform.claude.com/docs/en/api/models#thinking_types.disabled>, which reports whether the model accepts thinking: {type: \"disabled\"}, the setting that turns thinking off <https://platform.claude.com/docs/en/build-with-claude",
+      "Each model’s capabilities object also includes thinking.types.between_tools <https://platform.claude.com/docs/en/api/models#thinking_types.between_tools>, which reports whether the model accepts thinking: {type: \"between_tools\"}, the setting that turns off up-front thinking <https://platform.claude.",
+      "Each model’s capabilities object also includes server_tools <https://platform.claude.com/docs/en/api/models#model_capabilities.server_tools>, which reports whether the model accepts the web search <https://platform.claude.com/docs/en/agents-and-tools/tool-use/web-search-tool> and code execution <htt",
+      "The top-level code_execution <https://platform.claude.com/docs/en/api/models#model_capabilities.code_execution> capability is a different check. It reports whether code that Claude runs in the code execution tool can call the request’s other tools, as in programmatic tool calling <https://platform.c"
+    ],
+    "removed": [
+      "You can query model capabilities and token limits programmatically with the Models API <https://platform.claude.com/docs/en/api/models/list>Preview with links to the API reference available — press Tab until focus enters the card, Escape to return.. The response includes max_input_tokens <https://pl",
+      "Each model in the response also has a line <https://platform.claude.com/docs/en/api/models#model_info.line>Preview with links to the API reference available — press Tab until focus enters the card, Escape to return. field, which names the model line it belongs to. Claude Opus 4.5 and Claude Opus 4.6",
+      "Each model’s capabilities object includes thinking.types.disabled <https://platform.claude.com/docs/en/api/models#thinking_types.disabled>Preview with links to the API reference available — press Tab until focus enters the card, Escape to return., which reports whether the model accepts thinking: {t",
+      "Each model’s capabilities object also includes thinking.types.between_tools <https://platform.claude.com/docs/en/api/models#thinking_types.between_tools>Preview with links to the API reference available — press Tab until focus enters the card, Escape to return., which reports whether the model accep",
+      "Each model’s capabilities object also includes server_tools <https://platform.claude.com/docs/en/api/models#model_capabilities.server_tools>Preview with links to the API reference available — press Tab until focus enters the card, Escape to return., which reports whether the model accepts the web se",
+      "The top-level code_execution <https://platform.claude.com/docs/en/api/models#model_capabilities.code_execution>Preview with links to the API reference available — press Tab until focus enters the card, Escape to return. capability is a different check. It reports whether code that Claude runs in the"
+    ],
+    "truncated": true
+  },
+  {
+    "key": "gemini-models",
+    "entity": "google-deepmind",
+    "publisher": "Google DeepMind",
+    "observer": "AI News",
+    "name": "Gemini API models",
+    "url": "https://aistudio.google.com/docs/models",
+    "detected_at": "2026-12-16T06:28:37.069Z",
+    "extractor_version": 2,
+    "previous_hash": "6c0e17acc007dba94c9976fee22e0a17d46dc9306c261a7ce33edf83bfb645c5",
+    "new_hash": "6bfaffcd1ee179d57f15551c333ca4957fce0c6316308e6b234fa3f3f669ecf1",
+    "added": [
+      "Lyria 4 <https://aistudio.google.com/docs/models/lyria-4> — New — Generate 48 kHz stereo songs up to 5 minutes from text or instrumental audio references, and iteratively edit tracks and single stems.",
+      "Lyria 4 <https://aistudio.google.com/docs/models/lyria-4> | Generate 48 kHz stereo songs (roughly 45 seconds to 5 minutes) from text or purely instrumental audio references, and iteratively edit songs and single stems. | lyria-4",
+      "Lyria 3.5 <https://aistudio.google.com/docs/models/lyria-3.5> | Previous-generation music generation model supporting full-length songs from text or image inputs. | lyria-3.5",
+      "Gemini Decision 2 <https://aistudio.google.com/docs/models/gemini-decision-2> | Latest multimodal decision model for calibrated yes/no, choice, and score decisions with zero output tokens using the Decisions API <https://aistudio.google.com/docs/decisions-api>. | gemini-decision-2",
+      "These models are deprecated <https://aistudio.google.com/docs/deprecations> and have been shut down. Migrate to supported models or see the deprecations page <https://aistudio.google.com/docs/deprecations> for recommended replacements.",
+      "Lyria RealTime <https://aistudio.google.com/docs/models/lyria-realtime-exp> (Shut down) | Experimental real-time streaming music generation model (shut down on December 15, 2026, with no automatic rerouting). | lyria-realtime-exp"
+    ],
+    "removed": [
+      "Caution:",
+      "lyria-realtime-exp and the Live Music API <https://aistudio.google.com/api-reference/live-music> (BidiGenerateMusic endpoint) are deprecated <https://aistudio.google.com/docs/deprecations#lyria-preview-models> and will shut down on December 15, 2026. Starting on that date, lyria-realtime-exp will no",
+      "Remove or disable calls to lyria-realtime-exp and the Live Music API before December 15, 2026. For non-real-time music generation, use the lyria-3.5 <https://aistudio.google.com/docs/models/lyria-3.5> or lyria-3-clip-preview <https://aistudio.google.com/docs/models/lyria-3-clip-preview> models. See ",
+      "Lyria 3.5 <https://aistudio.google.com/docs/models/lyria-3.5> | Our flagship music generation model, optimized for full-length songs with complex structural coherence. | lyria-3.5",
+      "Lyria RealTime <https://aistudio.google.com/docs/models/lyria-realtime-exp> (Deprecated) | Deprecated experimental real-time streaming music generation model. This model will shut down on December 15, 2026, with no automatic rerouting. | lyria-realtime-exp",
+      "These models are deprecated <https://aistudio.google.com/docs/deprecations> and will be shut down soon; migrate to newer models to prevent service interruptions."
+    ],
+    "truncated": true
+  },
+  {
+    "key": "gemini-pricing",
+    "entity": "google-deepmind",
+    "publisher": "Google DeepMind",
+    "observer": "AI News",
+    "name": "Gemini API pricing",
+    "url": "https://aistudio.google.com/docs/pricing",
+    "detected_at": "2026-12-16T06:28:37.069Z",
+    "extractor_version": 2,
+    "previous_hash": "e5920c0485caa484f3c82204d8b51864c17c9048bddb7daf4ae05b6cb5b63789",
+    "new_hash": "4e8a2acfd0958403000d63e6078d537ebe4a9d541395dc60447ebbb44568663d",
+    "added": [
+      "Contributor",
+      "Note:",
+      "The Gemini API Contributor Tier is invite-only and gives you 50% off Standard token rates. In exchange, Google may use your prompts and responses on participating models to improve our products. Speed and reliability match Standard Tier inference <https://aistudio.google.com/docs/optimization>. If y",
+      "Feature | Free Tier | Paid Tier, per 1M tokens in USD*",
+      "Input price | Not available | $2.00",
+      "Output price (including thinking tokens) | Not available | $10.00",
+      "Context caching price | Not available | $0.10 Implicit caching only (explicit caching is not supported).",
+      "Used to improve our products | Not available | Yes <https://aistudio.google.com/docs/logs-policy#contributor-tier>"
+    ],
+    "removed": [
+      "Contributor",
+      "Note:",
+      "The Gemini API Contributor Tier is offered as a private preview on an invite-only basis. Speed and reliability are equivalent to Standard Tier inference <https://aistudio.google.com/docs/optimization>. Eligible users will be invited by email and see a callout in AI Studio.",
+      "Feature | Free Tier | Paid Tier, per 1M tokens in USD*",
+      "Input price | Free of charge | $0.75",
+      "Output price (including thinking tokens) | Free of charge | $3.75",
+      "Context caching price | Free of charge | $0.0375 Implicit caching only (explicit caching is not supported).",
+      "Used to improve our products | Yes <https://aistudio.google.com/docs/terms> | Yes <https://aistudio.google.com/docs/logs-policy#contributor-tier>"
+    ],
+    "truncated": true
+  },
+  {
+    "key": "gemini-deprecations",
+    "entity": "google-deepmind",
+    "publisher": "Google DeepMind",
+    "observer": "AI News",
+    "name": "Gemini API deprecations",
+    "url": "https://aistudio.google.com/docs/deprecations",
+    "detected_at": "2026-12-16T06:28:37.069Z",
+    "extractor_version": 2,
+    "previous_hash": "5144be320c83854adc892cb7e2b1d6deafd9d93b7c74912a96013d11afef948b",
+    "new_hash": "b437279784dd0496173eb1018afeece52be5e2d0c766cd96f237f16c6ef23f0f",
+    "added": [
+      "lyria-4 <https://aistudio.google.com/docs/models/lyria-4> | December 15, 2026 | No shutdown date announced |",
+      "Deprecated models {#lyria-deprecated-models}",
+      "Model | Release date | Shutdown date | Recommended replacement",
+      "lyria-realtime-exp | May 20, 2025 | December 15, 2026 | None (lyria-realtime-exp and the Live Music API <https://aistudio.google.com/api-reference/live-music> BidiGenerateMusic endpoint were shut down on December 15, 2026, with no automatic rerouting. For non-real-time music generation, see lyria-4 ",
+      "gemini-decision-2 <https://aistudio.google.com/docs/models/gemini-decision-2> | December 15, 2026 | No shutdown date announced |"
+    ],
+    "removed": [
+      "Caution:",
+      "lyria-realtime-exp is deprecated and will shut down on December 15, 2026. Starting on that date, it will no longer be available in the Gemini API or Google AI Studio. API requests won't automatically reroute. Live Music sessions will fail with WebSocket close errors, and REST calls to lyria-realtime",
+      "lyria-realtime-exp is the only model on the Live Music API <https://aistudio.google.com/api-reference/live-music> (BidiGenerateMusic endpoint). Real-time streaming music generation and the Google GenAI SDK live.music.connect methods will retire on the same date.",
+      "Remove or disable Live Music API and live.music.connect calls before December 15, 2026. For non-real-time music generation, use the lyria-3.5 <https://aistudio.google.com/docs/models/lyria-3.5> or lyria-3-clip-preview <https://aistudio.google.com/docs/models/lyria-3-clip-preview> models. See Generat",
+      "lyria-realtime-exp | May 20, 2025 | December 15, 2026 | None (lyria-realtime-exp and the Live Music API BidiGenerateMusic endpoint will shut down on December 15, 2026, with no automatic rerouting. For non-real-time music generation, see lyria-3.5 <https://aistudio.google.com/docs/models/lyria-3.5> a"
+    ],
+    "truncated": true
   }
 ]

@@ -147,16 +147,15 @@ Model | Release date | Shutdown date | Recommended replacement
 genie-4 <https://aistudio.google.com/docs/models/genie-4> | November 19, 2026 | No shutdown date announced |
 Lyria models {#lyria-models}
 Model | Release date | Shutdown date | Recommended replacement
+lyria-4 <https://aistudio.google.com/docs/models/lyria-4> | December 15, 2026 | No shutdown date announced |
 lyria-3.5 | September 3, 2026 | No shutdown date announced |
 Preview models {#lyria-preview-models}
-Caution:
-lyria-realtime-exp is deprecated and will shut down on December 15, 2026. Starting on that date, it will no longer be available in the Gemini API or Google AI Studio. API requests won't automatically reroute. Live Music sessions will fail with WebSocket close errors, and REST calls to lyria-realtime-exp will return HTTP 4xx errors.
-lyria-realtime-exp is the only model on the Live Music API <https://aistudio.google.com/api-reference/live-music> (BidiGenerateMusic endpoint). Real-time streaming music generation and the Google GenAI SDK live.music.connect methods will retire on the same date.
-Remove or disable Live Music API and live.music.connect calls before December 15, 2026. For non-real-time music generation, use the lyria-3.5 <https://aistudio.google.com/docs/models/lyria-3.5> or lyria-3-clip-preview <https://aistudio.google.com/docs/models/lyria-3-clip-preview> models. See Generate music with Lyria 3.5 <https://aistudio.google.com/docs/music-generation>.
 Model | Release date | Shutdown date | Recommended replacement
 lyria-3-clip-preview | March 25, 2026 | No shutdown date announced |
 lyria-3-pro-preview | March 25, 2026 | No shutdown date announced | lyria-3.5
-lyria-realtime-exp | May 20, 2025 | December 15, 2026 | None (lyria-realtime-exp and the Live Music API BidiGenerateMusic endpoint will shut down on December 15, 2026, with no automatic rerouting. For non-real-time music generation, see lyria-3.5 <https://aistudio.google.com/docs/models/lyria-3.5> and lyria-3-clip-preview <https://aistudio.google.com/docs/models/lyria-3-clip-preview>.)
+Deprecated models {#lyria-deprecated-models}
+Model | Release date | Shutdown date | Recommended replacement
+lyria-realtime-exp | May 20, 2025 | December 15, 2026 | None (lyria-realtime-exp and the Live Music API <https://aistudio.google.com/api-reference/live-music> BidiGenerateMusic endpoint were shut down on December 15, 2026, with no automatic rerouting. For non-real-time music generation, see lyria-4 <https://aistudio.google.com/docs/models/lyria-4>, lyria-3.5 <https://aistudio.google.com/docs/models/lyria-3.5>, and lyria-3-clip-preview <https://aistudio.google.com/docs/models/lyria-3-clip-preview>.)
 Robotics models {#robotics-models}
 Preview models {#robotics-preview-models}
 Model | Release date | Shutdown date | Recommended replacement
@@ -168,6 +167,7 @@ gemini-robotics-er-1.6-preview | April 14, 2026 | August 31, 2026 | gemini-robot
 gemini-robotics-er-1.5-preview | September 25, 2025 | April 30, 2026 | gemini-robotics-er-2-preview
 Gemini Decision models {#gemini-decision-models}
 Model | Release date | Shutdown date | Recommended replacement
+gemini-decision-2 <https://aistudio.google.com/docs/models/gemini-decision-2> | December 15, 2026 | No shutdown date announced |
 gemini-decision-1 <https://aistudio.google.com/docs/models/gemini-decision-1> | November 11, 2026 | No shutdown date announced |
 Managed agents {#managed-agents}
 Preview agents {#managed-agents-preview-agents}
