@@ -149,6 +149,7 @@ Gemini Deep Research Max <https://aistudio.google.com/docs/models/deep-research-
 Antigravity Agent <https://aistudio.google.com/docs/models/antigravity-preview-09-2026> | A general-purpose managed agent that autonomously plans, reasons, runs code, manages files, and browses the web inside a secure, isolated Linux sandbox. | antigravity-preview-09-2026
 Specialized task models {#specialized-task-models}
 Model | Description | Endpoint
+Gemini Decision 2 <https://aistudio.google.com/docs/models/gemini-decision-2> | Latest multimodal decision model for calibrated yes/no, choice, and score decisions with zero output tokens using the Decisions API <https://aistudio.google.com/docs/decisions-api>. | gemini-decision-2
 Gemini Decision 1 <https://aistudio.google.com/docs/models/gemini-decision-1> | Fast, calibrated multimodal yes/no, choice, and score decisions with zero output tokens using the Decisions API <https://aistudio.google.com/docs/decisions-api>. | gemini-decision-1
 Gemini Embedding 2 <https://aistudio.google.com/docs/models/gemini-embedding-2> | Our first multimodal embedding model, mapping text, images, video, audio, and PDFs into a unified embedding space for advanced semantic search and RAG systems. | gemini-embedding-2
 Gemini Embedding <https://aistudio.google.com/docs/models/gemini-embedding-001> | High-dimensional vector representations for advanced semantic search, text classification, and RAG systems. | gemini-embedding-001

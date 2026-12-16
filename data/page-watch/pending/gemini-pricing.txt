@@ -63,6 +63,15 @@ Grounding with Google Search* | Not available | 5,000 free search requests per m
 Grounding with Google Maps | Not available | 5,000 requests per month (free, shared across all Gemini 3 and newer models), then $14 / 1,000 search queries.
 Used to improve our products | Not available | No <https://aistudio.google.com/docs/terms>
 A customer-submitted request to Gemini may result in one or more queries to Google Search. You will be charged for each individual search query performed.
+Contributor
+Note:
+The Gemini API Contributor Tier is invite-only and gives you 50% off Standard token rates. In exchange, Google may use your prompts and responses on participating models to improve our products. Speed and reliability match Standard Tier inference <https://aistudio.google.com/docs/optimization>. If you're eligible, you'll receive an email invite and see a banner in Google AI Studio.
+Feature | Free Tier | Paid Tier, per 1M tokens in USD*
+Input price | Not available | $2.00
+Output price (including thinking tokens) | Not available | $10.00
+Context caching price | Not available | $0.10 Implicit caching only (explicit caching is not supported).
+Used to improve our products | Not available | Yes <https://aistudio.google.com/docs/logs-policy#contributor-tier>
+Discounts and model availability are subject to change.
 Gemini 4 Neon {#gemini-4-neon}
 gemini-4-neon <https://aistudio.google.com/docs/models/gemini-4-neon>
 Try it in Google AI Studio <https://aistudio.google.com/prompts/new_chat?model=gemini-4-neon>
@@ -99,6 +108,15 @@ Grounding with Google Search* | Not available | 5,000 free search requests per m
 Grounding with Google Maps | Not available | 5,000 requests per month (free, shared across all Gemini 3 and newer models), then $14 / 1,000 search queries.
 Used to improve our products | Not available | No <https://aistudio.google.com/docs/terms>
 A customer-submitted request to Gemini may result in one or more queries to Google Search. You will be charged for each individual search query performed.
+Contributor
+Note:
+The Gemini API Contributor Tier is invite-only and gives you 50% off Standard token rates. In exchange, Google may use your prompts and responses on participating models to improve our products. Speed and reliability match Standard Tier inference <https://aistudio.google.com/docs/optimization>. If you're eligible, you'll receive an email invite and see a banner in Google AI Studio.
+Feature | Free Tier | Paid Tier, per 1M tokens in USD*
+Input price | Not available | $1.50
+Output price (including thinking tokens) | Not available | $7.50
+Context caching price | Not available | $0.075 Implicit caching only (explicit caching is not supported).
+Used to improve our products | Not available | Yes <https://aistudio.google.com/docs/logs-policy#contributor-tier>
+Discounts and model availability are subject to change.
 Gemini 4 Hydrogen {#gemini-4-hydrogen}
 gemini-4-hydrogen <https://aistudio.google.com/docs/models/gemini-4-hydrogen>
 Try it in Google AI Studio <https://aistudio.google.com/prompts/new_chat?model=gemini-4-hydrogen>
@@ -135,15 +153,6 @@ Grounding with Google Search* | Not available | 5,000 free search requests per m
 Grounding with Google Maps | Not available | 5,000 requests per month (free, shared across all Gemini 3 and newer models), then $14 / 1,000 search queries.
 Used to improve our products | Yes <https://aistudio.google.com/docs/terms> | No <https://aistudio.google.com/docs/terms>
 A customer-submitted request to Gemini may result in one or more queries to Google Search. You will be charged for each individual search query performed.
-Contributor
-Note:
-The Gemini API Contributor Tier is offered as a private preview on an invite-only basis. Speed and reliability are equivalent to Standard Tier inference <https://aistudio.google.com/docs/optimization>. Eligible users will be invited by email and see a callout in AI Studio.
-Feature | Free Tier | Paid Tier, per 1M tokens in USD*
-Input price | Free of charge | $0.75
-Output price (including thinking tokens) | Free of charge | $3.75
-Context caching price | Free of charge | $0.0375 Implicit caching only (explicit caching is not supported).
-Used to improve our products | Yes <https://aistudio.google.com/docs/terms> | Yes <https://aistudio.google.com/docs/logs-policy#contributor-tier>
-Discounts and model availability are subject to change.
 Gemini 4 Live {#gemini-4-live}
 gemini-4-live <https://aistudio.google.com/docs/models/gemini-4-live>
 Try it in Google AI Studio <https://aistudio.google.com/live?model=gemini-4-live>
@@ -222,15 +231,6 @@ Grounding with Google Search* | Not available | 5,000 free search requests per m
 Grounding with Google Maps | Not available | 5,000 requests per month (free, shared across all Gemini 3 and newer models), then $14 / 1,000 search queries.
 Used to improve our products | Not available | No <https://aistudio.google.com/docs/terms>
 A customer-submitted request to Gemini may result in one or more queries to Google Search. You will be charged for each individual search query performed.
-Contributor
-Note:
-The Gemini API Contributor Tier is offered as a private preview on an invite-only basis. Speed and reliability are equivalent to Standard Tier inference <https://aistudio.google.com/docs/optimization>. Eligible users will be invited by email and see a callout in AI Studio.
-Feature | Free Tier | Paid Tier, per 1M tokens in USD*
-Input price | Not available | $2.00
-Output price (including thinking tokens) | Not available | $10.00
-Context caching price | Not available | $0.10 Implicit caching only (explicit caching is not supported).
-Used to improve our products | Not available | Yes <https://aistudio.google.com/docs/logs-policy#contributor-tier>
-Discounts and model availability are subject to change.
 Gemini 3.8 Flash {#gemini-3.8-flash}
 gemini-3.8-flash <https://aistudio.google.com/docs/models/gemini-3.8-flash>
 Try it in Google AI Studio <https://aistudio.google.com/prompts/new_chat?model=gemini-3.8-flash>
@@ -789,6 +789,17 @@ Google's family of legacy music generation models.
 Feature | Free Tier | Paid Tier, per request in USD
 Lyria 3 Clip Preview (30s) | Not available | $0.04 per song
 Lyria 3 Pro Preview (Full Song) | Not available | $0.08 per song
+Used to improve our products | Yes <https://aistudio.google.com/docs/terms> | No <https://aistudio.google.com/docs/terms>
+Gemini Decision 2 {#gemini-decision-2}
+gemini-decision-2 <https://aistudio.google.com/docs/models/gemini-decision-2>
+Try the API <https://aistudio.google.com/docs/decisions-api>
+Our latest multimodal decision model for yes/no, choice, and score evaluations across text, images, video, audio, and PDFs using the Decisions API <https://aistudio.google.com/docs/decisions-api>.
+Each request bills shared input tokens once, regardless of question count. Each question adds tokens for its own instructions, criteria, and formatting, and generates zero output tokens. Batch API <https://aistudio.google.com/docs/batch-api> isn't supported.
+Standard
+Feature | Free Tier | Paid Tier, per 1M tokens in USD
+Input price (text, image, video, audio, PDF) | Free of charge | $0.10
+Output price | Not applicable (0 output tokens) | Not applicable (0 output tokens)
+Context caching price | Not available | Not available
 Used to improve our products | Yes <https://aistudio.google.com/docs/terms> | No <https://aistudio.google.com/docs/terms>
 Gemini Decision 1 {#gemini-decision}
 gemini-decision-1 <https://aistudio.google.com/docs/models/gemini-decision-1>

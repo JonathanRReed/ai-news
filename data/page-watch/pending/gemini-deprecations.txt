@@ -167,6 +167,7 @@ gemini-robotics-er-1.6-preview | April 14, 2026 | August 31, 2026 | gemini-robot
 gemini-robotics-er-1.5-preview | September 25, 2025 | April 30, 2026 | gemini-robotics-er-2-preview
 Gemini Decision models {#gemini-decision-models}
 Model | Release date | Shutdown date | Recommended replacement
+gemini-decision-2 <https://aistudio.google.com/docs/models/gemini-decision-2> | December 15, 2026 | No shutdown date announced |
 gemini-decision-1 <https://aistudio.google.com/docs/models/gemini-decision-1> | November 11, 2026 | No shutdown date announced |
 Managed agents {#managed-agents}
 Preview agents {#managed-agents-preview-agents}

@@ -481,5 +481,39 @@
       "gemini-3.8-flash-tts | September 22, 2026 | No shutdown date announced * |"
     ],
     "truncated": true
+  },
+  {
+    "key": "openai-deprecations",
+    "entity": "openai",
+    "publisher": "OpenAI",
+    "observer": "AI News",
+    "name": "API deprecations",
+    "url": "https://developers.openai.com/api/docs/deprecations",
+    "detected_at": "2026-12-16T00:40:40.740Z",
+    "extractor_version": 2,
+    "previous_hash": "b67bd6aa1b788a712d8d471a1041863be17519a1a60d50c913019e3abbece04d",
+    "new_hash": "1604aada1aa9f65b9770a123b35ba859431d33f001fad93a0b6a1e56fbf36358",
+    "added": [
+      "To revoke a project’s access to a checkpoint after the shutdown, an organization owner can contact Support <https://help.openai.com/en/articles/6614161-how-can-i-contact-support> with the organization ID, checkpoint model ID, owning project ID, and ID of the project losing access."
+    ],
+    "removed": [],
+    "truncated": false
+  },
+  {
+    "key": "openai-pricing",
+    "entity": "openai",
+    "publisher": "OpenAI",
+    "observer": "AI News",
+    "name": "API pricing",
+    "url": "https://developers.openai.com/api/docs/pricing",
+    "detected_at": "2026-12-16T00:40:40.740Z",
+    "extractor_version": 2,
+    "previous_hash": "c85d13411938ebc45039ffb88ed70a4d74b192ba27cb8c91ecb0bd24b1294289",
+    "new_hash": "fc0c90f6208124e1d5c4d48852bdbc6f5cecbde0edc99f9ea502be8c9989e412",
+    "added": [
+      "Use Short for up to 272,000 input tokens. Above that, use Long where available. For GPT‑6.3 Astra <https://developers.openai.com/api/docs/models/gpt-6.3-astra>, Long rates apply to the entire request."
+    ],
+    "removed": [],
+    "truncated": false
   }
 ]
