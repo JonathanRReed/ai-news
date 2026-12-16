@@ -633,5 +633,72 @@
       "lyria-realtime-exp | May 20, 2025 | December 15, 2026 | None (lyria-realtime-exp and the Live Music API BidiGenerateMusic endpoint will shut down on December 15, 2026, with no automatic rerouting. For non-real-time music generation, see lyria-3.5 <https://aistudio.google.com/docs/models/lyria-3.5> a"
     ],
     "truncated": true
+  },
+  {
+    "key": "gemini-models",
+    "entity": "google-deepmind",
+    "publisher": "Google DeepMind",
+    "observer": "AI News",
+    "name": "Gemini API models",
+    "url": "https://aistudio.google.com/docs/models",
+    "detected_at": "2026-12-16T18:22:32.526Z",
+    "extractor_version": 2,
+    "previous_hash": "6bfaffcd1ee179d57f15551c333ca4957fce0c6316308e6b234fa3f3f669ecf1",
+    "new_hash": "0a2bffcbb8b86e1767382948472745da91fa9f38b982c2aba7433ddff74976ba",
+    "added": [
+      "gemini-4-argon is deprecated <https://aistudio.google.com/docs/deprecations#gemini-4-models> and is no longer available to select in Google AI Studio. Effective December 15, 2026, API requests to gemini-4-argon from existing projects automatically route to gemini-4-carbon <https://aistudio.google.co"
+    ],
+    "removed": [
+      "gemini-4-argon is deprecated <https://aistudio.google.com/docs/deprecations#gemini-4-models>. Effective December 15, 2026, it will no longer be available to select in Google AI Studio. API requests to gemini-4-argon will automatically route to gemini-4-carbon <https://aistudio.google.com/docs/models",
+      "Gemini 4 Argon <https://aistudio.google.com/docs/models/gemini-4-argon> (Deprecated) | gemini-4-argon"
+    ],
+    "truncated": true
+  },
+  {
+    "key": "gemini-pricing",
+    "entity": "google-deepmind",
+    "publisher": "Google DeepMind",
+    "observer": "AI News",
+    "name": "Gemini API pricing",
+    "url": "https://aistudio.google.com/docs/pricing",
+    "detected_at": "2026-12-16T18:22:32.526Z",
+    "extractor_version": 2,
+    "previous_hash": "4e8a2acfd0958403000d63e6078d537ebe4a9d541395dc60447ebbb44568663d",
+    "new_hash": "095efb4bf2ca81dccebb158e4bf6485c754464d2c8c91756af45c6ae0de84f8d",
+    "added": [],
+    "removed": [
+      "Gemini 4 Argon {#gemini-4-argon}",
+      "gemini-4-argon <https://aistudio.google.com/docs/models/gemini-4-argon>",
+      "Caution:",
+      "Gemini 4 Argon (gemini-4-argon) is deprecated <https://aistudio.google.com/docs/deprecations#gemini-4-models>. Effective December 15, 2026, it will no longer be available to select in Google AI Studio. API requests to gemini-4-argon will automatically route to Gemini 4 Carbon (gemini-4-carbon) <http",
+      "Contributor Tier <https://aistudio.google.com/docs/logs-policy#contributor-tier> eligibility is managed separately and does not transfer automatically through the redirect.",
+      "Gemini 4 Argon is a deprecated Gemini 4 frontier reasoning model. Starting December 15, 2026, requests automatically route to Gemini 4 Carbon <https://aistudio.google.com/docs/pricing#gemini-4-carbon>.",
+      "Note:",
+      "Gemini 4 Argon is not available on the Free tier. Every token the model processes is counted and billed, including thinking tokens and internal tool system instructions and function declarations when using grounding."
+    ],
+    "truncated": true
+  },
+  {
+    "key": "gemini-deprecations",
+    "entity": "google-deepmind",
+    "publisher": "Google DeepMind",
+    "observer": "AI News",
+    "name": "Gemini API deprecations",
+    "url": "https://aistudio.google.com/docs/deprecations",
+    "detected_at": "2026-12-16T18:22:32.526Z",
+    "extractor_version": 2,
+    "previous_hash": "b437279784dd0496173eb1018afeece52be5e2d0c766cd96f237f16c6ef23f0f",
+    "new_hash": "86b4a6259fe565c6444d14c02423efbef6aa3fde83c0ca486ba3cd7cc491a4aa",
+    "added": [
+      "gemini-4-argon is deprecated and is no longer available to select in Google AI Studio. Effective December 15, 2026, API requests to gemini-4-argon from existing projects automatically route to gemini-4-carbon <https://aistudio.google.com/docs/models/gemini-4-carbon> at Gemini 4 Carbon rates <https:/",
+      "Deprecated models {#gemini-4-deprecated-models}",
+      "Model | Release date | Shutdown date | Recommended replacement",
+      "gemini-4-argon | October 13, 2026 | December 15, 2026 | gemini-4-carbon (gemini-4-argon is deprecated and is no longer available in Google AI Studio. Effective December 15, 2026, API requests to gemini-4-argon from existing projects automatically route to gemini-4-carbon. New projects cannot call ge"
+    ],
+    "removed": [
+      "gemini-4-argon is deprecated. Effective December 15, 2026, it will no longer be available to select in Google AI Studio. API requests to gemini-4-argon will automatically route to gemini-4-carbon <https://aistudio.google.com/docs/models/gemini-4-carbon> at Gemini 4 Carbon rates <https://aistudio.goo",
+      "gemini-4-argon | October 13, 2026 | December 15, 2026 | gemini-4-carbon (gemini-4-argon is deprecated. Effective December 15, 2026, API requests will automatically route to gemini-4-carbon. Consider gemini-4-neon for faster responses.)"
+    ],
+    "truncated": true
   }
 ]

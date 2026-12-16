@@ -193,44 +193,6 @@ Input price | Free of charge | $2.50 or $0.0038/min* (audio)
 Output price | Free of charge | $15.00 or $0.0026/min* (text)
 Used to improve our products | Yes <https://aistudio.google.com/docs/terms> | No <https://aistudio.google.com/docs/terms>
 Estimated pricing is based on 25 audio tokens per second for input and 175 text tokens per minute for output, for an effective blended rate of approximately $0.0064 per min ($0.38 per hour) for Gemini Transcribe Live 1.
-Gemini 4 Argon {#gemini-4-argon}
-gemini-4-argon <https://aistudio.google.com/docs/models/gemini-4-argon>
-Caution:
-Gemini 4 Argon (gemini-4-argon) is deprecated <https://aistudio.google.com/docs/deprecations#gemini-4-models>. Effective December 15, 2026, it will no longer be available to select in Google AI Studio. API requests to gemini-4-argon will automatically route to Gemini 4 Carbon (gemini-4-carbon) <https://aistudio.google.com/docs/models/gemini-4-carbon> at Gemini 4 Carbon rates <https://aistudio.google.com/docs/pricing#gemini-4-carbon>. For faster responses and lower per-turn token spend, consider Gemini 4 Neon (gemini-4-neon) <https://aistudio.google.com/docs/pricing#gemini-4-neon>.
-Contributor Tier <https://aistudio.google.com/docs/logs-policy#contributor-tier> eligibility is managed separately and does not transfer automatically through the redirect.
-Gemini 4 Argon is a deprecated Gemini 4 frontier reasoning model. Starting December 15, 2026, requests automatically route to Gemini 4 Carbon <https://aistudio.google.com/docs/pricing#gemini-4-carbon>.
-Note:
-Gemini 4 Argon is not available on the Free tier. Every token the model processes is counted and billed, including thinking tokens and internal tool system instructions and function declarations when using grounding.
-Standard
-Feature | Free Tier | Paid Tier, per 1M tokens in USD
-Input price | Not available | $4.00
-Output price (including thinking tokens) | Not available | $20.00
-Context caching price | Not available | $0.20 Implicit caching only (explicit caching is not supported).
-Grounding with Google Search* | Not available | 5,000 free search requests per month (shared across all Gemini 3 and newer models), then $14 per 1,000 requests (subject to a daily cap <https://aistudio.google.com/docs/pricing#pricing-for-tools> of 1,500 requests per day).
-Grounding with Google Maps | Not available | 5,000 requests per month (free, shared across all Gemini 3 and newer models), then $14 / 1,000 search queries.
-Used to improve our products | Not available | No <https://aistudio.google.com/docs/terms>
-A customer-submitted request to Gemini may result in one or more queries to Google Search. You will be charged for each individual search query performed.
-Batch
-Feature | Free Tier | Paid Tier, per 1M tokens in USD
-Input price | Not available | $2.00
-Output price (including thinking tokens) | Not available | $10.00
-Context caching price | Not available | $0.10 Implicit caching only (explicit caching is not supported).
-Used to improve our products | Not available | No <https://aistudio.google.com/docs/terms>
-Flex
-Feature | Free Tier | Paid Tier, per 1M tokens in USD
-Input price | Not available | $2.00
-Output price (including thinking tokens) | Not available | $10.00
-Context caching price | Not available | $0.10 Implicit caching only (explicit caching is not supported).
-Used to improve our products | Not available | No <https://aistudio.google.com/docs/terms>
-Priority
-Feature | Free Tier | Paid Tier, per 1M tokens in USD
-Input price | Not available | $7.20
-Output price (including thinking tokens) | Not available | $36.00
-Context caching price | Not available | $0.36 Implicit caching only (explicit caching is not supported).
-Grounding with Google Search* | Not available | 5,000 free search requests per month (shared across all Gemini 3 and newer models), then $14 per 1,000 requests (subject to a daily cap <https://aistudio.google.com/docs/pricing#pricing-for-tools> of 1,500 requests per day).
-Grounding with Google Maps | Not available | 5,000 requests per month (free, shared across all Gemini 3 and newer models), then $14 / 1,000 search queries.
-Used to improve our products | Not available | No <https://aistudio.google.com/docs/terms>
-A customer-submitted request to Gemini may result in one or more queries to Google Search. You will be charged for each individual search query performed.
 Gemini 3.8 Flash {#gemini-3.8-flash}
 gemini-3.8-flash <https://aistudio.google.com/docs/models/gemini-3.8-flash>
 Try it in Google AI Studio <https://aistudio.google.com/prompts/new_chat?model=gemini-3.8-flash>

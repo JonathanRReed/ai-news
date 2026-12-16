@@ -5,14 +5,16 @@ Deprecation announcements are made on the Release notes <https://aistudio.google
 Note: The shutdown dates listed in the table indicate the earliest possible dates on which a model might be retired. We will communicate the exact shutdown date to users with advance notice to ensure a smooth transition to a replacement model.
 Gemini 4 models {#gemini-4-models}
 Caution:
-gemini-4-argon is deprecated. Effective December 15, 2026, it will no longer be available to select in Google AI Studio. API requests to gemini-4-argon will automatically route to gemini-4-carbon <https://aistudio.google.com/docs/models/gemini-4-carbon> at Gemini 4 Carbon rates <https://aistudio.google.com/docs/pricing#gemini-4-carbon>. Update your model string to gemini-4-carbon, or use gemini-4-neon <https://aistudio.google.com/docs/models/gemini-4-neon> for faster responses. Review the Gemini 4 Carbon migration guide <https://aistudio.google.com/docs/whats-new-gemini-4-carbon#migrate-from-gemini-4-argon> or the Gemini 4 Neon migration guide <https://aistudio.google.com/docs/whats-new-gemini-4-neon#migrate-from-gemini-4> before December 15, 2026.
+gemini-4-argon is deprecated and is no longer available to select in Google AI Studio. Effective December 15, 2026, API requests to gemini-4-argon from existing projects automatically route to gemini-4-carbon <https://aistudio.google.com/docs/models/gemini-4-carbon> at Gemini 4 Carbon rates <https://aistudio.google.com/docs/pricing#gemini-4-carbon>. New projects cannot call gemini-4-argon. Update your model string to gemini-4-carbon, or use gemini-4-neon <https://aistudio.google.com/docs/models/gemini-4-neon> for faster responses. Review the Gemini 4 Carbon migration guide <https://aistudio.google.com/docs/whats-new-gemini-4-carbon#migrate-from-gemini-4-argon> or the Gemini 4 Neon migration guide <https://aistudio.google.com/docs/whats-new-gemini-4-neon#migrate-from-gemini-4>.
 Model | Release date | Shutdown date | Recommended replacement
 gemini-4-live | December 2, 2026 | No shutdown date announced |
 gemini-4-live-translate | December 2, 2026 | No shutdown date announced |
 gemini-4-neon | November 18, 2026 | No shutdown date announced |
 gemini-4-hydrogen | November 12, 2026 | No shutdown date announced |
 gemini-4-carbon | November 10, 2026 | No shutdown date announced |
-gemini-4-argon | October 13, 2026 | December 15, 2026 | gemini-4-carbon (gemini-4-argon is deprecated. Effective December 15, 2026, API requests will automatically route to gemini-4-carbon. Consider gemini-4-neon for faster responses.)
+Deprecated models {#gemini-4-deprecated-models}
+Model | Release date | Shutdown date | Recommended replacement
+gemini-4-argon | October 13, 2026 | December 15, 2026 | gemini-4-carbon (gemini-4-argon is deprecated and is no longer available in Google AI Studio. Effective December 15, 2026, API requests to gemini-4-argon from existing projects automatically route to gemini-4-carbon. New projects cannot call gemini-4-argon. Use gemini-4-neon for faster responses.)
 Gemini 3 models {#gemini-3-models}
 Model | Release date | Shutdown date | Recommended replacement
 gemini-3.8-flash-tts | September 22, 2026 | No shutdown date announced |

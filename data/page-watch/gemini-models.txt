@@ -36,12 +36,11 @@ Modalities Audio input (speech); Audio & Text (transcript) output
 Try in AI Studio <https://aistudio.google.com/live?model=gemini-4-live-translate> /docs/models/gemini-4-live-translate <https://aistudio.google.com/docs/models/gemini-4-live-translate>
 All Gemini 4 models {#all-gemini-4-models}
 Caution:
-gemini-4-argon is deprecated <https://aistudio.google.com/docs/deprecations#gemini-4-models>. Effective December 15, 2026, it will no longer be available to select in Google AI Studio. API requests to gemini-4-argon will automatically route to gemini-4-carbon <https://aistudio.google.com/docs/models/gemini-4-carbon> at Gemini 4 Carbon rates <https://aistudio.google.com/docs/pricing#gemini-4-carbon>. Update your model string to gemini-4-carbon, or use gemini-4-neon <https://aistudio.google.com/docs/models/gemini-4-neon> for faster responses. Review the Gemini 4 Carbon migration guide <https://aistudio.google.com/docs/whats-new-gemini-4-carbon#migrate-from-gemini-4-argon> or the Gemini 4 Neon migration guide <https://aistudio.google.com/docs/whats-new-gemini-4-neon#migrate-from-gemini-4> before December 15, 2026.
+gemini-4-argon is deprecated <https://aistudio.google.com/docs/deprecations#gemini-4-models> and is no longer available to select in Google AI Studio. Effective December 15, 2026, API requests to gemini-4-argon from existing projects automatically route to gemini-4-carbon <https://aistudio.google.com/docs/models/gemini-4-carbon> at Gemini 4 Carbon rates <https://aistudio.google.com/docs/pricing#gemini-4-carbon>. New projects cannot call gemini-4-argon. Update your model string to gemini-4-carbon, or use gemini-4-neon <https://aistudio.google.com/docs/models/gemini-4-neon> for faster responses. Review the Gemini 4 Carbon migration guide <https://aistudio.google.com/docs/whats-new-gemini-4-carbon#migrate-from-gemini-4-argon> or the Gemini 4 Neon migration guide <https://aistudio.google.com/docs/whats-new-gemini-4-neon#migrate-from-gemini-4>.
 Model | Endpoint
 Gemini 4 Carbon <https://aistudio.google.com/docs/models/gemini-4-carbon> | gemini-4-carbon
 Gemini 4 Neon <https://aistudio.google.com/docs/models/gemini-4-neon> | gemini-4-neon
 Gemini 4 Hydrogen <https://aistudio.google.com/docs/models/gemini-4-hydrogen> | gemini-4-hydrogen
-Gemini 4 Argon <https://aistudio.google.com/docs/models/gemini-4-argon> (Deprecated) | gemini-4-argon
 Gemini 4 Live <https://aistudio.google.com/docs/models/gemini-4-live> (Live API / WebSocket only) | gemini-4-live
 Gemini 4 Live Translate <https://aistudio.google.com/docs/models/gemini-4-live-translate> (Live API / WebSocket only; audio input) | gemini-4-live-translate
 Gemini 3 {#gemini-3}
