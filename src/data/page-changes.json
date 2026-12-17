@@ -819,5 +819,24 @@
       "gemini-2.5-flash-native-audio-preview-12-2025 | December 12, 2025 | March 31, 2027 | gemini-4-live"
     ],
     "truncated": true
+  },
+  {
+    "key": "openai-pricing",
+    "entity": "openai",
+    "publisher": "OpenAI",
+    "observer": "AI News",
+    "name": "API pricing",
+    "url": "https://developers.openai.com/api/docs/pricing",
+    "detected_at": "2026-12-17T18:22:46.523Z",
+    "extractor_version": 2,
+    "previous_hash": "fc0c90f6208124e1d5c4d48852bdbc6f5cecbde0edc99f9ea502be8c9989e412",
+    "new_hash": "c47da20178cfb41b25609de8a31060bf29005f7f5465ae6d1aa7cef238c5fab6",
+    "added": [
+      "For models and service tiers with Long rates, use Short for requests with up to 272,000 input tokens, including cached input. Above 272,000 input tokens, Long rates apply to all input and output tokens in that request."
+    ],
+    "removed": [
+      "Use Short for up to 272,000 input tokens. Above that, use Long where available. For GPT‑6.3 Astra <https://developers.openai.com/api/docs/models/gpt-6.3-astra>, Long rates apply to the entire request."
+    ],
+    "truncated": false
   }
 ]
