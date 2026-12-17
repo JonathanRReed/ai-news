@@ -19,8 +19,8 @@ Gemini 3 models {#gemini-3-models}
 Model | Release date | Shutdown date | Recommended replacement
 gemini-3.8-flash-tts | September 22, 2026 | No shutdown date announced |
 gemini-3.8-flash-lite-tts | September 22, 2026 | No shutdown date announced |
-gemini-3.8-live | September 15, 2026 | No shutdown date announced | gemini-4-live
-gemini-3.8-live-extended-thinking | September 15, 2026 | No shutdown date announced | gemini-4-live
+gemini-3.8-live | September 15, 2026 | No shutdown date announced | gemini-live-1
+gemini-3.8-live-extended-thinking | September 15, 2026 | No shutdown date announced | gemini-live-1
 gemini-3.8-flash | September 2, 2026 | No shutdown date announced |
 gemini-3.7-flash | August 13, 2026 | N/A | gemini-3.8-flash (gemini-3.7-flash is no longer available in Google AI Studio; the endpoint is not shutting down and automatically routes API requests to gemini-3.8-flash)
 gemini-3.6-flash | July 21, 2026 | No shutdown date announced |
@@ -68,17 +68,19 @@ gemini-2.0-flash-lite-preview | February 5, 2025 | December 9, 2025 | gemini-3.1
 gemini-2.0-flash-lite-preview-02-05 | February 5, 2025 | December 9, 2025 | gemini-3.1-flash-lite
 Live API models {#live-api-models}
 Model | Release date | Shutdown date | Recommended replacement
+gemini-live-1 | December 16, 2026 | No shutdown date announced |
+gemini-live-duplex-1 (v1beta) | December 16, 2026 | No shutdown date announced |
 gemini-transcribe-live-1 | December 10, 2026 | No shutdown date announced |
 gemini-4-live | December 2, 2026 | No shutdown date announced |
 gemini-4-live-translate | December 2, 2026 | No shutdown date announced |
-gemini-3.8-live | September 15, 2026 | No shutdown date announced | gemini-4-live
-gemini-3.8-live-extended-thinking | September 15, 2026 | No shutdown date announced | gemini-4-live
+gemini-3.8-live | September 15, 2026 | No shutdown date announced | gemini-live-1
+gemini-3.8-live-extended-thinking | September 15, 2026 | No shutdown date announced | gemini-live-1
 gemini-3.5-transcribe-live | August 2026 | No shutdown date announced | gemini-transcribe-live-1
-Preview models {#live-api-preview-models}
+Preview and experimental models {#live-api-preview-models}
 Model | Release date | Shutdown date | Recommended replacement
 gemini-3.5-live-translate-preview | June 2026 | No shutdown date announced | gemini-4-live-translate
-gemini-3.1-flash-live-preview | March 11, 2026 | No shutdown date announced | gemini-4-live
-gemini-2.5-flash-native-audio-preview-12-2025 | December 12, 2025 | March 31, 2027 | gemini-4-live
+gemini-3.1-flash-live-preview | March 11, 2026 | No shutdown date announced | gemini-live-1
+gemini-2.5-flash-native-audio-preview-12-2025 | December 12, 2025 | March 31, 2027 | gemini-live-1
 Deprecated models {#live-api-deprecated-models}
 Model | Release date | Shutdown date | Recommended replacement
 gemini-live-2.5-flash-preview | June 17, 2025 | December 9, 2025 | gemini-4-live

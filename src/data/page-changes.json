@@ -700,5 +700,124 @@
       "gemini-4-argon | October 13, 2026 | December 15, 2026 | gemini-4-carbon (gemini-4-argon is deprecated. Effective December 15, 2026, API requests will automatically route to gemini-4-carbon. Consider gemini-4-neon for faster responses.)"
     ],
     "truncated": true
+  },
+  {
+    "key": "openai-deprecations",
+    "entity": "openai",
+    "publisher": "OpenAI",
+    "observer": "AI News",
+    "name": "API deprecations",
+    "url": "https://developers.openai.com/api/docs/deprecations",
+    "detected_at": "2026-12-17T12:24:59.200Z",
+    "extractor_version": 2,
+    "previous_hash": "1604aada1aa9f65b9770a123b35ba859431d33f001fad93a0b6a1e56fbf36358",
+    "new_hash": "f93437db2a8f52f34c0b8f7e3adf17c58ff6a8dc45ec2cae65363912e3d8c555",
+    "added": [
+      "The self-serve fine-tuning API and the Fine-tuning tab in the dashboard shut down on December 15, 2026, ahead of the original January 6, 2027 cutoff for new jobs.",
+      "You can still list the models your project can access <https://developers.openai.com/api/reference/resources/models/methods/list> and use each fine-tuned model for inference <https://developers.openai.com/api/docs/guides/supervised-fine-tuning#try-using-your-fine-tuned-model> until its base model sh",
+      "Job history is no longer available. If you saved file IDs, use them to download available training, validation, and result files <https://developers.openai.com/api/reference/resources/files/methods/content> that you have permission to keep.",
+      "These endpoints under /v1/fine_tuning return HTTP 410:",
+      "Dec 15, 2026 | Self-serve fine-tuning API and dashboard | Use existing models and manage checkpoint access <https://developers.openai.com/api/docs/deprecations#update-to-openais-self-serve-fine-tuning> | May 7, 2026"
+    ],
+    "removed": [
+      "Dec 15, 2026 | Self-serve fine-tuning API and dashboard | Restricted access | See the fine-tuning timeline <https://developers.openai.com/api/docs/deprecations#update-to-openais-self-serve-fine-tuning>. | May 7, 2026",
+      "On December 15, 2026, OpenAI will stop accepting new self-serve fine-tuning jobs and remove the Fine-tuning tab from the Platform dashboard. This moves the cutoff for new jobs up from January 6, 2027.",
+      "Before December 15, submit any new jobs and save any job details, training events, or checkpoint metrics you’ll need. After the shutdown, you won’t be able to check job status or history in the dashboard or through the API.",
+      "Save the job and file IDs together so you know which files each job used or produced.",
+      "List your jobs <https://developers.openai.com/api/reference/resources/fine_tuning/subresources/jobs/methods/list>. While has_more is true, pass the last job’s id as after to get the next page. If you only need one job and know its ID, retrieve that job <https://developers.openai.com/api/reference/re",
+      "Save one record per job with id, model (the base model), fine_tuned_model, training_file, validation_file, and the full result_files array. The fine_tuned_model and validation_file fields can be null, and result_files can be empty.",
+      "If you need training history, list each job’s events <https://developers.openai.com/api/reference/resources/fine_tuning/subresources/jobs/methods/list_events> and save them with the job’s id. While has_more is true, pass the last event’s id as after to get the next page.",
+      "If you use checkpoint models, list the job’s checkpoints <https://developers.openai.com/api/reference/resources/fine_tuning/subresources/jobs/subresources/checkpoints/methods/list> and save each fine_tuned_model_checkpoint with the job’s id. To get the next page, pass the last checkpoint’s id as aft"
+    ],
+    "truncated": true
+  },
+  {
+    "key": "gemini-models",
+    "entity": "google-deepmind",
+    "publisher": "Google DeepMind",
+    "observer": "AI News",
+    "name": "Gemini API models",
+    "url": "https://aistudio.google.com/docs/models",
+    "detected_at": "2026-12-17T12:24:59.200Z",
+    "extractor_version": 2,
+    "previous_hash": "0a2bffcbb8b86e1767382948472745da91fa9f38b982c2aba7433ddff74976ba",
+    "new_hash": "ba0ba669a0f5398402065f0d90c1443e7141138c974605140db824fa87b9606b",
+    "added": [
+      "Gemini Live 1 — Production real-time conversational audio and video model across 70+ languages and over 2,000 expressive voices with configurable thinking and WebRTC support.",
+      "Model code gemini-live-1",
+      "API Live Interactions (WebRTC/WS) & BidiGenerateContent",
+      "Try in AI Studio <https://aistudio.google.com/live?model=gemini-live-1> /docs/models/gemini-live-1 <https://aistudio.google.com/docs/models/gemini-live-1>",
+      "Gemini Live Duplex 1 — Full-duplex audio-visual peer released on v1beta that listens, sees 1 FPS live video, and speaks simultaneously with backchannels and smooth barge-in.",
+      "Model code gemini-live-duplex-1",
+      "Release v1beta (Free & Paid tiers)",
+      "API Live Interactions (WebRTC & WebSocket) only"
+    ],
+    "removed": [
+      "Gemini 4 Live — Real-time multimodal audio model with fast default responses, optional configurable thinking levels, over 2,000 expressive voices, and Proactive Video.",
+      "Model code gemini-4-live",
+      "API Live API (WebSocket) only",
+      "Try in AI Studio <https://aistudio.google.com/live?model=gemini-4-live> /docs/models/gemini-4-live <https://aistudio.google.com/docs/models/gemini-4-live>",
+      "Gemini 3.1 Flash Live <https://aistudio.google.com/docs/models/gemini-3.1-flash-live-preview> — Preview — Legacy Live API preview model. We recommend updating to Gemini 4 Live.",
+      "Gemini 3.8 Live <https://aistudio.google.com/docs/models/gemini-3.8-live> | Previous-generation Live API model for low-latency voice agent experiences. We recommend updating to Gemini 4 Live. | gemini-3.8-live",
+      "Gemini 3.8 Live Extended Thinking <https://aistudio.google.com/docs/models/gemini-3.8-live-extended-thinking> | Previous-generation Live API model with background reasoning for voice interactions. We recommend updating to Gemini 4 Live. | gemini-3.8-live-extended-thinking",
+      "Gemini 3.1 Flash Live <https://aistudio.google.com/docs/models/gemini-3.1-flash-live-preview> | Legacy audio-to-audio preview model. We recommend updating to Gemini 4 Live. | gemini-3.1-flash-live-preview"
+    ],
+    "truncated": true
+  },
+  {
+    "key": "gemini-pricing",
+    "entity": "google-deepmind",
+    "publisher": "Google DeepMind",
+    "observer": "AI News",
+    "name": "Gemini API pricing",
+    "url": "https://aistudio.google.com/docs/pricing",
+    "detected_at": "2026-12-17T12:24:59.200Z",
+    "extractor_version": 2,
+    "previous_hash": "095efb4bf2ca81dccebb158e4bf6485c754464d2c8c91756af45c6ae0de84f8d",
+    "new_hash": "7c57cf45b14fc61462fd32125c3c91bdf3e6131295f125510fe3c657be9f93df",
+    "added": [
+      "Gemini Live 1 {#gemini-live-1}",
+      "gemini-live-1 <https://aistudio.google.com/docs/models/gemini-live-1>",
+      "Try it in Google AI Studio <https://aistudio.google.com/live?model=gemini-live-1>",
+      "Production real-time conversational audio and video model across more than 70 languages and over 2,000 preset voices, serving on both the Live Interactions API (WebRTC and WebSocket) and BidiGenerateContent. Available on both the Free and Paid tiers.",
+      "Feature | Free Tier | Paid Tier, per 1M tokens in USD",
+      "Input price | Free of charge | $0.75 (text) $3.00 or $0.005/min (audio) $1.00 or ~$0.015/min (image/video at 1 FPS)",
+      "Output price (including thinking tokens) | Free of charge | $4.50 (text) $12.00 or $0.018/min (audio)",
+      "Context caching price | Free of charge | $0.0375 (text) $0.15 (audio) $0.05 (image/video) Implicit caching only (95% discount; explicit caching is not supported)."
+    ],
+    "removed": [],
+    "truncated": true
+  },
+  {
+    "key": "gemini-deprecations",
+    "entity": "google-deepmind",
+    "publisher": "Google DeepMind",
+    "observer": "AI News",
+    "name": "Gemini API deprecations",
+    "url": "https://aistudio.google.com/docs/deprecations",
+    "detected_at": "2026-12-17T12:24:59.200Z",
+    "extractor_version": 2,
+    "previous_hash": "86b4a6259fe565c6444d14c02423efbef6aa3fde83c0ca486ba3cd7cc491a4aa",
+    "new_hash": "60d169404c619fa0136032ec18279254fe9d4a6385c799e9164f756859eadfa5",
+    "added": [
+      "gemini-3.8-live | September 15, 2026 | No shutdown date announced | gemini-live-1",
+      "gemini-3.8-live-extended-thinking | September 15, 2026 | No shutdown date announced | gemini-live-1",
+      "gemini-live-1 | December 16, 2026 | No shutdown date announced |",
+      "gemini-live-duplex-1 (v1beta) | December 16, 2026 | No shutdown date announced |",
+      "gemini-3.8-live | September 15, 2026 | No shutdown date announced | gemini-live-1",
+      "gemini-3.8-live-extended-thinking | September 15, 2026 | No shutdown date announced | gemini-live-1",
+      "Preview and experimental models {#live-api-preview-models}",
+      "gemini-3.1-flash-live-preview | March 11, 2026 | No shutdown date announced | gemini-live-1"
+    ],
+    "removed": [
+      "gemini-3.8-live | September 15, 2026 | No shutdown date announced | gemini-4-live",
+      "gemini-3.8-live-extended-thinking | September 15, 2026 | No shutdown date announced | gemini-4-live",
+      "gemini-3.8-live | September 15, 2026 | No shutdown date announced | gemini-4-live",
+      "gemini-3.8-live-extended-thinking | September 15, 2026 | No shutdown date announced | gemini-4-live",
+      "Preview models {#live-api-preview-models}",
+      "gemini-3.1-flash-live-preview | March 11, 2026 | No shutdown date announced | gemini-4-live",
+      "gemini-2.5-flash-native-audio-preview-12-2025 | December 12, 2025 | March 31, 2027 | gemini-4-live"
+    ],
+    "truncated": true
   }
 ]

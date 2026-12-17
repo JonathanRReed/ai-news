@@ -20,13 +20,19 @@ Context 1M tokens
 Max output 64K / 1M tokens
 Modalities Text, Image, Audio, Video, Documents (PDF, Office, OpenDocument)
 Try in AI Studio <https://aistudio.google.com/prompts/new_chat?model=gemini-4-hydrogen> /docs/models/gemini-4-hydrogen <https://aistudio.google.com/docs/models/gemini-4-hydrogen>
-Gemini 4 Live — Real-time multimodal audio model with fast default responses, optional configurable thinking levels, over 2,000 expressive voices, and Proactive Video.
-Model code gemini-4-live
-API Live API (WebSocket) only
+Gemini Live 1 — Production real-time conversational audio and video model across 70+ languages and over 2,000 expressive voices with configurable thinking and WebRTC support.
+Model code gemini-live-1
+API Live Interactions (WebRTC/WS) & BidiGenerateContent
 Context 128K tokens
 Max output 64K tokens
 Modalities Audio, Video, Image, Text
-Try in AI Studio <https://aistudio.google.com/live?model=gemini-4-live> /docs/models/gemini-4-live <https://aistudio.google.com/docs/models/gemini-4-live>
+Try in AI Studio <https://aistudio.google.com/live?model=gemini-live-1> /docs/models/gemini-live-1 <https://aistudio.google.com/docs/models/gemini-live-1>
+Gemini Live Duplex 1 — Full-duplex audio-visual peer released on v1beta that listens, sees 1 FPS live video, and speaks simultaneously with backchannels and smooth barge-in.
+Model code gemini-live-duplex-1
+Release v1beta (Free & Paid tiers)
+API Live Interactions (WebRTC & WebSocket) only
+Modalities Streaming Audio & 1 FPS Video
+Try in AI Studio <https://aistudio.google.com/live?model=gemini-live-duplex-1> /docs/models/gemini-live-duplex-1 <https://aistudio.google.com/docs/models/gemini-live-duplex-1>
 Gemini 4 Live Translate — Real-time speech-to-speech translation across 70+ languages, starting in under two seconds with instant voice replication or over 2,000 preset voices.
 Model code gemini-4-live-translate
 API Live API (WebSocket) only
@@ -41,6 +47,8 @@ Model | Endpoint
 Gemini 4 Carbon <https://aistudio.google.com/docs/models/gemini-4-carbon> | gemini-4-carbon
 Gemini 4 Neon <https://aistudio.google.com/docs/models/gemini-4-neon> | gemini-4-neon
 Gemini 4 Hydrogen <https://aistudio.google.com/docs/models/gemini-4-hydrogen> | gemini-4-hydrogen
+Gemini Live 1 <https://aistudio.google.com/docs/models/gemini-live-1> (Live Interactions API and BidiGenerateContent) | gemini-live-1
+Gemini Live Duplex 1 <https://aistudio.google.com/docs/models/gemini-live-duplex-1> (Live Interactions API, v1beta) | gemini-live-duplex-1
 Gemini 4 Live <https://aistudio.google.com/docs/models/gemini-4-live> (Live API / WebSocket only) | gemini-4-live
 Gemini 4 Live Translate <https://aistudio.google.com/docs/models/gemini-4-live-translate> (Live API / WebSocket only; audio input) | gemini-4-live-translate
 Gemini 3 {#gemini-3}
@@ -65,7 +73,7 @@ Genie 4 <https://aistudio.google.com/docs/models/genie-4> — New — Stream rea
 Lyria 4 <https://aistudio.google.com/docs/models/lyria-4> — New — Generate 48 kHz stereo songs up to 5 minutes from text or instrumental audio references, and iteratively edit tracks and single stems.
 Gemini 3 Flash <https://aistudio.google.com/docs/models/gemini-3-flash-preview> — Preview — Frontier-class performance rivaling larger models at a fraction of the cost.
 Gemini 3.5 Live Translate <https://aistudio.google.com/docs/models/gemini-3.5-live-translate-preview> — Preview — Previous-generation real-time speech-to-speech translation model. We recommend updating to Gemini 4 Live Translate.
-Gemini 3.1 Flash Live <https://aistudio.google.com/docs/models/gemini-3.1-flash-live-preview> — Preview — Legacy Live API preview model. We recommend updating to Gemini 4 Live.
+Gemini 3.1 Flash Live <https://aistudio.google.com/docs/models/gemini-3.1-flash-live-preview> — Preview — Legacy Live API preview model. We recommend updating to Gemini Live 1.
 Gemini 3.1 Flash TTS <https://aistudio.google.com/docs/models/gemini-3.1-flash-tts-preview> — Preview — Legacy TTS preview model. We recommend updating to Gemini 3.8 Flash TTS or Gemini 3.8 Flash-Lite TTS.
 All Gemini 3 models {#all-gemini-3-models}
 Model | Endpoint
@@ -109,17 +117,19 @@ Gemini 2.5 Pro TTS <https://aistudio.google.com/docs/models/gemini-2.5-pro-previ
 Audio models {#audio-models}
 This section contains all audio models, including ones that may already be listed in other sections
 Model | Description | Endpoint
+Gemini Live 1 <https://aistudio.google.com/docs/models/gemini-live-1> | Production real-time conversational audio and video model across 70+ languages and over 2,000 expressive voices with configurable thinking levels. Supports the Live Interactions API (WebRTC and WebSocket) and BidiGenerateContent (WebSocket). | gemini-live-1
+Gemini Live Duplex 1 <https://aistudio.google.com/docs/models/gemini-live-duplex-1> | Full-duplex audio-visual peer model released on v1beta, supporting overlapping speech, backchannels, smooth barge-in, and continuous 1 FPS live vision (optimized for English with preset voices; performance, consistency, and voice quality in other languages may vary; not for always-on apps). Live Interactions API (WebRTC and WebSocket) only. | gemini-live-duplex-1
 Gemini 4 Live <https://aistudio.google.com/docs/models/gemini-4-live> | Unified real-time multimodal audio model with fast default responses, configurable thinking levels, over 2,000 expressive voices, and Proactive Video. Live API (WebSocket) only (BidiGenerateContent; does not support generateContent or the Interactions API). | gemini-4-live
 Gemini 4 Live Translate <https://aistudio.google.com/docs/models/gemini-4-live-translate> | Real-time speech-to-speech translation across 70+ languages, starting in under two seconds with instant voice replication or over 2,000 preset voices. Live API (WebSocket) only (BidiGenerateContent) with audio-only input; does not support generateContent or the Interactions API. | gemini-4-live-translate
 Gemini Transcribe 1 <https://aistudio.google.com/docs/models/gemini-transcribe-1> | Speech-to-text model for pre-recorded audio up to 8 hours with word-level timestamps, 8-speaker diarization, 1,000-term custom vocabulary, and Smart transcription across up to 93 languages. | gemini-transcribe-1
 Gemini Transcribe Live 1 <https://aistudio.google.com/docs/models/gemini-transcribe-live-1> | Low-latency streaming speech-to-text model on the Live API supporting 8 kHz and 16 kHz PCM audio, 1,000-term custom vocabulary, and Smart transcription across 88 languages. | gemini-transcribe-live-1
-Gemini 3.8 Live <https://aistudio.google.com/docs/models/gemini-3.8-live> | Previous-generation Live API model for low-latency voice agent experiences. We recommend updating to Gemini 4 Live. | gemini-3.8-live
-Gemini 3.8 Live Extended Thinking <https://aistudio.google.com/docs/models/gemini-3.8-live-extended-thinking> | Previous-generation Live API model with background reasoning for voice interactions. We recommend updating to Gemini 4 Live. | gemini-3.8-live-extended-thinking
+Gemini 3.8 Live <https://aistudio.google.com/docs/models/gemini-3.8-live> | Previous-generation Live API model for low-latency voice agent experiences. We recommend updating to Gemini Live 1. | gemini-3.8-live
+Gemini 3.8 Live Extended Thinking <https://aistudio.google.com/docs/models/gemini-3.8-live-extended-thinking> | Previous-generation Live API model with background reasoning for voice interactions. We recommend updating to Gemini Live 1. | gemini-3.8-live-extended-thinking
 Gemini 3.8 Flash TTS <https://aistudio.google.com/docs/models/gemini-3.8-flash-tts> | Flagship creative text-to-speech model for studio-grade voice fidelity, expressive acting, and regional dialects across 130 languages. | gemini-3.8-flash-tts
 Gemini 3.8 Flash-Lite TTS <https://aistudio.google.com/docs/models/gemini-3.8-flash-lite-tts> | Fast, cost-efficient text-to-speech model built for high-throughput production workloads across 101 languages. | gemini-3.8-flash-lite-tts
-Gemini 3.1 Flash Live <https://aistudio.google.com/docs/models/gemini-3.1-flash-live-preview> | Legacy audio-to-audio preview model. We recommend updating to Gemini 4 Live. | gemini-3.1-flash-live-preview
+Gemini 3.1 Flash Live <https://aistudio.google.com/docs/models/gemini-3.1-flash-live-preview> | Legacy audio-to-audio preview model. We recommend updating to Gemini Live 1. | gemini-3.1-flash-live-preview
 Gemini 3.1 Flash TTS <https://aistudio.google.com/docs/models/gemini-3.1-flash-tts-preview> | Legacy text-to-speech preview model. We recommend updating to Gemini 3.8 Flash TTS or Gemini 3.8 Flash-Lite TTS. | gemini-3.1-flash-tts-preview
-Gemini 2.5 Flash Live <https://aistudio.google.com/docs/models/gemini-2.5-flash-native-audio-preview-12-2025> | Our flagship Live API model for low-latency, bidirectional voice and video agents with native audio reasoning. | gemini-2.5-flash-native-audio-preview-12-2025
+Gemini 2.5 Flash Live <https://aistudio.google.com/docs/models/gemini-2.5-flash-native-audio-preview-12-2025> | Legacy Live API preview model for bidirectional voice and video agents (scheduled shutdown March 31, 2027). We recommend updating to Gemini Live 1. | gemini-2.5-flash-native-audio-preview-12-2025
 Gemini 2.5 Flash TTS <https://aistudio.google.com/docs/models/gemini-2.5-flash-preview-tts> | Fast and controllable text-to-speech for low-latency, cost-efficient applications and real-time assistants. | gemini-2.5-flash-preview-tts
 Gemini 2.5 Pro TTS <https://aistudio.google.com/docs/models/gemini-2.5-pro-preview-tts> | High-fidelity speech synthesis optimized for quality in structured workflows like podcasts and audiobooks. | gemini-2.5-pro-preview-tts
 Generative media models {#generative-media-models}
