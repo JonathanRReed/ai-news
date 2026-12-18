@@ -338,3 +338,5 @@ Batch API and prompt caching discounts can be combined. For example, using both 
 What payment methods are accepted?
 Major credit cards are accepted for standard accounts. To buy credits or manage your payment methods, go to the Billing <https://platform.claude.com/spending/billing> page (platform.claude.com/spending/billing) in the Claude Console. Enterprise customers can arrange invoicing and other payment methods.
 For additional questions about pricing, contact support@anthropic.com.
+Was this page helpful?
+Discuss with Claude <https://claude.ai/new?q=Read+https%3A%2F%2Fplatform.claude.com%2Fdocs%2Fen%2Fabout-claude%2Fpricing+so+that+I+can+ask+you+questions+about+it&surface=chat>Open as Markdown <https://platform.claude.com/docs/en/about-claude/pricing.md>Share pageLink copied

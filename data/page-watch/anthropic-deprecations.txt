@@ -139,3 +139,5 @@ Anthropic occasionally deprecates request parameters that no longer apply to cur
 Parameter | Status | Behavior | Recommended replacement
 temperature, top_p, top_k | Removed in API version 2026-10-21 <https://platform.claude.com/docs/en/api/migration-2026-10-21#sampling-parameters> | Returns a 400 error. Earlier API versions return it when set to a non-default value on Claude 4.7 and later models and Claude Mythos Preview <https://anthropic.com/glasswing>. | Omit and use prompting <https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices> to guide model behavior.
 For migration steps, see Migration guides <https://platform.claude.com/docs/en/about-claude/models/migration-guide>.
+Was this page helpful?
+Discuss with Claude <https://claude.ai/new?q=Read+https%3A%2F%2Fplatform.claude.com%2Fdocs%2Fen%2Fabout-claude%2Fmodel-deprecations+so+that+I+can+ask+you+questions+about+it&surface=chat>Open as Markdown <https://platform.claude.com/docs/en/about-claude/model-deprecations.md>Share pageLink copied

@@ -69,3 +69,5 @@ Lifecycle status and retirement commitments for every model.
 Claude Console <https://platform.claude.com/>
 Craft and test prompts directly in your browser.
 Looking to chat with Claude? Visit claude.ai <https://claude.ai/>. If you have questions, contact the support team <https://support.claude.com/> or the Discord community <https://www.anthropic.com/discord>.
+Was this page helpful?
+Discuss with Claude <https://claude.ai/new?q=Read+https%3A%2F%2Fplatform.claude.com%2Fdocs%2Fen%2Fmodels%2Foverview+so+that+I+can+ask+you+questions+about+it&surface=chat>Open as Markdown <https://platform.claude.com/docs/en/models/overview.md>Share pageLink copied

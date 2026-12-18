@@ -4,6 +4,14 @@ A list of all our available models, helping you explore their capabilities, perf
 Featured models
 Compare our models
 <https://docs.mistral.ai/inference/model-selection>
+Mistral 5 Nano <https://docs.mistral.ai/models/mistral-5-nano>
+Mistral 5 Nano
+v5.0
+Compact open-weight MoE model built for high-volume, latency- and cost-sensitive reasoning and agentic tasks.
+Mistral 5 Flash <https://docs.mistral.ai/models/mistral-5-flash>
+Mistral 5 Flash
+v5.0
+Open-weight MoE model balancing frontier intelligence, speed, and cost for agentic and coding workloads.
 DeepSeek V4.1 Flash 1017 <https://docs.mistral.ai/models/deepseek-v4-flash-1017>
 DeepSeek V4.1 Flash 1017
 v4.1-flash-1017
@@ -38,6 +46,12 @@ v26.03
 Hybrid model unifying instruct, reasoning, and coding in a single efficient model.
 Generalist models
 Text and multimodal models for broad reasoning, coding, tool use, and agentic tasks.
+Mistral 5 Nano <https://docs.mistral.ai/models/mistral-5-nano>
+Mistral 5 Nano
+Compact open-weight MoE model built for high-volume, latency- and cost-sensitive reasoning and agentic tasks.
+Mistral 5 Flash <https://docs.mistral.ai/models/mistral-5-flash>
+Mistral 5 Flash
+Open-weight MoE model balancing frontier intelligence, speed, and cost for agentic and coding workloads.
 GLM-5.4 <https://docs.mistral.ai/models/zai-glm-5-4>
 GLM-5.4
 GLM-5.4 is the first model built on Z.ai's Loop Transformer architecture, which adds reasoning depth without adding parameters. GLM 5.4 also takes images, so your agents can work from UI screenshots and architecture diagrams.

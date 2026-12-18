@@ -838,5 +838,83 @@
       "Use Short for up to 272,000 input tokens. Above that, use Long where available. For GPT‑6.3 Astra <https://developers.openai.com/api/docs/models/gpt-6.3-astra>, Long rates apply to the entire request."
     ],
     "truncated": false
+  },
+  {
+    "key": "anthropic-models",
+    "entity": "anthropic",
+    "publisher": "Anthropic",
+    "observer": "AI News",
+    "name": "Models overview",
+    "url": "https://platform.claude.com/docs/en/models/overview",
+    "detected_at": "2026-12-18T00:38:01.628Z",
+    "extractor_version": 2,
+    "previous_hash": "9933b3e0aedd4f20fb2d5cc27bc41be33f10e94f36c791bda52c3da61cfc73f7",
+    "new_hash": "f032abd0f9c72d5818232829358be153d83f24ead55826f10a5d52a91242001b",
+    "added": [
+      "Was this page helpful?",
+      "Discuss with Claude <https://claude.ai/new?q=Read+https%3A%2F%2Fplatform.claude.com%2Fdocs%2Fen%2Fmodels%2Foverview+so+that+I+can+ask+you+questions+about+it&surface=chat>Open as Markdown <https://platform.claude.com/docs/en/models/overview.md>Share pageLink copied"
+    ],
+    "removed": [],
+    "truncated": false
+  },
+  {
+    "key": "anthropic-pricing",
+    "entity": "anthropic",
+    "publisher": "Anthropic",
+    "observer": "AI News",
+    "name": "API pricing",
+    "url": "https://platform.claude.com/docs/en/about-claude/pricing",
+    "detected_at": "2026-12-18T00:38:01.628Z",
+    "extractor_version": 2,
+    "previous_hash": "c4b2e31cb400471b8a324c105cc9d8f0392a6919a016e6aa783ff8cdcf0abc13",
+    "new_hash": "d4673aa0fde7b26d00794cbe764c89a645196aeec446b81db15ae79e11dca5df",
+    "added": [
+      "Was this page helpful?",
+      "Discuss with Claude <https://claude.ai/new?q=Read+https%3A%2F%2Fplatform.claude.com%2Fdocs%2Fen%2Fabout-claude%2Fpricing+so+that+I+can+ask+you+questions+about+it&surface=chat>Open as Markdown <https://platform.claude.com/docs/en/about-claude/pricing.md>Share pageLink copied"
+    ],
+    "removed": [],
+    "truncated": false
+  },
+  {
+    "key": "anthropic-deprecations",
+    "entity": "anthropic",
+    "publisher": "Anthropic",
+    "observer": "AI News",
+    "name": "Model deprecations",
+    "url": "https://platform.claude.com/docs/en/about-claude/model-deprecations",
+    "detected_at": "2026-12-18T00:38:01.628Z",
+    "extractor_version": 2,
+    "previous_hash": "a1ca70a146f5f16666c4c5d551e7ce8794bfb5c4cdd46a42b06b42e55cfb4e21",
+    "new_hash": "11d89c6b30a783c79d3d02c207eb0752bc1464f97a19925a97e6c4025670d67d",
+    "added": [
+      "Was this page helpful?",
+      "Discuss with Claude <https://claude.ai/new?q=Read+https%3A%2F%2Fplatform.claude.com%2Fdocs%2Fen%2Fabout-claude%2Fmodel-deprecations+so+that+I+can+ask+you+questions+about+it&surface=chat>Open as Markdown <https://platform.claude.com/docs/en/about-claude/model-deprecations.md>Share pageLink copied"
+    ],
+    "removed": [],
+    "truncated": false
+  },
+  {
+    "key": "mistral-models",
+    "entity": "mistral-ai",
+    "publisher": "Mistral AI",
+    "observer": "AI News",
+    "name": "Model catalog",
+    "url": "https://docs.mistral.ai/models",
+    "detected_at": "2026-12-18T00:38:01.628Z",
+    "extractor_version": 2,
+    "previous_hash": "13ce7ffe26a21402b278a8da4c26621070e8a7d4f00c3b9d7280e0d4361fea98",
+    "new_hash": "c650e3cc7dfe9619a8cb0f58d776351a15ea571dd736214d1e8201683e658acf",
+    "added": [
+      "Mistral 5 Nano <https://docs.mistral.ai/models/mistral-5-nano>",
+      "Mistral 5 Nano",
+      "v5.0",
+      "Compact open-weight MoE model built for high-volume, latency- and cost-sensitive reasoning and agentic tasks.",
+      "Mistral 5 Flash <https://docs.mistral.ai/models/mistral-5-flash>",
+      "Mistral 5 Flash",
+      "v5.0",
+      "Open-weight MoE model balancing frontier intelligence, speed, and cost for agentic and coding workloads."
+    ],
+    "removed": [],
+    "truncated": true
   }
 ]
