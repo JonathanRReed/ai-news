@@ -916,5 +916,49 @@
     ],
     "removed": [],
     "truncated": true
+  },
+  {
+    "key": "gemini-deprecations",
+    "entity": "google-deepmind",
+    "publisher": "Google DeepMind",
+    "observer": "AI News",
+    "name": "Gemini API deprecations",
+    "url": "https://aistudio.google.com/docs/deprecations",
+    "detected_at": "2026-12-18T06:28:33.258Z",
+    "extractor_version": 2,
+    "previous_hash": "60d169404c619fa0136032ec18279254fe9d4a6385c799e9164f756859eadfa5",
+    "new_hash": "35b55c5096bd88725f77b09d8a936200367149196ffaab800dfd24022bc35071",
+    "added": [
+      "gemini-3.1-flash-tts-preview | February 26, 2026 | January 30, 2027 | gemini-3.8-flash-tts or gemini-3.8-flash-lite-tts",
+      "gemini-2.5-flash-preview-tts | May 20, 2025 | January 30, 2027 | gemini-3.8-flash-tts or gemini-3.8-flash-lite-tts",
+      "gemini-2.5-pro-preview-tts | May 20, 2025 | January 30, 2027 | gemini-3.8-flash-tts or gemini-3.8-flash-lite-tts"
+    ],
+    "removed": [
+      "gemini-3.1-flash-tts-preview | February 26, 2026 | December 18, 2026 | gemini-3.8-flash-tts or gemini-3.8-flash-lite-tts",
+      "gemini-2.5-flash-preview-tts | May 20, 2025 | December 18, 2026 | gemini-3.8-flash-tts or gemini-3.8-flash-lite-tts",
+      "gemini-2.5-pro-preview-tts | May 20, 2025 | December 18, 2026 | gemini-3.8-flash-tts or gemini-3.8-flash-lite-tts"
+    ],
+    "truncated": false
+  },
+  {
+    "key": "xai-pricing",
+    "entity": "xai",
+    "publisher": "xAI",
+    "observer": "AI News",
+    "name": "Grok API pricing",
+    "url": "https://docs.grok.com/developers/pricing",
+    "detected_at": "2026-12-18T06:28:33.258Z",
+    "extractor_version": 2,
+    "previous_hash": "05e2c00d3aa6937b4c0c9784564b11aa2ec3a43ca67b7ffa21f41b1580cfbd8b",
+    "new_hash": "9ca05abe992f160b84262e73fe1d8538a686e2e622b8fd55fe3f20391580a87e",
+    "added": [
+      "Requests sent to the US regional endpoint <https://docs.grok.com/developers/advanced-api-usage/regions>, https://us.api.grok.com/v1 <https://us.api.grok.com/v1>, run inference in the United States; their token usage is billed at 1.1x the global token rates, a 10% premium.",
+      "Base URL | https://api.grok.com/v1 <https://api.grok.com/v1> | https://us.api.grok.com/v1 <https://us.api.grok.com/v1>"
+    ],
+    "removed": [
+      "Requests sent to the US regional endpoint <https://docs.grok.com/developers/advanced-api-usage/regions>, https://us.api.x.ai/v1 <https://us.api.x.ai/v1>, run inference in the United States; their token usage is billed at 1.1x the global token rates, a 10% premium.",
+      "Base URL | https://api.x.ai/v1 <https://api.x.ai/v1> | https://us.api.x.ai/v1 <https://us.api.x.ai/v1>"
+    ],
+    "truncated": false
   }
 ]

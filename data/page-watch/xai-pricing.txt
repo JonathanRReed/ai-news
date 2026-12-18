@@ -227,9 +227,9 @@ Prompt tokens | Input | Cached input | Output
 ≥ 200k | $6.00 / 1M | $1.50 / 1M | $18.00 / 1M
 Long-context rates apply once a request's prompt reaches 200k tokens. Grok Build bills its own fast variant through your plan.
 US regional endpoint pricing <https://docs.grok.com/developers/pricing#us-regional-endpoint-pricing>
-Requests sent to the US regional endpoint <https://docs.grok.com/developers/advanced-api-usage/regions>, https://us.api.x.ai/v1 <https://us.api.x.ai/v1>, run inference in the United States; their token usage is billed at 1.1x the global token rates, a 10% premium.
+Requests sent to the US regional endpoint <https://docs.grok.com/developers/advanced-api-usage/regions>, https://us.api.grok.com/v1 <https://us.api.grok.com/v1>, run inference in the United States; their token usage is billed at 1.1x the global token rates, a 10% premium.
  | Global endpoint | US regional endpoint
-Base URL | https://api.x.ai/v1 <https://api.x.ai/v1> | https://us.api.x.ai/v1 <https://us.api.x.ai/v1>
+Base URL | https://api.grok.com/v1 <https://api.grok.com/v1> | https://us.api.grok.com/v1 <https://us.api.grok.com/v1>
 Token pricing | Standard rates | 1.1x standard rates
 Models | All models available to your team | Currently grok-4.7 and grok-4.6 only
 For grok-4.7 this is $2.20 / $0.55 / $6.60 per 1M tokens (input / cached input / output) below 200k prompt tokens, and $4.40 / $1.10 / $13.20 from 200k. The 1.1x multiplier applies to input, output, and cached input tokens, including long-context rates. Prompt caching <https://docs.grok.com/developers/advanced-api-usage/prompt-caching> discounts are applied before the multiplier. See the Regional Endpoints documentation <https://docs.grok.com/developers/advanced-api-usage/regions> for the scope of the US processing and storage guarantee.
