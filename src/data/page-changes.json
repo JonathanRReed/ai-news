@@ -960,5 +960,38 @@
       "Base URL | https://api.x.ai/v1 <https://api.x.ai/v1> | https://us.api.x.ai/v1 <https://us.api.x.ai/v1>"
     ],
     "truncated": false
+  },
+  {
+    "key": "openai-pricing",
+    "entity": "openai",
+    "publisher": "OpenAI",
+    "observer": "AI News",
+    "name": "API pricing",
+    "url": "https://developers.openai.com/api/docs/pricing",
+    "detected_at": "2026-12-18T12:25:39.699Z",
+    "extractor_version": 2,
+    "previous_hash": "c47da20178cfb41b25609de8a31060bf29005f7f5465ae6d1aa7cef238c5fab6",
+    "new_hash": "8ae7f1ad06afdb24618ebfe8b08ea979d5d851a7cbab57631cd9cace2a402cd8",
+    "added": [
+      "gpt-6.3-astra | Short $8.00 Long $16.00 | Short $40.00 Long $60.00 | Short $0.40 Long $0.80 | Short $10.00 Long $20.00 | Short $20.00 Long $40.00",
+      "gpt-6.2-sol | Short $2.00 Long $4.00 | Short $10.00 Long $15.00 | Short $0.10 Long $0.20 | Short $2.50 Long $5.00 | Short $5.00 Long $10.00",
+      "gpt-6.1-terra | Short $1.00 Long $2.00 | Short $5.00 Long $7.50 | Short $0.05 Long $0.10 | Short $1.25 Long $2.50 | Short $2.50 Long $5.00",
+      "gpt-6-luna | Short $0.10 Long $0.20 | Short $0.50 Long $0.75 | Short $0.01 Long $0.02 | Short $0.125 Long $0.25 | Short $0.25 Long $0.50",
+      "gpt-6.3-astra | Short $16.00 Long $32.00 | Short $80.00 Long $120.00 | Short $0.80 Long $1.60 | Short $20.00 Long $40.00 | Short $40.00 Long $80.00",
+      "gpt-6.2-sol | Short $4.00 Long $8.00 | Short $20.00 Long $30.00 | Short $0.20 Long $0.40 | Short $5.00 Long $10.00 | Short $10.00 Long $20.00",
+      "gpt-6.1-terra | Short $2.00 Long $4.00 | Short $10.00 Long $15.00 | Short $0.10 Long $0.20 | Short $2.50 Long $5.00 | Short $5.00 Long $10.00",
+      "gpt-6-luna | Short $0.20 Long $0.40 | Short $1.00 Long $1.50 | Short $0.02 Long $0.04 | Short $0.25 Long $0.50 | Short $0.50 Long $1.00"
+    ],
+    "removed": [
+      "gpt-6.3-astra | $8.00 | $40.00 | $0.40 | $10.00 | $20.00",
+      "gpt-6.2-sol | $2.00 | $10.00 | $0.10 | $2.50 | $5.00",
+      "gpt-6.1-terra | $1.00 | $5.00 | $0.05 | $1.25 | $2.50",
+      "gpt-6-luna | $0.10 | $0.50 | $0.01 | $0.125 | $0.25",
+      "gpt-6.3-astra | $16.00 | $80.00 | $0.80 | $20.00 | $40.00",
+      "gpt-6.2-sol | $4.00 | $20.00 | $0.20 | $5.00 | $10.00",
+      "gpt-6.1-terra | $2.00 | $10.00 | $0.10 | $2.50 | $5.00",
+      "gpt-6-luna | $0.20 | $1.00 | $0.02 | $0.25 | $0.50"
+    ],
+    "truncated": true
   }
 ]
