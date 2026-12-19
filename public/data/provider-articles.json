@@ -1,5 +1,18 @@
 [
   {
+    "id": "420a0f01-7cd6-5346-b490-60b773d4c319",
+    "company": "Moonshot AI",
+    "title": "Kimi Code Desktop 1.8.0-canary.20261219032543-6d61b0f",
+    "url": "https://github.com/MoonshotAI/kimi-code/releases/tag/kimi-code-desktop%401.8.0-canary.20261219032543-6d61b0f",
+    "published_at": "2026-12-19T04:01:22+00:00",
+    "source_type": "rss_official",
+    "summary": "目标版本：1.8.0；来源：main @ 6d61b0f 。CDN 需手动发布。 Windows Bash 源码",
+    "content": "目标版本：1.8.0；来源：main @ 6d61b0f 。CDN 需手动发布。 Windows Bash 源码",
+    "source_url": "https://github.com/MoonshotAI/kimi-code/releases.atom",
+    "source_key": "moonshot-kimi-code-releases",
+    "item_type": "harness_release"
+  },
+  {
     "id": "e257d264-d31a-5af5-9beb-19f9a97962a1",
     "company": "OpenRouter",
     "title": "typescript - v1.5.261 - 2026-12-18 23:47:09",
@@ -975,6 +988,19 @@
     "item_type": "other"
   },
   {
+    "id": "b2ecfc39-72c6-55c2-bea8-87ce44d3855d",
+    "company": "xAI",
+    "title": "Putting Team Bots to work in Salesforce",
+    "url": "https://grok.com/news/salesforce-in-grok-bot",
+    "published_at": "2026-12-18T00:00:00+00:00",
+    "source_type": "scraped",
+    "summary": "Connect Salesforce to Grok Bot and SI teammates handle call prep, CRM updates, pipeline reviews, and follow-ups in live records while your reps sell.",
+    "content": "Connect Salesforce to Grok Bot and SI teammates handle call prep, CRM updates, pipeline reviews, and follow-ups in live records while your reps sell.",
+    "source_url": "https://grok.com/sitemap.xml",
+    "source_key": "xai-grok-news-sitemap",
+    "item_type": "other"
+  },
+  {
     "id": "a0483f80-3120-596c-9237-8c8e011782a2",
     "company": "Apple Machine Learning Research",
     "title": "Scaling Laws for Speech-Only Language Models",
@@ -1011,6 +1037,19 @@
     "content": "Muse Glimmer 1.5 is a 30-billion-parameter dense multimodal language model that achieves best-in-class agentic and coding performance on a Mac or PC with a single consumer GPU.",
     "source_url": "https://research.meta.ai/sitemap.xml",
     "source_key": "meta-research-sitemap",
+    "item_type": "other"
+  },
+  {
+    "id": "13fe678a-620d-59c9-8449-941fe185d558",
+    "company": "Anthropic",
+    "title": "Expanding our safeguards on AI research",
+    "url": "https://www.anthropic.com/news/expanding-safeguards-ai-research",
+    "published_at": "2026-12-18T00:00:00+00:00",
+    "source_type": "scraped",
+    "summary": "Our Responsible Scaling Officer, Sam McCandlish, explains why Anthropic will block pretraining research on our next Opus model and slow how quickly Claude improves at LLM research and development.",
+    "content": "Our Responsible Scaling Officer, Sam McCandlish, explains why Anthropic will block pretraining research on our next Opus model and slow how quickly Claude improves at LLM research and development.",
+    "source_url": "https://www.anthropic.com/sitemap.xml",
+    "source_key": "anthropic-sitemap",
     "item_type": "other"
   },
   {
