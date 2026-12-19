@@ -993,5 +993,152 @@
       "gpt-6-luna | $0.20 | $1.00 | $0.02 | $0.25 | $0.50"
     ],
     "truncated": true
+  },
+  {
+    "key": "openai-pricing",
+    "entity": "openai",
+    "publisher": "OpenAI",
+    "observer": "AI News",
+    "name": "API pricing",
+    "url": "https://developers.openai.com/api/docs/pricing",
+    "detected_at": "2026-12-19T00:36:05.902Z",
+    "extractor_version": 2,
+    "previous_hash": "8ae7f1ad06afdb24618ebfe8b08ea979d5d851a7cbab57631cd9cace2a402cd8",
+    "new_hash": "adf39e981769a797e626a0f7bb8d6abd00b532d407699b1a657c666d98b8c9e9",
+    "added": [
+      "Model | Active audio | Active audio and video | Standby",
+      "gpt-live-1.2 | $0.05 / minute | $0.07 / minute | $0.02 / minute",
+      "GPT-Live bills sessions per second. For gpt-live-1.2, the $0.07 per minute video rate includes $0.05 for audio and $0.02 for video. The extra $0.02 applies only while the caller shares video. To estimate the total cost <https://developers.openai.com/api/docs/guides/voice-latency-cost?api=live#estima"
+    ],
+    "removed": [
+      "Model | Active rate | Standby rate",
+      "gpt-live-1.1 | $0.05 / minute | $0.02 / minute",
+      "GPT-Live bills voice sessions per second. To estimate the total cost <https://developers.openai.com/api/docs/guides/voice-latency-cost?api=live#estimate-conversation-costs>, add any backend model and tool charges separately."
+    ],
+    "truncated": true
+  },
+  {
+    "key": "anthropic-models",
+    "entity": "anthropic",
+    "publisher": "Anthropic",
+    "observer": "AI News",
+    "name": "Models overview",
+    "url": "https://platform.claude.com/docs/en/models/overview",
+    "detected_at": "2026-12-19T00:36:05.902Z",
+    "extractor_version": 2,
+    "previous_hash": "f032abd0f9c72d5818232829358be153d83f24ead55826f10a5d52a91242001b",
+    "new_hash": "ecea71b7243f1db4518251ce50e23df18d4ed35a3c574a0d4dded4fe61f54fc5",
+    "added": [
+      "Current Claude models excel at reasoning, coding, multilingual tasks, long-context handling, honesty, and image processing. For general and model-specific prompting guidance, see Prompting best practices <https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-",
+      "Claude’s engaging responses suit applications that need rich, human-like interactions. If you prefer shorter responses, use prompt engineering <https://platform.claude.com/docs/en/build-with-claude/prompt-engineering> to guide the model toward the length you want.",
+      "When migrating from a previous model generation, you might notice larger improvements in overall performance. If you’re on Claude Opus 5 or earlier, see the Claude Opus 5.5 migration guide <https://platform.claude.com/docs/en/models/opus-5-5/migration-guide>."
+    ],
+    "removed": [
+      "Current Claude models excel in:",
+      "Performance: Top-tier results in reasoning, coding, multilingual tasks, long-context handling, honesty, and image processing. See Prompting best practices <https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices> for general and model-specific prompti",
+      "Engaging responses: Claude models are ideal for applications that require rich, human-like interactions. If you prefer more concise responses, adjust your prompts to guide the model toward the output length you want. Refer to the prompt engineering guides <https://platform.claude.com/docs/en/build-w",
+      "Output quality: When migrating from a previous model generation, you might notice larger improvements in overall performance. If you’re on Claude Opus 5 or earlier, see the Claude Opus 5.5 migration guide <https://platform.claude.com/docs/en/models/opus-5-5/migration-guide>."
+    ],
+    "truncated": true
+  },
+  {
+    "key": "anthropic-pricing",
+    "entity": "anthropic",
+    "publisher": "Anthropic",
+    "observer": "AI News",
+    "name": "API pricing",
+    "url": "https://platform.claude.com/docs/en/about-claude/pricing",
+    "detected_at": "2026-12-19T00:36:05.902Z",
+    "extractor_version": 2,
+    "previous_hash": "d4673aa0fde7b26d00794cbe764c89a645196aeec446b81db15ae79e11dca5df",
+    "new_hash": "6002b8a33fbe7ad24394f83423796479d300d17af931249ce968dc73e46bd5b1",
+    "added": [
+      "You pay for a cache write when content is first stored, and for a cache read (hit) when a later request retrieves it. Each is priced relative to the model’s base input price:",
+      "Cache read (hit) | 0.025x to 0.1x base input price | Same duration as the preceding write",
+      "The 5-minute cache saves money after one read, and the 1-hour cache after two. Cache multipliers stack with other pricing modifiers, including the Batch API discount and data residency.",
+      "For setup, supported models, and code examples, see Prompt caching <https://platform.claude.com/docs/en/build-with-claude/prompt-caching>.",
+      "Fast mode <https://platform.claude.com/docs/en/build-with-claude/fast-mode> provides up to 2.5x higher output tokens per second at premium pricing. The following prices apply across the full context window, including requests over 200k input tokens:",
+      "Availability of fast mode <https://platform.claude.com/docs/en/build-with-claude/fast-mode#feature-availability> lists the platforms for each model. Fast mode is in research preview for Claude Opus 5.",
+      "Prompt caching multipliers <https://platform.claude.com/docs/en/about-claude/pricing#prompt-caching> and the data residency multiplier <https://platform.claude.com/docs/en/about-claude/pricing#data-residency-pricing> apply on top of fast mode prices. Fast mode is not available with the Batch API <ht",
+      "On Claude Models on Google Cloud (Google managed), Google Cloud sets fast mode prices. For those prices and for how other cloud platforms bill, see Cloud platform pricing <https://platform.claude.com/docs/en/about-claude/pricing#cloud-platform-pricing>."
+    ],
+    "removed": [
+      "There are two ways to enable prompt caching:",
+      "Automatic caching: Add a single cache_control field at the top level of your request. The system automatically manages cache breakpoints as conversations grow. This is the recommended starting point for most use cases.",
+      "Explicit cache breakpoints: Place cache_control directly on individual content blocks for fine-grained control over exactly what gets cached.",
+      "Prompt caching uses the following pricing multipliers relative to base input token rates:",
+      "Cache read (hit) | 0.1x base input price on most models | Same duration as the preceding write",
+      "Cache write tokens are charged when content is first stored. Cache read tokens are charged when a subsequent request retrieves the cached content.",
+      "Caching saves money after a small number of cache reads:",
+      "5-minute duration (1.25x write): after one cache read"
+    ],
+    "truncated": true
+  },
+  {
+    "key": "anthropic-deprecations",
+    "entity": "anthropic",
+    "publisher": "Anthropic",
+    "observer": "AI News",
+    "name": "Model deprecations",
+    "url": "https://platform.claude.com/docs/en/about-claude/model-deprecations",
+    "detected_at": "2026-12-19T00:36:05.902Z",
+    "extractor_version": 2,
+    "previous_hash": "11d89c6b30a783c79d3d02c207eb0752bc1464f97a19925a97e6c4025670d67d",
+    "new_hash": "8265191d4cc435731bad2d15ad08c2c355608b013bc7c0bd08e082f98b59ae40",
+    "added": [
+      "If you use a platform other than the Claude API, see which retirement dates apply <https://platform.claude.com/docs/en/about-claude/model-deprecations#overview>.",
+      "If you use a platform other than the Claude API, see which retirement dates apply <https://platform.claude.com/docs/en/about-claude/model-deprecations#overview>."
+    ],
+    "removed": [
+      "If you use a platform other than the Claude API, see Overview <https://platform.claude.com/docs/en/about-claude/model-deprecations#overview> for which dates apply. For what to change, see Migrating to replacements <https://platform.claude.com/docs/en/about-claude/model-deprecations#migrating-to-repl",
+      "If you use a platform other than the Claude API, see Overview <https://platform.claude.com/docs/en/about-claude/model-deprecations#overview> for which dates apply."
+    ],
+    "truncated": true
+  },
+  {
+    "key": "gemini-pricing",
+    "entity": "google-deepmind",
+    "publisher": "Google DeepMind",
+    "observer": "AI News",
+    "name": "Gemini API pricing",
+    "url": "https://aistudio.google.com/docs/pricing",
+    "detected_at": "2026-12-19T00:36:05.902Z",
+    "extractor_version": 2,
+    "previous_hash": "7c57cf45b14fc61462fd32125c3c91bdf3e6131295f125510fe3c657be9f93df",
+    "new_hash": "a69789f08f4f549f92cc19cd5e27c93fb85040c83cd4f36777b39ac92f9fdcd0",
+    "added": [
+      "Gemini Helium {#gemini-helium}",
+      "gemini-helium <https://aistudio.google.com/docs/models/gemini-helium>",
+      "Try it in Google AI Studio <https://aistudio.google.com/prompts/new_chat?model=gemini-helium>",
+      "Best-in-class intelligence with speed and efficiency for high-volume workloads, parallel subagents, and complex everyday tasks, featuring a unified 1M-token context window, five configurable thinking levels, and automatic video processing by default.",
+      "Note:",
+      "Every token the model processes is counted and billed, including thinking tokens and internal tool system instructions and function declarations when using grounding.",
+      "Standard",
+      "Feature | Free Tier | Paid Tier, per 1M tokens in USD"
+    ],
+    "removed": [],
+    "truncated": true
+  },
+  {
+    "key": "gemini-deprecations",
+    "entity": "google-deepmind",
+    "publisher": "Google DeepMind",
+    "observer": "AI News",
+    "name": "Gemini API deprecations",
+    "url": "https://aistudio.google.com/docs/deprecations",
+    "detected_at": "2026-12-19T00:36:05.902Z",
+    "extractor_version": 2,
+    "previous_hash": "35b55c5096bd88725f77b09d8a936200367149196ffaab800dfd24022bc35071",
+    "new_hash": "6a7620cedc978d7ef4e35e4ad4c84a99422eaf3a72315a584ff48f0cbcc6b4cb",
+    "added": [
+      "gemini-helium | December 18, 2026 | No shutdown date announced |",
+      "gemini-2.5-pro is deprecated and is no longer available to select in Google AI Studio. API requests to gemini-2.5-pro automatically route to the replacement model, gemini-3.8-flash <https://aistudio.google.com/docs/models/gemini-3.8-flash>, at Gemini 3.8 Flash rates <https://aistudio.google.com/docs",
+      "gemini-2.5-flash is deprecated and is no longer available to select in Google AI Studio. API requests to gemini-2.5-flash automatically route to the replacement model, gemini-3.5-flash-lite <https://aistudio.google.com/docs/models/gemini-3.5-flash-lite>, at Gemini 3.5 Flash-Lite rates <https://aistu"
+    ],
+    "removed": [
+      "gemini-2.5-pro is deprecated and is no longer available to select in Google AI Studio. API requests to gemini-2.5-pro automatically route to the replacement model, gemini-3.8-flash <https://aistudio.google.com/docs/models/gemini-3.8-flash>, at Gemini 3.8 Flash rates <https://aistudio.google.com/docs",
+      "gemini-2.5-flash is deprecated and is no longer available to select in Google AI Studio. API requests to gemini-2.5-flash automatically route to the replacement model, gemini-3.5-flash-lite <https://aistudio.google.com/docs/models/gemini-3.5-flash-lite>, at Gemini 3.5 Flash-Lite rates <https://aistu"
+    ],
+    "truncated": true
   }
 ]
