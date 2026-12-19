@@ -2,13 +2,13 @@
 Models
 Not sure where to start? Read Choosing a model <https://aistudio.google.com/docs/choosing-a-model> to compare reasoning depth, speed, and cost across Gemini models, or see Latest Gemini models <https://aistudio.google.com/docs/latest-model>.
 Gemini 4 {#gemini-4}
-Gemini 4 Carbon — Our strongest reasoning model for complex software engineering, multimodal knowledge work, science, and cybersecurity defense.
+Gemini Carbon — Our strongest reasoning model for complex software engineering, multimodal knowledge work, science, and cybersecurity defense.
 Model code gemini-4-carbon
 Context 1M tokens
 Max output 64K / 1M tokens
 Modalities Text, Image, Audio, Video, Documents (PDF, Office, OpenDocument)
 Try in AI Studio <https://aistudio.google.com/prompts/new_chat?model=gemini-4-carbon> /docs/models/gemini-4-carbon <https://aistudio.google.com/docs/models/gemini-4-carbon>
-Gemini 4 Neon — Frontier-level intelligence with fast task completion across complex software engineering, knowledge work, and science workflows.
+Gemini Neon — Frontier-level intelligence with fast task completion across complex software engineering, knowledge work, and science workflows.
 Model code gemini-4-neon
 Context 1M tokens
 Max output 64K / 1M tokens
@@ -42,12 +42,12 @@ Modalities Audio input (speech); Audio & Text (transcript) output
 Try in AI Studio <https://aistudio.google.com/live?model=gemini-4-live-translate> /docs/models/gemini-4-live-translate <https://aistudio.google.com/docs/models/gemini-4-live-translate>
 All Gemini 4 models {#all-gemini-4-models}
 Caution:
-gemini-4-argon is deprecated <https://aistudio.google.com/docs/deprecations#gemini-4-models> and is no longer available to select in Google AI Studio. Effective December 15, 2026, API requests to gemini-4-argon from existing projects automatically route to gemini-4-carbon <https://aistudio.google.com/docs/models/gemini-4-carbon> at Gemini 4 Carbon rates <https://aistudio.google.com/docs/pricing#gemini-4-carbon>. New projects cannot call gemini-4-argon. Update your model string to gemini-4-carbon, or use gemini-4-neon <https://aistudio.google.com/docs/models/gemini-4-neon> for faster responses. Review the Gemini 4 Carbon migration guide <https://aistudio.google.com/docs/whats-new-gemini-4-carbon#migrate-from-gemini-4-argon> or the Gemini 4 Neon migration guide <https://aistudio.google.com/docs/whats-new-gemini-4-neon#migrate-from-gemini-4>.
+gemini-4-argon is deprecated <https://aistudio.google.com/docs/deprecations#gemini-4-models> and is no longer available to select in Google AI Studio. Effective December 15, 2026, API requests to gemini-4-argon from existing projects automatically route to gemini-4-carbon <https://aistudio.google.com/docs/models/gemini-4-carbon> at Gemini Carbon rates <https://aistudio.google.com/docs/pricing#gemini-4-carbon>. New projects cannot call gemini-4-argon. Update your model string to gemini-4-carbon, or use gemini-4-neon <https://aistudio.google.com/docs/models/gemini-4-neon> for faster responses. Review the Gemini Carbon migration guide <https://aistudio.google.com/docs/whats-new-gemini-4-carbon#migrate-from-gemini-4-argon> or the Gemini Neon migration guide <https://aistudio.google.com/docs/whats-new-gemini-4-neon#migrate-from-gemini-4>.
 Model | Endpoint
-Gemini 4 Carbon <https://aistudio.google.com/docs/models/gemini-4-carbon> | gemini-4-carbon
-Gemini 4 Neon <https://aistudio.google.com/docs/models/gemini-4-neon> | gemini-4-neon
+Gemini Carbon <https://aistudio.google.com/docs/models/gemini-4-carbon> | gemini-4-carbon
+Gemini Neon <https://aistudio.google.com/docs/models/gemini-4-neon> | gemini-4-neon
 Gemini Helium <https://aistudio.google.com/docs/models/gemini-helium> | gemini-helium
-Gemini 4 Hydrogen <https://aistudio.google.com/docs/models/gemini-4-hydrogen> | gemini-4-hydrogen
+Gemini Hydrogen <https://aistudio.google.com/docs/models/gemini-4-hydrogen> | gemini-4-hydrogen
 Gemini Live 1 <https://aistudio.google.com/docs/models/gemini-live-1> (Live Interactions API and BidiGenerateContent) | gemini-live-1
 Gemini Live Duplex 1 <https://aistudio.google.com/docs/models/gemini-live-duplex-1> (Live Interactions API, v1beta) | gemini-live-duplex-1
 Gemini 4 Live <https://aistudio.google.com/docs/models/gemini-4-live> (Live API / WebSocket only) | gemini-4-live
