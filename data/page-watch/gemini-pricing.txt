@@ -27,12 +27,12 @@ ML ops, model garden and more
 Contact Sales <https://cloud.google.com/contact>
 Warning:
 Starting January 12, 2027, cache writes on all Gemini 4 models cost 1.25x your service tier's base input rate. In exchange, prompt caching becomes more predictable with a default minimum 5-minute TTL for the 95% read discount (0.05x). You can opt out of cache writes ahead of time. See Upcoming Gemini 4 caching and pricing changes <https://aistudio.google.com/docs/caching#gemini-4-caching-pricing-changes>.
-Gemini 4 Carbon {#gemini-4-carbon}
+Gemini Carbon {#gemini-4-carbon}
 gemini-4-carbon <https://aistudio.google.com/docs/models/gemini-4-carbon>
 Try it in Google AI Studio <https://aistudio.google.com/prompts/new_chat?model=gemini-4-carbon>
 Our most capable reasoning model, built for complex software engineering, deep mathematical and scientific problem solving, high factual accuracy, autonomous multi-step agents, and long-decode generation up to 1M tokens.
 Note:
-Gemini 4 Carbon is not available on the Free tier. Every token the model processes is counted and billed, including thinking tokens and internal tool system instructions and function declarations when using grounding.
+Gemini Carbon is not available on the Free tier. Every token the model processes is counted and billed, including thinking tokens and internal tool system instructions and function declarations when using grounding.
 Standard
 Feature | Free Tier | Paid Tier, per 1M tokens in USD
 Input price | Not available | $4.00
@@ -72,12 +72,12 @@ Output price (including thinking tokens) | Not available | $10.00
 Context caching price | Not available | $0.10 Implicit caching only (explicit caching is not supported).
 Used to improve our products | Not available | Yes <https://aistudio.google.com/docs/logs-policy#contributor-tier>
 Discounts and model availability are subject to change.
-Gemini 4 Neon {#gemini-4-neon}
+Gemini Neon {#gemini-4-neon}
 gemini-4-neon <https://aistudio.google.com/docs/models/gemini-4-neon>
 Try it in Google AI Studio <https://aistudio.google.com/prompts/new_chat?model=gemini-4-neon>
 Brings frontier-level intelligence with fast end-to-end task completion across complex software engineering, knowledge work, and science workflows, featuring a unified 1M-token context window and long-decode generation up to 1M tokens.
 Note:
-Gemini 4 Neon is not available on the Free tier. Every token the model processes is counted and billed, including thinking tokens and internal tool system instructions and function declarations when using grounding.
+Gemini Neon is not available on the Free tier. Every token the model processes is counted and billed, including thinking tokens and internal tool system instructions and function declarations when using grounding.
 Standard
 Feature | Free Tier | Paid Tier, per 1M tokens in USD
 Input price | Not available | $3.00
@@ -153,7 +153,7 @@ Grounding with Google Search* | Not available | 5,000 free search requests per m
 Grounding with Google Maps | Not available | 5,000 requests per month (free, shared across all Gemini 3 and newer models), then $14 / 1,000 search queries.
 Used to improve our products | Yes <https://aistudio.google.com/docs/terms> | No <https://aistudio.google.com/docs/terms>
 A customer-submitted request to Gemini may result in one or more queries to Google Search. You will be charged for each individual search query performed.
-Gemini 4 Hydrogen {#gemini-4-hydrogen}
+Gemini Hydrogen {#gemini-4-hydrogen}
 gemini-4-hydrogen <https://aistudio.google.com/docs/models/gemini-4-hydrogen>
 Try it in Google AI Studio <https://aistudio.google.com/prompts/new_chat?model=gemini-4-hydrogen>
 Brings cutting-edge intelligence to everyone, with speed and efficiency for everyday coding and agentic workflows, featuring a unified 1M-token context window and long-decode generation up to 1M tokens.

@@ -1140,5 +1140,84 @@
       "gemini-2.5-flash is deprecated and is no longer available to select in Google AI Studio. API requests to gemini-2.5-flash automatically route to the replacement model, gemini-3.5-flash-lite <https://aistudio.google.com/docs/models/gemini-3.5-flash-lite>, at Gemini 3.5 Flash-Lite rates <https://aistu"
     ],
     "truncated": true
+  },
+  {
+    "key": "gemini-models",
+    "entity": "google-deepmind",
+    "publisher": "Google DeepMind",
+    "observer": "AI News",
+    "name": "Gemini API models",
+    "url": "https://aistudio.google.com/docs/models",
+    "detected_at": "2026-12-19T12:23:41.332Z",
+    "extractor_version": 2,
+    "previous_hash": "ba0ba669a0f5398402065f0d90c1443e7141138c974605140db824fa87b9606b",
+    "new_hash": "95d2596cd91ce9490e4ca2e29a4b3c1399ff30ec888050a948675c4d0b85e713",
+    "added": [
+      "Gemini Carbon — Our strongest reasoning model for complex software engineering, multimodal knowledge work, science, and cybersecurity defense.",
+      "Gemini Neon — Frontier-level intelligence with fast task completion across complex software engineering, knowledge work, and science workflows.",
+      "Gemini Helium — Best-in-class intelligence with speed and efficiency for high-volume workloads, parallel subagents, and complex everyday tasks.",
+      "Model code gemini-helium",
+      "Try in AI Studio <https://aistudio.google.com/prompts/new_chat?model=gemini-helium> /docs/models/gemini-helium <https://aistudio.google.com/docs/models/gemini-helium>",
+      "Gemini Live 1 — Real-time conversational audio and video across 70+ languages and 2,000+ expressive voices, with thinking and WebRTC support.",
+      "Gemini Live Duplex 1 — Full-duplex audio-visual peer on v1beta that listens, sees 1 FPS video, and speaks at once with backchannels and barge-in.",
+      "Gemini 4 Live Translate — Real-time speech-to-speech translation across 70+ languages in under two seconds, with voice replication or 2,000+ voices."
+    ],
+    "removed": [
+      "Gemini 4 Carbon — Our strongest reasoning model, built for complex software engineering, multimodal knowledge work, scientific reasoning, and cybersecurity defense.",
+      "Gemini 4 Neon — Frontier-level intelligence with fast end-to-end task completion across complex software engineering, knowledge work, and science workflows.",
+      "Gemini 4 Hydrogen — Brings cutting-edge intelligence to everyone, with speed and efficiency for everyday coding and agentic workflows.",
+      "Model code gemini-4-hydrogen",
+      "Try in AI Studio <https://aistudio.google.com/prompts/new_chat?model=gemini-4-hydrogen> /docs/models/gemini-4-hydrogen <https://aistudio.google.com/docs/models/gemini-4-hydrogen>",
+      "Gemini Live 1 — Production real-time conversational audio and video model across 70+ languages and over 2,000 expressive voices with configurable thinking and WebRTC support.",
+      "Gemini Live Duplex 1 — Full-duplex audio-visual peer released on v1beta that listens, sees 1 FPS live video, and speaks simultaneously with backchannels and smooth barge-in.",
+      "Gemini 4 Live Translate — Real-time speech-to-speech translation across 70+ languages, starting in under two seconds with instant voice replication or over 2,000 preset voices."
+    ],
+    "truncated": true
+  },
+  {
+    "key": "gemini-pricing",
+    "entity": "google-deepmind",
+    "publisher": "Google DeepMind",
+    "observer": "AI News",
+    "name": "Gemini API pricing",
+    "url": "https://aistudio.google.com/docs/pricing",
+    "detected_at": "2026-12-19T12:23:41.332Z",
+    "extractor_version": 2,
+    "previous_hash": "a69789f08f4f549f92cc19cd5e27c93fb85040c83cd4f36777b39ac92f9fdcd0",
+    "new_hash": "072f1ca8915a88e2972a6ba0700e1eb1009a5ee50f8d11f6e38497462aa38ee8",
+    "added": [
+      "Gemini Carbon {#gemini-4-carbon}",
+      "Gemini Carbon is not available on the Free tier. Every token the model processes is counted and billed, including thinking tokens and internal tool system instructions and function declarations when using grounding.",
+      "Gemini Neon {#gemini-4-neon}",
+      "Gemini Neon is not available on the Free tier. Every token the model processes is counted and billed, including thinking tokens and internal tool system instructions and function declarations when using grounding.",
+      "Gemini Hydrogen {#gemini-4-hydrogen}"
+    ],
+    "removed": [
+      "Gemini 4 Carbon {#gemini-4-carbon}",
+      "Gemini 4 Carbon is not available on the Free tier. Every token the model processes is counted and billed, including thinking tokens and internal tool system instructions and function declarations when using grounding.",
+      "Gemini 4 Neon {#gemini-4-neon}",
+      "Gemini 4 Neon is not available on the Free tier. Every token the model processes is counted and billed, including thinking tokens and internal tool system instructions and function declarations when using grounding.",
+      "Gemini 4 Hydrogen {#gemini-4-hydrogen}"
+    ],
+    "truncated": false
+  },
+  {
+    "key": "gemini-deprecations",
+    "entity": "google-deepmind",
+    "publisher": "Google DeepMind",
+    "observer": "AI News",
+    "name": "Gemini API deprecations",
+    "url": "https://aistudio.google.com/docs/deprecations",
+    "detected_at": "2026-12-19T12:23:41.332Z",
+    "extractor_version": 2,
+    "previous_hash": "6a7620cedc978d7ef4e35e4ad4c84a99422eaf3a72315a584ff48f0cbcc6b4cb",
+    "new_hash": "dc83c9af4396d53e2a98e736daac5ef65144097d9f897215194f0c6b7258f481",
+    "added": [
+      "gemini-4-argon is deprecated and is no longer available to select in Google AI Studio. Effective December 15, 2026, API requests to gemini-4-argon from existing projects automatically route to gemini-4-carbon <https://aistudio.google.com/docs/models/gemini-4-carbon> at Gemini Carbon rates <https://a"
+    ],
+    "removed": [
+      "gemini-4-argon is deprecated and is no longer available to select in Google AI Studio. Effective December 15, 2026, API requests to gemini-4-argon from existing projects automatically route to gemini-4-carbon <https://aistudio.google.com/docs/models/gemini-4-carbon> at Gemini 4 Carbon rates <https:/"
+    ],
+    "truncated": true
   }
 ]
