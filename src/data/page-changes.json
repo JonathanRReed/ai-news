@@ -1219,5 +1219,48 @@
       "gemini-4-argon is deprecated and is no longer available to select in Google AI Studio. Effective December 15, 2026, API requests to gemini-4-argon from existing projects automatically route to gemini-4-carbon <https://aistudio.google.com/docs/models/gemini-4-carbon> at Gemini 4 Carbon rates <https:/"
     ],
     "truncated": true
+  },
+  {
+    "key": "openai-deprecations",
+    "entity": "openai",
+    "publisher": "OpenAI",
+    "observer": "AI News",
+    "name": "API deprecations",
+    "url": "https://developers.openai.com/api/docs/deprecations",
+    "detected_at": "2026-12-21T12:27:02.824Z",
+    "extractor_version": 2,
+    "previous_hash": "f93437db2a8f52f34c0b8f7e3adf17c58ff6a8dc45ec2cae65363912e3d8c555",
+    "new_hash": "4339b85f921cd5bb09b6266c1078e2c2eb7a1f43799e0253a816fa6dd23557a9",
+    "added": [
+      "The listed text-to-speech replacement <https://developers.openai.com/api/docs/deprecations#2026-10-01-text-to-speech-models> can’t run on /v1/audio/speech. If you choose this replacement, use the Realtime API <https://developers.openai.com/api/docs/guides/realtime>. Check the voice, audio format, an",
+      "A model_not_found error alone doesn’t confirm retirement. Check model availability <https://developers.openai.com/api/docs/guides/rate-limits#model-availability>. If the API confirms that the model has retired, stop retrying that ID.",
+      "For jobs that send requests in parallel, test the replacement before resuming the queue.",
+      "Choose a replacement model explicitly and check its pricing <https://developers.openai.com/api/docs/pricing>.",
+      "Run one pending item with the credentials, organization, project, endpoint, and settings the updated job will use. If the job lacks access to that model, leave the remaining items queued.",
+      "Wait for a complete, usable result. Keep the result and resume only the unfinished items."
+    ],
+    "removed": [],
+    "truncated": true
+  },
+  {
+    "key": "anthropic-models",
+    "entity": "anthropic",
+    "publisher": "Anthropic",
+    "observer": "AI News",
+    "name": "Models overview",
+    "url": "https://platform.claude.com/docs/en/models/overview",
+    "detected_at": "2026-12-21T12:27:02.824Z",
+    "extractor_version": 2,
+    "previous_hash": "ecea71b7243f1db4518251ce50e23df18d4ed35a3c574a0d4dded4fe61f54fc5",
+    "new_hash": "223f7633586f42432067ba01210e21064006d2dbd5879c9f316c9b539e1ba298",
+    "added": [
+      "Each model’s capabilities object includes thinking.types.disabled <https://platform.claude.com/docs/en/api/models#thinking_types.disabled>, which reports whether the model accepts thinking: {type: \"disabled\"}, the setting that turns thinking off <https://platform.claude.com/docs/en/build-with-claude",
+      "Each model’s capabilities object also includes thinking.types.between_tools <https://platform.claude.com/docs/en/api/models#thinking_types.between_tools>, which reports whether the model accepts thinking: {type: \"between_tools\"}, the setting that turns off up-front thinking <https://platform.claude."
+    ],
+    "removed": [
+      "Each model’s capabilities object includes thinking.types.disabled <https://platform.claude.com/docs/en/api/models#thinking_types.disabled>, which reports whether the model accepts thinking: {type: \"disabled\"}, the setting that turns thinking off <https://platform.claude.com/docs/en/build-with-claude",
+      "Each model’s capabilities object also includes thinking.types.between_tools <https://platform.claude.com/docs/en/api/models#thinking_types.between_tools>, which reports whether the model accepts thinking: {type: \"between_tools\"}, the setting that turns off up-front thinking <https://platform.claude."
+    ],
+    "truncated": true
   }
 ]
