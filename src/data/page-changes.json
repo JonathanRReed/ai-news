@@ -1287,5 +1287,38 @@
       "Until standby is available, an open session bills at the full session rate even when nobody is speaking. To control cost, call interaction.complete (session.complete()) when the conversation ends or the user leaves (idle or detached gemini-live-duplex-1 sessions also terminate automatically after th"
     ],
     "truncated": true
+  },
+  {
+    "key": "mistral-models",
+    "entity": "mistral-ai",
+    "publisher": "Mistral AI",
+    "observer": "AI News",
+    "name": "Model catalog",
+    "url": "https://docs.mistral.ai/models",
+    "detected_at": "2026-12-22T00:38:16.992Z",
+    "extractor_version": 2,
+    "previous_hash": "c650e3cc7dfe9619a8cb0f58d776351a15ea571dd736214d1e8201683e658acf",
+    "new_hash": "0f6822e994ce412e12870f1f6770c56a187994130ef2b1cc957987a04a16ec6e",
+    "added": [
+      "Voxtral Mini TTS 3.1 <https://docs.mistral.ai/models/voxtral-mini-tts-3-1>",
+      "Voxtral Mini TTS 3.1",
+      "v3.1",
+      "Expressive text-to-speech with voice cloning, voice localization, 39 languages, 50+ dialects, and realtime streaming.",
+      "Voxtral Mini Transcribe 3.1 <https://docs.mistral.ai/models/voxtral-mini-transcribe-3-1>",
+      "Voxtral Mini Transcribe 3.1",
+      "v3.1",
+      "Fast, cost-effective speech transcription and diarization across 50+ languages."
+    ],
+    "removed": [
+      "Voxtral Mini Transcribe 3 <https://docs.mistral.ai/models/voxtral-mini-transcribe-3-0>",
+      "Voxtral Mini Transcribe 3",
+      "v3.0",
+      "State-of-the-art low-latency speech transcription and diarization.",
+      "Voxtral Mini TTS 3 <https://docs.mistral.ai/models/voxtral-mini-tts-3-0>",
+      "Voxtral Mini TTS 3",
+      "v3.0",
+      "State-of-the-art TTS with zero-shot and professional voice cloning, 35+ languages and 50+ dialects, and streaming."
+    ],
+    "truncated": true
   }
 ]
