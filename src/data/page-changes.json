@@ -1320,5 +1320,122 @@
       "State-of-the-art TTS with zero-shot and professional voice cloning, 35+ languages and 50+ dialects, and streaming."
     ],
     "truncated": true
+  },
+  {
+    "key": "openai-pricing",
+    "entity": "openai",
+    "publisher": "OpenAI",
+    "observer": "AI News",
+    "name": "API pricing",
+    "url": "https://developers.openai.com/api/docs/pricing",
+    "detected_at": "2026-12-22T06:31:37.629Z",
+    "extractor_version": 2,
+    "previous_hash": "adf39e981769a797e626a0f7bb8d6abd00b532d407699b1a657c666d98b8c9e9",
+    "new_hash": "02a1b0f48f0971036b43f36c6c9254d6d8c51cc9a82e9bfbee4f397ce42c4ff8",
+    "added": [
+      "CyberTrusted Access: Daybreak <https://openai.com/daybreak/> | gpt-6.2-cyber | Short $40.00 Long $80.00 | Short $200.00 Long $300.00 | Short $2.00 Long $4.00 | Short $50.00 Long $100.00 | Short $100.00 Long $200.00",
+      "gpt-6-cyber | Short $20.00 Long $40.00 | Short $100.00 Long $150.00 | Short $2.00 Long $4.00 | Short $25.00 Long $50.00 | Short $50.00 Long $100.00",
+      "Legal model configurations | gpt-6.3-astra-law | Short $8.00 Long $16.00 | Short $40.00 Long $60.00 | Short $0.40 Long $0.80 | Short $10.00 Long $20.00 | Short $20.00 Long $40.00",
+      "For GPT-6.3 Astra for Law, promotional pricing is available through March 31, 2027. For GPT-6 Astra for Law, GPT-6.2 Astra for Law, GPT-6 Rosalind, and the Healthcare model configurations listed here, promotional pricing is available at least through December 31, 2026. Regional processing (data resi"
+    ],
+    "removed": [
+      "CyberTrusted Access: Daybreak <https://openai.com/daybreak/> | gpt-6-cyber | Short $20.00 Long $40.00 | Short $100.00 Long $150.00 | Short $2.00 Long $4.00 | Short $25.00 Long $50.00 | Short $50.00 Long $100.00",
+      "Legal model configurations | gpt-6.2-astra-law | Short $8.00 Long $16.00 | Short $40.00 Long $60.00 | Short $0.40 Long $0.80 | Short $10.00 Long $20.00 | Short $20.00 Long $40.00",
+      "For GPT-6 Astra for Law, GPT-6.2 Astra for Law, GPT-6 Rosalind, and the Healthcare model configurations listed here, promotional pricing is available at least through December 31, 2026. Regional processing (data residency) endpoints are charged a 10% uplift for models released on or after March 5, 2"
+    ],
+    "truncated": true
+  },
+  {
+    "key": "anthropic-models",
+    "entity": "anthropic",
+    "publisher": "Anthropic",
+    "observer": "AI News",
+    "name": "Models overview",
+    "url": "https://platform.claude.com/docs/en/models/overview",
+    "detected_at": "2026-12-22T06:31:37.629Z",
+    "extractor_version": 2,
+    "previous_hash": "223f7633586f42432067ba01210e21064006d2dbd5879c9f316c9b539e1ba298",
+    "new_hash": "8b21b572873bd30e7d81984a1626c457fd732103455533def66835a0187db7e1",
+    "added": [
+      "If you’re unsure which model to use, start with Claude Opus 5.6 <https://platform.claude.com/docs/en/models/opus-5-6/overview> for most workloads. Use Claude Fable 5.2 <https://platform.claude.com/docs/en/models/fable-5-2/overview> for demanding reasoning and long-horizon agentic work, or when your ",
+      "Feature | Claude Fable 5.2 <https://platform.claude.com/docs/en/models/fable-5-2/overview> For demanding reasoning and long-horizon agentic work | Claude Opus 5.6 <https://platform.claude.com/docs/en/models/opus-5-6/overview> For long-running agentic coding and knowledge work | Claude Sonnet 5.6 <ht",
+      "Claude API ID | claude-fable-5-2 | claude-opus-5-6 | claude-sonnet-5-6 | claude-haiku-5-5",
+      "Thinking | Adaptive (always on) | Adaptive (always on) | Adaptive (always on) | Adaptive",
+      "Default effort | high | medium | medium | medium",
+      "Reliable knowledge cutoff | Jun 2026 | Oct 2026 | Oct 2026 | Jun 2026",
+      "Older models might still be available, but where possible, you should default to the latest models <https://platform.claude.com/docs/en/models/overview#latest-models-comparison>. To move to a newer model, see Migration guides <https://platform.claude.com/docs/en/about-claude/models/migration-guide>.",
+      "Claude Opus 5.6 <https://platform.claude.com/docs/en/models/opus-5-6/overview> | 1M tokens | 128K tokens | $4 / MTok | $20 / MTok"
+    ],
+    "removed": [
+      "If you’re unsure which model to use, start with Claude Opus 5.5 <https://platform.claude.com/docs/en/models/opus-5-5/overview> for most workloads. Use Claude Fable 5.2 <https://platform.claude.com/docs/en/models/fable-5-2/overview> for demanding reasoning and long-horizon agentic work, or when your ",
+      "Feature | Claude Fable 5.2 <https://platform.claude.com/docs/en/models/fable-5-2/overview> For demanding reasoning and long-horizon agentic work | Claude Opus 5.5 <https://platform.claude.com/docs/en/models/opus-5-5/overview> For long-running agentic coding and knowledge work | Claude Sonnet 5.5 <ht",
+      "Claude API ID | claude-fable-5-2 | claude-opus-5-5 | claude-sonnet-5-5 | claude-haiku-5-5",
+      "Thinking | Adaptive (always on) | Adaptive (always on) | Adaptive | Adaptive",
+      "Default effort | high | medium | high | medium",
+      "Reliable knowledge cutoff | Jun 2026 | Jun 2026 | Jun 2026 | Jun 2026",
+      "Older models might still be available, but where possible, you should default to the latest models <https://platform.claude.com/docs/en/models/overview#latest-models-comparison>. To move to a newer model, see the migration guides <https://platform.claude.com/docs/en/about-claude/models/migration-gui",
+      "Claude Opus 5.5 <https://platform.claude.com/docs/en/models/opus-5-5/overview> | 1M tokens | 128K tokens | $4 / MTok | $20 / MTok"
+    ],
+    "truncated": true
+  },
+  {
+    "key": "anthropic-pricing",
+    "entity": "anthropic",
+    "publisher": "Anthropic",
+    "observer": "AI News",
+    "name": "API pricing",
+    "url": "https://platform.claude.com/docs/en/about-claude/pricing",
+    "detected_at": "2026-12-22T06:31:37.629Z",
+    "extractor_version": 2,
+    "previous_hash": "6002b8a33fbe7ad24394f83423796479d300d17af931249ce968dc73e46bd5b1",
+    "new_hash": "24dab72be05c636cccb1747032f9a4eed8fb1f1a71f40de9572569ce4e150c4e",
+    "added": [
+      "Claude Opus 5.6 <https://platform.claude.com/docs/en/models/opus-5-6/overview>For long-running agentic coding and knowledge work | $4 / MTok | $20 / MTok | $5 / MTok | $8 / MTok | $0.20 / MTok",
+      "Claude Sonnet 5.6 <https://platform.claude.com/docs/en/models/sonnet-5-6/overview>The best combination of speed and intelligence | $2 / MTok | $10 / MTok | $2.50 / MTok | $4 / MTok | $0.10 / MTok",
+      "Claude Opus 5.5 <https://platform.claude.com/docs/en/models/opus-5-5/overview> | $4 / MTok | $20 / MTok | $5 / MTok | $8 / MTok | $0.20 / MTok",
+      "Claude Sonnet 5.5 <https://platform.claude.com/docs/en/models/sonnet-5-5/overview> | $2 / MTok | $10 / MTok | $2.50 / MTok | $4 / MTok | $0.10 / MTok",
+      "Claude Opus 5.6 and Claude Opus 5.5 | 0.05x | $0.20 USD",
+      "Claude Sonnet 5.6 and Claude Sonnet 5.5 | 0.05x | $0.10 USD",
+      "Claude Opus 5.6 | $8 USD / MTok | $40 USD / MTok",
+      "Availability of fast mode <https://platform.claude.com/docs/en/build-with-claude/fast-mode#feature-availability> lists the platforms for each model. For Claude Opus 5.6, these prices apply on Claude Models on Google Cloud (Anthropic managed). Fast mode is in research preview for Claude Opus 5."
+    ],
+    "removed": [
+      "Claude Opus 5.5 <https://platform.claude.com/docs/en/models/opus-5-5/overview>For long-running agentic coding and knowledge work | $4 / MTok | $20 / MTok | $5 / MTok | $8 / MTok | $0.20 / MTok",
+      "Claude Sonnet 5.5 <https://platform.claude.com/docs/en/models/sonnet-5-5/overview>The best combination of speed and intelligence | $2 / MTok | $10 / MTok | $2.50 / MTok | $4 / MTok | $0.10 / MTok",
+      "Claude Opus 5.5 | 0.05x | $0.20 USD",
+      "Claude Sonnet 5.5 | 0.05x | $0.10 USD",
+      "Availability of fast mode <https://platform.claude.com/docs/en/build-with-claude/fast-mode#feature-availability> lists the platforms for each model. Fast mode is in research preview for Claude Opus 5.",
+      "On Claude Models on Google Cloud (Google managed), Google Cloud sets fast mode prices. For those prices and for how other cloud platforms bill, see Cloud platform pricing <https://platform.claude.com/docs/en/about-claude/pricing#cloud-platform-pricing>.",
+      "Claude Opus 5.5 <https://platform.claude.com/docs/en/models/opus-5-5/overview>For long-running agentic coding and knowledge work | $2 / MTok | $10 / MTok",
+      "Claude Sonnet 5.5 <https://platform.claude.com/docs/en/models/sonnet-5-5/overview>The best combination of speed and intelligence | $1 / MTok | $5 / MTok"
+    ],
+    "truncated": true
+  },
+  {
+    "key": "anthropic-deprecations",
+    "entity": "anthropic",
+    "publisher": "Anthropic",
+    "observer": "AI News",
+    "name": "Model deprecations",
+    "url": "https://platform.claude.com/docs/en/about-claude/model-deprecations",
+    "detected_at": "2026-12-22T06:31:37.629Z",
+    "extractor_version": 2,
+    "previous_hash": "8265191d4cc435731bad2d15ad08c2c355608b013bc7c0bd08e082f98b59ae40",
+    "new_hash": "81b7fa93db8fe0b3a0056d2bee757ce3d8bb3f7649dff8e897e0c0cfe29224b8",
+    "added": [
+      "claude-opus-5-6 | Active | N/A | Not sooner than December 21, 2027",
+      "claude-sonnet-5-6 | Active | N/A | Not sooner than December 21, 2027",
+      "January 22, 2027 | claude-opus-4-5-20251101 | claude-opus-5-6 or claude-opus-5-5",
+      "Move to Claude Opus 5.6. If your organization can’t meet that model’s data retention requirement <https://platform.claude.com/docs/en/models/opus-5-6/migration-guide?from-model=opus-4-5#data-retention>, move to Claude Opus 5.5 <https://platform.claude.com/docs/en/models/opus-5-5/overview> instead. T",
+      "November 30, 2026 | claude-sonnet-4-5-20250929 | claude-sonnet-5-6",
+      "To migrate, see the Claude Sonnet 5.6 migration guide <https://platform.claude.com/docs/en/models/sonnet-5-6/migration-guide#migrating-from-sonnet-45>."
+    ],
+    "removed": [
+      "January 22, 2027 | claude-opus-4-5-20251101 | claude-opus-5-5",
+      "To migrate, see Migrating from Claude Opus 4.5 or earlier <https://platform.claude.com/docs/en/models/opus-5-5/migration-guide#migrating-from-claude-opus-45> in the Claude Opus 5.5 migration guide.",
+      "November 30, 2026 | claude-sonnet-4-5-20250929 | claude-sonnet-5-5",
+      "To migrate, see Migrating from Claude Sonnet 4.5 or earlier <https://platform.claude.com/docs/en/models/sonnet-5-5/migration-guide#migrating-from-sonnet-45> in the Claude Sonnet 5.5 migration guide."
+    ],
+    "truncated": true
   }
 ]
