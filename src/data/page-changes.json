@@ -1437,5 +1437,24 @@
       "To migrate, see Migrating from Claude Sonnet 4.5 or earlier <https://platform.claude.com/docs/en/models/sonnet-5-5/migration-guide#migrating-from-sonnet-45> in the Claude Sonnet 5.5 migration guide."
     ],
     "truncated": true
+  },
+  {
+    "key": "mistral-models",
+    "entity": "mistral-ai",
+    "publisher": "Mistral AI",
+    "observer": "AI News",
+    "name": "Model catalog",
+    "url": "https://docs.mistral.ai/models",
+    "detected_at": "2026-12-23T00:39:02.902Z",
+    "extractor_version": 2,
+    "previous_hash": "0f6822e994ce412e12870f1f6770c56a187994130ef2b1cc957987a04a16ec6e",
+    "new_hash": "6731cfdb711ce7a0b43528f9d0c9d20aaf8de7a5b0db4c31c836a2ca279b80e7",
+    "added": [
+      "A third-party model from Z.ai built on the Loop Transformer architecture, with a 1M-token context window for agentic workflows."
+    ],
+    "removed": [
+      "GLM-5.4 is the first model built on Z.ai's Loop Transformer architecture, which adds reasoning depth without adding parameters. GLM 5.4 also takes images, so your agents can work from UI screenshots and architecture diagrams."
+    ],
+    "truncated": false
   }
 ]
