@@ -79,7 +79,7 @@ jobs:
         run: bunx supabase stop --no-backup
 
   browser:
-    name: browser (${{ matrix.shard }}/3)
+    name: browser (${{ matrix.shard }}/${{ strategy.job-total }})
     runs-on: ubuntu-latest
     timeout-minutes: 20
     strategy:
@@ -114,4 +114,4 @@ jobs:
       - name: Browser tests
         env:
           PLAYWRIGHT_USE_EXISTING_BUILD: "1"
-        run: bun run test:e2e --shard=${{ matrix.shard }}/3
+        run: bun run test:e2e --shard=${{ matrix.shard }}/${{ strategy.job-total }}
