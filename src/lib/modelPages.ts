@@ -5,6 +5,7 @@ import { displayHeadline } from "./displayHeadline.js";
 import { entityForArticle, getEntity, type IntelligenceEntity } from "./intelligenceCatalog.js";
 import { launchHeadline, modelNames, normalizeHeadline, type ModelName } from "./modelNames.js";
 import { isModelRelease } from "./modelReleases.js";
+import { recordKind } from "./releaseKind.js";
 
 export interface ModelPage {
   slug: string;
@@ -72,8 +73,11 @@ export function modelIndex(articles: Article[]): ModelIndex {
   if (cached) return cached;
   const seo = articlePageSeoPlan(articles);
   // One story published at two URLs is listed once, under the record its article page names.
+  // Pre-release and per-package builds stay in the news feed, out of model pages.
   const records = articles
-    .filter((article) => seo.get(article.id)?.canonicalId === article.id && !isInternalReleaseBuild(article))
+    .filter((article) => seo.get(article.id)?.canonicalId === article.id
+      && !isInternalReleaseBuild(article)
+      && recordKind(article) !== "build")
     .sort(oldestFirst);
 
   const byKey = new Map<string, ModelPage>();
