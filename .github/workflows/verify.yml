@@ -30,7 +30,7 @@ jobs:
 
   verify:
     runs-on: ubuntu-latest
-    timeout-minutes: 35
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
 
@@ -60,6 +60,23 @@ jobs:
           bun run sources:seed
           git diff --exit-code -- supabase/seed.sql src/data/intelligence-catalog.json
 
+  database:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
+        with:
+          node-version-file: .node-version
+
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
+        with:
+          bun-version: "1.4.5"
+
+      - name: Install dependencies
+        run: bun install --frozen-lockfile
+
       - name: Start local Supabase
         run: bunx supabase start
 
@@ -68,20 +85,44 @@ jobs:
           bun run test:db
           bunx supabase db lint --local --level warning
 
+      - name: Stop local Supabase
+        if: always()
+        run: bunx supabase stop --no-backup
+
+  browser:
+    name: browser (${{ matrix.shard }}/${{ strategy.job-total }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [1, 2, 3]
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
+        with:
+          node-version-file: .node-version
+
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
+        with:
+          bun-version: "1.4.5"
+
+      - name: Install dependencies
+        run: bun install --frozen-lockfile
+
       - name: Build
         env:
           PUBLIC_SUPABASE_URL: https://arejerdupcduqhgdoyht.supabase.co
           PUBLIC_SUPABASE_ANON_KEY: playwright-public-key
         run: bun run build
 
+      # The runner image ships Chrome, so the system libraries are there already.
+      # --with-deps would fetch them again and can hang on the Ubuntu mirror.
       - name: Install Chromium
-        run: bunx playwright install --with-deps chromium
+        run: bunx playwright install chromium
 
       - name: Browser tests
         env:
           PLAYWRIGHT_USE_EXISTING_BUILD: "1"
-        run: bun run test:e2e
-
-      - name: Stop local Supabase
-        if: always()
-        run: bunx supabase stop --no-backup
+        run: bun run test:e2e --shard=${{ matrix.shard }}/${{ strategy.job-total }}
