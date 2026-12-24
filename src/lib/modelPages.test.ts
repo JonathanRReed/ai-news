@@ -35,6 +35,48 @@ describe("model pages", () => {
     expect(isModelPageIndexable(modelIndex([grokLaunch]).pages[0])).toBe(false);
   });
 
+  describe("with fixed records", () => {
+    const fixed = (id: string, company: string, title: string, more: Partial<Article> = {}): Article => ({
+      id, company, title,
+      url: `https://example.com/${id}`,
+      source_url: "https://example.com/feed",
+      source_type: "rss_official",
+      published_at: "2026-09-01T00:00:00Z",
+      ...more,
+    });
+    const launch = (id: string, company: string, title: string) =>
+      fixed(id, company, title, { item_type: "model_release", published_at: "2026-08-01T00:00:00Z" });
+    const ollama = (tag: string) => fixed(`ollama-${tag}`, "Ollama", `${tag}: mlx: add GLM 5.3 and 5.3 Flash support (#20439)`, {
+      url: `https://github.com/ollama/ollama/releases/tag/${tag}`,
+      source_url: "https://github.com/ollama/ollama/releases.atom",
+      source_key: "ollama-releases",
+    });
+    const launches = [launch("glm", "Z.AI", "GLM-5.3"), launch("glm-flash", "Z.AI", "GLM-5.3-Flash"),
+      launch("gpt", "OpenAI", "Introducing GPT-6"), launch("gpt-sol", "OpenAI", "Introducing GPT-6 Sol")];
+    const recordIds = (slug: string, ...records: Article[]) =>
+      modelIndex([...launches, ...records]).pages.find((page) => page.slug === slug)!.records.map((article) => article.id);
+
+    test("pre-release builds stay out of model pages", () => {
+      expect(recordIds("z-ai-glm-5-3", ollama("v0.40.23-rc3"))).toEqual([]);
+      expect(recordIds("z-ai-glm-5-3-flash", ollama("v0.40.23-rc3"))).toEqual([]);
+    });
+
+    test("a final release joins each model it names", () => {
+      expect(recordIds("z-ai-glm-5-3", ollama("v0.40.23"))).toEqual(["ollama-v0.40.23"]);
+      expect(recordIds("z-ai-glm-5-3-flash", ollama("v0.40.23"))).toEqual(["ollama-v0.40.23"]);
+    });
+
+    test("a longer name stays off the page of the shorter one", () => {
+      const flash = fixed("flash-news", "Amazon AI", "GLM 5.3 Flash is now available on Amazon Bedrock");
+      const sol = fixed("sol-news", "Amazon AI", "GPT-6 Sol is now available on Amazon Bedrock");
+      const minor = fixed("minor-news", "Amazon AI", "GPT-6.1 is now available on Amazon Bedrock");
+      expect(recordIds("z-ai-glm-5-3", flash)).toEqual([]);
+      expect(recordIds("z-ai-glm-5-3-flash", flash)).toEqual(["flash-news"]);
+      expect(recordIds("openai-gpt-6", sol, minor)).toEqual([]);
+      expect(recordIds("openai-gpt-6-sol", sol, minor)).toEqual(["sol-news"]);
+    });
+  });
+
   test("slugs do not move when records arrive", () => {
     const before = modelIndex([grokLaunch]).pages.map((page) => page.slug);
     const after = modelIndex([...cache]).pages.map((page) => page.slug);
@@ -75,8 +117,6 @@ describe("model pages for the checked-in cache", () => {
     expect(titles("z-ai-glm-5-4")).toContain("GLM 5.4 is now available on Mistral Cloud | Mistral");
     expect(titles("z-ai-glm-5-3")).toContain("Introducing GLM 5.3 on Amazon Bedrock");
     expect(titles("z-ai-glm-5-3")).toContain("When One GPU Isn’t Enough: Serving GLM-5.3 Across Two NVIDIA DGX Stations with vLLM");
-    expect(titles("z-ai-glm-5-3").filter((title) => /flash/i.test(title))).toEqual([]);
-    expect(titles("openai-gpt-6").filter((title) => /GPT.6(?:\.\d| (?:Astra|Sol|Luna|Cyber))/.test(title))).toEqual([]);
     expect(titles("openai-gpt-4o")).toContain("Retiring GPT-4o, GPT-4.1, GPT-4.1 mini, and OpenAI o4-mini in ChatGPT");
   });
 
