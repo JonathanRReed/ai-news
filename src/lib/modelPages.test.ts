@@ -35,6 +35,19 @@ describe("model pages", () => {
     expect(isModelPageIndexable(modelIndex([grokLaunch]).pages[0])).toBe(false);
   });
 
+  test("pre-release builds stay out of model pages", () => {
+    const prerelease: Article = {
+      ...grokOnBedrock,
+      id: "ollama-rc",
+      company: "Ollama",
+      title: "v0.40.23-rc3: mlx: add Grok 4.7 support (#20439)",
+      url: "https://github.com/ollama/ollama/releases/tag/v0.40.23-rc3",
+      source_url: "https://github.com/ollama/ollama/releases.atom",
+      source_key: "ollama-releases",
+    };
+    expect(modelIndex([grokLaunch, prerelease]).pages[0].records).toEqual([]);
+  });
+
   test("slugs do not move when records arrive", () => {
     const before = modelIndex([grokLaunch]).pages.map((page) => page.slug);
     const after = modelIndex([...cache]).pages.map((page) => page.slug);
