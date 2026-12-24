@@ -101,8 +101,10 @@ jobs:
           PUBLIC_SUPABASE_ANON_KEY: playwright-public-key
         run: bun run build
 
+      # The runner image ships Chrome, so the system libraries are there already.
+      # --with-deps would fetch them again and can hang on the Ubuntu mirror.
       - name: Install Chromium
-        run: bunx playwright install --with-deps chromium
+        run: bunx playwright install chromium
 
       - name: Browser tests
         env:
