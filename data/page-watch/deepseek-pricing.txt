@@ -27,11 +27,11 @@ Concurrency Limit(3) | 2500 | 500
 (2) Off-peak rates are half of the peak rates. Peak hours are 01:00 - 04:00 and 06:00 - 10:00 UTC, Monday through Friday, excluding Chinese public holidays. All other hours are off-peak, including weekends and Chinese public holidays in full.
 (3) For more details on concurrency limits, please refer to Rate Limit & Isolation <https://api-docs.deepseek.com/quick_start/rate_limit/>.
 Search & Fetch API Pricing <https://api-docs.deepseek.com/quick_start/pricing/#web-tools-pricing>
-The Search and Fetch APIs <https://api-docs.deepseek.com/guides/search/> are billed per use.
+The Search <https://api-docs.deepseek.com/guides/search/> and Fetch <https://api-docs.deepseek.com/guides/fetch/> APIs are billed per use.
 Item | Unit | Price
-Search API (text) | Per 1,000 successful requests | $0.75
+Search API (text and image search) | Per 1,000 successful requests | $0.75
 Fetch API | Per 1,000 successful requests | $0.75
-For the billing rules, see Search & Fetch <https://api-docs.deepseek.com/guides/search/>.
+For the billing rules, see Web Search <https://api-docs.deepseek.com/guides/search/#billing> and Web Fetch <https://api-docs.deepseek.com/guides/fetch/#billing>.
 Starting 12:00 on November 18, 2026 (Beijing Time, UTC+8), the server-side search and web fetch tool calls triggered when calling the model are no longer billed; the results they return are appended to the model context and billed as model token usage. Server-side search is triggered when you use the web tools <https://api-docs.deepseek.com/guides/web_tools/>, the web_search tool in the Anthropic API <https://api-docs.deepseek.com/guides/anthropic_api/#server-tool-usage> or the web_search tool in the Responses API <https://api-docs.deepseek.com/guides/responses_api/#tools>.
 File Parsing & OCR Pricing <https://api-docs.deepseek.com/quick_start/pricing/#ocr-pricing>
 Item | Unit | Price

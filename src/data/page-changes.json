@@ -1456,5 +1456,28 @@
       "GLM-5.4 is the first model built on Z.ai's Loop Transformer architecture, which adds reasoning depth without adding parameters. GLM 5.4 also takes images, so your agents can work from UI screenshots and architecture diagrams."
     ],
     "truncated": false
+  },
+  {
+    "key": "deepseek-pricing",
+    "entity": "deepseek",
+    "publisher": "DeepSeek",
+    "observer": "AI News",
+    "name": "Models and pricing",
+    "url": "https://api-docs.deepseek.com/quick_start/pricing/",
+    "detected_at": "2026-12-25T21:17:28.411Z",
+    "extractor_version": 2,
+    "previous_hash": "1e745c627e2ebcdb41d7c99acc552f7e3124878f68077f60a6025838c65e27c2",
+    "new_hash": "69eeb9d00667097c7cfecfc03d49ff90fa685c1a86717fddc410c2a73939d976",
+    "added": [
+      "The Search <https://api-docs.deepseek.com/guides/search/> and Fetch <https://api-docs.deepseek.com/guides/fetch/> APIs are billed per use.",
+      "Search API (text and image search) | Per 1,000 successful requests | $0.75",
+      "For the billing rules, see Web Search <https://api-docs.deepseek.com/guides/search/#billing> and Web Fetch <https://api-docs.deepseek.com/guides/fetch/#billing>."
+    ],
+    "removed": [
+      "The Search and Fetch APIs <https://api-docs.deepseek.com/guides/search/> are billed per use.",
+      "Search API (text) | Per 1,000 successful requests | $0.75",
+      "For the billing rules, see Search & Fetch <https://api-docs.deepseek.com/guides/search/>."
+    ],
+    "truncated": false
   }
 ]
