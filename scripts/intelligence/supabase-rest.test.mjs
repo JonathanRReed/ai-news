@@ -20,6 +20,34 @@ describe('createAdminClient', () => {
     expect(calls).toBe(1);
   }, 1_500);
 
+  test('repeats a lost request, but never an RPC that could run twice', async () => {
+    const lost = () => { throw new TypeError('connection reset'); };
+    const status = (code) => () => new Response('', { status: code });
+    const attempts = async (answers, call) => {
+      let calls = 0;
+      const client = createAdminClient({
+        url: 'https://example.supabase.co',
+        serviceRoleKey,
+        retryDelaysMs: [0, 0],
+        fetchImpl: async () => answers[Math.min(calls++, answers.length - 1)](),
+      });
+      const failed = await call(client).then(() => false, () => true);
+      return { calls, failed };
+    };
+    const ok = status(204);
+    const patch = (client) => client.patchRows('sources', { id: 'eq.1' }, { etag: null });
+
+    expect(await attempts([lost, ok], patch)).toEqual({ calls: 2, failed: false });
+    expect(await attempts([lost, status(503), ok], patch)).toEqual({ calls: 3, failed: false });
+    expect(await attempts([lost], patch)).toEqual({ calls: 3, failed: true });
+    expect(await attempts([status(409), ok], patch)).toEqual({ calls: 1, failed: true });
+    expect(await attempts([lost, ok], (client) => client.upsertRows('events', [{ id: '1' }]))).toEqual({ calls: 2, failed: false });
+    expect(await attempts([lost, ok], (client) => client.selectRows('sources'))).toEqual({ calls: 2, failed: false });
+    expect(await attempts([lost, ok], (client) => client.rpc('start_intelligence_ingestion'))).toEqual({ calls: 1, failed: true });
+    expect(await attempts([lost, ok], (client) => client.rpc('finish_intelligence_ingestion', {}, { repeatable: true })))
+      .toEqual({ calls: 2, failed: false });
+  });
+
   test('batches upserts and sends the service credential only in headers', async () => {
     const calls = [];
     const client = createAdminClient({
@@ -51,6 +79,7 @@ describe('createAdminClient', () => {
     const client = createAdminClient({
       url: 'https://example.supabase.co',
       serviceRoleKey,
+      retryDelaysMs: [],
       fetchImpl: async () => new Response(`database said ${serviceRoleKey}`, { status: 500 }),
     });
 
