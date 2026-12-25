@@ -10,7 +10,7 @@ import {
 const MAX_BATCH_SIZE = 250;
 const REQUEST_TIMEOUT_MS = 15_000;
 const RETRY_DELAYS_MS = [1_000, 4_000];
-// Shared by the whole run: at worst about 2.5 minutes, so a database outage cannot use up the 15 minutes the job has.
+// Shared by all calls of one client, so repeats add at most about 2.5 minutes to a run when the database is down.
 const MAX_RETRIES_PER_CLIENT = 8;
 const MAX_RESPONSE_BYTES = 16 * 1024 * 1024;
 const IDENTIFIER_PATTERN = /^[a-z][a-z0-9_]*$/;
