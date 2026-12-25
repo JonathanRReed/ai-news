@@ -1,12 +1,17 @@
+import { setTimeout as delay } from 'node:timers/promises';
 import {
   cancelResponseBody,
   fetchExactOriginResponse,
   readBoundedText,
   SourceResponseSizeError,
+  SourceUrlPolicyError,
 } from './source-policy.mjs';
 
 const MAX_BATCH_SIZE = 250;
 const REQUEST_TIMEOUT_MS = 15_000;
+const RETRY_DELAYS_MS = [1_000, 4_000];
+// Shared by all calls of one client, so repeats add at most about 2.5 minutes to a run when the database is down.
+const MAX_RETRIES_PER_CLIENT = 8;
 const MAX_RESPONSE_BYTES = 16 * 1024 * 1024;
 const IDENTIFIER_PATTERN = /^[a-z][a-z0-9_]*$/;
 
@@ -40,6 +45,12 @@ function requireServiceRoleKey(value) {
   return value.trim();
 }
 
+class TransientError extends Error {}
+
+function isTransientStatus(status) {
+  return status === 408 || status === 429 || status >= 500;
+}
+
 function batches(rows, batchSize) {
   const output = [];
   for (let index = 0; index < rows.length; index += batchSize) {
@@ -61,6 +72,7 @@ async function parseSuccessfulResponse(response, signal) {
 
 export function createAdminClient({
   url, serviceRoleKey, fetchImpl = globalThis.fetch, requestTimeoutMs = REQUEST_TIMEOUT_MS,
+  retryDelaysMs = RETRY_DELAYS_MS,
 }) {
   const baseUrl = requireUrl(url);
   const credential = requireServiceRoleKey(serviceRoleKey);
@@ -72,7 +84,9 @@ export function createAdminClient({
     'content-type': 'application/json',
   };
 
-  async function request(path, options = {}) {
+  let retriesLeft = MAX_RETRIES_PER_CLIENT;
+
+  async function requestOnce(path, options) {
     const target = new URL(path, baseUrl);
     const signal = globalThis.AbortSignal.timeout(requestTimeoutMs);
     try {
@@ -86,7 +100,8 @@ export function createAdminClient({
       });
       if (!response.ok) {
         cancelResponseBody(response);
-        throw new Error(`Supabase request failed with HTTP ${response.status}`);
+        const message = `Supabase request failed with HTTP ${response.status}`;
+        throw isTransientStatus(response.status) ? new TransientError(message) : new Error(message);
       }
       return await parseSuccessfulResponse(response, signal);
     } catch (error) {
@@ -96,7 +111,23 @@ export function createAdminClient({
       if (error instanceof Error && error.message.startsWith('Supabase request failed with HTTP')) {
         throw error;
       }
-      throw new Error('Supabase network request failed');
+      const message = 'Supabase network request failed';
+      throw error instanceof SourceUrlPolicyError ? new Error(message) : new TransientError(message);
+    }
+  }
+
+  // One lost request must not end a whole refresh. Every call may run twice without a second
+  // effect, except an RPC that does not say so: its first try may have reached the database.
+  async function request(path, options = {}) {
+    for (let attempt = 0; ; attempt++) {
+      try {
+        return await requestOnce(path, options);
+      } catch (error) {
+        const mayRepeat = options.repeatable !== false && error instanceof TransientError;
+        if (!mayRepeat || attempt >= retryDelaysMs.length || retriesLeft <= 0) throw error;
+        retriesLeft -= 1;
+        await delay(retryDelaysMs[attempt]);
+      }
     }
   }
 
@@ -138,11 +169,12 @@ export function createAdminClient({
       });
     },
 
-    async rpc(name, body = {}) {
+    async rpc(name, body = {}, { repeatable = false } = {}) {
       const functionName = requireIdentifier(name, 'RPC name');
       return request(`/rest/v1/rpc/${functionName}`, {
         method: 'POST',
         body: JSON.stringify(body),
+        repeatable,
       });
     },
   };

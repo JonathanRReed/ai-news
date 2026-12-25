@@ -440,7 +440,7 @@ export async function runIngestion({
       p_last_modified: fetchResult.lastModified ?? null,
       p_sanitized_error: fetchResult.error ?? null,
       p_metadata: {},
-    });
+    }, { repeatable: true });
   }
 
   const status = statusFromResults(results);
@@ -472,7 +472,7 @@ export async function runIngestion({
     p_item_count: counts.items,
     p_receipt_sha256: sha256,
     p_metadata: {},
-  });
+  }, { repeatable: true });
   return receipt;
 }
 

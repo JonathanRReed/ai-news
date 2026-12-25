@@ -70,8 +70,8 @@ function fakeClient({ existingContentItems = [], existingSources = [] } = {}) {
     async patchRows(table, filters, values) {
       calls.patches.push({ table, filters, values });
     },
-    async rpc(name, body) {
-      calls.rpcs.push({ name, body });
+    async rpc(name, body, options) {
+      calls.rpcs.push({ name, body, options });
       if (name === 'start_intelligence_ingestion') return '11111111-1111-4111-8111-111111111111';
       return null;
     },
@@ -113,6 +113,13 @@ describe('runIngestion', () => {
     expect(receipt.sources[0]).toMatchObject({ status: 'failed', error: 'source deadline exceeded' });
     expect(receipt.counts).toMatchObject({ succeeded: 1, failed: 1, items: 1 });
     expect(client.calls.rpcs.at(-1).name).toBe('finish_intelligence_ingestion');
+    // Starting inserts a new run each time. The other two write the same row again.
+    expect(client.calls.rpcs.map(({ name, options }) => [name, options?.repeatable ?? false])).toEqual([
+      ['start_intelligence_ingestion', false],
+      ['record_intelligence_source_run', true],
+      ['record_intelligence_source_run', true],
+      ['finish_intelligence_ingestion', true],
+    ]);
   }, 1_500);
 
   test('records optional source failure as partial without deleting history', async () => {
