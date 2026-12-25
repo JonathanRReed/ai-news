@@ -110,7 +110,8 @@ jobs:
               echo "::error::Could not push the refresh after three attempts."
               exit 1
             fi
-            # A page watch that failed halfway can leave edits, and those would stop the rebase.
+            # A page watch that was stopped halfway can leave edits or a lock, and those would stop the rebase.
+            rm -f .git/index.lock
             git reset --hard --quiet
             if ! git pull --rebase; then
               echo "::error::Could not rebase the refresh."

@@ -69,7 +69,10 @@ describe('refresh workflow', () => {
     expect(publish).toBeLessThan(position(refresh, 'Report a failed required source'));
     // One push per refresh: every push starts a Cloudflare build.
     expect(refresh.match(/git push/g)).toHaveLength(1);
-    expect(refresh.slice(publish)).toContain("if: ${{ !cancelled() && steps.cache.outcome == 'success' }}");
+    // Without this id the condition below is never true, and nothing would be published.
+    expect(refresh).toContain('- name: Commit refreshed cache\n        id: cache\n');
+    expect(refresh).toContain('- name: Watch official pages\n        id: watch\n');
+    expect(refresh.slice(publish)).toStartWith("- name: Publish\n        if: ${{ !cancelled() && steps.cache.outcome == 'success' }}\n        timeout-minutes: 2\n");
     expect(refresh).toContain('concurrency:\n  group: refresh-intelligence-sources\n  cancel-in-progress: false');
     expect(step).toContain('github.ref_name == github.event.repository.default_branch');
     expect(step).toContain('timeout-minutes: 2');
@@ -228,6 +231,8 @@ test.each([
   ['watch fails', 1, 0, ['chore: refresh intelligence cache'], 1],
   ['watch fails, remote moved', 1, 0, ['chore: refresh intelligence cache', 'someone else'], 1],
   ['remote moved', 0, 0, ['chore: refresh official page watch', 'chore: refresh intelligence cache', 'someone else'], 1],
+  ['watch fails and leaves a lock, remote moved', 1, 0, ['chore: refresh intelligence cache', 'someone else'], 1],
+  ['remote refuses', 0, 1, [], 0],
   ['remote conflicts', 0, 1, ['someone else'], 0],
 ])('publishes the cache and the page watch in one push: %s', async (scenario, watchExit, publishExit, messages, pushes) => {
   const root = await mkdtemp(join(tmpdir(), 'refresh-publish-'));
@@ -247,12 +252,14 @@ test.each([
         *moved) (cd other && echo x > unrelated && git add -A && git commit -q -m 'someone else' && git push -q origin main) ;;
         *conflicts) (cd other && echo x > public/data/provider-articles.json && git commit -qam 'someone else' && git push -q origin main) ;;
       esac
+      [ "$SCENARIO" != 'remote refuses' ] || { printf '#!/bin/sh\nexit 1\n' > remote.git/hooks/pre-receive && chmod +x remote.git/hooks/pre-receive; }
       : > pushes
       cd work
       [ "$SCENARIO" = 'nothing changed' ] || echo new > public/data/provider-articles.json
       cat > ../bun.sh <<'BUN'
       bun() {
         [ "$SCENARIO" = 'nothing changed' ] || echo new > data/page-watch/a.txt
+        case "$SCENARIO" in *lock*) touch .git/index.lock ;; esac
         case "$SCENARIO" in 'watch fails'*) return 1 ;; esac
       }
 BUN
