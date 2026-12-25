@@ -277,6 +277,7 @@ test.describe("source status", () => {
   const active = catalog.sources.filter((source) => source.active);
   const failing = active.find((source) => source.sourceKey === "openai-news")!;
   const now = new Date().toISOString();
+  const readAt = "2026-12-25T18:30:00.000Z";
   const receipts = active.map((source) => ({
     source_key: source.sourceKey,
     name: source.name,
@@ -288,12 +289,8 @@ test.describe("source status", () => {
     health: source === failing ? "failing" : "healthy",
   }));
 
-  const serve = (page: Page) => page.route(SUPABASE, (route) => {
-    const path = new URL(route.request().url()).pathname;
-    const headers = { "access-control-allow-origin": "*" };
-    if (path.endsWith("intelligence_source_health_v1")) return route.fulfill({ json: receipts, headers });
-    return route.fulfill({ status: 503, body: "down", headers });
-  });
+  const HEALTH_FILE = "**/data/source-health.json";
+  const serve = (page: Page) => page.route(HEALTH_FILE, (route) => route.fulfill({ json: { read_at: readAt, sources: receipts } }));
 
   test("states each receipt in words and numbers", async ({ page }) => {
     await serve(page);
@@ -301,6 +298,8 @@ test.describe("source status", () => {
     const row = page.locator(`#${failing.sourceKey}`);
     await expect(row).toContainText("Failing");
     await expect(row.locator("dd").last()).toHaveText("5");
+    // The time the status was read from the sources' records, not the time this page loaded.
+    await expect(page.getByText("Read Dec 25, 18:30 UTC")).toBeVisible();
     const records = row.locator("dt").filter({ hasText: /^Records$/ }).locator("..").locator("dd");
     await expect(records).toHaveText(/^\d[\d,]*$/);
     await expect(row).toContainText("Dec 8, 2026");
@@ -312,6 +311,7 @@ test.describe("source status", () => {
   });
 
   test("an outage says so, keeps the list and can be retried", async ({ page }) => {
+    await page.route(HEALTH_FILE, (route) => route.fulfill({ status: 404, body: "missing" }));
     await page.goto("/sources/");
     await expect(page.getByText("Live status is unavailable. The list of sources below is still current.")).toBeVisible();
     await expect(page.locator(".status-row")).toHaveCount(active.length);
@@ -319,6 +319,29 @@ test.describe("source status", () => {
     await serve(page);
     await page.getByRole("button", { name: "Try again" }).click();
     await expect(page.locator(`#${failing.sourceKey}`)).toContainText("Failing");
+  });
+
+  test("an old file turns healthy sources into delayed ones", async ({ page }) => {
+    const old = new Date(Date.now() - 13 * 60 * 60 * 1000).toISOString();
+    await page.route(HEALTH_FILE, (route) => route.fulfill({
+      json: { read_at: old, sources: receipts.map((receipt) => ({ ...receipt, last_checked_at: old, last_success_at: old, consecutive_failures: 0, health: "healthy" })) },
+    }));
+    await page.goto("/sources/");
+    await expect(page.locator(".status-row", { hasText: "Delayed" })).toHaveCount(active.length);
+    await expect(page.locator(".status-row", { hasText: "Checked recently" })).toHaveCount(0);
+  });
+
+  test("the published file has every source, and no page asks the database for it", async ({ page, request }) => {
+    const response = await request.get("/data/source-health.json");
+    expect(response.headers()["cache-control"]).toBe("public, max-age=300, must-revalidate");
+    const file = await response.json();
+    expect(new Set(file.sources.map((source: { source_key: string }) => source.source_key)))
+      .toEqual(new Set(catalog.sources.map((source) => source.sourceKey)));
+    const asked: string[] = [];
+    page.on("request", (sent) => { if (sent.url().includes("source_health")) asked.push(sent.url()); });
+    await page.goto(ARTICLE);
+    await expect(page.getByText("Last checked", { exact: true })).toBeVisible();
+    expect(asked).toEqual([]);
   });
 
   test("is linked from the home figure and the footer", async ({ page }) => {

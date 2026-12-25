@@ -1,8 +1,13 @@
 import { describe, expect, test } from 'bun:test';
+import { mkdtemp, readFile, rm } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
 import {
   collectLegacyArticles,
   collectRouteAliases,
+  collectSourceHealth,
   exportLegacyArticles,
+  writeSourceHealth,
 } from './export-cache.mjs';
 import deepMindSourceUrls from '../../src/data/deepmind-source-urls.json';
 import titleCorrections from '../../src/data/title-corrections.json';
@@ -145,4 +150,27 @@ test('exports the verified title with its stored value and preserves later title
   expect((await collectLegacyArticles({ client }))[0]).toMatchObject({ title, stored_title: recorded });
   row.title = 'A different title';
   expect((await collectLegacyArticles({ client }))[0]).not.toHaveProperty('stored_title');
+});
+
+test('source health is saved with its read time, for inactive sources too, and never as an empty file', async () => {
+  const queries = [];
+  const row = { source_key: 'example-news', active: false, health: 'inactive' };
+  const health = await collectSourceHealth({
+    client: { async selectRows(table, query) { queries.push([table, query]); return [row]; } },
+    now: () => new Date('2026-12-25T18:30:00Z'),
+  });
+  expect(health).toEqual({ read_at: '2026-12-25T18:30:00.000Z', sources: [row] });
+  expect(queries).toHaveLength(1);
+  expect(queries[0][0]).toBe('intelligence_source_health_v1');
+  expect(queries[0][1]).not.toHaveProperty('active');
+
+  const root = await mkdtemp(join(tmpdir(), 'source-health-'));
+  try {
+    const path = join(root, 'source-health.json');
+    await writeSourceHealth(health, path);
+    await expect(writeSourceHealth({ ...health, sources: [] }, path)).rejects.toThrow('refusing to replace source health');
+    expect(JSON.parse(await readFile(path, 'utf8'))).toEqual(health);
+  } finally {
+    await rm(root, { recursive: true, force: true });
+  }
 });

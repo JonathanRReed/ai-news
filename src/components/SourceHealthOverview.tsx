@@ -1,10 +1,9 @@
 /* global AbortController */
 import React, { useEffect, useMemo, useState } from "react";
 import { displayedSourceHealth, type SourceHealthState } from "../lib/source-health.js";
-import { supabaseConfigured } from "../lib/supabaseClient.js";
 import { fetchSourceHealth } from "../lib/fetchSourceHealth.js";
 
-type HealthRow = { health: SourceHealthState; last_checked_at: string | null; last_success_at: string | null };
+type HealthRow = { active: boolean; health: SourceHealthState; last_checked_at: string | null; last_success_at: string | null };
 const HEALTH_STATES = new Set(["healthy", "stale", "failing", "pending", "inactive"]);
 
 function validDate(value: unknown): value is string | null {
@@ -14,26 +13,20 @@ function validDate(value: unknown): value is string | null {
 function isHealthRow(value: unknown): value is HealthRow {
   if (!value || typeof value !== "object") return false;
   const row = value as Record<string, unknown>;
-  return typeof row.health === "string" && HEALTH_STATES.has(row.health) && validDate(row.last_checked_at) && validDate(row.last_success_at);
+  return typeof row.active === "boolean" && typeof row.health === "string" && HEALTH_STATES.has(row.health) && validDate(row.last_checked_at) && validDate(row.last_success_at);
 }
 
 export default function SourceHealthOverview({ registryActive }: { registryActive: number }) {
   const [rows, setRows] = useState<HealthRow[] | null>(null);
 
   useEffect(() => {
-    if (!supabaseConfigured) return;
     const controller = new AbortController();
-    const params = new URLSearchParams({
-      select: "health,last_checked_at,last_success_at",
-      active: "eq.true",
-      limit: "200",
-    });
-    fetchSourceHealth(params, controller.signal)
-      .then((payload) => {
-        if (!Array.isArray(payload) || payload.length === 0 || !payload.every(isHealthRow)) {
-          return;
-        }
-        setRows(payload.map(row => ({ ...row, health: displayedSourceHealth(row.health, row.last_success_at) })));
+    fetchSourceHealth(controller.signal)
+      .then(({ sources }) => {
+        if (!sources.every(isHealthRow)) return;
+        const active = sources.filter((row) => row.active);
+        if (active.length === 0) return;
+        setRows(active.map(row => ({ ...row, health: displayedSourceHealth(row.health, row.last_success_at) })));
       })
       .catch(() => {
         // An outage leaves the registry count on its own; nothing is guessed.

@@ -74,10 +74,11 @@ jobs:
       - name: Commit refreshed cache
         id: cache
         run: |
-          if [[ -n "$(git status --porcelain public/data/provider-articles.json public/data/route-aliases.json)" ]]; then
+          files=(public/data/provider-articles.json public/data/route-aliases.json public/data/source-health.json)
+          if [[ -n "$(git status --porcelain "${files[@]}")" ]]; then
             git config user.name "github-actions[bot]"
             git config user.email "github-actions[bot]@users.noreply.github.com"
-            git add public/data/provider-articles.json public/data/route-aliases.json
+            git add "${files[@]}"
             git commit -m "chore: refresh intelligence cache"
           else
             echo "No intelligence cache changes."
