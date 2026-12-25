@@ -10,6 +10,8 @@ import {
 const MAX_BATCH_SIZE = 250;
 const REQUEST_TIMEOUT_MS = 15_000;
 const RETRY_DELAYS_MS = [1_000, 4_000];
+// Shared by the whole run: at worst about 2.5 minutes, so a database outage cannot use up the 15 minutes the job has.
+const MAX_RETRIES_PER_CLIENT = 8;
 const MAX_RESPONSE_BYTES = 16 * 1024 * 1024;
 const IDENTIFIER_PATTERN = /^[a-z][a-z0-9_]*$/;
 
@@ -82,6 +84,8 @@ export function createAdminClient({
     'content-type': 'application/json',
   };
 
+  let retriesLeft = MAX_RETRIES_PER_CLIENT;
+
   async function requestOnce(path, options) {
     const target = new URL(path, baseUrl);
     const signal = globalThis.AbortSignal.timeout(requestTimeoutMs);
@@ -119,7 +123,9 @@ export function createAdminClient({
       try {
         return await requestOnce(path, options);
       } catch (error) {
-        if (options.repeatable === false || !(error instanceof TransientError) || attempt >= retryDelaysMs.length) throw error;
+        const mayRepeat = options.repeatable !== false && error instanceof TransientError;
+        if (!mayRepeat || attempt >= retryDelaysMs.length || retriesLeft <= 0) throw error;
+        retriesLeft -= 1;
         await delay(retryDelaysMs[attempt]);
       }
     }

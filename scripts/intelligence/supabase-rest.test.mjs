@@ -40,6 +40,8 @@ describe('createAdminClient', () => {
     expect(await attempts([lost, ok], patch)).toEqual({ calls: 2, failed: false });
     expect(await attempts([lost, status(503), ok], patch)).toEqual({ calls: 3, failed: false });
     expect(await attempts([lost], patch)).toEqual({ calls: 3, failed: true });
+    expect(await attempts([status(408), ok], patch)).toEqual({ calls: 2, failed: false });
+    expect(await attempts([status(429), ok], patch)).toEqual({ calls: 2, failed: false });
     expect(await attempts([status(409), ok], patch)).toEqual({ calls: 1, failed: true });
     expect(await attempts([lost, ok], (client) => client.upsertRows('events', [{ id: '1' }]))).toEqual({ calls: 2, failed: false });
     expect(await attempts([lost, ok], (client) => client.selectRows('sources'))).toEqual({ calls: 2, failed: false });
@@ -47,6 +49,27 @@ describe('createAdminClient', () => {
     expect(await attempts([lost, ok], (client) => client.rpc('finish_intelligence_ingestion', {}, { repeatable: true })))
       .toEqual({ calls: 2, failed: false });
   });
+
+  test('repeats without being asked to, and stops when the whole database is down', async () => {
+    let calls = 0;
+    let down = false;
+    const client = (options) => createAdminClient({
+      url: 'https://example.supabase.co',
+      serviceRoleKey,
+      fetchImpl: async () => new Response(null, { status: calls++ === 0 || down ? 503 : 204 }),
+      ...options,
+    });
+    const patch = (target) => target.patchRows('sources', { id: 'eq.1' }, { etag: null });
+
+    await patch(client());
+    expect(calls).toBe(2);
+
+    down = true;
+    calls = 0;
+    const offline = client({ retryDelaysMs: [0, 0] });
+    for (let source = 0; source < 66; source++) await expect(patch(offline)).rejects.toThrow('HTTP 503');
+    expect(calls).toBe(66 + 8);
+  }, 3_000);
 
   test('batches upserts and sends the service credential only in headers', async () => {
     const calls = [];
