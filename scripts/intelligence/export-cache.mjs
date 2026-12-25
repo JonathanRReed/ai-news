@@ -8,6 +8,13 @@ import { sources as defaultSources } from '../../config/intelligence-sources.mjs
 import { admittedHttpsUrl } from './source-policy.mjs';
 import deepMindSourceUrls from '../../src/data/deepmind-source-urls.json';
 
+const FEED_FIELDS = 'id,legacy_id,entity_name,title,canonical_url,published_at,excerpt,source_key,source_url,source_type,item_type';
+const CONTENT_BATCH_SIZE = 100;
+// The first scheduled run of the day starts before this hour (UTC) and reads every text again.
+const FULL_READ_BEFORE_HOUR = 6;
+// With this many new or changed rows, reading everything is simpler and costs about the same.
+const MAX_CONTENT_READS = 1_000;
+
 const verifiedDeepMindUrls = new Map(deepMindSourceUrls.map(({ id, from, to }) => [id, { from, to }]));
 
 function toLegacyArticle(row, sourceByKey) {
@@ -44,23 +51,29 @@ export async function* exportLegacyArticles({
   pageSize = 250,
   manifestSources = defaultSources,
 }) {
+  const sourceByKey = new Map(manifestSources.map((source) => [source.sourceKey, source]));
+  for await (const rows of feedPages({ client, pageSize, fields: `${FEED_FIELDS},content` })) {
+    yield rows.map((row) => toLegacyArticle(row, sourceByKey));
+  }
+}
+
+async function* feedPages({ client, pageSize, fields }) {
   if (!Number.isInteger(pageSize) || pageSize < 1 || pageSize > 1000) {
     throw new Error('pageSize must be an integer between 1 and 1000');
   }
   let cursor = null;
   const seenCursors = new Set();
-  const sourceByKey = new Map(manifestSources.map((source) => [source.sourceKey, source]));
 
   while (true) {
     const query = {
-      select: 'id,legacy_id,entity_name,title,canonical_url,published_at,excerpt,content,source_key,source_url,source_type,item_type',
+      select: fields,
       order: 'published_at.desc,id.desc',
       limit: pageSize,
     };
     if (cursor) query.or = cursorFilter(cursor);
     const rows = await client.selectRows('intelligence_feed_v1', query);
     if (!rows.length) return;
-    yield rows.map((row) => toLegacyArticle(row, sourceByKey));
+    yield rows;
     if (rows.length < pageSize) return;
     cursor = rows.at(-1);
     const cursorKey = `${cursor.published_at}:${cursor.id}`;
@@ -72,6 +85,47 @@ export async function* exportLegacyArticles({
 export async function collectLegacyArticles(options) {
   const articles = [];
   for await (const page of exportLegacyArticles(options)) articles.push(...page);
+  return articles;
+}
+
+// Only a scheduled run may take the lighter way. A run started by hand reads every text, so
+// starting one, or running the export after a backfill, always gives the stored state.
+export async function collectArticles({ event, now, previousArticles, ...options }) {
+  const light = event === 'schedule' && new Date(now).getUTCHours() >= FULL_READ_BEFORE_HOUR;
+  return light ? collectChangedArticles({ ...options, previousArticles }) : collectLegacyArticles(options);
+}
+
+function sameExceptContent(left, right) {
+  return JSON.stringify({ ...left, content: '' }) === JSON.stringify({ ...right, content: '' });
+}
+
+// Gives the same list as collectLegacyArticles, but takes the text of unchanged stories from the last
+// export. Text is most of the download. It cannot see a stored text that changed while every other
+// field stayed the same. Ingest never updates a stored text; a backfill or an edit by hand can.
+// The next full read picks that up.
+async function collectChangedArticles({ client, previousArticles, pageSize = 1000, manifestSources = defaultSources }) {
+  const previousById = new Map(previousArticles.map((article) => [article.id, article]));
+  const sourceByKey = new Map(manifestSources.map((source) => [source.sourceKey, source]));
+  const articles = [];
+  const unread = new Map();
+  for await (const rows of feedPages({ client, pageSize, fields: FEED_FIELDS })) {
+    for (const row of rows) {
+      const article = toLegacyArticle(row, sourceByKey);
+      const previous = previousById.get(article.id);
+      if (previous && sameExceptContent(previous, article)) article.content = previous.content;
+      else unread.set(row.id, article);
+      articles.push(article);
+    }
+  }
+  if (unread.size > MAX_CONTENT_READS) return collectLegacyArticles({ client, manifestSources });
+
+  const ids = [...unread.keys()];
+  for (let start = 0; start < ids.length; start += CONTENT_BATCH_SIZE) {
+    const batch = ids.slice(start, start + CONTENT_BATCH_SIZE);
+    const rows = await client.selectRows('intelligence_feed_v1', { select: 'id,content', id: `in.(${batch.join(',')})` });
+    if (rows.length !== batch.length) throw new Error('a story changed while its text was read');
+    for (const { id, content } of rows) unread.get(id).content = content || '';
+  }
   return articles;
 }
 
@@ -161,7 +215,7 @@ if (import.meta.main) {
   });
   const previousArticles = JSON.parse(await readFile('public/data/provider-articles.json', 'utf8'));
   const [articles, aliases, sourceHealth] = await Promise.all([
-    collectLegacyArticles({ client }),
+    collectArticles({ client, previousArticles, event: globalThis.process.env.GITHUB_EVENT_NAME, now: Date.now() }),
     collectRouteAliases({ client }),
     collectSourceHealth({ client }),
   ]);

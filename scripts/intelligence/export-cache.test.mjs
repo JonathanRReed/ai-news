@@ -1,5 +1,6 @@
 import { describe, expect, test } from 'bun:test';
 import {
+  collectArticles,
   collectLegacyArticles,
   collectRouteAliases,
   collectSourceHealth,
@@ -146,6 +147,94 @@ test('exports the verified title with its stored value and preserves later title
   expect((await collectLegacyArticles({ client }))[0]).toMatchObject({ title, stored_title: recorded });
   row.title = 'A different title';
   expect((await collectLegacyArticles({ client }))[0]).not.toHaveProperty('stored_title');
+});
+
+describe('collectArticles', () => {
+  // Answers like the database view: chosen fields only, by page or by id.
+  function viewClient(stored) {
+    const reads = [];
+    const pick = (row, select) => Object.fromEntries(select.split(',').map((field) => [field, row[field] ?? null]));
+    return {
+      reads,
+      async selectRows(_view, { select, limit, or, id }) {
+        reads.push(id ? id.slice(4, -1).split(',') : select.includes('content') ? 'full page' : 'light page');
+        if (id) return stored.filter((row) => id.includes(row.id)).map((row) => pick(row, select));
+        const start = or ? stored.findIndex((row) => or.includes(`id.lt.${row.id}`)) + 1 : 0;
+        return stored.slice(start, start + limit).map((row) => pick(row, select));
+      },
+    };
+  }
+  const before = rows.map((row, index) => ({ ...row, content: `Text ${index}` }));
+  const full = (stored) => collectLegacyArticles({ client: viewClient(stored), manifestSources });
+  const light = async (stored, previousArticles, pageSize = 2, run = { event: 'schedule', now: '2026-12-26T06:29:00Z' }) => {
+    const client = viewClient(stored);
+    const articles = await collectArticles({ client, previousArticles, pageSize, manifestSources, ...run });
+    return { articles: JSON.stringify(articles), reads: client.reads };
+  };
+
+  test('reads no text when nothing changed', async () => {
+    const result = await light(before, await full(before));
+    expect(result.articles).toBe(JSON.stringify(await full(before)));
+    expect(result.reads).toEqual(['light page', 'light page']);
+  });
+
+  const changedId = before[1].id;
+  test.each([
+    ['title', 'Edited title'],
+    ['excerpt', 'Edited summary'],
+    ['canonical_url', 'https://example.com/moved'],
+    ['published_at', '2026-08-30T10:30:00.000Z'],
+    ['entity_name', 'Renamed Lab'],
+    ['source_url', 'https://example.com/other.xml'],
+    ['source_type', 'web'],
+    ['item_type', 'research'],
+  ])('gives the full export again when %s changes', async (field, value) => {
+    const after = before.map((row) => (row.id === changedId ? { ...row, [field]: value, content: 'Edited text' } : row));
+    const result = await light(after, await full(before));
+    expect(result.articles).toBe(JSON.stringify(await full(after)));
+    expect(result.reads.at(-1)).toEqual([changedId]);
+  });
+
+  test('follows new and removed stories, and a correction that changes the exported form', async () => {
+    const previous = await full(before.slice(1));
+    previous[1].title = 'What an older correction file made of it';
+    const after = [before[0], before[2]];
+    const result = await light(after, previous);
+    expect(result.articles).toBe(JSON.stringify(await full(after)));
+    expect(result.reads.at(-1)).toEqual([before[0].id, before[2].id]);
+  });
+
+  test.each([
+    [250, ['light page', 100, 100, 50]],
+    [1_001, ['light page', 'light page', ...Array(5).fill('full page')]],
+  ])('reads every text of %d new stories', async (count, reads) => {
+    const many = Array.from({ length: count }, (_, index) => ({
+      ...before[0], id: `row-${String(index).padStart(4, '0')}`, legacy_id: null, canonical_url: `https://example.com/${index}`, content: index ? `Text ${index}` : null,
+    }));
+    const result = await light(many, [], 1_000);
+    expect(result.articles).toBe(JSON.stringify(await full(many)));
+    expect(result.reads.map((read) => (Array.isArray(read) ? read.length : read))).toEqual(reads);
+  });
+
+  test.each([
+    ['schedule', '06:29', 'Text 1'],
+    ['schedule', '18:22', 'Text 1'],
+    ['schedule', '00:37', 'Edited text'],
+    ['schedule', '05:59', 'Edited text'],
+    ['workflow_dispatch', '14:42', 'Edited text'],
+    [undefined, '14:42', 'Edited text'],
+  ])('when only the text was edited, a run by %s at %s exports: %s', async (event, time, text) => {
+    const after = before.map((row) => (row.id === changedId ? { ...row, content: 'Edited text' } : row));
+    const { articles } = await light(after, await full(before), 2, { event, now: `2026-12-26T${time}:00Z` });
+    expect(JSON.parse(articles).find(({ id }) => id === changedId).content).toBe(text);
+  });
+
+  test('stops when a story disappears between the two reads', async () => {
+    const client = viewClient(before);
+    const { selectRows } = client;
+    client.selectRows = async (view, query) => (query.id ? [] : selectRows(view, query));
+    await expect(collectArticles({ client, previousArticles: [], manifestSources, event: 'schedule', now: '2026-12-26T06:29:00Z' })).rejects.toThrow('a story changed');
+  });
 });
 
 test('source health comes with its read time, for inactive sources too, and never empty', async () => {
