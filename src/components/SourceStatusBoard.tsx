@@ -3,7 +3,6 @@ import React, { useCallback, useEffect, useState } from "react";
 import { isSourceHealth, statusLabel, type SourceHealth } from "./SourceHealthReceipt.js";
 import { fetchSourceHealth } from "../lib/fetchSourceHealth.js";
 import { displayedSourceHealth, newestItemDate, receiptStatus, type ReceiptStatus } from "../lib/source-health.js";
-import { supabaseConfigured } from "../lib/supabaseClient.js";
 
 export interface BoardSource {
   sourceKey: string;
@@ -17,7 +16,7 @@ export interface BoardSource {
 type Receipts =
   | { state: "loading" }
   | { state: "unavailable" }
-  | { state: "live"; rows: Map<string, SourceHealth & { status: ReceiptStatus }>; loadedAt: number };
+  | { state: "live"; rows: Map<string, SourceHealth & { status: ReceiptStatus }>; readAt: string };
 
 const NOT_LOADED = "Not loaded";
 
@@ -34,24 +33,19 @@ function tone(status: ReceiptStatus): "ok" | "warn" | "bad" {
 }
 
 export default function SourceStatusBoard({ sources }: { sources: BoardSource[] }) {
-  const [receipts, setReceipts] = useState<Receipts>({ state: supabaseConfigured ? "loading" : "unavailable" });
+  const [receipts, setReceipts] = useState<Receipts>({ state: "loading" });
   const [attempt, setAttempt] = useState(0);
 
   useEffect(() => {
-    if (!supabaseConfigured) return;
     const controller = new AbortController();
-    const params = new URLSearchParams({
-      select: "source_key,name,active,last_checked_at,last_success_at,last_item_at,consecutive_failures,health",
-      active: "eq.true",
-      limit: "200",
-    });
-    fetchSourceHealth(params, controller.signal)
-      .then((payload) => {
-        if (!Array.isArray(payload) || !payload.length || !payload.every(isSourceHealth)) throw new Error("invalid receipts");
+    fetchSourceHealth(controller.signal, { fresh: attempt > 0 })
+      .then(({ read_at: readAt, sources: found }) => {
+        const rows = found.filter(isSourceHealth);
+        if (!rows.length) throw new Error("invalid receipts");
         setReceipts({
           state: "live",
-          loadedAt: Date.now(),
-          rows: new Map(payload.map((row) => [row.source_key, {
+          readAt,
+          rows: new Map(rows.filter((row) => row.active).map((row) => [row.source_key, {
             ...row,
             status: receiptStatus(displayedSourceHealth(row.health, row.last_success_at), row.consecutive_failures),
           }])),
@@ -99,12 +93,12 @@ export default function SourceStatusBoard({ sources }: { sources: BoardSource[] 
             </>
           )}
         </p>
-        {!waiting && supabaseConfigured && (
+        {!waiting && (
           <button type="button" className="feed-notice-action focus-industrial" onClick={reload}>
             {live ? "Reload status" : "Try again"}
           </button>
         )}
-        {live && <span className="font-mono text-xs text-text-2">Read {utcTime(new Date(live.loadedAt).toISOString())} UTC</span>}
+        {live && <span className="font-mono text-xs text-text-2">Read {utcTime(live.readAt)} UTC</span>}
       </div>
 
       <div className="status-ledger">

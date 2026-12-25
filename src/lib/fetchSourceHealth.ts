@@ -1,23 +1,30 @@
 /* global AbortController, AbortSignal */
-import { SUPABASE_REST_HEADERS, SUPABASE_URL } from './supabaseClient.js';
+const SOURCE_HEALTH_PATH = '/data/source-health.json';
 
-export function fetchSourceHealth(params: URLSearchParams, signal: AbortSignal, timeoutMs = 8000): Promise<unknown> {
-  return readPublic(`intelligence_source_health_v1?${params}`, signal, timeoutMs);
+type SourceHealthFile = { read_at: string; sources: unknown[] };
+
+function isSourceHealthFile(value: unknown): value is SourceHealthFile {
+  if (!value || typeof value !== 'object') return false;
+  const file = value as Record<string, unknown>;
+  return typeof file.read_at === 'string' && Number.isFinite(Date.parse(file.read_at)) && Array.isArray(file.sources);
 }
 
-async function readPublic(path: string, signal: AbortSignal, timeoutMs: number): Promise<unknown> {
+// The feed job writes this file after every run. `fresh` asks past the browser's copy.
+export async function fetchSourceHealth(signal: AbortSignal, { fresh = false, timeoutMs = 8000 } = {}): Promise<SourceHealthFile> {
   const controller = new AbortController();
   const abort = () => controller.abort();
   if (signal.aborted) controller.abort();
   else signal.addEventListener('abort', abort, { once: true });
   const timer = setTimeout(abort, timeoutMs);
   try {
-    const response = await fetch(`${SUPABASE_URL}/rest/v1/${path}`, {
-      headers: SUPABASE_REST_HEADERS,
+    const response = await fetch(SOURCE_HEALTH_PATH, {
+      cache: fresh ? 'no-cache' : 'default',
       signal: controller.signal,
     });
     if (!response.ok) throw new Error(`Source health responded ${response.status}`);
-    return await response.json();
+    const file: unknown = await response.json();
+    if (!isSourceHealthFile(file)) throw new Error('Source health file has an invalid shape');
+    return file;
   } finally {
     clearTimeout(timer);
     signal.removeEventListener('abort', abort);

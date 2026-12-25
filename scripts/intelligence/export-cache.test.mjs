@@ -2,6 +2,7 @@ import { describe, expect, test } from 'bun:test';
 import {
   collectLegacyArticles,
   collectRouteAliases,
+  collectSourceHealth,
   exportLegacyArticles,
 } from './export-cache.mjs';
 import deepMindSourceUrls from '../../src/data/deepmind-source-urls.json';
@@ -145,4 +146,21 @@ test('exports the verified title with its stored value and preserves later title
   expect((await collectLegacyArticles({ client }))[0]).toMatchObject({ title, stored_title: recorded });
   row.title = 'A different title';
   expect((await collectLegacyArticles({ client }))[0]).not.toHaveProperty('stored_title');
+});
+
+test('source health comes with its read time, for inactive sources too, and never empty', async () => {
+  const queries = [];
+  const row = { source_key: 'example-news', active: false, health: 'inactive' };
+  const read = (rows) => collectSourceHealth({
+    client: { async selectRows(table, query) { queries.push([table, query]); return rows; } },
+    now: () => new Date('2026-12-25T18:30:00Z'),
+  });
+  expect(await read([row])).toEqual({ read_at: '2026-12-25T18:30:00.000Z', sources: [row] });
+  // Every field here is public, and the pages need all of them. No filter: inactive sources have a status too.
+  expect(queries).toEqual([['intelligence_source_health_v1', {
+    select: 'source_key,name,active,last_checked_at,last_success_at,last_item_at,consecutive_failures,health',
+    order: 'source_key.asc',
+    limit: 1000,
+  }]]);
+  await expect(read([])).rejects.toThrow('refusing to replace source health');
 });

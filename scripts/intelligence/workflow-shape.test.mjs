@@ -243,7 +243,7 @@ test.each([
       git init -q --bare -b main remote.git
       git clone -q remote.git other 2>/dev/null
       (cd other && git checkout -q -b main && mkdir -p public/data data/page-watch src/data
-        echo old | tee public/data/provider-articles.json public/data/route-aliases.json data/page-watch/a.txt src/data/page-changes.json > /dev/null
+        echo old | tee public/data/provider-articles.json public/data/route-aliases.json public/data/source-health.json data/page-watch/a.txt src/data/page-changes.json > /dev/null
         git add -A && git commit -q -m start && git push -q origin main)
       git clone -q remote.git work
       printf '#!/bin/sh\necho push >> "$PWD/../pushes"\n' > remote.git/hooks/post-receive && chmod +x remote.git/hooks/post-receive
@@ -255,7 +255,7 @@ test.each([
       [ "$SCENARIO" != 'remote refuses' ] || { printf '#!/bin/sh\nexit 1\n' > remote.git/hooks/pre-receive && chmod +x remote.git/hooks/pre-receive; }
       : > pushes
       cd work
-      [ "$SCENARIO" = 'nothing changed' ] || echo new > public/data/provider-articles.json
+      [ "$SCENARIO" = 'nothing changed' ] || echo new | tee public/data/provider-articles.json public/data/source-health.json > /dev/null
       cat > ../bun.sh <<'BUN'
       bun() {
         [ "$SCENARIO" = 'nothing changed' ] || echo new > data/page-watch/a.txt
@@ -264,6 +264,7 @@ test.each([
       }
 BUN
       bash -e -c "$CACHE" > /dev/null
+      git status --porcelain public/data >&2
       watch=0; bash -e -c "$(cat ../bun.sh)
 $WATCH" > /dev/null || watch=$?
       publish=0; bash -e -c "$PUBLISH" > /dev/null 2>&1 || publish=$?

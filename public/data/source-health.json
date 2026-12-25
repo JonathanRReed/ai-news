@@ -1,0 +1,785 @@
+{
+  "read_at": "2026-12-25T21:46:36.509Z",
+  "sources": [
+    {
+      "source_key": "ai21-sitemap",
+      "name": "AI21 News",
+      "active": true,
+      "last_checked_at": "2026-12-25T21:15:37.528+00:00",
+      "last_success_at": "2026-12-25T21:15:37.528+00:00",
+      "last_item_at": "2026-12-22T09:05:23+00:00",
+      "consecutive_failures": 0,
+      "health": "healthy"
+    },
+    {
+      "source_key": "ai2-blog",
+      "name": "Ai2 Blog",
+      "active": true,
+      "last_checked_at": "2026-12-25T21:15:37.528+00:00",
+      "last_success_at": "2026-12-25T21:15:37.528+00:00",
+      "last_item_at": "2026-12-17T08:00:00+00:00",
+      "consecutive_failures": 0,
+      "health": "healthy"
+    },
+    {
+      "source_key": "aider-releases",
+      "name": "Aider Releases",
+      "active": true,
+      "last_checked_at": "2026-12-25T21:15:37.528+00:00",
+      "last_success_at": "2026-12-25T21:15:37.528+00:00",
+      "last_item_at": "2026-02-12T00:42:25+00:00",
+      "consecutive_failures": 0,
+      "health": "healthy"
+    },
+    {
+      "source_key": "amazon-science",
+      "name": "Amazon Science",
+      "active": true,
+      "last_checked_at": "2026-12-25T21:15:37.528+00:00",
+      "last_success_at": "2026-12-25T21:15:37.528+00:00",
+      "last_item_at": "2026-12-21T19:08:37+00:00",
+      "consecutive_failures": 0,
+      "health": "healthy"
+    },
+    {
+      "source_key": "anthropic-community-archive",
+      "name": "Anthropic Community Feed Archive",
+      "active": false,
+      "last_checked_at": null,
+      "last_success_at": null,
+      "last_item_at": null,
+      "consecutive_failures": 0,
+      "health": "inactive"
+    },
+    {
+      "source_key": "anthropic-launch-pages",
+      "name": "Anthropic Launch Pages",
+      "active": true,
+      "last_checked_at": "2026-12-25T21:15:37.528+00:00",
+      "last_success_at": "2026-12-25T21:15:37.528+00:00",
+      "last_item_at": "2026-12-21T00:00:00+00:00",
+      "consecutive_failures": 0,
+      "health": "healthy"
+    },
+    {
+      "source_key": "anthropic-sitemap",
+      "name": "Anthropic News and Research",
+      "active": true,
+      "last_checked_at": "2026-12-25T21:15:37.528+00:00",
+      "last_success_at": "2026-12-25T21:15:37.528+00:00",
+      "last_item_at": "2026-12-23T00:00:00+00:00",
+      "consecutive_failures": 0,
+      "health": "healthy"
+    },
+    {
+      "source_key": "apple-ml-research",
+      "name": "Apple Machine Learning Research",
+      "active": true,
+      "last_checked_at": "2026-12-25T21:15:37.528+00:00",
+      "last_success_at": "2026-12-25T21:15:37.528+00:00",
+      "last_item_at": "2026-12-22T00:00:00+00:00",
+      "consecutive_failures": 0,
+      "health": "healthy"
+    },
+    {
+      "source_key": "aws-machine-learning",
+      "name": "AWS Machine Learning Blog",
+      "active": true,
+      "last_checked_at": "2026-12-25T21:15:37.528+00:00",
+      "last_success_at": "2026-12-25T21:15:37.528+00:00",
+      "last_item_at": "2026-12-24T01:38:04+00:00",
+      "consecutive_failures": 0,
+      "health": "healthy"
+    },
+    {
+      "source_key": "baidu-ernie-releases",
+      "name": "Baidu ERNIE Releases",
+      "active": true,
+      "last_checked_at": "2026-12-25T21:15:37.528+00:00",
+      "last_success_at": "2026-12-25T21:15:37.528+00:00",
+      "last_item_at": "2025-06-30T01:15:24+00:00",
+      "consecutive_failures": 0,
+      "health": "healthy"
+    },
+    {
+      "source_key": "black-forest-labs-blog",
+      "name": "Black Forest Labs FLUX Posts",
+      "active": true,
+      "last_checked_at": "2026-12-25T21:15:37.528+00:00",
+      "last_success_at": "2026-12-25T21:15:37.528+00:00",
+      "last_item_at": "2026-12-09T00:00:00+00:00",
+      "consecutive_failures": 0,
+      "health": "healthy"
+    },
+    {
+      "source_key": "character-ai-blog",
+      "name": "Character.AI Blog",
+      "active": true,
+      "last_checked_at": "2026-12-25T21:15:37.528+00:00",
+      "last_success_at": "2026-12-25T21:15:37.528+00:00",
+      "last_item_at": "2026-12-22T23:21:46+00:00",
+      "consecutive_failures": 0,
+      "health": "healthy"
+    },
+    {
+      "source_key": "claude-code-releases",
+      "name": "Claude Code Releases",
+      "active": true,
+      "last_checked_at": "2026-12-25T21:15:37.528+00:00",
+      "last_success_at": "2026-12-25T21:15:37.528+00:00",
+      "last_item_at": "2026-12-24T03:55:01+00:00",
+      "consecutive_failures": 0,
+      "health": "healthy"
+    },
+    {
+      "source_key": "cline-releases",
+      "name": "Cline Releases",
+      "active": true,
+      "last_checked_at": "2026-12-25T21:15:37.528+00:00",
+      "last_success_at": "2026-12-25T21:15:37.528+00:00",
+      "last_item_at": "2026-12-16T20:55:46+00:00",
+      "consecutive_failures": 0,
+      "health": "healthy"
+    },
+    {
+      "source_key": "codex-cli-releases",
+      "name": "Codex CLI Releases",
+      "active": true,
+      "last_checked_at": "2026-12-25T21:15:37.528+00:00",
+      "last_success_at": "2026-12-25T21:15:37.528+00:00",
+      "last_item_at": "2026-12-25T04:38:52+00:00",
+      "consecutive_failures": 0,
+      "health": "healthy"
+    },
+    {
+      "source_key": "cognition-blog",
+      "name": "Cognition Blog",
+      "active": true,
+      "last_checked_at": "2026-12-25T21:15:37.528+00:00",
+      "last_success_at": "2026-12-25T21:15:37.528+00:00",
+      "last_item_at": "2026-12-16T17:00:00+00:00",
+      "consecutive_failures": 0,
+      "health": "healthy"
+    },
+    {
+      "source_key": "cohere-sitemap",
+      "name": "Cohere Blog",
+      "active": true,
+      "last_checked_at": "2026-12-25T21:15:37.528+00:00",
+      "last_success_at": "2026-12-25T21:15:37.528+00:00",
+      "last_item_at": "2026-12-17T18:41:00+00:00",
+      "consecutive_failures": 0,
+      "health": "healthy"
+    },
+    {
+      "source_key": "continue-releases",
+      "name": "Continue Releases",
+      "active": true,
+      "last_checked_at": "2026-12-25T21:15:37.528+00:00",
+      "last_success_at": "2026-12-25T21:15:37.528+00:00",
+      "last_item_at": "2026-06-19T00:24:01+00:00",
+      "consecutive_failures": 0,
+      "health": "healthy"
+    },
+    {
+      "source_key": "cursor-changelog",
+      "name": "Cursor Changelog",
+      "active": true,
+      "last_checked_at": "2026-12-25T21:15:37.528+00:00",
+      "last_success_at": "2026-12-25T21:15:37.528+00:00",
+      "last_item_at": "2026-12-07T00:00:00+00:00",
+      "consecutive_failures": 0,
+      "health": "healthy"
+    },
+    {
+      "source_key": "deepmind-blog",
+      "name": "Google DeepMind Blog",
+      "active": true,
+      "last_checked_at": "2026-12-25T21:15:37.528+00:00",
+      "last_success_at": "2026-12-25T21:15:37.528+00:00",
+      "last_item_at": "2026-12-22T14:02:46+00:00",
+      "consecutive_failures": 0,
+      "health": "healthy"
+    },
+    {
+      "source_key": "deepseek-api-news",
+      "name": "DeepSeek API News",
+      "active": true,
+      "last_checked_at": "2026-12-25T21:15:37.528+00:00",
+      "last_success_at": "2026-12-25T12:25:10.682+00:00",
+      "last_item_at": "2026-12-14T00:00:00+00:00",
+      "consecutive_failures": 2,
+      "health": "healthy"
+    },
+    {
+      "source_key": "deepseek-gemm-releases",
+      "name": "DeepGEMM Releases",
+      "active": true,
+      "last_checked_at": "2026-12-25T21:15:37.528+00:00",
+      "last_success_at": "2026-12-25T21:15:37.528+00:00",
+      "last_item_at": null,
+      "consecutive_failures": 0,
+      "health": "healthy"
+    },
+    {
+      "source_key": "deepseek-v3-releases",
+      "name": "DeepSeek V3 Releases",
+      "active": true,
+      "last_checked_at": "2026-12-25T21:15:37.528+00:00",
+      "last_success_at": "2026-12-25T21:15:37.528+00:00",
+      "last_item_at": null,
+      "consecutive_failures": 0,
+      "health": "healthy"
+    },
+    {
+      "source_key": "elevenlabs-blog",
+      "name": "ElevenLabs Blog",
+      "active": true,
+      "last_checked_at": "2026-12-25T21:15:37.528+00:00",
+      "last_success_at": "2026-12-25T21:15:37.528+00:00",
+      "last_item_at": "2026-12-22T12:00:00+00:00",
+      "consecutive_failures": 0,
+      "health": "healthy"
+    },
+    {
+      "source_key": "gemini-cli-releases",
+      "name": "Gemini CLI Releases",
+      "active": true,
+      "last_checked_at": "2026-12-25T21:15:37.528+00:00",
+      "last_success_at": "2026-12-25T21:15:37.528+00:00",
+      "last_item_at": "2026-12-18T01:11:33+00:00",
+      "consecutive_failures": 0,
+      "health": "healthy"
+    },
+    {
+      "source_key": "github-copilot-changelog",
+      "name": "GitHub Copilot Changelog",
+      "active": true,
+      "last_checked_at": "2026-12-25T21:15:37.528+00:00",
+      "last_success_at": "2026-12-25T21:15:37.528+00:00",
+      "last_item_at": "2026-12-24T19:35:18+00:00",
+      "consecutive_failures": 0,
+      "health": "healthy"
+    },
+    {
+      "source_key": "google-keyword-ai",
+      "name": "Google AI on The Keyword",
+      "active": true,
+      "last_checked_at": "2026-12-25T21:15:37.528+00:00",
+      "last_success_at": "2026-12-25T21:15:37.528+00:00",
+      "last_item_at": "2026-12-21T16:00:00+00:00",
+      "consecutive_failures": 0,
+      "health": "healthy"
+    },
+    {
+      "source_key": "google-research-blog",
+      "name": "Google Research Blog",
+      "active": true,
+      "last_checked_at": "2026-12-25T21:15:37.528+00:00",
+      "last_success_at": "2026-12-25T21:15:37.528+00:00",
+      "last_item_at": "2026-12-23T15:21:10+00:00",
+      "consecutive_failures": 0,
+      "health": "healthy"
+    },
+    {
+      "source_key": "goose-releases",
+      "name": "Goose Releases",
+      "active": true,
+      "last_checked_at": "2026-12-25T21:15:37.528+00:00",
+      "last_success_at": "2026-12-25T21:15:37.528+00:00",
+      "last_item_at": "2026-12-17T18:17:11+00:00",
+      "consecutive_failures": 0,
+      "health": "healthy"
+    },
+    {
+      "source_key": "hermes-agent-releases",
+      "name": "Hermes Agent Releases",
+      "active": true,
+      "last_checked_at": "2026-12-25T21:15:37.528+00:00",
+      "last_success_at": "2026-12-25T21:15:37.528+00:00",
+      "last_item_at": "2026-12-25T07:36:38+00:00",
+      "consecutive_failures": 0,
+      "health": "healthy"
+    },
+    {
+      "source_key": "hugging-face-blog",
+      "name": "Hugging Face Blog",
+      "active": true,
+      "last_checked_at": "2026-12-25T21:15:37.528+00:00",
+      "last_success_at": "2026-12-25T21:15:37.528+00:00",
+      "last_item_at": "2026-12-21T18:12:39+00:00",
+      "consecutive_failures": 0,
+      "health": "healthy"
+    },
+    {
+      "source_key": "ibm-research",
+      "name": "IBM Research",
+      "active": true,
+      "last_checked_at": "2026-12-25T21:15:37.528+00:00",
+      "last_success_at": "2026-12-25T21:15:37.528+00:00",
+      "last_item_at": "2026-12-21T13:00:00+00:00",
+      "consecutive_failures": 0,
+      "health": "healthy"
+    },
+    {
+      "source_key": "langchain-releases",
+      "name": "LangChain Releases",
+      "active": true,
+      "last_checked_at": "2026-12-25T21:15:37.528+00:00",
+      "last_success_at": "2026-12-25T21:15:37.528+00:00",
+      "last_item_at": "2026-12-22T16:07:05+00:00",
+      "consecutive_failures": 0,
+      "health": "healthy"
+    },
+    {
+      "source_key": "langgraph-releases",
+      "name": "LangGraph Releases",
+      "active": true,
+      "last_checked_at": "2026-12-25T21:15:37.528+00:00",
+      "last_success_at": "2026-12-25T21:15:37.528+00:00",
+      "last_item_at": "2026-12-22T18:54:43+00:00",
+      "consecutive_failures": 0,
+      "health": "healthy"
+    },
+    {
+      "source_key": "letta-releases",
+      "name": "Letta Releases",
+      "active": true,
+      "last_checked_at": "2026-12-25T21:15:37.528+00:00",
+      "last_success_at": "2026-12-25T21:15:37.528+00:00",
+      "last_item_at": "2026-05-14T17:14:24+00:00",
+      "consecutive_failures": 0,
+      "health": "healthy"
+    },
+    {
+      "source_key": "liquid-ai-blog",
+      "name": "Liquid AI Blog",
+      "active": true,
+      "last_checked_at": "2026-12-25T21:15:37.528+00:00",
+      "last_success_at": "2026-12-25T21:15:37.528+00:00",
+      "last_item_at": "2026-12-02T00:00:00+00:00",
+      "consecutive_failures": 0,
+      "health": "healthy"
+    },
+    {
+      "source_key": "llamaindex-releases",
+      "name": "LlamaIndex Releases",
+      "active": true,
+      "last_checked_at": "2026-12-25T21:15:37.528+00:00",
+      "last_success_at": "2026-12-25T21:15:37.528+00:00",
+      "last_item_at": "2026-11-13T22:38:15+00:00",
+      "consecutive_failures": 0,
+      "health": "healthy"
+    },
+    {
+      "source_key": "meta-llama-models-releases",
+      "name": "Meta Llama Models Releases",
+      "active": true,
+      "last_checked_at": "2026-12-25T21:15:37.528+00:00",
+      "last_success_at": "2026-12-25T21:15:37.528+00:00",
+      "last_item_at": "2025-04-05T19:02:56+00:00",
+      "consecutive_failures": 0,
+      "health": "healthy"
+    },
+    {
+      "source_key": "meta-research-archive",
+      "name": "Meta Research Feed Archive",
+      "active": false,
+      "last_checked_at": null,
+      "last_success_at": null,
+      "last_item_at": null,
+      "consecutive_failures": 0,
+      "health": "inactive"
+    },
+    {
+      "source_key": "meta-research-sitemap",
+      "name": "Meta AI Research",
+      "active": true,
+      "last_checked_at": "2026-12-25T21:15:37.528+00:00",
+      "last_success_at": "2026-12-25T21:15:37.528+00:00",
+      "last_item_at": "2026-12-18T00:00:00+00:00",
+      "consecutive_failures": 0,
+      "health": "healthy"
+    },
+    {
+      "source_key": "meta-techcrunch-archive",
+      "name": "Meta AI TechCrunch Feed Archive",
+      "active": false,
+      "last_checked_at": null,
+      "last_success_at": null,
+      "last_item_at": null,
+      "consecutive_failures": 0,
+      "health": "inactive"
+    },
+    {
+      "source_key": "microsoft-ai-announcements",
+      "name": "Microsoft AI Announcements",
+      "active": true,
+      "last_checked_at": "2026-12-25T21:15:37.528+00:00",
+      "last_success_at": "2026-12-25T21:15:37.528+00:00",
+      "last_item_at": "2026-11-17T18:16:05+00:00",
+      "consecutive_failures": 0,
+      "health": "healthy"
+    },
+    {
+      "source_key": "microsoft-ai-sitemap",
+      "name": "Microsoft AI Blog Watchlist",
+      "active": false,
+      "last_checked_at": null,
+      "last_success_at": null,
+      "last_item_at": null,
+      "consecutive_failures": 0,
+      "health": "inactive"
+    },
+    {
+      "source_key": "minimax-m2-releases",
+      "name": "MiniMax M2 Releases",
+      "active": false,
+      "last_checked_at": null,
+      "last_success_at": null,
+      "last_item_at": null,
+      "consecutive_failures": 0,
+      "health": "inactive"
+    },
+    {
+      "source_key": "minimax-sitemap",
+      "name": "MiniMax News and Research",
+      "active": true,
+      "last_checked_at": "2026-12-25T21:15:37.528+00:00",
+      "last_success_at": "2026-12-25T21:15:37.528+00:00",
+      "last_item_at": "2026-12-22T04:11:34+00:00",
+      "consecutive_failures": 0,
+      "health": "healthy"
+    },
+    {
+      "source_key": "mistral-sitemap",
+      "name": "Mistral AI News",
+      "active": true,
+      "last_checked_at": "2026-12-25T21:15:37.528+00:00",
+      "last_success_at": "2026-12-25T21:15:37.528+00:00",
+      "last_item_at": "2026-12-22T12:00:42+00:00",
+      "consecutive_failures": 0,
+      "health": "healthy"
+    },
+    {
+      "source_key": "mistral-techcrunch-archive",
+      "name": "Mistral AI TechCrunch Feed Archive",
+      "active": false,
+      "last_checked_at": null,
+      "last_success_at": null,
+      "last_item_at": null,
+      "consecutive_failures": 0,
+      "health": "inactive"
+    },
+    {
+      "source_key": "moonshot-kimi-cli-releases",
+      "name": "Kimi CLI Releases",
+      "active": true,
+      "last_checked_at": "2026-12-25T21:15:37.528+00:00",
+      "last_success_at": "2026-12-25T21:15:37.528+00:00",
+      "last_item_at": "2026-09-22T10:02:17+00:00",
+      "consecutive_failures": 0,
+      "health": "healthy"
+    },
+    {
+      "source_key": "moonshot-kimi-code-releases",
+      "name": "Kimi Code Releases",
+      "active": true,
+      "last_checked_at": "2026-12-25T21:15:37.528+00:00",
+      "last_success_at": "2026-12-25T21:15:37.528+00:00",
+      "last_item_at": "2026-12-24T19:09:55+00:00",
+      "consecutive_failures": 0,
+      "health": "healthy"
+    },
+    {
+      "source_key": "nova-act-releases",
+      "name": "Amazon Nova Act Releases",
+      "active": true,
+      "last_checked_at": "2026-12-25T21:15:37.528+00:00",
+      "last_success_at": "2026-12-25T21:15:37.528+00:00",
+      "last_item_at": "2026-12-08T02:57:51+00:00",
+      "consecutive_failures": 0,
+      "health": "healthy"
+    },
+    {
+      "source_key": "nvidia-blog",
+      "name": "NVIDIA Blog",
+      "active": true,
+      "last_checked_at": "2026-12-25T21:15:37.528+00:00",
+      "last_success_at": "2026-12-25T21:15:37.528+00:00",
+      "last_item_at": "2026-12-14T17:00:57+00:00",
+      "consecutive_failures": 0,
+      "health": "healthy"
+    },
+    {
+      "source_key": "nvidia-generative-ai",
+      "name": "NVIDIA Generative AI",
+      "active": true,
+      "last_checked_at": "2026-12-25T21:15:37.528+00:00",
+      "last_success_at": "2026-12-25T21:15:37.528+00:00",
+      "last_item_at": "2026-12-18T17:00:00+00:00",
+      "consecutive_failures": 0,
+      "health": "healthy"
+    },
+    {
+      "source_key": "ollama-releases",
+      "name": "Ollama Releases",
+      "active": true,
+      "last_checked_at": "2026-12-25T21:15:37.528+00:00",
+      "last_success_at": "2026-12-25T21:15:37.528+00:00",
+      "last_item_at": "2026-12-25T00:38:52+00:00",
+      "consecutive_failures": 0,
+      "health": "healthy"
+    },
+    {
+      "source_key": "openai-news",
+      "name": "OpenAI News",
+      "active": true,
+      "last_checked_at": "2026-12-25T21:15:37.528+00:00",
+      "last_success_at": "2026-12-25T21:15:37.528+00:00",
+      "last_item_at": "2026-12-23T00:00:00+00:00",
+      "consecutive_failures": 0,
+      "health": "healthy"
+    },
+    {
+      "source_key": "openclaw-releases",
+      "name": "OpenClaw Releases",
+      "active": true,
+      "last_checked_at": "2026-12-25T21:15:37.528+00:00",
+      "last_success_at": "2026-12-25T21:15:37.528+00:00",
+      "last_item_at": "2026-12-25T13:02:10+00:00",
+      "consecutive_failures": 0,
+      "health": "healthy"
+    },
+    {
+      "source_key": "openhands-releases",
+      "name": "OpenHands Releases",
+      "active": true,
+      "last_checked_at": "2026-12-25T21:15:37.528+00:00",
+      "last_success_at": "2026-12-25T21:15:37.528+00:00",
+      "last_item_at": "2026-12-24T12:04:44+00:00",
+      "consecutive_failures": 0,
+      "health": "healthy"
+    },
+    {
+      "source_key": "openrouter-typescript-releases",
+      "name": "OpenRouter TypeScript SDK Releases",
+      "active": true,
+      "last_checked_at": "2026-12-25T21:15:37.528+00:00",
+      "last_success_at": "2026-12-25T21:15:37.528+00:00",
+      "last_item_at": "2026-12-24T21:53:08+00:00",
+      "consecutive_failures": 0,
+      "health": "healthy"
+    },
+    {
+      "source_key": "perplexity-python-releases",
+      "name": "Perplexity Python SDK Releases",
+      "active": true,
+      "last_checked_at": "2026-12-25T21:15:37.528+00:00",
+      "last_success_at": "2026-12-25T21:15:37.528+00:00",
+      "last_item_at": "2026-12-23T20:36:09+00:00",
+      "consecutive_failures": 0,
+      "health": "healthy"
+    },
+    {
+      "source_key": "qwen-blog",
+      "name": "Qwen Blog",
+      "active": true,
+      "last_checked_at": "2026-12-25T21:15:37.528+00:00",
+      "last_success_at": "2026-12-25T21:15:37.528+00:00",
+      "last_item_at": null,
+      "consecutive_failures": 0,
+      "health": "healthy"
+    },
+    {
+      "source_key": "qwen-research",
+      "name": "Qwen Research",
+      "active": true,
+      "last_checked_at": "2026-12-25T21:15:37.528+00:00",
+      "last_success_at": "2026-12-25T21:15:37.528+00:00",
+      "last_item_at": "2026-12-09T16:00:00+00:00",
+      "consecutive_failures": 0,
+      "health": "healthy"
+    },
+    {
+      "source_key": "roo-code-releases",
+      "name": "Roo Code Releases",
+      "active": false,
+      "last_checked_at": "2026-12-01T00:57:24.068+00:00",
+      "last_success_at": "2026-12-01T00:57:24.068+00:00",
+      "last_item_at": "2026-05-15T17:52:24+00:00",
+      "consecutive_failures": 0,
+      "health": "inactive"
+    },
+    {
+      "source_key": "runway-news",
+      "name": "Runway News and Research",
+      "active": true,
+      "last_checked_at": "2026-12-25T21:15:37.528+00:00",
+      "last_success_at": "2026-12-25T21:15:37.528+00:00",
+      "last_item_at": "2026-12-18T18:00:00+00:00",
+      "consecutive_failures": 0,
+      "health": "healthy"
+    },
+    {
+      "source_key": "sakana-ai-blog",
+      "name": "Sakana AI Blog",
+      "active": true,
+      "last_checked_at": "2026-12-25T21:15:37.528+00:00",
+      "last_success_at": "2026-12-25T21:15:37.528+00:00",
+      "last_item_at": "2026-12-27T15:00:00+00:00",
+      "consecutive_failures": 0,
+      "health": "healthy"
+    },
+    {
+      "source_key": "stability-sitemap",
+      "name": "Stability AI News",
+      "active": true,
+      "last_checked_at": "2026-12-25T21:15:37.528+00:00",
+      "last_success_at": "2026-12-25T21:15:37.528+00:00",
+      "last_item_at": "2026-12-17T06:23:58+00:00",
+      "consecutive_failures": 0,
+      "health": "healthy"
+    },
+    {
+      "source_key": "stepfun-step3-releases",
+      "name": "StepFun Step 3 Releases",
+      "active": false,
+      "last_checked_at": null,
+      "last_success_at": null,
+      "last_item_at": null,
+      "consecutive_failures": 0,
+      "health": "inactive"
+    },
+    {
+      "source_key": "tencent-hunyuan-releases",
+      "name": "Tencent Hunyuan Releases",
+      "active": false,
+      "last_checked_at": null,
+      "last_success_at": null,
+      "last_item_at": null,
+      "consecutive_failures": 0,
+      "health": "inactive"
+    },
+    {
+      "source_key": "thinking-machines-blog",
+      "name": "Thinking Machines Lab Blog",
+      "active": true,
+      "last_checked_at": "2026-12-25T21:15:37.528+00:00",
+      "last_success_at": "2026-12-25T21:15:37.528+00:00",
+      "last_item_at": "2026-12-23T00:00:00+00:00",
+      "consecutive_failures": 0,
+      "health": "healthy"
+    },
+    {
+      "source_key": "thinking-machines-news",
+      "name": "Thinking Machines Lab News",
+      "active": true,
+      "last_checked_at": "2026-12-25T21:15:37.528+00:00",
+      "last_success_at": "2026-12-25T21:15:37.528+00:00",
+      "last_item_at": "2026-12-18T00:00:00+00:00",
+      "consecutive_failures": 0,
+      "health": "healthy"
+    },
+    {
+      "source_key": "vercel-ai-sdk-releases",
+      "name": "Vercel AI SDK Releases",
+      "active": true,
+      "last_checked_at": "2026-12-25T21:15:37.528+00:00",
+      "last_success_at": "2026-12-25T21:15:37.528+00:00",
+      "last_item_at": "2026-12-23T22:21:21+00:00",
+      "consecutive_failures": 0,
+      "health": "healthy"
+    },
+    {
+      "source_key": "vllm-releases",
+      "name": "vLLM Releases",
+      "active": true,
+      "last_checked_at": "2026-12-25T21:15:37.528+00:00",
+      "last_success_at": "2026-12-25T21:15:37.528+00:00",
+      "last_item_at": "2026-12-24T22:26:14+00:00",
+      "consecutive_failures": 0,
+      "health": "healthy"
+    },
+    {
+      "source_key": "xai-grok-news-sitemap",
+      "name": "Grok News",
+      "active": true,
+      "last_checked_at": "2026-12-25T21:15:37.528+00:00",
+      "last_success_at": "2026-12-25T21:15:37.528+00:00",
+      "last_item_at": "2026-12-22T00:00:00+00:00",
+      "consecutive_failures": 0,
+      "health": "healthy"
+    },
+    {
+      "source_key": "xai-news-sitemap",
+      "name": "xAI News",
+      "active": false,
+      "last_checked_at": "2026-12-10T00:47:36.91+00:00",
+      "last_success_at": "2026-11-30T12:28:20.01+00:00",
+      "last_item_at": "2026-11-16T00:00:00+00:00",
+      "consecutive_failures": 41,
+      "health": "inactive"
+    },
+    {
+      "source_key": "xai-news-watchlist",
+      "name": "xAI News Watchlist",
+      "active": false,
+      "last_checked_at": null,
+      "last_success_at": null,
+      "last_item_at": null,
+      "consecutive_failures": 0,
+      "health": "inactive"
+    },
+    {
+      "source_key": "xai-spacexsi-news-sitemap",
+      "name": "xAI News",
+      "active": true,
+      "last_checked_at": "2026-12-25T21:15:37.528+00:00",
+      "last_success_at": "2026-12-25T21:15:37.528+00:00",
+      "last_item_at": "2026-07-16T00:00:00+00:00",
+      "consecutive_failures": 0,
+      "health": "healthy"
+    },
+    {
+      "source_key": "xai-techcrunch-archive",
+      "name": "xAI TechCrunch Feed Archive",
+      "active": false,
+      "last_checked_at": null,
+      "last_success_at": null,
+      "last_item_at": null,
+      "consecutive_failures": 0,
+      "health": "inactive"
+    },
+    {
+      "source_key": "z-ai-model-blog",
+      "name": "Z.AI Model Blog",
+      "active": true,
+      "last_checked_at": "2026-12-25T21:15:37.528+00:00",
+      "last_success_at": "2026-12-25T21:15:37.528+00:00",
+      "last_item_at": "2026-11-23T09:39:22+00:00",
+      "consecutive_failures": 0,
+      "health": "healthy"
+    },
+    {
+      "source_key": "z-ai-release-notes",
+      "name": "Z.AI Release Notes",
+      "active": true,
+      "last_checked_at": "2026-12-25T21:15:37.528+00:00",
+      "last_success_at": "2026-12-25T21:15:37.528+00:00",
+      "last_item_at": "2026-08-26T00:00:00+00:00",
+      "consecutive_failures": 0,
+      "health": "healthy"
+    },
+    {
+      "source_key": "zed-releases",
+      "name": "Zed Releases",
+      "active": true,
+      "last_checked_at": "2026-12-25T21:15:37.528+00:00",
+      "last_success_at": "2026-12-25T21:15:37.528+00:00",
+      "last_item_at": "2026-12-23T15:11:10+00:00",
+      "consecutive_failures": 0,
+      "health": "healthy"
+    }
+  ]
+}

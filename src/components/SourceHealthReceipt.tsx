@@ -2,7 +2,6 @@
 import React, { useEffect, useMemo, useState } from "react";
 import { displayedSourceHealth, newestItemDate, receiptStatus, type ReceiptStatus } from "../lib/source-health.js";
 import { cn } from "../lib/utils.js";
-import { supabaseConfigured } from "../lib/supabaseClient.js";
 import { fetchSourceHealth } from "../lib/fetchSourceHealth.js";
 
 export type SourceHealth = {
@@ -101,29 +100,19 @@ export default function SourceHealthReceipt({
 }) {
   const stableKeys = useMemo(() => [...new Set(sourceKeys.filter(Boolean))].sort(), [sourceKeys]);
   const [rows, setRows] = useState<SourceHealth[]>([]);
-  const [state, setState] = useState<"loading" | "live" | "fallback">(
-    supabaseConfigured ? "loading" : "fallback",
-  );
+  const [state, setState] = useState<"loading" | "live" | "fallback">("loading");
 
   useEffect(() => {
-    if (!supabaseConfigured || stableKeys.length === 0) {
-      return;
-    }
+    if (stableKeys.length === 0) return;
     const controller = new AbortController();
-    const params = new URLSearchParams({
-      select: "source_key,name,active,last_checked_at,last_success_at,last_item_at,consecutive_failures,health",
-      source_key: `in.(${stableKeys.join(",")})`,
-      order: "name.asc",
-      limit: String(Math.min(stableKeys.length, 100)),
-    });
-    fetchSourceHealth(params, controller.signal)
-      .then((payload) => {
-        if (!Array.isArray(payload) || !payload.every(isSourceHealth)) throw new Error("source health returned an invalid payload");
-        if (payload.length === 0) {
+    fetchSourceHealth(controller.signal)
+      .then(({ sources }) => {
+        const wanted = sources.filter(isSourceHealth).filter((source) => stableKeys.includes(source.source_key));
+        if (wanted.length === 0) {
           setState("fallback");
           return;
         }
-        setRows(payload.map(source => ({ ...source, health: displayedSourceHealth(source.health, source.last_success_at) })));
+        setRows(wanted.map(source => ({ ...source, health: displayedSourceHealth(source.health, source.last_success_at) })));
         setState("live");
       })
       .catch(() => {
