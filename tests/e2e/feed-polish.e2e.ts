@@ -329,17 +329,52 @@ test.describe("source status", () => {
     await page.goto("/sources/");
     await expect(page.locator(".status-row", { hasText: "Delayed" })).toHaveCount(active.length);
     await expect(page.locator(".status-row", { hasText: "Checked recently" })).toHaveCount(0);
+    await page.goto(ARTICLE);
+    await expect(page.getByText("Delayed", { exact: true })).toBeVisible();
+    await page.goto("/");
+    await expect(page.getByText(`${active.length} delayed`)).toBeVisible();
   });
 
-  test("the published file has every source, and no page asks the database for it", async ({ page, request }) => {
+  test("a source without a usable status is never counted as fine", async ({ page }) => {
+    const [missing, broken, ...rest] = receipts.map((receipt) => ({ ...receipt, last_success_at: now, consecutive_failures: 0, health: "healthy" }));
+    await page.route(HEALTH_FILE, (route) => route.fulfill({ json: { read_at: readAt, sources: [{ ...broken, health: null }, ...rest] } }));
+    await page.goto("/sources/");
+    for (const source of [missing!, broken!]) await expect(page.locator(`[id="${source.source_key}"]`)).toContainText("No receipt yet");
+    await expect(page.locator(".status-row", { hasText: "Checked recently" })).toHaveCount(active.length - 2);
+    await page.goto("/");
+    await expect(page.getByText("2 unavailable")).toBeVisible();
+    await expect(page.getByText("all checked in the last 12 hours")).toHaveCount(0);
+  });
+
+  test("reload asks past the browser copy", async ({ page }) => {
+    await serve(page);
+    await page.addInitScript(() => {
+      const original = window.fetch;
+      const modes: string[] = [];
+      Object.assign(window, { healthModes: modes });
+      window.fetch = (input, init) => {
+        if (String(input).includes("source-health")) modes.push(init?.cache ?? "unset");
+        return original(input, init);
+      };
+    });
+    await page.goto("/sources/");
+    await page.getByRole("button", { name: "Reload status" }).click();
+    await expect.poll(() => page.evaluate(() => (window as unknown as { healthModes: string[] }).healthModes)).toEqual(["default", "no-cache"]);
+  });
+
+  test("the published file has only public fields, and no page asks the database for it", async ({ page, request }) => {
     const response = await request.get("/data/source-health.json");
     expect(response.headers()["cache-control"]).toBe("public, max-age=300, must-revalidate");
     const file = await response.json();
-    expect(new Set(file.sources.map((source: { source_key: string }) => source.source_key)))
-      .toEqual(new Set(catalog.sources.map((source) => source.sourceKey)));
+    expect(file.sources.length).toBeGreaterThan(0);
+    for (const source of file.sources) expect(Object.keys(source).sort()).toEqual(Object.keys(receipts[0]!).sort());
     const asked: string[] = [];
     page.on("request", (sent) => { if (sent.url().includes("source_health")) asked.push(sent.url()); });
-    await page.goto(ARTICLE);
+    for (const path of ["/", "/sources/", "/entities/openai/", ARTICLE]) {
+      const read = page.waitForResponse("**/data/source-health.json");
+      await page.goto(path);
+      await read;
+    }
     await expect(page.getByText("Last checked", { exact: true })).toBeVisible();
     expect(asked).toEqual([]);
   });

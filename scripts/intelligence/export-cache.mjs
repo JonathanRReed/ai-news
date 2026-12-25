@@ -112,6 +112,7 @@ export async function collectSourceHealth({ client, now = () => new Date() }) {
     order: 'source_key.asc',
     limit: 1000,
   });
+  requireRows(sources, 'source health');
   return { read_at: readAt, sources };
 }
 
@@ -153,11 +154,6 @@ export async function writeRouteAliases(aliases, path) {
   return writeJsonArray(aliases, path, 'route aliases');
 }
 
-export async function writeSourceHealth(health, path) {
-  requireRows(health.sources, 'source health');
-  await writeJson(health, path);
-}
-
 if (import.meta.main) {
   const client = createAdminClient({
     url: globalThis.process.env.SUPABASE_URL,
@@ -182,7 +178,7 @@ if (import.meta.main) {
   if (!duplicateVerification.ok) throw new Error(`duplicate route verification failed: ${duplicateVerification.invalid.join(', ')}`);
   await writeLegacyArticles(articles, 'public/data/provider-articles.json');
   await writeRouteAliases(aliases, 'public/data/route-aliases.json');
-  await writeSourceHealth(sourceHealth, 'public/data/source-health.json');
+  await writeJson(sourceHealth, 'public/data/source-health.json');
   globalThis.console.log(JSON.stringify({
     articles: articles.length,
     aliases: aliases.length,

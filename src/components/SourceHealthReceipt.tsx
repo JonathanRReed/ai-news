@@ -107,8 +107,7 @@ export default function SourceHealthReceipt({
     const controller = new AbortController();
     fetchSourceHealth(controller.signal)
       .then(({ sources }) => {
-        if (!sources.every(isSourceHealth)) throw new Error("source health returned an invalid payload");
-        const wanted = sources.filter((source) => stableKeys.includes(source.source_key));
+        const wanted = sources.filter(isSourceHealth).filter((source) => stableKeys.includes(source.source_key));
         if (wanted.length === 0) {
           setState("fallback");
           return;

@@ -1,13 +1,9 @@
 import { describe, expect, test } from 'bun:test';
-import { mkdtemp, readFile, rm } from 'node:fs/promises';
-import { tmpdir } from 'node:os';
-import { join } from 'node:path';
 import {
   collectLegacyArticles,
   collectRouteAliases,
   collectSourceHealth,
   exportLegacyArticles,
-  writeSourceHealth,
 } from './export-cache.mjs';
 import deepMindSourceUrls from '../../src/data/deepmind-source-urls.json';
 import titleCorrections from '../../src/data/title-corrections.json';
@@ -152,25 +148,19 @@ test('exports the verified title with its stored value and preserves later title
   expect((await collectLegacyArticles({ client }))[0]).not.toHaveProperty('stored_title');
 });
 
-test('source health is saved with its read time, for inactive sources too, and never as an empty file', async () => {
+test('source health comes with its read time, for inactive sources too, and never empty', async () => {
   const queries = [];
   const row = { source_key: 'example-news', active: false, health: 'inactive' };
-  const health = await collectSourceHealth({
-    client: { async selectRows(table, query) { queries.push([table, query]); return [row]; } },
+  const read = (rows) => collectSourceHealth({
+    client: { async selectRows(table, query) { queries.push([table, query]); return rows; } },
     now: () => new Date('2026-12-25T18:30:00Z'),
   });
-  expect(health).toEqual({ read_at: '2026-12-25T18:30:00.000Z', sources: [row] });
-  expect(queries).toHaveLength(1);
-  expect(queries[0][0]).toBe('intelligence_source_health_v1');
-  expect(queries[0][1]).not.toHaveProperty('active');
-
-  const root = await mkdtemp(join(tmpdir(), 'source-health-'));
-  try {
-    const path = join(root, 'source-health.json');
-    await writeSourceHealth(health, path);
-    await expect(writeSourceHealth({ ...health, sources: [] }, path)).rejects.toThrow('refusing to replace source health');
-    expect(JSON.parse(await readFile(path, 'utf8'))).toEqual(health);
-  } finally {
-    await rm(root, { recursive: true, force: true });
-  }
+  expect(await read([row])).toEqual({ read_at: '2026-12-25T18:30:00.000Z', sources: [row] });
+  // Every field here is public, and the pages need all of them. No filter: inactive sources have a status too.
+  expect(queries).toEqual([['intelligence_source_health_v1', {
+    select: 'source_key,name,active,last_checked_at,last_success_at,last_item_at,consecutive_failures,health',
+    order: 'source_key.asc',
+    limit: 1000,
+  }]]);
+  await expect(read([])).rejects.toThrow('refusing to replace source health');
 });

@@ -23,8 +23,7 @@ export default function SourceHealthOverview({ registryActive }: { registryActiv
     const controller = new AbortController();
     fetchSourceHealth(controller.signal)
       .then(({ sources }) => {
-        if (!sources.every(isHealthRow)) return;
-        const active = sources.filter((row) => row.active);
+        const active = sources.filter(isHealthRow).filter((row) => row.active);
         if (active.length === 0) return;
         setRows(active.map(row => ({ ...row, health: displayedSourceHealth(row.health, row.last_success_at) })));
       })
@@ -50,7 +49,9 @@ export default function SourceHealthOverview({ registryActive }: { registryActiv
     ? new Intl.DateTimeFormat("en-US", { dateStyle: "medium", timeStyle: "short" }).format(new Date(lastChecked))
     : "Unavailable";
 
-  const troubled = counts.stale + counts.failing + counts.pending;
+  // A listed source without a status in the file is not known to be fine.
+  const unavailable = counts.failing + counts.pending + Math.max(0, registryActive - (rows?.length ?? 0));
+  const troubled = counts.stale + unavailable;
 
   // One inline fact in the masthead. The registry count is always true; the live check is
   // added only when it loaded, so an outage never prints a guess.
@@ -64,7 +65,7 @@ export default function SourceHealthOverview({ registryActive }: { registryActiv
         <>
           , <span className="font-mono tabular-nums text-white">{counts.healthy}</span> checked in the last 12 hours
           {counts.stale > 0 && <>, <span className="font-mono tabular-nums text-warn">{counts.stale}</span> delayed</>}
-          {counts.failing + counts.pending > 0 && <>, <span className="font-mono tabular-nums text-brand-hover">{counts.failing + counts.pending}</span> unavailable</>}
+          {unavailable > 0 && <>, <span className="font-mono tabular-nums text-brand-hover">{unavailable}</span> unavailable</>}
         </>
       )}
     </span>

@@ -39,8 +39,9 @@ export default function SourceStatusBoard({ sources }: { sources: BoardSource[] 
   useEffect(() => {
     const controller = new AbortController();
     fetchSourceHealth(controller.signal, { fresh: attempt > 0 })
-      .then(({ read_at: readAt, sources: rows }) => {
-        if (!rows.length || !rows.every(isSourceHealth)) throw new Error("invalid receipts");
+      .then(({ read_at: readAt, sources: found }) => {
+        const rows = found.filter(isSourceHealth);
+        if (!rows.length) throw new Error("invalid receipts");
         setReceipts({
           state: "live",
           readAt,
