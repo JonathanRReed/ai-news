@@ -13,6 +13,58 @@
     "item_type": "other"
   },
   {
+    "id": "b95457e1-0edf-5623-b085-be231da45059",
+    "company": "OpenClaw",
+    "title": "v2026.12.21",
+    "url": "https://github.com/openclaw/openclaw/releases/tag/v2026.12.21",
+    "published_at": "2026-12-25T11:06:26+00:00",
+    "source_type": "rss_official",
+    "summary": "openclaw 2026.12.21",
+    "content": "openclaw 2026.12.21",
+    "source_url": "https://github.com/openclaw/openclaw/releases.atom",
+    "source_key": "openclaw-releases",
+    "item_type": "harness_release"
+  },
+  {
+    "id": "03b3894f-9c56-5773-bf33-f81dd3648da6",
+    "company": "OpenClaw",
+    "title": "v2026.12.24-beta.1",
+    "url": "https://github.com/openclaw/openclaw/releases/tag/v2026.12.24-beta.1",
+    "published_at": "2026-12-25T10:45:18+00:00",
+    "source_type": "rss_official",
+    "summary": "OpenClaw 2026.12.24-beta.1",
+    "content": "OpenClaw 2026.12.24-beta.1",
+    "source_url": "https://github.com/openclaw/openclaw/releases.atom",
+    "source_key": "openclaw-releases",
+    "item_type": "harness_release"
+  },
+  {
+    "id": "7cb1e91a-1f5e-540a-aa9b-72963985c662",
+    "company": "OpenClaw",
+    "title": "release-publish/ea32fa45042e-1798195856: fix(sdk): warn on the exact 2026.12.20 workspace cutover (#232356)",
+    "url": "https://github.com/openclaw/openclaw/releases/tag/release-publish%2Fea32fa45042e-1798195856",
+    "published_at": "2026-12-25T10:37:52+00:00",
+    "source_type": "rss_official",
+    "summary": "fix(sdk): warn on the exact 2026.12.20 workspace cutover Keep the 12.19 snapshot working during the inventory handoff. Match the five removals only on the pinned release/commit pairs, without changing the shipped data or runtime. Co-authored-by: RomneyDa docs(sdk): keep the cutover retirement plan in the review description Co-authored-by: RomneyDa test(sdk): make the duplicate workspace export fixture type-safe Co-authored-by: RomneyDa Co-authored-by: RomneyDa",
+    "content": "fix(sdk): warn on the exact 2026.12.20 workspace cutover Keep the 12.19 snapshot working during the inventory handoff. Match the five removals only on the pinned release/commit pairs, without changing the shipped data or runtime. Co-authored-by: RomneyDa 6581799+RomneyDa@users.noreply.github.com docs(sdk): keep the cutover retirement plan in the review description Co-authored-by: RomneyDa 6581799+RomneyDa@users.noreply.github.com test(sdk): make the duplicate workspace export fixture type-safe Co-authored-by: RomneyDa 6581799+RomneyDa@users.noreply.github.com Co-authored-by: RomneyDa 6581799+RomneyDa@users.noreply.github.com",
+    "source_url": "https://github.com/openclaw/openclaw/releases.atom",
+    "source_key": "openclaw-releases",
+    "item_type": "harness_release"
+  },
+  {
+    "id": "829ca81c-e29a-50c1-9ee6-35df34c890c7",
+    "company": "Hermes Agent",
+    "title": "Hermes Agent canary canary.20261225T064627Z-v1.1.1",
+    "url": "https://github.com/NousResearch/hermes-agent/releases/tag/canary.20261225T064627Z-v1.1.1",
+    "published_at": "2026-12-25T07:36:38+00:00",
+    "source_type": "rss_official",
+    "summary": "Hermes Agent v1.1.1+canary.20261225T064627Z (canary.20261225T064627Z-v1.1.1) Release Date: December 25, 2026 Downloads Hermes Desktop OS Architecture Download macOS Apple Silicon (M-series) DMG Windows x86 (64-bit) MSIXBUNDLE (manual install and updates) Windows ARM (arm64 / aarch64) MSIXBUNDLE (manual install and updates) Native install/chat smoke Download availability is independent of smoke status. Each result covers all native legs in that format group. Diagnostic Linux AppImage...",
+    "content": "Hermes Agent v1.1.1+canary.20261225T064627Z (canary.20261225T064627Z-v1.1.1) Release Date: December 25, 2026 Downloads Hermes Desktop OS Architecture Download macOS Apple Silicon (M-series) DMG Windows x86 (64-bit) MSIXBUNDLE (manual install and updates) Windows ARM (arm64 / aarch64) MSIXBUNDLE (manual install and updates) Native install/chat smoke Download availability is independent of smoke status. Each result covers all native legs in that format group. Diagnostic Linux AppImage install/chat smokes run independently of the required table below; unsigned Store envelopes are not install-smoked. No-upload dry tags have no download handoff and are not smoke-qualified. Packages Smoke status macOS DMG + ZIP (arm64) Passed Windows MSIX (arm64) Passed Windows MSIX (x64) Passed 🔧 Improvements Desktop): skip color transitions through the latest skin switch ( bb0cef57 ) — @BearHuddleston Desktop): apply the focused chat palette before layout ( ce25be39 ) — @BearHuddleston 🐛 Bug Fixes Gateway): collecting an encode never takes one a new capture uses ( 5436459f ) — @BearHuddleston Desktop): keep a late first theme install out of the global fallback ( 17b3fe55 ) — @BearHuddleston Desktop): move no files when finishing an in-app AppImage update ( e7b59cbf ) — @BearHuddleston 📦 Other Changes Fall back to one transcript read when writable readers are exhausted ( 6c89b307 ) Bound direct session reads to the visible ends of long conversations ( 07204bfc ) 👥 Contributors Thank you to everyone who contributed to this release! @BearHuddleston (5 commits) @unsupportedpastels (2 commits) Full Changelog : canary.20261224T205128Z-v1.1.1...canary.20261225T064627Z-v1.1.1",
+    "source_url": "https://github.com/NousResearch/hermes-agent/releases.atom",
+    "source_key": "hermes-agent-releases",
+    "item_type": "harness_release"
+  },
+  {
     "id": "0973c138-4c4b-508c-8e46-ec83397d52aa",
     "company": "Codex CLI",
     "title": "0.181.0-alpha.22",
@@ -231,6 +283,19 @@
     "content": "Release 0.181.0-alpha.17",
     "source_url": "https://github.com/openai/codex/releases.atom",
     "source_key": "codex-cli-releases",
+    "item_type": "harness_release"
+  },
+  {
+    "id": "cd612906-1ad2-53d0-a514-fd10573fbd40",
+    "company": "OpenClaw",
+    "title": "release-publish/b819f31e5255-1798195307",
+    "url": "https://github.com/openclaw/openclaw/releases/tag/release-publish%2Fb819f31e5255-1798195307",
+    "published_at": "2026-12-24T16:09:03+00:00",
+    "source_type": "rss_official",
+    "summary": "fix: keep memory and context-engine plugin tools working when you swi…",
+    "content": "fix: keep memory and context-engine plugin tools working when you swi…",
+    "source_url": "https://github.com/openclaw/openclaw/releases.atom",
+    "source_key": "openclaw-releases",
     "item_type": "harness_release"
   },
   {
