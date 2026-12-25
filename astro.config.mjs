@@ -1,5 +1,5 @@
 import { readFileSync } from "node:fs";
-import { appendFile } from "node:fs/promises";
+import { appendFile, rm } from "node:fs/promises";
 import { URL } from "node:url";
 import { defineConfig } from "astro/config";
 import react from "@astrojs/react";
@@ -19,6 +19,8 @@ import { entityForArticle } from "./src/lib/intelligenceCatalog.ts";
 import { yearReviews } from "./src/lib/yearReview.ts";
 
 const SITE = "https://ai-news.helloworldfirm.com";
+// The full export only feeds the build. Pages refuses a deploy with a file over 25 MiB, and this one keeps growing.
+const FULL_EXPORT = "/data/provider-articles.json";
 
 // Build lastmod lookups from the same cache the pages consume, so the sitemap carries
 // real recrawl signals for article and weekly-digest URLs.
@@ -88,10 +90,17 @@ export default defineConfig({
   integrations: [
     react(),
     {
+      name: "unpublish-full-export",
+      hooks: {
+        "astro:build:done": ({ dir }) => rm(new URL(`.${FULL_EXPORT}`, dir)),
+      },
+    },
+    {
       name: "cloudflare-redirects",
       hooks: {
         "astro:build:done": ({ dir }) => appendFile(new URL("_redirects", dir), (
-          duplicateArticleRedirectRules()
+          `${FULL_EXPORT} /data/provider-feed.json 301\n`
+          + duplicateArticleRedirectRules()
           + Object.entries(archiveRedirects).map(([from, to]) => permanentRedirectRules(from, to)).join("")
         )),
       },
