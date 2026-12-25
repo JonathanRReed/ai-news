@@ -13,6 +13,32 @@
     "item_type": "other"
   },
   {
+    "id": "b25247b5-b220-5f77-83cb-719aae217bae",
+    "company": "OpenClaw",
+    "title": "v2026.11.35",
+    "url": "https://github.com/openclaw/openclaw/releases/tag/v2026.11.35",
+    "published_at": "2026-12-25T13:02:10+00:00",
+    "source_type": "rss_official",
+    "summary": "OpenClaw 2026.11.35",
+    "content": "OpenClaw 2026.11.35",
+    "source_url": "https://github.com/openclaw/openclaw/releases.atom",
+    "source_key": "openclaw-releases",
+    "item_type": "harness_release"
+  },
+  {
+    "id": "c2028835-495d-5ef3-a6d7-66594c973304",
+    "company": "OpenClaw",
+    "title": "release-publish/932b5098e197-1798203737",
+    "url": "https://github.com/openclaw/openclaw/releases/tag/release-publish%2F932b5098e197-1798203737",
+    "published_at": "2026-12-25T12:45:30+00:00",
+    "source_type": "rss_official",
+    "summary": "fix(auto-reply): pass a command-line agent's answer on to the next ag…",
+    "content": "fix(auto-reply): pass a command-line agent's answer on to the next ag…",
+    "source_url": "https://github.com/openclaw/openclaw/releases.atom",
+    "source_key": "openclaw-releases",
+    "item_type": "harness_release"
+  },
+  {
     "id": "b95457e1-0edf-5623-b085-be231da45059",
     "company": "OpenClaw",
     "title": "v2026.12.21",
