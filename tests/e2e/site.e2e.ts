@@ -85,6 +85,10 @@ test("keeps entity watchlists local and exposes stable machine feeds", async ({ 
 
   const fallback = await request.get("/data/provider-feed.json");
   expect(fallback.status()).toBe(200);
+  // The full export would pass the 25 MiB limit for one Pages file, so its old address leads to the public feed.
+  const fullExport = await request.get("/data/provider-articles.json", { maxRedirects: 0 });
+  expect(fullExport.status()).toBe(301);
+  expect(fullExport.headers().location).toBe("/data/provider-feed.json");
   const fallbackArticles = await fallback.json() as Array<{ summary?: string; content?: string }>;
   expect(fallbackArticles.every((article) => !("content" in article))).toBe(true);
   expect(Math.max(...fallbackArticles.map((article) => article.summary?.length ?? 0))).toBeLessThanOrEqual(500);
