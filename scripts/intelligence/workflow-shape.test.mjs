@@ -1,5 +1,7 @@
 import { describe, expect, test } from 'bun:test';
-import { readFile } from 'node:fs/promises';
+import { mkdtemp, readFile, rm } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
 import { URL } from 'node:url';
 import * as sourceAlerts from './source-alerts.mjs';
 import { syncSourceAlerts } from './source-alerts.mjs';
@@ -58,20 +60,22 @@ describe('refresh workflow', () => {
     expect(refresh.slice(stop, exportCache)).toContain('exit 1');
   });
 
-  test('watches official pages after publishing the cache under the same concurrency group', () => {
+  test('commits the cache, watches official pages, then publishes both under one concurrency group', () => {
     const watch = position(refresh, 'Watch official pages');
-    const report = position(refresh, 'Report a failed required source');
-    const step = refresh.slice(watch, report);
+    const publish = position(refresh, '- name: Publish');
+    const step = refresh.slice(watch, publish);
     expect(position(refresh, 'Commit refreshed cache')).toBeLessThan(watch);
-    expect(watch).toBeLessThan(report);
+    expect(watch).toBeLessThan(publish);
+    expect(publish).toBeLessThan(position(refresh, 'Report a failed required source'));
+    // One push per refresh: every push starts a Cloudflare build.
+    expect(refresh.match(/git push/g)).toHaveLength(1);
+    expect(refresh.slice(publish)).toContain("if: ${{ !cancelled() && steps.cache.outcome == 'success' }}");
     expect(refresh).toContain('concurrency:\n  group: refresh-intelligence-sources\n  cancel-in-progress: false');
     expect(step).toContain('github.ref_name == github.event.repository.default_branch');
     expect(step).toContain('timeout-minutes: 2');
     expect(step).toContain('bun scripts/intelligence/watch-pages.mjs');
     expect(step).toContain('git add -A -- data/page-watch src/data/page-changes.json\n');
     expect(step).toContain('commit --only -m "chore: refresh official page watch" -- data/page-watch src/data/page-changes.json\n');
-    expect(step).toContain('git push');
-    expect(step).toContain('git pull --rebase');
     expect(step).not.toContain('SUPABASE');
   });
 
@@ -211,34 +215,70 @@ test('page watch state alerts open once and close on recovery', async () => {
   expect(calls.at(-1)).toEqual(expect.arrayContaining(['PATCH', 'repos/owner/repo/issues/4', 'state=closed']));
 });
 
-test.each(['retry', 'conflict'])('watch publication handles a concurrent push: %s', (scenario) => {
-  const step = refresh.split('      - name: Watch official pages\n')[1].split('\n      - name: ')[0];
-  const commands = step.split('        run: |\n')[1].replace(/^ {10}/gm, '');
-  const fixture = `
-    pushes=0
-    bun() { return 0; }
-    git() {
-      case "$1" in
-        diff) return 1 ;;
-        push)
-          echo push
-          pushes=$((pushes + 1))
-          [[ "$pushes" -gt 1 ]]
-          ;;
-        pull)
-          echo "pull $2"
-          [[ "$SCENARIO" != conflict ]]
-          ;;
-        config|commit|add) return 0 ;;
-        *) return 2 ;;
+function workflowCommands(name) {
+  const step = refresh.split(`      - name: ${name}\n`)[1].split(/\n {6}(?:- name: |# )/)[0];
+  return step.split('        run: |\n')[1].replace(/^ {10}/gm, '');
+}
+
+// Runs the three publishing steps against real repositories. Only `bun`, the page watch, is replaced.
+test.each([
+  // [scenario, watch exit code, publish exit code, messages the remote gains, pushes that arrive]
+  ['both changed', 0, 0, ['chore: refresh official page watch', 'chore: refresh intelligence cache'], 1],
+  ['nothing changed', 0, 0, [], 0],
+  ['watch fails', 1, 0, ['chore: refresh intelligence cache'], 1],
+  ['watch fails, remote moved', 1, 0, ['chore: refresh intelligence cache', 'someone else'], 1],
+  ['remote moved', 0, 0, ['chore: refresh official page watch', 'chore: refresh intelligence cache', 'someone else'], 1],
+  ['remote conflicts', 0, 1, ['someone else'], 0],
+])('publishes the cache and the page watch in one push: %s', async (scenario, watchExit, publishExit, messages, pushes) => {
+  const root = await mkdtemp(join(tmpdir(), 'refresh-publish-'));
+  try {
+    const script = `
+      export GIT_CONFIG_GLOBAL=/dev/null GIT_CONFIG_SYSTEM=/dev/null
+      export GIT_AUTHOR_NAME=t GIT_AUTHOR_EMAIL=t@example.com GIT_COMMITTER_NAME=t GIT_COMMITTER_EMAIL=t@example.com
+      git init -q --bare -b main remote.git
+      git clone -q remote.git other 2>/dev/null
+      (cd other && git checkout -q -b main && mkdir -p public/data data/page-watch src/data
+        echo old | tee public/data/provider-articles.json public/data/route-aliases.json data/page-watch/a.txt src/data/page-changes.json > /dev/null
+        git add -A && git commit -q -m start && git push -q origin main)
+      git clone -q remote.git work
+      printf '#!/bin/sh\necho push >> "$PWD/../pushes"\n' > remote.git/hooks/post-receive && chmod +x remote.git/hooks/post-receive
+      touch pushes
+      case "$SCENARIO" in
+        *moved) (cd other && echo x > unrelated && git add -A && git commit -q -m 'someone else' && git push -q origin main) ;;
+        *conflicts) (cd other && echo x > public/data/provider-articles.json && git commit -qam 'someone else' && git push -q origin main) ;;
       esac
-    }
-  `;
-  const result = globalThis.Bun.spawnSync(['bash', '-e', '-c', fixture + commands], {
-    env: { ...globalThis.process.env, SCENARIO: scenario },
-  });
-  expect(result.exitCode).toBe(scenario === 'retry' ? 0 : 1);
-  const calls = result.stdout.toString().trim().split('\n');
-  expect(calls.slice(0, 2)).toEqual(['push', 'pull --rebase']);
-  expect(calls.filter((call) => call === 'push')).toHaveLength(scenario === 'retry' ? 2 : 1);
+      : > pushes
+      cd work
+      [ "$SCENARIO" = 'nothing changed' ] || echo new > public/data/provider-articles.json
+      cat > ../bun.sh <<'BUN'
+      bun() {
+        [ "$SCENARIO" = 'nothing changed' ] || echo new > data/page-watch/a.txt
+        case "$SCENARIO" in 'watch fails'*) return 1 ;; esac
+      }
+BUN
+      bash -e -c "$CACHE" > /dev/null
+      watch=0; bash -e -c "$(cat ../bun.sh)
+$WATCH" > /dev/null || watch=$?
+      publish=0; bash -e -c "$PUBLISH" > /dev/null 2>&1 || publish=$?
+      echo "$watch $publish $(wc -l < ../pushes | tr -d ' ')"
+      git -C ../remote.git log --format=%s main
+    `;
+    const result = globalThis.Bun.spawnSync(['bash', '-e', '-c', script], {
+      cwd: root,
+      env: {
+        PATH: globalThis.process.env.PATH,
+        HOME: root,
+        SCENARIO: scenario,
+        CACHE: workflowCommands('Commit refreshed cache'),
+        WATCH: workflowCommands('Watch official pages'),
+        PUBLISH: workflowCommands('Publish'),
+      },
+    });
+    expect(result.stderr.toString()).toBe('');
+    const [codes, ...log] = result.stdout.toString().trim().split('\n');
+    expect(codes).toBe(`${watchExit} ${publishExit} ${pushes}`);
+    expect(log).toEqual([...messages, 'start']);
+  } finally {
+    await rm(root, { recursive: true, force: true });
+  }
 });
