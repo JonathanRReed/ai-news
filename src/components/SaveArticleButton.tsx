@@ -16,8 +16,8 @@ export default function SaveArticleButton({ id, routeIds, title }: { id: string;
         disabled={!hydrated}
         onToggle={() => (savedIds.length ? savedIds : [id]).forEach(toggleSaved)}
       />
-      {storageBlocked && savedIds.length > 0 && (
-        <p role="status" className="basis-full text-xs text-text-2">This browser is blocking storage, so this save lasts only until you leave.</p>
+      {storageBlocked && (
+        <p role="status" className="basis-full text-xs text-text-2">Changes to saved stories last only until you leave. Browser storage may be full or blocked.</p>
       )}
     </>
   );

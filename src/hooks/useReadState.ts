@@ -1,10 +1,20 @@
 /* global Event */
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 
 const SEEN_KEY = "ai-news-seen";
 const SAVED_KEY = "ai-news-saved";
 const SEEN_CAP = 2000;
-const PROBE_KEY = "ai-news-storage-probe";
+
+// A storage event or restoring the page with Back must not erase this visit's edits.
+function readSaved(pending: Map<string, boolean>) {
+  const saved = new Set(load(SAVED_KEY));
+  for (const [id, keep] of pending) {
+    if (saved.has(id) === keep) pending.delete(id);
+    else if (keep) saved.add(id);
+    else saved.delete(id);
+  }
+  return saved;
+}
 
 function load(key: string): string[] {
   if (typeof window === "undefined") return [];
@@ -17,12 +27,13 @@ function load(key: string): string[] {
 }
 
 function persist(key: string, set: Set<string>, cap?: number) {
-  if (typeof window === "undefined") return;
+  if (typeof window === "undefined") return false;
   try {
     const arr = [...set];
     window.localStorage.setItem(key, JSON.stringify(cap ? arr.slice(-cap) : arr));
+    return true;
   } catch {
-    /* storage full or unavailable, non-fatal */
+    return false;
   }
 }
 
@@ -32,7 +43,7 @@ export interface ReadState {
   markSeen: (id: string) => void;
   toggleSaved: (id: string) => void;
   hydrated: boolean;
-  /** True when this browser refuses to store anything, so saves last for this visit only. */
+  /** True while changes to saved stories exist only on this page. */
   storageBlocked?: boolean;
 }
 
@@ -42,26 +53,19 @@ export function useReadState(): ReadState {
   const [seen, setSeen] = useState<Set<string>>(() => new Set());
   const [saved, setSaved] = useState<Set<string>>(() => new Set());
   const [hydrated, setHydrated] = useState(false);
+  const pending = useRef(new Map<string, boolean>());
   const [storageBlocked, setStorageBlocked] = useState(false);
 
   useEffect(() => {
     const read = () => {
       setSeen(new Set(load(SEEN_KEY)));
-      setSaved(new Set(load(SAVED_KEY)));
+      setSaved(readSaved(pending.current));
+      setStorageBlocked(pending.current.size > 0);
     };
-    let blocked = false;
-    try {
-      window.localStorage.setItem(PROBE_KEY, "1");
-      window.localStorage.removeItem(PROBE_KEY);
-    } catch {
-      blocked = true;
-    }
     /* eslint-disable react-hooks/set-state-in-effect */
     read();
     setHydrated(true);
-    if (blocked) setStorageBlocked(true);
     /* eslint-enable react-hooks/set-state-in-effect */
-    if (blocked) return;
     // A story saved on its own page, or in another tab, must show here. Without this, Back
     // brings up the old list and the next save would write over the newer one.
     const onPageShow = (event: Event) => { if ((event as Event & { persisted?: boolean }).persisted) read(); };
@@ -84,13 +88,15 @@ export function useReadState(): ReadState {
   }, []);
 
   const toggleSaved = useCallback((id: string) => {
-    setSaved((prev) => {
-      const next = new Set(prev);
-      if (next.has(id)) next.delete(id);
-      else next.add(id);
-      persist(SAVED_KEY, next);
-      return next;
-    });
+    // Read the latest list for each toggle, including multiple addresses toggled in one click.
+    const next = readSaved(pending.current);
+    if (next.has(id)) next.delete(id);
+    else next.add(id);
+    if (persist(SAVED_KEY, next)) pending.current.clear();
+    else if (pending.current.has(id)) pending.current.delete(id);
+    else pending.current.set(id, next.has(id));
+    setSaved(next);
+    setStorageBlocked(pending.current.size > 0);
   }, []);
 
   return { seen, saved, markSeen, toggleSaved, hydrated, storageBlocked };

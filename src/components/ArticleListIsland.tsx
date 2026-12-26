@@ -732,8 +732,8 @@ export default memo(function ArticleListIsland({
           </button>
         </p>
       )}
-      {storageBlocked && saved.size > 0 && (
-        <p role="status" className="feed-notice">This browser is blocking storage, so saved stories last only until you leave.</p>
+      {storageBlocked && (
+        <p role="status" className="feed-notice">Changes to saved stories last only until you leave. Browser storage may be full or blocked.</p>
       )}
     </>
   );
