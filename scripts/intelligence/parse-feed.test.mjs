@@ -62,3 +62,13 @@ describe('parseAtom', () => {
     )).toEqual([]);
   });
 });
+
+test('an apostrophe inside a double-quoted Atom link is part of its URL', () => {
+  const url = "https://example.com/releases/what's-new";
+  expect(parseAtom(source, atom.replace('https://example.com/releases/v1.2.3', url))[0]?.url).toBe(url);
+});
+
+test('a link title can contain > and text that looks like an href', () => {
+  const xml = atom.replace('<link rel="alternate"', `<link title='a href="https://example.com/wrong" > b' rel="alternate"`);
+  expect(parseAtom(source, xml)[0]?.url).toBe('https://example.com/releases/v1.2.3');
+});

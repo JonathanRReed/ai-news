@@ -40,6 +40,35 @@ describe('parsePageMetadata', () => {
     });
   });
 
+  test('preserves quotes inside a title, excerpt and canonical URL', () => {
+    const html = `<link rel="canonical" href="https://example.com/news/what's-new">
+      <meta property="og:title" content="What's new in Example">
+      <meta name="description" content='We released "Example" today.'>
+      <meta property="article:published_time" content="2026-08-25">`;
+    expect(parsePageMetadata(source, html, 'https://example.com/news/post')).toMatchObject({
+      url: "https://example.com/news/what's-new",
+      title: "What's new in Example",
+      summary: 'We released "Example" today.',
+    });
+  });
+
+  test('a greater-than sign inside quoted metadata does not close the tag', () => {
+    const html = `<meta property="og:title" content="What's new in models > 1B">
+      <meta name="description" data-content="wrong" content='First line
+        and "another" > example'>
+      <meta property="article:published_time" content="2026-08-25">`;
+    expect(parsePageMetadata(source, html, 'https://example.com/news/post')).toMatchObject({
+      title: "What's new in models > 1B",
+      summary: 'First line and "another" > example',
+    });
+  });
+
+  test('a stray quote in broken metadata does not swallow the tags behind it', () => {
+    const html = `<title>Launch</title><meta name="description" content="The "world's best" model">
+      <meta property="article:published_time" content="2026-08-25">`;
+    expect(parsePageMetadata(source, html, 'https://example.com/news/post')?.published_at).toBe('2026-08-25T00:00:00.000Z');
+  });
+
   test('uses an article heading when Open Graph and the HTML title contain section labels', () => {
     const html = `<meta property="og:site_name" content="Example Lab">
       <meta property="og:title" content="Blog | Example Lab"><title>Latest news</title>
