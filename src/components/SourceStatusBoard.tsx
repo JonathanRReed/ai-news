@@ -1,7 +1,7 @@
 /* global AbortController */
 import React, { useCallback, useEffect, useState } from "react";
 import { isSourceHealth, statusLabel, type SourceHealth } from "./SourceHealthReceipt.js";
-import { fetchSourceHealth } from "../lib/fetchSourceHealth.js";
+import { watchSourceHealth } from "../lib/fetchSourceHealth.js";
 import { displayedSourceHealth, newestItemDate, receiptStatus, type ReceiptStatus } from "../lib/source-health.js";
 
 export interface BoardSource {
@@ -38,20 +38,18 @@ export default function SourceStatusBoard({ sources }: { sources: BoardSource[] 
 
   useEffect(() => {
     const controller = new AbortController();
-    fetchSourceHealth(controller.signal, { fresh: attempt > 0 })
-      .then(({ read_at: readAt, sources: found }) => {
-        const rows = found.filter(isSourceHealth);
-        if (!rows.length) throw new Error("invalid receipts");
-        setReceipts({
-          state: "live",
-          readAt,
-          rows: new Map(rows.filter((row) => row.active).map((row) => [row.source_key, {
-            ...row,
-            status: receiptStatus(displayedSourceHealth(row.health, row.last_success_at), row.consecutive_failures),
-          }])),
-        });
-      })
-      .catch(() => { if (!controller.signal.aborted) setReceipts({ state: "unavailable" }); });
+    watchSourceHealth(controller.signal, ({ read_at: readAt, sources: found }) => {
+      const rows = found.filter(isSourceHealth);
+      if (!rows.length) throw new Error("invalid receipts");
+      setReceipts({
+        state: "live",
+        readAt,
+        rows: new Map(rows.filter((row) => row.active).map((row) => [row.source_key, {
+          ...row,
+          status: receiptStatus(displayedSourceHealth(row.health, row.last_success_at), row.consecutive_failures),
+        }])),
+      });
+    }, () => setReceipts({ state: "unavailable" }), attempt > 0);
     return () => controller.abort();
   }, [attempt]);
 

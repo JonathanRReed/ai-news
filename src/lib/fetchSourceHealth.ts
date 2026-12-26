@@ -1,4 +1,6 @@
 /* global AbortController, AbortSignal */
+import { SOURCE_CHECK_MAX_AGE_MS } from './source-health.js';
+
 const SOURCE_HEALTH_PATH = '/data/source-health.json';
 
 type SourceHealthFile = { read_at: string; sources: unknown[] };
@@ -29,4 +31,41 @@ export async function fetchSourceHealth(signal: AbortSignal, { fresh = false, ti
     clearTimeout(timer);
     signal.removeEventListener('abort', abort);
   }
+}
+
+// An open tab can outlive a receipt. Recheck the file when the first success expires.
+// Nearby expirations reuse the browser's five-minute cache.
+export function watchSourceHealth(
+  signal: AbortSignal,
+  receive: (file: SourceHealthFile) => void,
+  unavailable: () => void,
+  fresh = false,
+) {
+  let timer: ReturnType<typeof setTimeout>;
+  signal.addEventListener('abort', () => clearTimeout(timer), { once: true });
+
+  async function read(cached?: SourceHealthFile, reuseUntil = 0) {
+    try {
+      const reuse = cached && Date.now() < reuseUntil;
+      const file = reuse ? cached : await fetchSourceHealth(signal, { fresh });
+      if (signal.aborted) return;
+      fresh = false;
+      const now = Date.now();
+      if (!reuse) reuseUntil = now + 5 * 60 * 1000;
+      receive(file);
+      let next = Infinity;
+      for (const source of file.sources) {
+        if (!source || typeof source !== 'object' || !('health' in source) || source.health !== 'healthy'
+          || !('last_success_at' in source)
+          || typeof source.last_success_at !== 'string') continue;
+        const expires = Date.parse(source.last_success_at) + SOURCE_CHECK_MAX_AGE_MS + 1;
+        if (expires > now && expires <= now + SOURCE_CHECK_MAX_AGE_MS + 1) next = Math.min(next, expires);
+      }
+      if (Number.isFinite(next)) timer = setTimeout(() => read(file, reuseUntil), next - now);
+    } catch {
+      if (!signal.aborted) unavailable();
+    }
+  }
+
+  void read();
 }

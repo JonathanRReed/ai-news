@@ -321,6 +321,17 @@ test.describe("source status", () => {
     await expect(page.locator(`#${failing.sourceKey}`)).toContainText("Failing");
   });
 
+  test("an open board stops calling expired checks recent", async ({ page }) => {
+    await page.clock.install({ time: new Date(now) });
+    await serve(page);
+    await page.goto("/sources/");
+    const recent = page.locator(".status-row", { hasText: "Checked recently" });
+    await expect(recent).toHaveCount(active.length - 1);
+    await page.clock.fastForward(13 * 60 * 60 * 1000);
+    await expect(recent).toHaveCount(0);
+    await expect(page.locator(".status-row", { hasText: "Delayed" })).toHaveCount(active.length - 1);
+  });
+
   test("an old file turns healthy sources into delayed ones", async ({ page }) => {
     const old = new Date(Date.now() - 13 * 60 * 60 * 1000).toISOString();
     await page.route(HEALTH_FILE, (route) => route.fulfill({
