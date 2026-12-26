@@ -317,3 +317,33 @@ test('accepts a canonical JSON-LD node identified by @id even if url is unrelate
     </script>`;
   expect(parsePageMetadata(source, html, 'https://example.com/news/model-release')?.title).toBe('The identified headline');
 });
+
+test('a JSON-LD date belongs to the same article as its headline', () => {
+  const html = `<title>News</title><script type="application/ld+json">{"@graph":[
+    {"@type":"Article","@id":"/news/other#article","headline":"Other","datePublished":"2020-01-01"},
+    {"@type":"Article","mainEntityOfPage":{"url":"/news/model-release"},"headline":"Launch","datePublished":"2026-08-25"}
+  ]}</script>`;
+  expect(parsePageMetadata(source, html, 'https://example.com/news/model-release')).toMatchObject({
+    title: 'Launch',
+    published_at: '2026-08-25T00:00:00.000Z',
+  });
+});
+
+test('a matching mainEntityOfPage URL can date a page without a sitemap date', () => {
+  const html = `<title>Launch</title><script type="application/ld+json">
+    {"@type":"BlogPosting","mainEntityOfPage":{"url":"/news/model-release#page"},"datePublished":"2026-08-25"}
+  </script>`;
+  expect(parsePageMetadata(source, html, 'https://example.com/news/model-release')?.published_at)
+    .toBe('2026-08-25T00:00:00.000Z');
+});
+
+test('prefers a dated page match over an unidentified article but keeps a standalone date', () => {
+  const page = 'https://example.com/news/post';
+  const anonymous = { '@type': 'Article', datePublished: '2020-01-01' };
+  const current = { '@type': 'Article', '@id': '#article', datePublished: '2026-08-25' };
+  const date = (items) => parsePageMetadata(source,
+    `<title>Launch</title><script type="application/ld+json">${JSON.stringify(items)}</script>`, page,
+  )?.published_at;
+  expect(date([anonymous])).toBe('2020-01-01T00:00:00.000Z');
+  expect(date([anonymous, current])).toBe('2026-08-25T00:00:00.000Z');
+});
