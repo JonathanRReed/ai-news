@@ -680,7 +680,8 @@ export default memo(function ArticleListIsland({
           break;
         case "?":
           e.preventDefault();
-          setShowHelp((h) => !h);
+          // Empty and failed feeds have no dialog. Lock scrolling only when it can open.
+          if (dialogRef.current) setShowHelp(true);
           break;
         case "Escape":
           setShowHelp(false);
