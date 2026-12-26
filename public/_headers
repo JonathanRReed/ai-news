@@ -104,3 +104,6 @@ https://ai-news-df6.pages.dev/*
 
 https://:version.ai-news-df6.pages.dev/*
   X-Robots-Tag: noindex
+
+/article-packs/*
+  X-Robots-Tag: noindex
