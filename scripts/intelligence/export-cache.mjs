@@ -219,7 +219,8 @@ if (import.meta.main) {
     collectRouteAliases({ client }),
     collectSourceHealth({ client }),
   ]);
-  const routeVerification = verifyRouteAliases(articles, aliases);
+  const previousAliases = JSON.parse(await readFile('public/data/route-aliases.json', 'utf8'));
+  const routeVerification = verifyRouteAliases(articles, aliases, previousAliases);
   const duplicateVerification = verifyDuplicateArticleRoutes(articles);
   const nextIds = new Set(articles.map(({ id }) => id));
   const aliasIds = new Set(aliases.map(({ legacy_id: id }) => id));

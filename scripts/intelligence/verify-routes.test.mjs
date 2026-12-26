@@ -17,6 +17,16 @@ describe('verifyRouteAliases', () => {
     });
   });
 
+  test('rejects a short export that drops an old route unless it became an article', () => {
+    const articles = [{ id: 'canonical-a' }];
+    const aliases = [{ legacy_id: 'legacy-a', destination_path: '/article/canonical-a' }];
+    const previous = [...aliases, { legacy_id: 'legacy-b', destination_path: '/article/canonical-a' }];
+    const result = verifyRouteAliases(articles, aliases, previous);
+    expect(result.ok).toBeFalse();
+    expect(result.invalidAliases).toEqual(['legacy-b']);
+    expect(verifyRouteAliases([...articles, { id: 'legacy-b' }], aliases, previous).ok).toBeTrue();
+  });
+
   test('rejects missing destinations and malformed alias paths', () => {
     const result = verifyRouteAliases(
       [{ id: 'canonical-a' }],
