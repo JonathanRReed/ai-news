@@ -4,7 +4,7 @@ import { articleExcerpt } from "../lib/articleExcerpt.js";
 import { deriveTopics } from "../lib/articleTags.js";
 import { activeEntities, entitySharePath, entityTypeLabel } from "../lib/intelligenceCatalog.js";
 import { majorUpdates } from "../lib/majorUpdates.js";
-import { dailyDigests } from "../lib/dailyDigest.js";
+import { dailyDigests, dayKeyOf as day } from "../lib/dailyDigest.js";
 
 const ARTICLE_LIMIT = 400;
 const MAJOR_LIMIT = 60;
@@ -14,7 +14,6 @@ const MAJOR_LIMIT = 60;
  * cache the pages render, so an assistant quoting this file quotes what a
  * visitor sees: official titles, dates, and source URLs, never a rewrite.
  */
-const day = (iso: string): string => iso.slice(0, 10);
 const clean = (value: string): string => value.replace(/\s+/g, " ").trim();
 
 export const GET: APIRoute = () => {

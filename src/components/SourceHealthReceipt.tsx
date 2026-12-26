@@ -48,7 +48,7 @@ export function isSourceHealth(value: unknown): value is SourceHealth {
   );
 }
 
-function dateTime(value: string | null): string {
+function dateTime(value: string | null, timeZone?: string): string {
   if (!value) return "Not recorded";
   const date = new Date(value);
   if (Number.isNaN(date.getTime())) return "Not recorded";
@@ -58,6 +58,7 @@ function dateTime(value: string | null): string {
     year: "numeric",
     hour: "numeric",
     minute: "2-digit",
+    timeZone,
     timeZoneName: "short",
   }).format(date);
 }
@@ -137,7 +138,7 @@ export default function SourceHealthReceipt({
               <dl className="mt-4 grid gap-3 text-xs sm:grid-cols-2">
                 <div><dt className="micro-label text-muted">Last checked</dt><dd className="mt-1 font-mono text-text-2">{dateTime(health.last_checked_at)}</dd></div>
                 <div><dt className="micro-label text-muted">Last success</dt><dd className="mt-1 font-mono text-text-2">{dateTime(health.last_success_at)}</dd></div>
-                <div><dt className="micro-label text-muted">Latest item</dt><dd className="mt-1 font-mono text-text-2">{dateTime(health.last_item_at)}</dd></div>
+                <div><dt className="micro-label text-muted">Latest item</dt><dd className="mt-1 font-mono text-text-2">{dateTime(health.last_item_at, "UTC")}</dd></div>
                 <div><dt className="micro-label text-muted">Consecutive failures</dt><dd className="mt-1 font-mono tabular-nums text-text-2">{health.consecutive_failures}</dd></div>
               </dl>
             ) : (

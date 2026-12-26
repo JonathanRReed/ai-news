@@ -1,3 +1,4 @@
+import { editionArticles, editionClock, editionEnd } from "./edition.js";
 import { allArticles } from "./feeds.js";
 import { majorUpdates } from "./majorUpdates.js";
 import verifiedCorrections from "../data/publication-corrections.json";
@@ -44,7 +45,9 @@ export function dayLabel(day: string): string {
 export function dailyDigests(
   articles: Article[] = allArticles(),
   corrections: DateCorrection[] = verifiedCorrections,
+  now = editionClock(),
 ): DailyDigest[] {
+  articles = editionArticles(articles, now);
   const byDay = new Map<string, Article[]>();
   for (const article of articles) {
     const day = dayKeyOf(article.published_at);
@@ -59,7 +62,7 @@ export function dailyDigests(
   for (const correction of corrections) {
     const day = dayKeyOf(correction.recorded);
     const article = articleBySource.get(`${correction.sourceKey}\n${correction.url}`);
-    if (!day || !article || byDay.has(day) || dayKeyOf(article.published_at) === day) continue;
+    if (!day || Date.parse(day) >= editionEnd(now) || !article || byDay.has(day) || dayKeyOf(article.published_at) === day) continue;
     vacated.set(day, [...(vacated.get(day) ?? []), article]);
   }
   const vacatedDigests: DailyDigest[] = [...vacated.entries()].map(([day, redated]) => ({
@@ -92,4 +95,9 @@ export function dailyDigests(
       };
     });
   return [...dated, ...vacatedDigests].sort((a, b) => b.day.localeCompare(a.day));
+}
+
+// A correction can leave a permanent page with no stories.
+export function latestDailyDigest(digests: DailyDigest[]) {
+  return digests.find(({ count }) => count > 0);
 }

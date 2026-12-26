@@ -1,13 +1,14 @@
 // The snapshot rows the browser falls back to. The single public feed file and the chunked
 // archive are both built from this list.
 
+import { editionArticles } from "./edition.js";
 import providerArticles from "../../public/data/provider-articles.json";
 import { admittedArticles } from "./articleAdmission.js";
 import { articleExcerpt } from "./articleExcerpt.js";
 import type { Article } from "../types/article.js";
 
 export function providerFeedRows() {
-  return admittedArticles(providerArticles as Article[], { includeInternalBuilds: true }).map((article) => ({
+  return editionArticles(admittedArticles(providerArticles as Article[], { includeInternalBuilds: true })).map((article) => ({
     id: article.id,
     company: article.company,
     title: article.title,

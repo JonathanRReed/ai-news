@@ -373,6 +373,7 @@ async function livePage(
   const fetchImpl = dependencies.fetchImpl ?? globalThis.fetch;
   const response = await fetchImpl(url, {
     headers: {
+      Prefer: 'timezone=UTC',
       apikey: dependencies.anonKey,
       Authorization: `Bearer ${dependencies.anonKey}`,
     },
