@@ -50,6 +50,23 @@ describe('createAdminClient', () => {
       .toEqual({ calls: 2, failed: false });
   });
 
+  test.each(['', 'null', '[{"id":', '{"error":"failure"}', '<html>'])(
+    'a malformed success after a lost read is not an empty page: %s', async (body) => {
+      let calls = 0;
+      const client = createAdminClient({
+        url: 'https://example.supabase.co',
+        serviceRoleKey,
+        retryDelaysMs: [0, 0],
+        fetchImpl: async () => {
+          if (++calls === 1) throw new TypeError('connection reset');
+          return new Response(body);
+        },
+      });
+      await expect(client.selectRows('sources')).rejects.toThrow('expected a list of rows');
+      expect(calls).toBe(2);
+    },
+  );
+
   test('repeats without being asked to, and stops when the whole database is down', async () => {
     let calls = 0;
     let down = false;
