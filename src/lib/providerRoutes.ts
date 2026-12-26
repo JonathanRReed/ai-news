@@ -1,5 +1,5 @@
 import type { Article } from "../types/article.js";
-import { admittedArticles, admittedRouteArticles } from "./articleAdmission.js";
+import { sourceArticles, admittedRouteArticles } from "./articleAdmission.js";
 import { articleSourceIdentity } from "./articleSourceIdentity.mjs";
 import { articlePath } from "./articleRoutes.js";
 import { selfArticlePages } from "./articlePages.js";
@@ -54,7 +54,7 @@ export function providerRouteTable({
 }): ProviderRouteTable {
   const pages = selfArticlePages(providerArticles, legacyArticles);
   const pageIds = new Set(pages.map((article) => article.id));
-  const current = admittedArticles(providerArticles);
+  const current = sourceArticles(providerArticles);
   const currentBySource = new Map(current.map((article) => [articleSourceIdentity(article.url), article.id]));
   const routeArticles = admittedRouteArticles(providerArticles);
   for (const article of routeArticles) {
@@ -89,7 +89,7 @@ export function providerRouteTable({
   for (const alias of routeAliases) {
     add(alias.legacy_id, destination(alias.destination_path.match(/^\/article\/([^/]+)\/?$/)?.[1]));
   }
-  for (const article of admittedArticles(legacyArticles)) {
+  for (const article of sourceArticles(legacyArticles)) {
     add(article.id, destination(currentBySource.get(articleSourceIdentity(article.url))));
   }
   for (const route of historicalRoutes) {

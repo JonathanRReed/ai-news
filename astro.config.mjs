@@ -7,7 +7,8 @@ import sitemap from "@astrojs/sitemap";
 import babel from "@rolldown/plugin-babel";
 import tailwindcss from "@tailwindcss/vite";
 import { articleSourceIdentity } from "./src/lib/articleSourceIdentity.mjs";
-import { admittedArticles } from "./src/lib/articleAdmission.ts";
+import { announcementCopies } from "./src/lib/announcements.ts";
+import { admittedArticles, sourceArticles } from "./src/lib/articleAdmission.ts";
 import { articleInSitemap, articlePageSeoPlan } from "./src/lib/articlePageSeo.ts";
 import { selfArticlePages } from "./src/lib/articlePages.ts";
 import { isModelPageIndexable, latestModelRecord, modelIndex, modelPagePath } from "./src/lib/modelPages.ts";
@@ -32,11 +33,15 @@ const providerArticles = JSON.parse(
 const admitted = admittedArticles(providerArticles);
 const canonicalArticles = editionArticles(admitted);
 const storyPages = Math.max(1, Math.ceil(canonicalArticles.length / STORY_PAGE_SIZE));
+const ibmUpdates = canonicalArticles.filter((article) => entityForArticle(article)?.slug === "ibm-research").length;
 const deepSeekUpdates = canonicalArticles.filter((article) => entityForArticle(article)?.slug === "deepseek").length;
 // Keep the published page URLs when deduplication leaves a page empty. A later
 // build can serve the normal archive page again once it has stories.
 const archiveRedirects = {
   ...(storyPages < 103 && { "/stories/103/": storyPages === 1 ? "/stories/" : `/stories/${storyPages}/` }),
+  ...(ibmUpdates <= 2 * ENTITY_PAGE_SIZE && {
+    "/entities/ibm-research/page/3/": ibmUpdates <= ENTITY_PAGE_SIZE ? "/entities/ibm-research/" : "/entities/ibm-research/page/2/",
+  }),
   ...(deepSeekUpdates <= ENTITY_PAGE_SIZE && { "/entities/deepseek/page/2/": "/entities/deepseek/" }),
 };
 const legacyArticles = JSON.parse(
@@ -44,7 +49,8 @@ const legacyArticles = JSON.parse(
 );
 // Article pages that are thin (noindex) or name another record as canonical stay out of the sitemap.
 const articlePages = selfArticlePages(providerArticles, legacyArticles);
-const articleSeoPlan = articlePageSeoPlan(articlePages);
+const copies = announcementCopies(sourceArticles(providerArticles), providerArticles);
+const articleSeoPlan = articlePageSeoPlan(articlePages, copies);
 // Model pages that hold only the launch record are noindex and stay out of the sitemap.
 const MODEL_PREFIX = `${SITE}/models/`;
 const modelLastmod = new Map(modelIndex(articlePages).pages.filter(isModelPageIndexable).map((page) => [
@@ -151,6 +157,7 @@ export default defineConfig({
     assets: "_astro"
   },
   vite: {
+    define: { __ANNOUNCEMENT_COPIES__: JSON.stringify(copies) },
     plugins: [
       tailwindcss(),
       babel({ plugins: ["babel-plugin-react-compiler"] })

@@ -1,5 +1,5 @@
 import type { Article } from "../types/article.js";
-import { admittedArticles, admittedRouteArticles } from "./articleAdmission.js";
+import { sourceArticles, admittedRouteArticles } from "./articleAdmission.js";
 import { isSafeArticleRouteId } from "./articleRoutes.js";
 import { isPublisherSectionIndex } from "./publisherSectionIndexes.mjs";
 import { articleSourceIdentity } from "./articleSourceIdentity.mjs";
@@ -20,14 +20,14 @@ export function selfArticlePages(providerArticles: Article[], legacyArticles: Ar
   }
   const cached = byLegacy.get(legacyArticles);
   if (cached) return cached;
-  const current = admittedArticles(providerArticles);
+  const current = sourceArticles(providerArticles);
   const currentSources = new Set(current.map((article) => articleSourceIdentity(article.url)));
   const ids = new Set(current.map((article) => article.id));
   const routeOnly = admittedRouteArticles(providerArticles).filter((article) => (
     !ids.has(article.id) && !duplicateArticleTargets.has(article.id) && !currentSources.has(articleSourceIdentity(article.url))
   ));
   for (const article of routeOnly) ids.add(article.id);
-  const archived = admittedArticles(legacyArticles).filter((article) => (
+  const archived = sourceArticles(legacyArticles).filter((article) => (
     !ids.has(article.id) && !currentSources.has(articleSourceIdentity(article.url))
   ));
   const pages = [...current, ...routeOnly, ...archived];
@@ -39,7 +39,7 @@ export function articleStaticPaths(
   providerArticles: Article[], legacyArticles: Article[],
   routeAliases: Array<{ legacy_id: string; destination_path: string }>,
 ) {
-  const articles = admittedArticles(providerArticles);
+  const articles = sourceArticles(providerArticles);
   const routeArticles = admittedRouteArticles(providerArticles);
   const currentById = new Map(articles.map((article) => [article.id, article]));
   const articleBySource = new Map(articles.map((article) => [articleSourceIdentity(article.url), article]));
@@ -73,7 +73,7 @@ export function articleStaticPaths(
   }
   // These source records once had public routes but left the refreshed cache.
   // Keep the old URL working; use the current article when the source URL matches.
-  for (const legacyArticle of admittedArticles(legacyArticles)) {
+  for (const legacyArticle of sourceArticles(legacyArticles)) {
     if (paths.has(legacyArticle.id)) continue;
     const currentArticle = articleBySource.get(articleSourceIdentity(legacyArticle.url));
     paths.set(legacyArticle.id, {
