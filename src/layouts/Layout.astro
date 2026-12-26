@@ -4,6 +4,7 @@ import Footer from "../components/Footer.astro";
 import "../styles/tailwind.css";
 import { AUTHOR_PERSON } from "../lib/author.js";
 import type { NavKey } from "../lib/navigation.js";
+import { themeScript } from "../lib/themeScript.js";
 
 export interface Props {
   title: string;
@@ -84,7 +85,7 @@ const imagePreloads = Array.from(new Set([preloadImage, ...preloadImages].filter
     <link rel="manifest" href="/site.webmanifest" />
 
     <!-- Theme boots before paint so neither theme flashes. -->
-    <script is:inline src="/site-theme.js"></script>
+    <script is:inline set:html={themeScript} />
     <!-- Controls that only work with scripts are left out when there are none. -->
     <noscript><style is:inline>.needs-js { display: none !important; }</style></noscript>
 

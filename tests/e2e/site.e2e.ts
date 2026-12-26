@@ -23,11 +23,16 @@ test("keeps the verified cache usable when the live feed is degraded", async ({ 
 });
 
 test("applies a saved theme before the page renders and keeps the toggle choice", async ({ page }) => {
+  const themeFiles: string[] = [];
+  page.on("request", (request) => {
+    if (request.url().includes("site-theme")) themeFiles.push(request.url());
+  });
   await page.addInitScript(() => {
     if (localStorage.getItem("theme") === null) localStorage.setItem("theme", "light");
   });
   await page.goto("/");
   await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
+  expect(themeFiles, "the theme script is part of the page").toEqual([]);
   await expect(page.locator('meta[name="theme-color"]')).toHaveAttribute("content", "#f4f2ee");
 
   await page.getByRole("button", { name: "Toggle light and dark theme" }).click();
