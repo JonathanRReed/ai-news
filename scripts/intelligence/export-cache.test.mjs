@@ -229,6 +229,22 @@ describe('collectArticles', () => {
     expect(JSON.parse(articles).find(({ id }) => id === changedId).content).toBe(text);
   });
 
+  test.each([
+    ['a different revision', (row) => ({ ...row, title: 'Edited title', content: 'Edited text' })],
+    ['a missing text field', (row) => ({ ...row, content: undefined })],
+    ['a repeated story', (_row, other) => other],
+  ])('stops when the text read returns %s', async (_label, change) => {
+    const client = viewClient(before);
+    const { selectRows } = client;
+    client.selectRows = async (view, query) => {
+      const result = await selectRows(view, query);
+      if (query.id) result[0] = change(result[0], result[1]);
+      return result;
+    };
+    await expect(collectArticles({ client, previousArticles: [], manifestSources, event: 'schedule', now: '2026-12-26T06:29:00Z' }))
+      .rejects.toThrow('a story changed');
+  });
+
   test('stops when a story disappears between the two reads', async () => {
     const client = viewClient(before);
     const { selectRows } = client;
