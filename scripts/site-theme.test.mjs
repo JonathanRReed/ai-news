@@ -54,3 +54,8 @@ test('the readable and published theme boots agree before paint and after naviga
     expect(blocked.root.dataset.theme).toBe('light');
   }
 });
+
+test('the published theme boot can sit inside a page', () => {
+  // Every page carries it in a script tag, and this text would end the tag early.
+  expect(scripts[1]).not.toMatch(/<\/script|<!--/i);
+});
