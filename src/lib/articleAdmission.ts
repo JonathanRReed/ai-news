@@ -28,10 +28,17 @@ const verifiedSourceById = new Map(
 );
 const duplicateSourceIds = new Set(duplicateSourceUrls.map(({ id }) => id));
 const hiddenPublisherUrls = [...verifiedDuplicates.map(({ url }) => url), ...publisherSectionIndexes];
-const verifiedRouteSources = [...verifiedSourceById].map(([id, mapping]) => ({
-  id,
-  source: `${mapping.sourceKey}:${articleSourceIdentity(mapping.to)}`,
-}));
+const verifiedRouteSources = new Map([...verifiedSourceById].map(([id, mapping]) => [
+  id, `${mapping.sourceKey}:${articleSourceIdentity(mapping.to)}`,
+]));
+
+/** Count known aliases once, even before the reader opens Saved and loads the archive. */
+export function savedStoryCount(saved: Set<string>): number {
+  return new Set([...saved].map((id) => {
+    const target = duplicateArticleTargets.get(id) ?? id;
+    return verifiedRouteSources.get(target) ?? target;
+  })).size;
+}
 
 function currentPublisherUrl(article: Article): Article {
   article = { ...article, published_at: correctedPublicationDate(article.source_key, article.url, article.published_at) };
@@ -231,7 +238,7 @@ export function articleSourceRouteIndex(loadedArticles: Article[]): Map<string, 
     ids.add(row.id);
     idsBySource.set(source, ids);
   }
-  for (const { id, source } of verifiedRouteSources) {
+  for (const [id, source] of verifiedRouteSources) {
     const ids = idsBySource.get(source);
     if (ids && (!loadedById.has(id) || sourceById.get(id) === source)) ids.add(id);
   }

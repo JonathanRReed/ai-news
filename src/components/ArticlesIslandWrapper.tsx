@@ -10,6 +10,7 @@ import { useReadState } from "../hooks/useReadState.js";
 import type { ArticleFilters } from "../hooks/fetchArticlesPage.js";
 import type { Article, PageData } from "../types/article.js";
 import type { FeedCursor } from "../types/intelligence.js";
+import { savedStoryCount } from "../lib/articleAdmission.js";
 import { normalizeSearchQuery } from "../lib/intelligenceClient.js";
 import { readFeedSnapshot, setFeedRestore, type FeedSnapshot } from "../lib/feedReturn.js";
 
@@ -82,6 +83,7 @@ export default function ArticlesIslandWrapper({
   const [restore, setRestore] = useState<FeedSnapshot | null>(null);
   const [debouncedQ, setDebouncedQ] = useState("");
   const readState = useReadState();
+  const savedCount = useMemo(() => savedStoryCount(readState.saved), [readState.saved]);
   const firstWrite = useRef(true);
 
   useEffect(() => {
@@ -186,7 +188,7 @@ export default function ArticlesIslandWrapper({
               setView={setView}
               kind={kind}
               setKind={setKind}
-              savedCount={readState.saved.size}
+              savedCount={savedCount}
               ready={ready}
             />
           </div>

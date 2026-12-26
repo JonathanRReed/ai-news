@@ -368,7 +368,7 @@ export default memo(function ArticleListIsland({
 
   const toggleSaved = useCallback((id: string) => {
     const savedIds = (sourceRouteIds.get(id) ?? [id]).filter((routeId) => saved.has(routeId));
-    for (const routeId of savedIds.length ? savedIds : [id]) toggleSavedRoute(routeId);
+    toggleSavedRoute(savedIds.length ? savedIds : [id]);
     setRemovedFromSaved(view === "saved" && savedIds.length ? savedIds : null);
   }, [sourceRouteIds, saved, toggleSavedRoute, view]);
 
@@ -720,20 +720,20 @@ export default memo(function ArticleListIsland({
 
   const savedNotices = (
     <>
-      {removedFromSaved && (
+      {removedFromSaved && !removedFromSaved.some((id) => saved.has(id)) && (
         <p role="status" className="feed-notice">
           Removed from saved.
           <button
             type="button"
             className="feed-notice-action focus-industrial"
-            onClick={() => { removedFromSaved.forEach(toggleSavedRoute); setRemovedFromSaved(null); }}
+            onClick={() => { toggleSavedRoute(removedFromSaved); setRemovedFromSaved(null); }}
           >
             Undo
           </button>
         </p>
       )}
-      {storageBlocked && saved.size > 0 && (
-        <p role="status" className="feed-notice">This browser is blocking storage, so saved stories last only until you leave.</p>
+      {storageBlocked && (
+        <p role="status" className="feed-notice">This browser could not store your changes to saved stories. They may last only until you leave.</p>
       )}
     </>
   );

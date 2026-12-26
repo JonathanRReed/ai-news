@@ -38,27 +38,3 @@ export function readingMinutes(article: Pick<Article, "content" | "summary">): n
   if (words < 40) return 0;
   return Math.max(1, Math.round(words / 200));
 }
-
-// A transparent importance score for choosing the lead / top stories. No opacity tricks:
-// recency-weighted, with small, explainable boosts. Returns a number (higher = more prominent).
-const PROVIDER_WEIGHT: Record<string, number> = {
-  OpenAI: 3,
-  "Google DeepMind": 3,
-  "NVIDIA AI": 2,
-  "Hugging Face": 2,
-  "Alibaba Qwen": 2,
-  DeepSeek: 2,
-  "Amazon AI": 1,
-  "IBM Research": 1,
-};
-
-export function importanceScore(article: Article, nowMs: number): number {
-  const published = new Date(article.published_at).getTime();
-  const ageDays = Number.isFinite(published) ? Math.max(0, (nowMs - published) / 86400000) : 999;
-  const recency = Math.max(0, 14 - ageDays); // up to ~2 weeks of recency runway
-  const provider = PROVIDER_WEIGHT[article.company] ?? 1;
-  const hasSummary = article.summary && article.summary.trim().length > 80 ? 2 : 0;
-  const topics = deriveTopics(article);
-  const releaseBoost = topics.includes("releases") ? 2 : 0;
-  return recency + provider + hasSummary + releaseBoost;
-}
