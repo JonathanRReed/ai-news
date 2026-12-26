@@ -52,9 +52,10 @@ export interface IntelligenceDependencies {
   timeoutMs?: number;
 }
 
-/** For the text field while typing: same cleaning, but one trailing space survives so "gemini 4" can be typed. */
+/** For the text field while typing: keep a trailing space or decimal point until the next keystroke. */
 export function normalizeSearchInput(value = ''): string {
   const normalized = normalizeSearchQuery(value);
+  if (normalized.length < MAX_SEARCH_QUERY_LENGTH && /\d\.$/.test(value)) return `${normalized}.`;
   return normalized && /\s$/.test(String(value)) && normalized.length < MAX_SEARCH_QUERY_LENGTH ? `${normalized} ` : normalized;
 }
 

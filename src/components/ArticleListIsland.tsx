@@ -434,6 +434,11 @@ export default memo(function ArticleListIsland({
   const selectedKeyRef = useRef(selectedKey);
   const dialogRef = useRef<HTMLDialogElement>(null);
   const showHelpRef = useRef(showHelp);
+  // Another tab can remove the last saved story while the dialog is open.
+  const attachDialog = useCallback((dialog: HTMLDialogElement | null) => {
+    dialogRef.current = dialog;
+    if (!dialog) setShowHelp(false);
+  }, []);
 
   // Mirror selection + dialog state into refs so the keyboard handler reads the latest
   // values without listing them as deps (avoids rebinding the listener per keystroke).
@@ -680,7 +685,8 @@ export default memo(function ArticleListIsland({
           break;
         case "?":
           e.preventDefault();
-          setShowHelp((h) => !h);
+          // Empty and failed feeds have no dialog. Lock scrolling only when it can open.
+          if (dialogRef.current) setShowHelp(true);
           break;
         case "Escape":
           setShowHelp(false);
@@ -998,7 +1004,7 @@ export default memo(function ArticleListIsland({
       </div>
 
       <dialog
-        ref={dialogRef}
+        ref={attachDialog}
         className="shortcuts-dialog border border-white/20 bg-bg-1 p-6"
         aria-label="Keyboard shortcuts"
         onCancel={(event) => {
