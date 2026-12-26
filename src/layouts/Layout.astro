@@ -89,10 +89,9 @@ const imagePreloads = Array.from(new Set([preloadImage, ...preloadImages].filter
     <noscript><style is:inline>.needs-js { display: none !important; }</style></noscript>
 
     <!-- Ecosystem type, self-hosted -->
-    <link rel="preload" href="/fonts/nebula-sans/NebulaSans-Book.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="preload" href="/fonts/nebula-sans/NebulaSans-BoldItalic.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/ai-news-sans/AINewsSans-Book.08b7ef19.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/ai-news-sans/AINewsSans-BoldItalic.a293a6a0.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/fonts/jetbrains-mono/JetBrainsMono-Variable.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="stylesheet" href="/fonts/fonts.css" />
     {imagePreloads.map((href) => <link rel="preload" href={href} as="image" />)}
     {jsonLdBlocks.map((block) => (
       <script is:inline type="application/ld+json" set:html={JSON.stringify(block).replace(/</g, "\\u003c")} />
