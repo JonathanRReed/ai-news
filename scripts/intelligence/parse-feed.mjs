@@ -37,10 +37,36 @@ function tagValue(xml, tagName) {
   return match ? decodeXml(match[1]).trim() : '';
 }
 
+// A quoted value can contain >. Advance the same cursor even on malformed input.
+function openingTags(text, name) {
+  const start = new RegExp(`<${escapeRegExp(name)}(?=[\\s/>])`, 'gi');
+  const tags = [];
+  let match;
+  while ((match = start.exec(text))) {
+    while (start.lastIndex < text.length) {
+      const char = text[start.lastIndex];
+      if (char === '<') break;
+      start.lastIndex++;
+      if (char === '>') {
+        tags.push(text.slice(match.index, start.lastIndex));
+        break;
+      }
+      if (char === '"' || char === "'") {
+        const end = text.indexOf(char, start.lastIndex);
+        if (end === -1) return tags;
+        start.lastIndex = end + 1;
+      }
+    }
+  }
+  return tags;
+}
+
 function attrValue(tag, attrName) {
-  const attr = escapeRegExp(attrName);
-  const match = String(tag).match(new RegExp(`(?:^|\\s)${attr}\\s*=\\s*(["'])(.*?)\\1`, 'is'));
-  return match ? decodeXml(match[2]).trim() : '';
+  // Read whole attributes so a quoted value cannot supply another attribute.
+  for (const [, name, doubleQuoted, singleQuoted] of tag.matchAll(/(?:^|\s)([^\s"'<>/=]+)\s*=\s*(?:"([^"]*)"|'([^']*)')/g)) {
+    if (name.toLowerCase() === attrName) return decodeXml(doubleQuoted ?? singleQuoted).trim();
+  }
+  return '';
 }
 
 function validWebUrl(source, value, baseUrl) {
@@ -58,7 +84,7 @@ function validDate(value) {
 }
 
 function atomLink(entry) {
-  const links = [...entry.matchAll(/<link\b[^>]*>/gi)].map((match) => match[0]);
+  const links = openingTags(entry, 'link');
   const alternate = links.find((link) => {
     const rel = attrValue(link, 'rel');
     return !rel || rel === 'alternate';
@@ -122,6 +148,7 @@ export const feedParserInternals = {
   attrValue,
   blocks,
   decodeXml,
+  openingTags,
   stripMarkup,
   tagValue,
 };

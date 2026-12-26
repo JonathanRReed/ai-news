@@ -52,6 +52,17 @@ describe('parsePageMetadata', () => {
     });
   });
 
+  test('a greater-than sign inside quoted metadata does not close the tag', () => {
+    const html = `<meta property="og:title" content="What's new in models > 1B">
+      <meta name="description" data-content="wrong" content='First line
+        and "another" > example'>
+      <meta property="article:published_time" content="2026-08-25">`;
+    expect(parsePageMetadata(source, html, 'https://example.com/news/post')).toMatchObject({
+      title: "What's new in models > 1B",
+      summary: 'First line and "another" > example',
+    });
+  });
+
   test('uses an article heading when Open Graph and the HTML title contain section labels', () => {
     const html = `<meta property="og:site_name" content="Example Lab">
       <meta property="og:title" content="Blog | Example Lab"><title>Latest news</title>

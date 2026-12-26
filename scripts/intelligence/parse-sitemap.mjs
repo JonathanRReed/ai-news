@@ -4,7 +4,7 @@ import { admittedHttpsUrl } from './source-policy.mjs';
 import { isSourceBoilerplate } from '../../src/lib/sourceBoilerplate.mjs';
 import { isPublisherSectionIndex } from '../../src/lib/publisherSectionIndexes.mjs';
 
-const { attrValue: attribute, blocks, decodeXml, stripMarkup, tagValue } = feedParserInternals;
+const { attrValue: attribute, blocks, decodeXml, openingTags, stripMarkup, tagValue } = feedParserInternals;
 
 function normalizeDate(value) {
   if (!value) return null;
@@ -122,7 +122,7 @@ function sourcePageDate(source, html, canonical) {
 }
 
 function metaContent(html, key) {
-  const tags = [...html.matchAll(/<meta\b[^>]*>/gi)].map((match) => match[0]);
+  const tags = openingTags(html, 'meta');
   const matching = tags.find((tag) => {
     return attribute(tag, 'property') === key || attribute(tag, 'name') === key || attribute(tag, 'itemprop') === key;
   });
@@ -133,7 +133,7 @@ function metaContent(html, key) {
 // <time> elements all name one date is dated; anything ambiguous is skipped.
 function singleTimeElementDate(html) {
   const dates = new Set();
-  for (const [tag] of html.matchAll(/<time\b[^>]*>/gi)) {
+  for (const tag of openingTags(html, 'time')) {
     const date = normalizeDate(attribute(tag, 'datetime'));
     if (date) dates.add(date);
   }
@@ -141,7 +141,7 @@ function singleTimeElementDate(html) {
 }
 
 function canonicalLink(html) {
-  const tags = [...html.matchAll(/<link\b[^>]*>/gi)].map((match) => match[0]);
+  const tags = openingTags(html, 'link');
   const canonical = tags.find((tag) => attribute(tag, 'rel').toLowerCase() === 'canonical');
   return canonical ? attribute(canonical, 'href') : '';
 }
