@@ -39,8 +39,8 @@ function tagValue(xml, tagName) {
 
 function attrValue(tag, attrName) {
   const attr = escapeRegExp(attrName);
-  const match = String(tag).match(new RegExp(`${attr}\\s*=\\s*["']([^"']+)["']`, 'i'));
-  return match ? decodeXml(match[1]).trim() : '';
+  const match = String(tag).match(new RegExp(`(?:^|\\s)${attr}\\s*=\\s*(["'])(.*?)\\1`, 'is'));
+  return match ? decodeXml(match[2]).trim() : '';
 }
 
 function validWebUrl(source, value, baseUrl) {
@@ -119,6 +119,7 @@ export function parseAtom(source, xml, options = {}) {
 }
 
 export const feedParserInternals = {
+  attrValue,
   blocks,
   decodeXml,
   stripMarkup,

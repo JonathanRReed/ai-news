@@ -4,7 +4,7 @@ import { admittedHttpsUrl } from './source-policy.mjs';
 import { isSourceBoilerplate } from '../../src/lib/sourceBoilerplate.mjs';
 import { isPublisherSectionIndex } from '../../src/lib/publisherSectionIndexes.mjs';
 
-const { blocks, decodeXml, stripMarkup, tagValue } = feedParserInternals;
+const { attrValue: attribute, blocks, decodeXml, stripMarkup, tagValue } = feedParserInternals;
 
 function normalizeDate(value) {
   if (!value) return null;
@@ -119,11 +119,6 @@ function sourcePageDate(source, html, canonical) {
     if (date) return normalizeDate(date + ' UTC');
   }
   return null;
-}
-
-function attribute(tag, name) {
-  const match = tag.match(new RegExp(`${name}\\s*=\\s*["']([^"']+)["']`, 'i'));
-  return match ? decodeXml(match[1]).trim() : '';
 }
 
 function metaContent(html, key) {

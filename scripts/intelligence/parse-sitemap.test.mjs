@@ -40,6 +40,18 @@ describe('parsePageMetadata', () => {
     });
   });
 
+  test('preserves quotes inside a title, excerpt and canonical URL', () => {
+    const html = `<link rel="canonical" href="https://example.com/news/what's-new">
+      <meta property="og:title" content="What's new in Example">
+      <meta name="description" content='We released "Example" today.'>
+      <meta property="article:published_time" content="2026-08-25">`;
+    expect(parsePageMetadata(source, html, 'https://example.com/news/post')).toMatchObject({
+      url: "https://example.com/news/what's-new",
+      title: "What's new in Example",
+      summary: 'We released "Example" today.',
+    });
+  });
+
   test('uses an article heading when Open Graph and the HTML title contain section labels', () => {
     const html = `<meta property="og:site_name" content="Example Lab">
       <meta property="og:title" content="Blog | Example Lab"><title>Latest news</title>
