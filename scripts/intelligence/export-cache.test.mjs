@@ -1,5 +1,6 @@
 import { describe, expect, test } from 'bun:test';
 import {
+  assertExportAliases,
   collectArticles,
   collectLegacyArticles,
   collectRouteAliases,
@@ -268,4 +269,10 @@ test('source health comes with its read time, for inactive sources too, and neve
     limit: 1000,
   }]]);
   await expect(read([])).rejects.toThrow('refusing to replace source health');
+});
+
+test('a lost alias is named in the export failure even when all articles remain', () => {
+  const articles = [{ id: 'current' }];
+  const previousAliases = [{ legacy_id: 'old-address', destination_path: '/article/current' }];
+  expect(() => assertExportAliases(articles, [], previousAliases)).toThrow('old-address');
 });

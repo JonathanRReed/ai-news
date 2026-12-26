@@ -220,6 +220,14 @@ export async function writeRouteAliases(aliases, path) {
   return writeJsonArray(aliases, path, 'route aliases');
 }
 
+export function assertExportAliases(articles, aliases, previousAliases) {
+  const result = verifyRouteAliases(articles, aliases, previousAliases);
+  if (result.ok) return;
+  const summary = Object.entries(result).filter(([, ids]) => Array.isArray(ids) && ids.length)
+    .map(([reason, ids]) => `${reason} (${ids.length}): ${JSON.stringify(ids.slice(0, 3))}`);
+  throw new Error(`route verification failed before cache replacement: ${summary.join(', ')}`);
+}
+
 if (import.meta.main) {
   const client = createAdminClient({
     url: globalThis.process.env.SUPABASE_URL,
@@ -231,14 +239,15 @@ if (import.meta.main) {
     collectRouteAliases({ client }),
     collectSourceHealth({ client }),
   ]);
-  const routeVerification = verifyRouteAliases(articles, aliases);
+  const previousAliases = JSON.parse(await readFile('public/data/route-aliases.json', 'utf8'));
+  assertExportAliases(articles, aliases, previousAliases);
   const duplicateVerification = verifyDuplicateArticleRoutes(articles);
   const nextIds = new Set(articles.map(({ id }) => id));
   const aliasIds = new Set(aliases.map(({ legacy_id: id }) => id));
   const missingPreviousIds = previousArticles
     .map(({ id }) => id)
     .filter((id) => !nextIds.has(id) && !aliasIds.has(id));
-  if (!routeVerification.ok || missingPreviousIds.length) {
+  if (missingPreviousIds.length) {
     throw new Error(`route verification failed before cache replacement (${missingPreviousIds.length} previous IDs missing)`);
   }
   if (!duplicateVerification.ok) throw new Error(`duplicate route verification failed: ${duplicateVerification.invalid.join(', ')}`);

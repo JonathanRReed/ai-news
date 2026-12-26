@@ -19,7 +19,7 @@ function targetId(path) {
   return match && isSafeArticleRouteId(match[1]) ? match[1] : null;
 }
 
-export function verifyRouteAliases(articles, aliases) {
+export function verifyRouteAliases(articles, aliases, previousAliases = []) {
   const articleIds = articles.map(({ id }) => id).filter((id) => typeof id === 'string');
   const articleIdSet = new Set(articleIds);
   const duplicateArticleIds = duplicates(articleIds);
@@ -48,6 +48,10 @@ export function verifyRouteAliases(articles, aliases) {
       continue;
     }
     if (!articleIdSet.has(target)) missingTargets.push(`${alias.legacy_id} -> ${target}`);
+  }
+
+  for (const { legacy_id: id } of previousAliases) {
+    if (!aliasIds.has(id) && !articleIdSet.has(id)) invalidAliases.push(id);
   }
 
   return {
