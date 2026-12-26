@@ -102,3 +102,14 @@ test("a save never overwrites an unreadable list", async ({ page }) => {
   expect(await page.evaluate(() => localStorage.getItem("ai-news-saved"))).toBe(damaged);
   await expect(page.getByText(notice)).toBeVisible();
 });
+
+test("a browser without Web Locks still stores saves", async ({ page }) => {
+  await page.addInitScript(() => Object.defineProperty(navigator, "locks", { value: undefined }));
+  await page.goto(article);
+  const button = page.locator("button.feed-save");
+  await button.click();
+  await expect(button).toHaveText("Saved");
+  await expect(page.getByText(notice)).toHaveCount(0);
+  await page.reload();
+  await expect(button).toHaveText("Saved");
+});
