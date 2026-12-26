@@ -103,6 +103,7 @@ export function createAdminClient({
         const message = `Supabase request failed with HTTP ${response.status}`;
         throw isTransientStatus(response.status) ? new TransientError(message) : new Error(message);
       }
+      if (response.status === 204 && options.method === 'GET') return [];
       return await parseSuccessfulResponse(response, signal);
     } catch (error) {
       if (error instanceof SourceResponseSizeError) {
@@ -138,7 +139,8 @@ export function createAdminClient({
         if (value !== null && value !== undefined) target.searchParams.set(key, String(value));
       }
       const result = await request(`${target.pathname}${target.search}`, { method: 'GET' });
-      return Array.isArray(result) ? result : [];
+      if (!Array.isArray(result)) throw new Error('Supabase response invalid: expected a list of rows');
+      return result;
     },
 
     async upsertRows(table, rows, options = {}) {
