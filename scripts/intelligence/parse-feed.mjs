@@ -37,12 +37,14 @@ function tagValue(xml, tagName) {
   return match ? decodeXml(match[1]).trim() : '';
 }
 
-// A quoted value can contain >. Advance the same cursor even on malformed input.
+// A quoted value can contain >. As in a browser, a quote opens a value only after =,
+// so a stray quote in broken markup does not swallow the tags behind it.
 function openingTags(text, name) {
   const start = new RegExp(`<${escapeRegExp(name)}(?=[\\s/>])`, 'gi');
   const tags = [];
   let match;
   while ((match = start.exec(text))) {
+    let afterEquals = false;
     while (start.lastIndex < text.length) {
       const char = text[start.lastIndex];
       if (char === '<') break;
@@ -51,11 +53,12 @@ function openingTags(text, name) {
         tags.push(text.slice(match.index, start.lastIndex));
         break;
       }
-      if (char === '"' || char === "'") {
+      if (afterEquals && (char === '"' || char === "'")) {
         const end = text.indexOf(char, start.lastIndex);
         if (end === -1) return tags;
         start.lastIndex = end + 1;
       }
+      if (char.trim()) afterEquals = char === '=';
     }
   }
   return tags;
