@@ -332,6 +332,17 @@ test.describe("source status", () => {
     await expect(page.locator(".status-row", { hasText: "Delayed" })).toHaveCount(active.length - 1);
   });
 
+  test("returning to the board checks elapsed time even if timers paused during sleep", async ({ page }) => {
+    // The visitor's clock is a minute behind the server. This still counts as recent.
+    await page.clock.setFixedTime(new Date(Date.parse(now) - 60_000));
+    await serve(page);
+    await page.goto("/sources/");
+    await expect(page.locator(".status-row", { hasText: "Checked recently" })).toHaveCount(active.length - 1);
+    await page.clock.setFixedTime(new Date(Date.parse(now) + 13 * 60 * 60 * 1000));
+    await page.evaluate(() => window.dispatchEvent(new window.Event("focus")));
+    await expect(page.locator(".status-row", { hasText: "Delayed" })).toHaveCount(active.length - 1);
+  });
+
   test("an old file turns healthy sources into delayed ones", async ({ page }) => {
     const old = new Date(Date.now() - 13 * 60 * 60 * 1000).toISOString();
     await page.route(HEALTH_FILE, (route) => route.fulfill({
