@@ -7,16 +7,17 @@ Run from the repository root, only when the split or the source fonts change:
 It reads the untouched originals in public/fonts/nebula-sans and writes
 public/fonts/ai-news-sans and src/styles/fonts.css.
 
-Browsers keep font files for a year. When the content of a file changes, raise REVISION.
+Browsers keep font files for a year, so each file name carries a fingerprint of the content.
+After a change, copy the new names into the preload lines of src/layouts/Layout.astro.
 The license reserves the name "Nebula" for the original files, so the split files carry another name.
 """
 
+from hashlib import sha256
 from pathlib import Path
 
 from fontTools import subset
 from fontTools.ttLib import TTFont
 
-REVISION = 1
 FAMILY = "AI News Sans"
 # The second files have a family of their own. As extra files of the first family they made Safari
 # pick the system font for Japanese and Chinese by the Arial fallback, 2% too small.
@@ -35,9 +36,10 @@ STYLES = [
 ]
 
 # English and Western European text, its punctuation, and the signs our pages use.
-# Combining accents belong here: a browser needs a letter and its accent in the same file.
+# Combining accents must stay out: with them Chromium builds letters such as "d with caron" from
+# parts, with the accent in the wrong place, and never uses the right letter in the second file.
 FIRST = {
-    *range(0x0000, 0x0100), 0x0131, 0x0152, 0x0153, *range(0x0300, 0x0370), *range(0x2000, 0x2070),
+    *range(0x0000, 0x0100), 0x0131, 0x0152, 0x0153, *range(0x2000, 0x2070),
     0x20AC, 0x2122, *range(0x2190, 0x2194), 0x2212,
 }
 
@@ -68,14 +70,15 @@ def rename(font, family, style):
     names = font["name"]
     full, postscript = f"{family} {style}", f"{family.replace(' ', '')}-{style}"
     replacements = {
-        0: COPYRIGHT, 1: full, 3: f"1.010;{postscript};{REVISION}", 4: full, 6: postscript, 10: DESCRIPTION, 16: family,
+        0: COPYRIGHT, 1: full, 3: f"1.010;{postscript}", 4: full, 6: postscript, 10: DESCRIPTION, 16: family,
     }
     for record in list(names.names):
         if record.nameID in replacements:
             record.string = replacements[record.nameID]
 
 
-def write(source, codepoints, family, style, target):
+def write(source, codepoints, family, style):
+    """Write one split file and return its name."""
     options = subset.Options()
     options.flavor = "woff2"
     options.layout_features = [*options.layout_features, "tnum"]
@@ -90,7 +93,11 @@ def write(source, codepoints, family, style, target):
     subsetter.populate(unicodes=codepoints)
     subsetter.subset(font)
     rename(font, family, style)
-    subset.save_font(font, str(target), options)
+    draft = OUTPUT / "draft.woff2"
+    subset.save_font(font, str(draft), options)
+    name = f"{family.replace(' ', '')}-{style}.{sha256(draft.read_bytes()).hexdigest()[:8]}.woff2"
+    draft.rename(OUTPUT / name)
+    return name
 
 
 def face(family, name, weight, slant, codepoints=None):
@@ -111,8 +118,7 @@ def main():
             source = SOURCE / f"NebulaSans-{style}.woff2"
             available = set(TTFont(source).getBestCmap())
             codepoints = available & FIRST if first else available - FIRST
-            name = f"{family.replace(' ', '')}-{style}.{REVISION}.woff2"
-            write(source, codepoints, family, style, OUTPUT / name)
+            name = write(source, codepoints, family, style)
             faces.append(face(family, name, weight, slant, None if first else codepoints))
             print(f"{name}: {(OUTPUT / name).stat().st_size} bytes, {len(codepoints)} characters")
     STYLESHEET.write_text(TEMPLATE.replace("FACES", "\n".join(faces)))

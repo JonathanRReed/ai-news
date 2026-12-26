@@ -1,4 +1,5 @@
 import { expect, test } from 'bun:test';
+import { createHash } from 'node:crypto';
 import { existsSync, readFileSync } from 'node:fs';
 
 const read = (path) => readFileSync(new URL(`../${path}`, import.meta.url), 'utf8');
@@ -25,6 +26,14 @@ test('every font file in the stylesheet exists', () => {
   for (const { url } of files) expect(existsSync(new URL(`../public${url}`, import.meta.url)), url).toBe(true);
 });
 
+// Browsers keep a font file for a year, so a changed file needs a new name.
+test('the name of each split file carries a fingerprint of its content', () => {
+  for (const { url } of [...first, ...more]) {
+    const content = readFileSync(new URL(`../public${url}`, import.meta.url));
+    expect(url).toContain(`.${createHash('sha256').update(content).digest('hex').slice(0, 8)}.woff2`);
+  }
+});
+
 test('the pages preload font files that the stylesheet uses', () => {
   const preloads = [...read('src/layouts/Layout.astro').matchAll(/rel="preload" href="([^"]+\.woff2)"/g)].map(([, url]) => url);
   expect(preloads).toHaveLength(3);
@@ -41,8 +50,8 @@ test('each style has a first file for every page and a second file with a limite
 test('everyday text, Chinese, Japanese and emoji never ask for a second file', () => {
   for (const face of more) {
     const codes = new Set(codepoints(face.range));
-    for (const char of 'Az09 éüñßøœ’“”–—…·×€™←→−\u0301本の🙂') expect(codes.has(char.codePointAt(0)), `${face.url} ${char}`).toBe(false);
-    for (const char of 'łšαπя') expect(codes.has(char.codePointAt(0)), `${face.url} ${char}`).toBe(true);
+    for (const char of 'Az09 éüñßøœ’“”–—…·×€™←→−本の🙂') expect(codes.has(char.codePointAt(0)), `${face.url} ${char}`).toBe(false);
+    for (const char of 'łšďαπя\u0301') expect(codes.has(char.codePointAt(0)), `${face.url} ${char}`).toBe(true);
   }
 });
 
