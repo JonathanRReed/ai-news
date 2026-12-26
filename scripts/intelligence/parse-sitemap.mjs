@@ -166,9 +166,8 @@ function* structuredArticles(source, html, canonical, { requireIdentity = false 
       const types = Array.isArray(item['@type']) ? item['@type'] : [item['@type']];
       if (!types.some(type => ['Article', 'NewsArticle', 'BlogPosting', 'TechArticle'].includes(type))) continue;
       const main = item.mainEntityOfPage;
-      const identities = requireIdentity
-        ? [main?.['@id'], main?.url, main, item.url, item['@id']]
-        : [main?.['@id'] ?? main ?? item.url];
+      // Dates and headlines must recognize the same page identifiers.
+      const identities = [main?.['@id'], main?.url, main, item.url, item['@id']];
       if ((requireIdentity || identities.some(Boolean)) && !identities.some((identity) => {
         if (typeof identity !== 'string') return false;
         const address = decodeXml(identity).trim();
