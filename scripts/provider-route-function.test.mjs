@@ -1,5 +1,6 @@
 import { expect, test } from 'bun:test';
 import { onRequest } from '../functions/article/[[path]].js';
+import { onRequest as middleware } from '../functions/article/_middleware.js';
 
 const table = {
   redirects: { 'provider-aaaaaaaaaaaaaaaaaa': '/article/current-id/' },
@@ -41,4 +42,11 @@ test('other article paths fall through to the static site', async () => {
   const other = context('/article/0a8aedb6-46bc-5c62-84be-e20dacf7921b/');
   expect((await onRequest(other)).status).toBe(200);
   expect(other.nextCalls).toBe(1);
+});
+
+test('article middleware passes provider IDs through to their existing handler', async () => {
+  const provider = context('/article/provider-aaaaaaaaaaaaaaaaaa/');
+  const response = await middleware({ ...provider, next: () => onRequest(provider) });
+  expect(response.status).toBe(301);
+  expect(response.headers.get('location')).toBe('https://ai-news.helloworldfirm.com/article/current-id/');
 });
