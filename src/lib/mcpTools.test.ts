@@ -33,6 +33,13 @@ test("latest records are ordered, bounded and filter by publisher and the site's
   expect(tools.latest_records({ publisher: "missing" }).records).toEqual([]);
 });
 
+test("a release candidate with the final version as its title stays out of latest releases", () => {
+  const candidate = { ...release, id: "candidate", url: release.url + "-rc1" };
+  const index = createMcpTools(buildMcpIndex([release, candidate]));
+  expect(index.latest_records({}).records.map(({ id }) => id)).toEqual(["release"]);
+  expect(index.latest_records({ type: "builds" }).records.map(({ id }) => id)).toEqual(["candidate"]);
+});
+
 test("latest records leave out pre-release builds unless asked", () => {
   expect(tools.latest_records({ publisher: "codex cli" }).records.map(({ id }) => id)).toEqual(["release"]);
   expect(tools.latest_records({ type: "releases" }).records.map(({ id }) => id)).toEqual(["release"]);

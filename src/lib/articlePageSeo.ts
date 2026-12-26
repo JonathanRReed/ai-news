@@ -4,6 +4,7 @@ import { displayHeadline } from "./displayHeadline.js";
 import { articleMetaDescription, articlePublicationDateLabel, cleanText, truncateAtWord } from "./articleSeo.js";
 import { itemTypeLabel } from "./itemTypes.js";
 import { unavailableArticleSource } from "./articleSourceAvailability.mjs";
+import { withReleaseTag } from "./releaseKind.js";
 import { isInternalReleaseBuild } from "./articleAdmission.js";
 
 /**
@@ -257,7 +258,7 @@ const planCache = new WeakMap<Article[], Map<string, ArticlePageSeo>>();
 export function articlePageSeoPlan(articles: Article[]): Map<string, ArticlePageSeo> {
   const cached = planCache.get(articles);
   if (cached) return cached;
-  const unique = [...new Map(articles.map((article) => [article.id, article])).values()];
+  const unique = [...new Map(articles.map((article) => [article.id, article])).values()].map(withReleaseTag);
   const canonicals = duplicateCanonicals(unique);
   // A duplicate story names its keeper as canonical, so only self-canonical pages compete for
   // unique text. A duplicate takes its own first choice.
