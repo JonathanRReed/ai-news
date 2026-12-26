@@ -103,13 +103,21 @@ test("a save never overwrites an unreadable list", async ({ page }) => {
   await expect(page.getByText(notice)).toBeVisible();
 });
 
-test("a browser without Web Locks still stores saves", async ({ page }) => {
-  await page.addInitScript(() => Object.defineProperty(navigator, "locks", { value: undefined }));
+test("a save is stored during the click, so quick clicks and leaving at once are safe", async ({ page }) => {
   await page.goto(article);
   const button = page.locator("button.feed-save");
-  await button.click();
-  await expect(button).toHaveText("Saved");
-  await expect(page.getByText(notice)).toHaveCount(0);
+  await expect(button).toBeEnabled();
+  // Reads the list in the same task as the click, before anything can wait.
+  const click = () => button.evaluate((element: HTMLButtonElement) => {
+    element.click();
+    return localStorage.getItem("ai-news-saved");
+  });
+  expect(await click()).toBe(JSON.stringify([ids[0]]));
   await page.reload();
   await expect(button).toHaveText("Saved");
+  await button.dblclick();
+  await expect(button).toHaveText("Saved");
+  expect(await click()).toBe("[]");
+  await expect(button).toHaveText("Save");
+  await expect(page.getByText(notice)).toHaveCount(0);
 });
