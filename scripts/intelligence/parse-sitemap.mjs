@@ -151,7 +151,7 @@ function canonicalLink(html) {
   return canonical ? attribute(canonical, 'href') : '';
 }
 
-function* structuredArticles(source, html, canonical, { requireIdentity = false } = {}) {
+function* structuredArticles(source, html, canonical) {
   const pageUrl = new URL(canonical);
   pageUrl.hash = '';
   for (const match of html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script\s*>/gi)) {
@@ -168,7 +168,8 @@ function* structuredArticles(source, html, canonical, { requireIdentity = false 
       const main = item.mainEntityOfPage;
       // Dates and headlines must recognize the same page identifiers.
       const identities = [main?.['@id'], main?.url, main, item.url, item['@id']];
-      if ((requireIdentity || identities.some(Boolean)) && !identities.some((identity) => {
+      const identified = identities.some(Boolean);
+      if (identified && !identities.some((identity) => {
         if (typeof identity !== 'string') return false;
         const address = decodeXml(identity).trim();
         if (!address) return false;
@@ -181,17 +182,20 @@ function* structuredArticles(source, html, canonical, { requireIdentity = false 
           return false;
         }
       })) continue;
-      yield item;
+      yield { item, identified };
     }
   }
 }
 
 function structuredPublicationDate(source, html, canonical) {
-  for (const item of structuredArticles(source, html, canonical)) {
+  let fallback = null;
+  for (const { item, identified } of structuredArticles(source, html, canonical)) {
     const date = typeof item.datePublished === 'string' ? normalizeDate(item.datePublished) : null;
-    if (date) return date;
+    if (!date) continue;
+    if (identified) return date;
+    fallback ??= date;
   }
-  return null;
+  return fallback;
 }
 
 const SECTION_TITLE = /^(?:home(?:page)?|blog|(?:latest )?(?:news|updates)|newsroom|research(?: papers)?|publications|announcements|press(?: releases)?|changelog|releases?|release notes)$/i;
@@ -214,7 +218,8 @@ export function parsePageTitle(source, html, canonical) {
   if (socialTitle) return socialTitle;
   const documentTitle = articleTitle(tagValue(html, 'title'));
   if (!social && documentTitle) return documentTitle;
-  for (const item of structuredArticles(source, html, canonical, { requireIdentity: true })) {
+  for (const { item, identified } of structuredArticles(source, html, canonical)) {
+    if (!identified) continue;
     const headline = typeof item.headline === 'string' ? articleTitle(item.headline) : '';
     if (headline) return headline;
   }

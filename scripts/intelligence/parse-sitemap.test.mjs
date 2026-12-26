@@ -307,3 +307,14 @@ test('a matching mainEntityOfPage URL can date a page without a sitemap date', (
   expect(parsePageMetadata(source, html, 'https://example.com/news/model-release')?.published_at)
     .toBe('2026-08-25T00:00:00.000Z');
 });
+
+test('prefers a dated page match over an unidentified article but keeps a standalone date', () => {
+  const page = 'https://example.com/news/post';
+  const anonymous = { '@type': 'Article', datePublished: '2020-01-01' };
+  const current = { '@type': 'Article', '@id': '#article', datePublished: '2026-08-25' };
+  const date = (items) => parsePageMetadata(source,
+    `<title>Launch</title><script type="application/ld+json">${JSON.stringify(items)}</script>`, page,
+  )?.published_at;
+  expect(date([anonymous])).toBe('2020-01-01T00:00:00.000Z');
+  expect(date([anonymous, current])).toBe('2026-08-25T00:00:00.000Z');
+});
