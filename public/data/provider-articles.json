@@ -13,6 +13,19 @@
     "item_type": "other"
   },
   {
+    "id": "dedfca9c-b6a6-5e5a-9241-bb7fae860ee6",
+    "company": "Moonshot AI",
+    "title": "Kimi Code Desktop 1.9.0-canary.20261225211823-be117e0",
+    "url": "https://github.com/MoonshotAI/kimi-code/releases/tag/kimi-code-desktop%401.9.0-canary.20261225211823-be117e0",
+    "published_at": "2026-12-25T21:49:26+00:00",
+    "source_type": "rss_official",
+    "summary": "目标版本：1.9.0；来源：main @ be117e0 。CDN 需手动发布。 Windows Bash 源码",
+    "content": "目标版本：1.9.0；来源：main @ be117e0 。CDN 需手动发布。 Windows Bash 源码",
+    "source_url": "https://github.com/MoonshotAI/kimi-code/releases.atom",
+    "source_key": "moonshot-kimi-code-releases",
+    "item_type": "harness_release"
+  },
+  {
     "id": "b25247b5-b220-5f77-83cb-719aae217bae",
     "company": "OpenClaw",
     "title": "v2026.11.35",
