@@ -23,6 +23,16 @@ const PYTHON_PACKAGE_TAG = /^[a-z0-9_.-]+==\d/i;
 // Monorepos whose every tag names one workspace package (ai@7.1.4, @ai-sdk/openai@3.0.2).
 const PACKAGE_TAG_SOURCES = new Set(["vercel-ai-sdk-releases"]);
 
+// GitHub lets a release candidate use the final version as its title. Use the
+// full tag for metadata only when it adds a pre-release suffix to that version.
+export function withReleaseTag(article: Article): Article {
+  if (!GITHUB_RELEASE_URL.test(article.url)) return article;
+  const tag = article.url.replace(GITHUB_RELEASE_URL, "").split(/[?#]/)[0];
+  if (!/^v?\d+\.\d+\.\d+$/i.test(article.title) || !tag.startsWith(article.title + "-")
+    || !PRERELEASE_MARKER.test(tag)) return article;
+  return { ...article, title: tag };
+}
+
 function tagOf(title: string): string {
   // "kosong-0.55.0: chore(release): bump ..." carries the tag before the colon.
   return (title.split(": ")[0] ?? title).trim();

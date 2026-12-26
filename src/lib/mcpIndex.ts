@@ -8,7 +8,7 @@ import { sourceKeyForArticle } from "./articleAdmission.js";
 import { allArticles } from "./feeds.js";
 import { activeEntities, entityForArticle, entitySources } from "./intelligenceCatalog.js";
 import { classifyMajorUpdate } from "./majorUpdates.js";
-import { recordKind } from "./releaseKind.js";
+import { recordKind, withReleaseTag } from "./releaseKind.js";
 import type { Article } from "../types/article.js";
 
 export interface IndexedRecord {
@@ -40,7 +40,7 @@ function indexRecord(article: Article): IndexedRecord | null {
     publishedAt: new Date(time).toISOString(),
     sourceUrl: article.url,
     recordType: article.item_type ?? "other",
-    type: MCP_TYPE[recordKind(article)],
+    type: MCP_TYPE[recordKind(withReleaseTag(article))],
     excerpt: articleExcerpt(article),
     ...(major ? { majorReason: major.reason } : {}),
   };

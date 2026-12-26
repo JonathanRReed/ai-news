@@ -86,6 +86,17 @@ describe("article page SEO rules", () => {
     expect(plan.get("later")!.canonicalId).toBe("later");
   });
 
+  test("a GitHub release candidate and final release can share a publisher title", () => {
+    const url = "https://github.com/ollama/ollama/releases/tag/v0.40.25";
+    const final = record({ id: "final", title: "v0.40.25", url });
+    const candidate = { ...final, id: "candidate", url: url + "-rc0" };
+    const plan = articlePageSeoPlan([candidate, final]);
+    expect(plan.get(final.id)!.canonicalId).toBe(final.id);
+    expect(plan.get(candidate.id)!.canonicalId).toBe(candidate.id);
+    expect(plan.get(candidate.id)!.title).toContain("v0.40.25-rc0");
+    expect(plan.get(candidate.id)!.description).not.toBe(plan.get(final.id)!.description);
+  });
+
   test("repeated headlines on different days keep distinct titles", () => {
     const plan = articlePageSeoPlan([
       record({ id: "one", title: "Weekly update", published_at: "2026-05-07T00:00:00.000Z" }),
