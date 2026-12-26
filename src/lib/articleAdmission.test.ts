@@ -226,3 +226,10 @@ test('repeated admission of the same rows returns equal, independent copies', as
   second.length = 0;
   expect(admittedArticles(rows as Article[])).toEqual(first);
 });
+
+test("a clean DeepMind URL and a tracked copy of the same announcement share one listing", () => {
+  const tracked = (providerArticles as Article[]).find(({ id }) => id === "55efb680-22e7-43c3-a674-501b75b76e15")!;
+  const clean = { ...tracked, id: "clean", url: tracked.url.split("?")[0] };
+  expect(admittedRouteArticles([tracked, clean])).toHaveLength(2);
+  expect(admittedArticles([tracked, clean])).toHaveLength(1);
+});
