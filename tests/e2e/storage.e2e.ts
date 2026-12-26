@@ -72,3 +72,33 @@ test("only failed saves warn and the next write keeps both tabs' changes", async
   await buttons.first().dblclick();
   await expect(buttons.first()).toHaveAttribute("aria-pressed", "true");
 });
+
+test("a second Save before the other tab's storage event keeps both stories", async ({ page, context }) => {
+  await page.addInitScript(() => window.addEventListener("storage", (e) => e.stopImmediatePropagation()));
+  await page.goto("/");
+  const buttons = page.locator("#articles article[data-article-id] button.feed-save");
+  await expect(buttons.first()).toHaveAttribute("aria-pressed", "false");
+  const other = await context.newPage();
+  await other.goto("/");
+  const saves = other.locator("#articles article[data-article-id] button.feed-save");
+  await saves.nth(1).click();
+  await saves.first().click();
+  await expect(saves.first()).toHaveAttribute("aria-pressed", "true");
+  await expect(buttons.first()).toHaveAttribute("aria-pressed", "false");
+  await buttons.first().click();
+  await expect(buttons.first()).toHaveAttribute("aria-pressed", "true");
+  await page.reload();
+  await expect(buttons.first()).toHaveAttribute("aria-pressed", "true");
+  await expect(buttons.nth(1)).toHaveAttribute("aria-pressed", "true");
+});
+
+test("a save never overwrites an unreadable list", async ({ page }) => {
+  const damaged = '["existing"';
+  await page.addInitScript((value) => localStorage.setItem("ai-news-saved", value), damaged);
+  await page.goto(article);
+  const button = page.locator("button.feed-save");
+  await button.click();
+  await expect(button).toHaveText("Saved");
+  expect(await page.evaluate(() => localStorage.getItem("ai-news-saved"))).toBe(damaged);
+  await expect(page.getByText(notice)).toBeVisible();
+});

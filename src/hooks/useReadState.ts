@@ -5,24 +5,13 @@ const SEEN_KEY = "ai-news-seen";
 const SAVED_KEY = "ai-news-saved";
 const SEEN_CAP = 2000;
 
-// A storage event or restoring the page with Back must not erase this visit's edits.
-function readSaved(pending: Map<string, boolean>) {
-  const saved = new Set(load(SAVED_KEY));
-  for (const [id, keep] of pending) {
-    if (saved.has(id) === keep) pending.delete(id);
-    else if (keep) saved.add(id);
-    else saved.delete(id);
-  }
-  return saved;
-}
-
-function load(key: string): string[] {
+function load(key: string): string[] | null {
   if (typeof window === "undefined") return [];
   try {
-    const parsed: unknown = JSON.parse(window.localStorage.getItem(key) || "[]");
-    return Array.isArray(parsed) ? parsed.filter((v): v is string => typeof v === "string") : [];
+    const parsed: unknown = JSON.parse(window.localStorage.getItem(key) ?? "[]");
+    return Array.isArray(parsed) ? parsed.filter((v): v is string => typeof v === "string") : null;
   } catch {
-    return [];
+    return null;
   }
 }
 
@@ -41,7 +30,7 @@ export interface ReadState {
   seen: Set<string>;
   saved: Set<string>;
   markSeen: (id: string) => void;
-  toggleSaved: (id: string) => void;
+  toggleSaved: (ids: string[]) => void;
   hydrated: boolean;
   /** True while changes to saved stories exist only on this page. */
   storageBlocked?: boolean;
@@ -56,11 +45,29 @@ export function useReadState(): ReadState {
   const pending = useRef(new Map<string, boolean>());
   const [storageBlocked, setStorageBlocked] = useState(false);
 
+  // Keep the last good list if a read fails. Never replace an unreadable list with an empty one.
+  const stored = useRef(new Set<string>());
+  const syncSaved = useCallback((write = false) => {
+    const ids = load(SAVED_KEY);
+    if (ids) stored.current = new Set(ids);
+    const next = new Set(stored.current);
+    for (const [id, keep] of pending.current) {
+      if (next.has(id) === keep) pending.current.delete(id);
+      else if (keep) next.add(id);
+      else next.delete(id);
+    }
+    if (write && ids && pending.current.size && persist(SAVED_KEY, next)) {
+      stored.current = next;
+      pending.current.clear();
+    }
+    setSaved(next);
+    setStorageBlocked(pending.current.size > 0);
+  }, []);
+
   useEffect(() => {
     const read = () => {
       setSeen(new Set(load(SEEN_KEY)));
-      setSaved(readSaved(pending.current));
-      setStorageBlocked(pending.current.size > 0);
+      syncSaved();
     };
     /* eslint-disable react-hooks/set-state-in-effect */
     read();
@@ -75,7 +82,7 @@ export function useReadState(): ReadState {
       window.removeEventListener("pageshow", onPageShow);
       window.removeEventListener("storage", read);
     };
-  }, []);
+  }, [syncSaved]);
 
   const markSeen = useCallback((id: string) => {
     setSeen((prev) => {
@@ -87,17 +94,21 @@ export function useReadState(): ReadState {
     });
   }, []);
 
-  const toggleSaved = useCallback((id: string) => {
-    // Read the latest list for each toggle, including multiple addresses toggled in one click.
-    const next = readSaved(pending.current);
-    if (next.has(id)) next.delete(id);
-    else next.add(id);
-    if (persist(SAVED_KEY, next)) pending.current.clear();
-    else if (pending.current.has(id)) pending.current.delete(id);
-    else pending.current.set(id, next.has(id));
-    setSaved(next);
-    setStorageBlocked(pending.current.size > 0);
-  }, []);
+  const toggleSaved = useCallback((ids: string[]) => {
+    // Use the action the reader saw. A second Save before a storage event is still a Save.
+    const apply = () => {
+      for (const id of ids) pending.current.set(id, !saved.has(id));
+      syncSaved(true);
+    };
+    // Serialize the read and write across tabs when Web Locks are available.
+    try {
+      if (navigator.locks) {
+        void navigator.locks.request(SAVED_KEY, apply).catch(apply);
+        return;
+      }
+    } catch { /* Blocked storage can also block access to Web Locks. */ }
+    apply();
+  }, [saved, syncSaved]);
 
   return { seen, saved, markSeen, toggleSaved, hydrated, storageBlocked };
 }
