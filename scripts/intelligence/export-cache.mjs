@@ -122,9 +122,21 @@ async function collectChangedArticles({ client, previousArticles, pageSize = 100
   const ids = [...unread.keys()];
   for (let start = 0; start < ids.length; start += CONTENT_BATCH_SIZE) {
     const batch = ids.slice(start, start + CONTENT_BATCH_SIZE);
-    const rows = await client.selectRows('intelligence_feed_v1', { select: 'id,content', id: `in.(${batch.join(',')})` });
+    // A correction between requests must not pair an earlier headline with a later text.
+    const rows = await client.selectRows('intelligence_feed_v1', {
+      select: `${FEED_FIELDS},content`,
+      id: `in.(${batch.join(',')})`,
+    });
     if (rows.length !== batch.length) throw new Error('a story changed while its text was read');
-    for (const { id, content } of rows) unread.get(id).content = content || '';
+    const expected = new Set(batch);
+    for (const row of rows) {
+      const article = unread.get(row.id);
+      if (!expected.delete(row.id) || (row.content !== null && typeof row.content !== 'string')
+        || !sameExceptContent(article, toLegacyArticle(row, sourceByKey))) {
+        throw new Error('a story changed while its text was read');
+      }
+      article.content = row.content ?? '';
+    }
   }
   return articles;
 }
