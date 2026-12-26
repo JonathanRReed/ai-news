@@ -1,7 +1,7 @@
 /* global AbortController */
 import React, { useEffect, useMemo, useState } from "react";
 import { displayedSourceHealth, type SourceHealthState } from "../lib/source-health.js";
-import { fetchSourceHealth } from "../lib/fetchSourceHealth.js";
+import { watchSourceHealth } from "../lib/fetchSourceHealth.js";
 
 type HealthRow = { active: boolean; health: SourceHealthState; last_checked_at: string | null; last_success_at: string | null };
 const HEALTH_STATES = new Set(["healthy", "stale", "failing", "pending", "inactive"]);
@@ -21,15 +21,11 @@ export default function SourceHealthOverview({ registryActive }: { registryActiv
 
   useEffect(() => {
     const controller = new AbortController();
-    fetchSourceHealth(controller.signal)
-      .then(({ sources }) => {
-        const active = sources.filter(isHealthRow).filter((row) => row.active);
-        if (active.length === 0) return;
-        setRows(active.map(row => ({ ...row, health: displayedSourceHealth(row.health, row.last_success_at) })));
-      })
-      .catch(() => {
-        // An outage leaves the registry count on its own; nothing is guessed.
-      });
+    watchSourceHealth(controller.signal, ({ sources }) => {
+      const active = sources.filter(isHealthRow).filter((row) => row.active);
+      if (active.length === 0) return setRows(null);
+      setRows(active.map(row => ({ ...row, health: displayedSourceHealth(row.health, row.last_success_at) })));
+    }, () => setRows(null));
     return () => controller.abort();
   }, []);
 

@@ -2,7 +2,7 @@
 import React, { useEffect, useMemo, useState } from "react";
 import { displayedSourceHealth, newestItemDate, receiptStatus, type ReceiptStatus } from "../lib/source-health.js";
 import { cn } from "../lib/utils.js";
-import { fetchSourceHealth } from "../lib/fetchSourceHealth.js";
+import { watchSourceHealth } from "../lib/fetchSourceHealth.js";
 
 export type SourceHealth = {
   source_key: string;
@@ -105,19 +105,15 @@ export default function SourceHealthReceipt({
   useEffect(() => {
     if (stableKeys.length === 0) return;
     const controller = new AbortController();
-    fetchSourceHealth(controller.signal)
-      .then(({ sources }) => {
-        const wanted = sources.filter(isSourceHealth).filter((source) => stableKeys.includes(source.source_key));
-        if (wanted.length === 0) {
-          setState("fallback");
-          return;
-        }
-        setRows(wanted.map(source => ({ ...source, health: displayedSourceHealth(source.health, source.last_success_at) })));
-        setState("live");
-      })
-      .catch(() => {
-        if (!controller.signal.aborted) setState("fallback");
-      });
+    watchSourceHealth(controller.signal, ({ sources }) => {
+      const wanted = sources.filter(isSourceHealth).filter((source) => stableKeys.includes(source.source_key));
+      if (wanted.length === 0) {
+        setState("fallback");
+        return;
+      }
+      setRows(wanted.map(source => ({ ...source, health: displayedSourceHealth(source.health, source.last_success_at) })));
+      setState("live");
+    }, () => setState("fallback"));
     return () => controller.abort();
   }, [stableKeys]);
 

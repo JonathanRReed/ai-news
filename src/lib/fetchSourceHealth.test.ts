@@ -1,6 +1,7 @@
 /* global AbortController */
 import { afterEach, expect, spyOn, test } from 'bun:test';
-import { fetchSourceHealth } from './fetchSourceHealth.js';
+import { displayedSourceHealth, SOURCE_CHECK_MAX_AGE_MS } from './source-health.js';
+import { fetchSourceHealth, watchSourceHealth } from './fetchSourceHealth.js';
 
 const file = { read_at: '2026-12-25T18:30:00.000Z', sources: [] };
 const answer = (response: Response) => spyOn(globalThis, 'fetch').mockResolvedValue(response);
@@ -27,5 +28,25 @@ test('a missing, broken or undated file is an error, not a status', async () => 
   ]) {
     answer(response);
     expect(await read().then(() => "a status", () => "an error")).toBe("an error");
+  }
+});
+
+test('an open page checks again when its last success expires', async () => {
+  const controller = new AbortController();
+  const success = new Date(Date.now() - SOURCE_CHECK_MAX_AGE_MS + 500).toISOString();
+  const snapshot = { ...file, sources: [{ active: true, health: 'healthy', last_success_at: success }] };
+  const request = answer(Response.json(snapshot));
+  const states: string[] = [];
+  try {
+    await new Promise<void>((resolve, reject) => {
+      watchSourceHealth(controller.signal, () => {
+        states.push(displayedSourceHealth('healthy', success));
+        if (states.length === 2) resolve();
+      }, reject);
+    });
+    expect(states).toEqual(['healthy', 'stale']);
+    expect(request).toHaveBeenCalledTimes(1);
+  } finally {
+    controller.abort();
   }
 });
