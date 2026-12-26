@@ -166,7 +166,10 @@ export default function FiltersIsland({ filters, setFilters, density, setDensity
           <button
             type="button"
             className="absolute inset-y-0 right-1 flex min-h-11 min-w-11 items-center justify-center text-text-2 transition-colors hover:text-white focus-industrial"
-            onClick={() => setFilters((f) => ({ ...f, q: "" }))}
+            onClick={() => {
+              setFilters((f) => ({ ...f, q: "" }));
+              searchRef.current?.focus();
+            }}
             aria-label="Clear search"
           >
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
