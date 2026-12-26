@@ -96,18 +96,10 @@ export function useReadState(): ReadState {
 
   const toggleSaved = useCallback((ids: string[]) => {
     // Use the action the reader saw. A second Save before a storage event is still a Save.
-    const apply = () => {
-      for (const id of ids) pending.current.set(id, !saved.has(id));
-      syncSaved(true);
-    };
-    // Serialize the read and write across tabs when Web Locks are available.
-    try {
-      if (navigator.locks) {
-        void navigator.locks.request(SAVED_KEY, apply).catch(apply);
-        return;
-      }
-    } catch { /* Blocked storage can also block access to Web Locks. */ }
-    apply();
+    for (const id of ids) pending.current.set(id, !saved.has(id));
+    // Write during the click. Waiting for a lock would lose a save when the reader leaves at
+    // once, and make a second quick click repeat the first.
+    syncSaved(true);
   }, [saved, syncSaved]);
 
   return { seen, saved, markSeen, toggleSaved, hydrated, storageBlocked };
