@@ -24,7 +24,7 @@ test("a corrected article receipt shows both publisher headings", async ({ page 
 });
 
 test("published archive URLs resolve after their listings shrink", async ({ request }) => {
-  for (const path of ["/stories/103/", "/entities/deepseek/page/2/"]) {
+  for (const path of ["/stories/103/", "/entities/deepseek/page/2/", "/entities/ibm-research/page/3/"]) {
     const response = await request.get(path);
     expect(response.status()).toBe(200);
   }

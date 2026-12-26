@@ -1,3 +1,4 @@
+import { announcementCopies, publishedCopies } from "./announcements.js";
 import { correctedPublicationDate } from "./publicationCorrections.mjs";
 import { correctedTitleFields } from "./titleCorrections.mjs";
 import { duplicateArticleIdsByTarget, duplicateArticleTargets } from "./duplicateArticleRoutes.js";
@@ -27,7 +28,17 @@ const verifiedSourceById = new Map(
   }]),
 );
 const duplicateSourceIds = new Set(duplicateSourceUrls.map(({ id }) => id));
-const hiddenPublisherUrls = [...verifiedDuplicates.map(({ url }) => url), ...publisherSectionIndexes];
+const hiddenPublisherUrls = [
+  ...verifiedDuplicates.map(({ url }) => url),
+  ...(publishedCopies ?? []).map(({ url }) => url),
+  ...publisherSectionIndexes,
+];
+const copyTargets = new Map(duplicateArticleTargets);
+const copyIds = new Map(duplicateArticleIdsByTarget);
+for (const { id, canonicalId } of publishedCopies ?? []) {
+  copyTargets.set(id, canonicalId);
+  copyIds.set(canonicalId, [...(copyIds.get(canonicalId) ?? []), id]);
+}
 const verifiedRouteSources = new Map([...verifiedSourceById].map(([id, mapping]) => [
   id, `${mapping.sourceKey}:${articleSourceIdentity(mapping.to)}`,
 ]));
@@ -35,7 +46,7 @@ const verifiedRouteSources = new Map([...verifiedSourceById].map(([id, mapping])
 /** Count known aliases once, even before the reader opens Saved and loads the archive. */
 export function savedStoryCount(saved: Set<string>): number {
   return new Set([...saved].map((id) => {
-    const target = duplicateArticleTargets.get(id) ?? id;
+    const target = copyTargets.get(id) ?? id;
     return verifiedRouteSources.get(target) ?? target;
   })).size;
 }
@@ -198,6 +209,13 @@ export function admittedArticles(articles: Article[], options: { includeInternal
 }
 
 function computeAdmittedArticles(articles: Article[], options: { includeInternalBuilds?: boolean }): Article[] {
+  const candidates = sourceArticles(articles, options);
+  const copies = publishedCopies ?? announcementCopies(candidates, articles);
+  const hidden = new Set(copies.map(({ id }) => id));
+  return candidates.filter(article => !hidden.has(article.id));
+}
+
+export function sourceArticles(articles: Article[], options: { includeInternalBuilds?: boolean } = {}): Article[] {
   const routes = admittedRouteArticles(articles).filter((article) => (
     !duplicateArticleTargets.has(article.id)
     && !isPublisherSectionIndex(article.url)
@@ -243,8 +261,8 @@ export function articleSourceRouteIndex(loadedArticles: Article[]): Map<string, 
     if (ids && (!loadedById.has(id) || sourceById.get(id) === source)) ids.add(id);
   }
   return new Map([...loadedById.keys()].map((id) => {
-    const target = duplicateArticleTargets.get(id) ?? id;
-    const duplicates = duplicateArticleIdsByTarget.get(target);
+    const target = copyTargets.get(id) ?? id;
+    const duplicates = copyIds.get(target);
     if (duplicates && isArticleAdmitted(loadedById.get(id)!)) return [id, [target, ...duplicates]];
     const source = sourceById.get(id);
     return [id, source ? [...idsBySource.get(source)!] : [id]];
@@ -254,7 +272,7 @@ export function articleSourceRouteIndex(loadedArticles: Article[]): Map<string, 
 /** Known published route IDs that represent this same admitted source record. */
 export function articleSourceRouteIds(article: Article, loadedArticles: Article[] = []): string[] {
   if (!isArticleAdmitted(article) || !(
-    duplicateArticleTargets.has(article.id) || duplicateArticleIdsByTarget.has(article.id) || dedupKey(currentPublisherUrl(article))
+    copyTargets.has(article.id) || copyIds.has(article.id) || dedupKey(currentPublisherUrl(article))
   )) return [article.id];
   return articleSourceRouteIndex([article, ...loadedArticles]).get(article.id) ?? [article.id];
 }

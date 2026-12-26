@@ -1,3 +1,4 @@
+import { announcementCopies, articleSummaryWords, canonicalPreference, publishedCopies, type AnnouncementCopy } from "./announcements.js";
 import type { Article } from "../types/article.js";
 import { articleExcerpt } from "./articleExcerpt.js";
 import { displayHeadline } from "./displayHeadline.js";
@@ -37,9 +38,7 @@ export interface ArticlePageSeo {
   summaryWords: number;
 }
 
-export function articleSummaryWords(article: Pick<Article, "summary" | "content" | "source_key">): number {
-  return articleExcerpt(article).split(/\s+/).filter(Boolean).length;
-}
+export { articleSummaryWords };
 
 function comparisonKey(value: string): string {
   return value.toLocaleLowerCase("en-US").replace(/[^\p{L}\p{N}]+/gu, " ").trim();
@@ -211,18 +210,22 @@ function separateRemainingTitles(ids: string[], titles: Map<string, string>, art
   }
 }
 
-function summaryPreference(article: Article): number {
-  return articleSummaryWords(article);
-}
-
-/** Map each duplicate story to the record that keeps its own URL as canonical. */
-function duplicateCanonicals(articles: Article[]): Map<string, string> {
+/** Exact matches keep the listing decision even inside a wider SEO headline cluster. */
+function duplicateCanonicals(articles: Article[], copies: AnnouncementCopy[]): Map<string, string> {
+  const ids = new Set(articles.map(article => article.id));
+  const canonicalById = new Map<string, string>();
+  const keepers = new Set<string>();
+  for (const { id, canonicalId } of copies) {
+    if (!ids.has(id) || !ids.has(canonicalId)) continue;
+    canonicalById.set(id, canonicalId);
+    keepers.add(canonicalId);
+  }
   const groups = new Map<string, Article[]>();
   for (const article of articles) {
+    if (canonicalById.has(article.id) || keepers.has(article.id)) continue;
     const key = `${article.company}\u0000${comparisonKey(cleanText(article.title))}`;
     groups.set(key, [...(groups.get(key) ?? []), article]);
   }
-  const canonicalById = new Map<string, string>();
   for (const group of groups.values()) {
     if (group.length < 2) continue;
     const ordered = [...group].sort((left, right) => publishedTime(left) - publishedTime(right));
@@ -230,11 +233,7 @@ function duplicateCanonicals(articles: Article[]): Map<string, string> {
     let cluster: Article[] = [];
     const flush = () => {
       if (cluster.length < 2) return;
-      const keeper = [...cluster].sort((left, right) => (
-        summaryPreference(right) - summaryPreference(left)
-        || publishedTime(left) - publishedTime(right)
-        || left.id.localeCompare(right.id)
-      ))[0];
+      const keeper = [...cluster].sort(canonicalPreference)[0];
       for (const article of cluster) if (article.id !== keeper.id) canonicalById.set(article.id, keeper.id);
     };
     for (const article of ordered) {
@@ -255,11 +254,11 @@ const planCache = new WeakMap<Article[], Map<string, ArticlePageSeo>>();
  * Titles, descriptions, canonicals and robots for every page that renders its own article.
  * `articles` is the full set of self-canonical article pages, so uniqueness is site-wide.
  */
-export function articlePageSeoPlan(articles: Article[]): Map<string, ArticlePageSeo> {
+export function articlePageSeoPlan(articles: Article[], copies = publishedCopies): Map<string, ArticlePageSeo> {
   const cached = planCache.get(articles);
   if (cached) return cached;
   const unique = [...new Map(articles.map((article) => [article.id, article])).values()].map(withReleaseTag);
-  const canonicals = duplicateCanonicals(unique);
+  const canonicals = duplicateCanonicals(unique, copies ?? announcementCopies(unique));
   // A duplicate story names its keeper as canonical, so only self-canonical pages compete for
   // unique text. A duplicate takes its own first choice.
   const shown = unique.map((article) => ({ ...article, title: displayHeadline(article) }));

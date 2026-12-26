@@ -451,3 +451,28 @@ test("search starts on the first phone screen", async ({ page, isMobile }) => {
   test.skip(!isMobile, "The compact masthead applies below 768 pixels");
   await expect(page.getByRole("searchbox", { name: "Search articles" })).toBeInViewport({ ratio: 1 });
 });
+
+test("a saved and read announcement stays marked under both addresses and can be removed", async ({ page, request }) => {
+  const kept = "7b874cf4-79c9-543b-81ca-839f0ec919ba";
+  const hidden = "29b8e3c8-1e3e-533c-a3d3-947efcc56c1a";
+  await page.evaluate(id => {
+    localStorage.setItem("ai-news-saved", JSON.stringify([id]));
+    localStorage.setItem("ai-news-seen", JSON.stringify([id]));
+  }, hidden);
+  for (const id of [hidden, kept]) {
+    const path = `/article/${id}/`;
+    expect((await request.get(path, { maxRedirects: 0 })).status()).toBe(200);
+    await page.goto(path);
+    await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", `https://ai-news.helloworldfirm.com/article/${kept}/`);
+    await expect(page.getByRole("button", { name: /Remove .*Starling.* from saved/ })).toBeEnabled();
+  }
+  await page.goto("/");
+  await expect.poll(() => page.locator('astro-island[component-url*="ArticlesIslandWrapper"]').evaluate(el => !el.hasAttribute("ssr"))).toBe(true);
+  await page.getByRole("group", { name: "Filter by read state" }).getByRole("button", { name: /^Saved/ }).click();
+  const card = page.locator(`article[data-article-id="${kept}"]`);
+  await expect(card).toHaveAttribute("data-seen", "true");
+  await expect(page.locator("article[data-article-id]")).toHaveCount(1);
+  await card.getByRole("button", { name: /Remove .*Starling.* from saved/ }).click();
+  await expect(card).toHaveCount(0);
+  await expect.poll(() => page.evaluate(() => localStorage.getItem("ai-news-saved"))).toBe("[]");
+});
