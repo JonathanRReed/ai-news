@@ -56,7 +56,9 @@ test("rare letters and number columns look exactly like the original font", asyn
       context.fillText(letter, 16, 56);
       return context.getImageData(0, 0, 80, 80).data.join();
     };
-    await Promise.all([...document.fonts].map((face) => face.load()));
+    // The Arial fallback is left out: it cannot load on a computer without Arial.
+    const splitFaces = [...document.fonts].filter((face) => /^"?AI News Sans( More)?"?$/.test(face.family));
+    await Promise.all(splitFaces.map((face) => face.load()));
     const different: string[] = [];
     const columns: number[][] = [];
     for (const [name, slant, weight] of styles) {
@@ -80,8 +82,9 @@ test("rare letters and number columns look exactly like the original font", asyn
         columns.push([columnWidth("AI News Sans", text), columnWidth("Original", text)]);
       }
     }
-    return { count: letters.length, different, columns };
+    return { faces: splitFaces.length, count: letters.length, different, columns };
   });
+  expect(result.faces).toBe(12);
   expect(result.count).toBeGreaterThan(300);
   expect(result.different).toEqual([]);
   for (const [split, original] of result.columns) expect(split).toBe(original);
