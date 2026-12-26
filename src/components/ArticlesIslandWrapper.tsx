@@ -6,6 +6,7 @@ import { ArticlesProvider } from "../hooks/useArticlesContext.js";
 import { PAGE_SIZE } from "../hooks/useArticles.js";
 import ArticleListIsland from "./ArticleListIsland.js";
 import FiltersIsland from "./FiltersIsland.js";
+import { supabaseConfigured } from "../lib/supabaseClient.js";
 import { useReadState } from "../hooks/useReadState.js";
 import type { ArticleFilters } from "../hooks/fetchArticlesPage.js";
 import type { Article, PageData } from "../types/article.js";
@@ -156,7 +157,7 @@ export default function ArticlesIslandWrapper({
           next: initialArticles.length >= PAGE_SIZE && lastInitialArticle
             ? { publishedAt: lastInitialArticle.published_at, id: lastInitialArticle.id }
             : undefined,
-          state: "static",
+          state: supabaseConfigured ? "static" : "unconfigured",
           cacheFreshness: initialArticles[0]?.published_at ?? null,
         }],
         pageParams: [null],

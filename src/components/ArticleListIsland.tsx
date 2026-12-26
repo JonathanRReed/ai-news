@@ -832,7 +832,7 @@ export default memo(function ArticleListIsland({
   return (
     <div ref={rootRef}>
       {(dataState === "degraded" || dataState === "unconfigured") && (
-        <div role="status" className="mb-5 border border-brand/60 bg-brand/10 p-4 text-sm leading-relaxed text-white">
+        <div role="status" className="needs-js mb-5 border border-brand/60 bg-brand/10 p-4 text-sm leading-relaxed text-white">
           <span className="micro-label mr-2 text-brand-hover">Published snapshot</span>
           Current updates are temporarily unavailable. The newest story in this published snapshot is dated {newestPublishedLabel}.
           {olderPartsMissing && " Some older stories in the snapshot did not load."}

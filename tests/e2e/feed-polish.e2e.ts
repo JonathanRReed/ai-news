@@ -292,6 +292,26 @@ test.describe("source status", () => {
   const HEALTH_FILE = "**/data/source-health.json";
   const serve = (page: Page) => page.route(HEALTH_FILE, (route) => route.fulfill({ json: { read_at: readAt, sources: receipts } }));
 
+  test("major updates and search stay in place when source status and filters load", async ({ page }) => {
+    const sources = receipts.map((row) => ({ ...row, health: "healthy", last_success_at: now, consecutive_failures: 0 }));
+    await page.route(HEALTH_FILE, (route) => route.fulfill({ json: { read_at: now, sources } }));
+    const release = await holdScripts(page);
+    await page.goto("/", { waitUntil: "commit" });
+    await expect(page.locator("a.company-chip").first()).toBeVisible();
+    const positions = () => page.evaluate(async () => {
+      await document.fonts.ready;
+      return [".home-major", "#article-search", ".feed-toolbar"].map((selector) => {
+        const { x, y, height } = document.querySelector(selector)!.getBoundingClientRect();
+        return { selector, x, y, height };
+      });
+    });
+    const before = await positions();
+    release();
+    await expect(page.locator("button.company-chip").first()).toBeEnabled();
+    await expect(page.getByText("all checked in the last 12 hours")).toBeVisible();
+    expect(await positions()).toEqual(before);
+  });
+
   test("states each receipt in words and numbers", async ({ page }) => {
     await serve(page);
     await page.goto("/sources/");

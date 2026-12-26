@@ -1172,6 +1172,13 @@ a.company-chip[aria-current="true"] {
   white-space: nowrap;
 }
 
+/* Before hydration the record type links occupy the same row as their buttons. */
+@media (min-width: 768px) and (pointer: fine) and (scripting: enabled) {
+  .feed-segment a {
+    min-height: 2.25rem;
+  }
+}
+
 .feed-segment a:first-child {
   border-left: 0;
 }
