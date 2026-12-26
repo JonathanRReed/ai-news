@@ -1,13 +1,13 @@
 ---
 import Layout from "../../../layouts/Layout.astro";
 import DailyDigestView from "../../../components/DailyDigestView.astro";
-import { dailyDigests } from "../../../lib/dailyDigest.js";
+import { dailyDigests, latestDailyDigest } from "../../../lib/dailyDigest.js";
 import { allArticles, SITE_URL } from "../../../lib/feeds.js";
 import { calendarDayIndex, onThisDay } from "../../../lib/onThisDay.js";
 
 const articles = allArticles();
 const digests = dailyDigests(articles);
-const latest = digests[0];
+const latest = latestDailyDigest(digests);
 const earlierYears = latest ? onThisDay(calendarDayIndex(articles), latest.day) : [];
 const description = "AI updates from official sources, organized by UTC date with publisher names and permanent story links.";
 ---

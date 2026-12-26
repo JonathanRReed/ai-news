@@ -4,10 +4,8 @@ import { AUTHOR_REF } from "../lib/author.js";
 import ArticlesIslandWrapper from "../components/ArticlesIslandWrapper.tsx";
 import SourceHealthOverview from "../components/SourceHealthOverview.tsx";
 import PublisherText from "../components/PublisherText.astro";
-import providerArticles from "../../public/data/provider-articles.json";
-import { FEED_ITEM_LIMIT } from "../lib/feeds.js";
+import { FEED_ITEM_LIMIT, publishedArticles } from "../lib/feeds.js";
 import { utcDayKey, UNDATED_DAY } from "../lib/feedRows.js";
-import { admittedArticles } from "../lib/articleAdmission.js";
 import { articleExcerpt } from "../lib/articleExcerpt.js";
 import { articlePath } from "../lib/articleRoutes.js";
 import { displayHeadline } from "../lib/displayHeadline.js";
@@ -24,7 +22,7 @@ const description =
 const keywords =
   "AI news, artificial intelligence news, AI research updates, OpenAI news, Anthropic updates, Google DeepMind announcements, Mistral AI, Hugging Face, Meta AI, xAI, DeepSeek, IBM Research, Amazon AI, NVIDIA AI, Alibaba Qwen";
 const socialImage = `${siteUrl}/ai-news-favicon-512x512.png`;
-const articles = admittedArticles(providerArticles as Article[]);
+const articles = publishedArticles();
 const providerRows = articles;
 const activeSourceCount = intelligenceSources.filter((source) => source.active).length;
 const trackedEntityCount = activeEntities.length;

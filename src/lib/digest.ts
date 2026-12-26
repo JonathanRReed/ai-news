@@ -1,3 +1,4 @@
+import { editionArticles, editionClock } from "./edition.js";
 import { allArticles } from "./feeds.js";
 import { recordKind } from "./releaseKind.js";
 import type { Article } from "../types/article.js";
@@ -26,9 +27,9 @@ export interface DigestWeek {
   buildsOmitted: boolean;
 }
 
-export function digestWeeks(maxWeeks = 8, minArticles = 5, articles: Article[] = allArticles()): DigestWeek[] {
+export function digestWeeks(maxWeeks = 8, minArticles = 5, articles: Article[] = allArticles(), now = editionClock()): DigestWeek[] {
   const byWeek = new Map<string, Article[]>();
-  for (const article of articles) {
+  for (const article of editionArticles(articles, now)) {
     const key = weekKeyOf(article.published_at);
     if (!key) continue;
     const list = byWeek.get(key) ?? [];

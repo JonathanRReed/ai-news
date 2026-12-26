@@ -32,7 +32,7 @@ export async function countNewerThan(filters: ArticleFilters, sinceMs: number): 
   try {
     const response = await fetch(`${SUPABASE_URL}/rest/v1/${REST_VIEW}?${params}`, {
       method: 'HEAD',
-      headers: { ...SUPABASE_REST_HEADERS, Prefer: 'count=exact', 'Range-Unit': 'items', Range: '0-0' },
+      headers: { ...SUPABASE_REST_HEADERS, Prefer: 'count=exact, timezone=UTC', 'Range-Unit': 'items', Range: '0-0' },
       signal: AbortSignal.timeout(SUPABASE_TIMEOUT_MS),
     });
     const total = (response.headers.get('content-range') || '').split('/')[1];

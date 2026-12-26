@@ -1,4 +1,4 @@
-import { describe, expect, test } from 'bun:test';
+import { describe, expect, setSystemTime, test } from 'bun:test';
 import {
   boundedSearchTerms,
   fetchIntelligencePage,
@@ -373,5 +373,29 @@ test('cursor paging through the static archive matches a full sort and filter, i
       if (!cursor) break;
     }
     expect(seen).toEqual(expected);
+  }
+});
+
+test('live searches use the server UTC day even with a skewed browser clock', async () => {
+  const row = { ...feedItem(1), published_at: '2026-08-30T23:59:00Z' };
+  for (const date of ['2026-08-29', '2026-08-31']) {
+    let bound = '';
+    let preference = '';
+    try {
+      setSystemTime(new Date(date));
+      const result = await fetchIntelligencePage({ q: 'Item' }, null, {
+        supabaseUrl: 'https://example.org', anonKey: 'test', staticArticles: [],
+        fetchImpl: async (url, init) => {
+          bound = new URL(String(url)).searchParams.get('published_at') ?? '';
+          preference = new Headers(init?.headers).get('Prefer') ?? '';
+          return Response.json([row]);
+        },
+      });
+      expect(result.data).toEqual([row]);
+      expect(bound).toBe('lt.tomorrow');
+      expect(preference).toContain('timezone=UTC');
+    } finally {
+      setSystemTime();
+    }
   }
 });

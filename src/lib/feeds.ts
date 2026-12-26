@@ -1,3 +1,4 @@
+import { editionArticles } from "./edition.js";
 import providerArticles from "../../public/data/provider-articles.json";
 import { admittedArticles } from "./articleAdmission.js";
 import { articleExcerpt } from "./articleExcerpt.js";
@@ -24,9 +25,15 @@ export function escapeXml(value: string): string {
     .replace(/'/g, "&apos;");
 }
 
+// Nearby links on every article page use the original ordering for ties.
+let snapshot: Article[] | undefined;
+export function publishedArticles(): Article[] {
+  snapshot ??= editionArticles(admittedArticles(providerArticles as Article[]));
+  return snapshot.slice();
+}
+
 export function allArticles(): Article[] {
-  return admittedArticles(providerArticles as Article[])
-    .slice()
+  return publishedArticles()
     .sort((a, b) => (
       new Date(b.published_at).getTime() - new Date(a.published_at).getTime()
       || b.id.localeCompare(a.id)

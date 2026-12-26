@@ -7,7 +7,8 @@ import PublisherText from "../../components/PublisherText.astro";
 import providerArticles from "../../../public/data/provider-articles.json";
 import routeAliases from "../../../public/data/route-aliases.json";
 import legacyArticles from "../../data/legacy-article-records.json";
-import { admittedArticles, articleSourceRouteIds } from "../../lib/articleAdmission.js";
+import { publishedArticles } from "../../lib/feeds.js";
+import { articleSourceRouteIds } from "../../lib/articleAdmission.js";
 import { articleExcerpt } from "../../lib/articleExcerpt.js";
 import { cleanText, articleMetaDescription, articlePublicationDateLabel } from "../../lib/articleSeo.js";
 import { articlePageSeoPlan, INDEXABLE_ROBOTS } from "../../lib/articlePageSeo.js";
@@ -29,7 +30,7 @@ export function getStaticPaths() {
 }
 
 const { article, archived = false } = Astro.props as { article: Article; archived?: boolean };
-const allArticles = admittedArticles(providerArticles as Article[]);
+const allArticles = publishedArticles();
 const siteUrl = "https://ai-news.helloworldfirm.com";
 // Titles, descriptions, duplicate-story canonicals and the thin-page rule are decided once
 // for every article page together, so each page's text is unique across the site.

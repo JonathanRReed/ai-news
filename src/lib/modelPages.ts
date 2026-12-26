@@ -1,3 +1,4 @@
+import { editionArticles } from "./edition.js";
 import type { Article } from "../types/article.js";
 import { isInternalReleaseBuild } from "./articleAdmission.js";
 import { articlePageSeoPlan } from "./articlePageSeo.js";
@@ -74,7 +75,7 @@ export function modelIndex(articles: Article[]): ModelIndex {
   const seo = articlePageSeoPlan(articles);
   // One story published at two URLs is listed once, under the record its article page names.
   // Pre-release and per-package builds stay in the news feed, out of model pages.
-  const records = articles
+  const records = editionArticles(articles)
     .filter((article) => seo.get(article.id)?.canonicalId === article.id
       && !isInternalReleaseBuild(article)
       && recordKind(article) !== "build")

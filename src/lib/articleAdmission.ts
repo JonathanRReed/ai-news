@@ -261,6 +261,9 @@ export function articleSourceRouteIds(article: Article, loadedArticles: Article[
 
 /** Exclude route-only records before the server pages or counts the public feed. */
 export function applyPublicArticleFilters(params: URLSearchParams): void {
+  // Both callers request timezone=UTC. Let PostgreSQL resolve midnight on
+  // each request so a fast or slow browser clock cannot shift a live page.
+  params.append("published_at", "lt.tomorrow");
   // The database has a unique constraint on canonical_url.
   params.append('canonical_url', `not.in.(${hiddenPublisherUrls.map((url) => JSON.stringify(url)).join(',')})`);
   for (const tag of ['release-publish*', 'abandoned-rc*', '*canary*', '*nightly*']) {

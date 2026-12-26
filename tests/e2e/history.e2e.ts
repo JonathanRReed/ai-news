@@ -79,3 +79,14 @@ test("links the year review from the digest and the footer, and keeps a thin yea
   await page.goto("/digest/2015/");
   await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", "noindex, follow");
 });
+
+test("the latest text and HTML editions agree on a UTC day no later than today", async ({ page, request }) => {
+  const edition = await (await request.get("/today.txt")).text();
+  const day = edition.match(/^AI News \| (\d{4}-\d{2}-\d{2}) UTC/)![1];
+  expect(day <= new Date().toISOString().slice(0, 10)).toBe(true);
+  expect(await (await request.get(`/digest/daily/${day}.txt`)).text()).toBe(edition);
+  await page.goto("/digest/daily/");
+  await expect(page.locator(".daily-nameplate")).toContainText(`/digest/daily/${day}/`);
+  await page.goto(`/digest/daily/${day}/`);
+  await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", "https://ai-news.helloworldfirm.com/digest/daily/");
+});

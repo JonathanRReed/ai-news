@@ -1,3 +1,4 @@
+import { editionArticles, editionClock } from "./edition.js";
 import { dayKeyOf } from "./dailyDigest.js";
 import { allArticles } from "./feeds.js";
 import { majorUpdates, namesAnotherMakersModel } from "./majorUpdates.js";
@@ -52,10 +53,9 @@ export function monthLabel(month: string): string {
 }
 
 /** Past and current UTC years that have records, newest first. */
-export function reviewYears(articles: Article[], now = new Date()): string[] {
-  const current = String(now.getUTCFullYear());
-  const years = new Set(articles.map((article) => dayKeyOf(article.published_at).slice(0, 4)));
-  return [...years].filter((year) => year && year <= current).sort().reverse();
+export function reviewYears(articles: Article[], now = editionClock()): string[] {
+  const years = new Set(editionArticles(articles, now).map((article) => dayKeyOf(article.published_at).slice(0, 4)));
+  return [...years].filter(Boolean).sort().reverse();
 }
 
 let latestYear: string | undefined;
@@ -66,9 +66,8 @@ export function latestReviewYear(): string | undefined {
   return latestYear;
 }
 
-export function yearReviews(articles: Article[] = allArticles(), now = new Date()): YearReview[] {
-  const ordered = articles
-    .filter((article) => dayKeyOf(article.published_at))
+export function yearReviews(articles: Article[] = allArticles(), now = editionClock()): YearReview[] {
+  const ordered = editionArticles(articles, now)
     .sort((a, b) => Date.parse(b.published_at) - Date.parse(a.published_at) || b.id.localeCompare(a.id));
   const major = majorUpdates(ordered);
   // The same rule as the Model releases page, minus notices about another publisher's model.

@@ -1,5 +1,5 @@
 import { readFileSync } from "node:fs";
-import { appendFile, rm } from "node:fs/promises";
+import { appendFile, rm, writeFile } from "node:fs/promises";
 import { URL } from "node:url";
 import { defineConfig } from "astro/config";
 import react from "@astrojs/react";
@@ -11,13 +11,15 @@ import { admittedArticles } from "./src/lib/articleAdmission.ts";
 import { articleInSitemap, articlePageSeoPlan } from "./src/lib/articlePageSeo.ts";
 import { selfArticlePages } from "./src/lib/articlePages.ts";
 import { isModelPageIndexable, latestModelRecord, modelIndex, modelPagePath } from "./src/lib/modelPages.ts";
-import { digestWeeks } from "./src/lib/digest.ts";
-import { dailyDigests } from "./src/lib/dailyDigest.ts";
+import { editionArticles, editionClock, editionEnd, publishedSourceItems } from "./src/lib/edition.ts";
+import { digestWeeks, weekKeyOf } from "./src/lib/digest.ts";
+import { dailyDigests, latestDailyDigest } from "./src/lib/dailyDigest.ts";
 import { duplicateArticleRedirectRules, permanentRedirectRules } from "./src/lib/duplicateArticleRoutes.ts";
 import { ENTITY_PAGE_SIZE, STORY_PAGE_SIZE } from "./src/lib/feeds.ts";
 import { entityForArticle } from "./src/lib/intelligenceCatalog.ts";
 import { yearReviews } from "./src/lib/yearReview.ts";
 
+process.env.AI_NEWS_BUILD_TIME = new Date().toISOString();
 const SITE = "https://ai-news.helloworldfirm.com";
 // The full export only feeds the build. Pages refuses a deploy with a file over 25 MiB, and this one keeps growing.
 const FULL_EXPORT = "/data/provider-articles.json";
@@ -27,7 +29,8 @@ const FULL_EXPORT = "/data/provider-articles.json";
 const providerArticles = JSON.parse(
   readFileSync(new URL("./public/data/provider-articles.json", import.meta.url), "utf8")
 );
-const canonicalArticles = admittedArticles(providerArticles);
+const admitted = admittedArticles(providerArticles);
+const canonicalArticles = editionArticles(admitted);
 const storyPages = Math.max(1, Math.ceil(canonicalArticles.length / STORY_PAGE_SIZE));
 const deepSeekUpdates = canonicalArticles.filter((article) => entityForArticle(article)?.slug === "deepseek").length;
 // Keep the published page URLs when deduplication leaves a page empty. A later
@@ -54,11 +57,25 @@ function articleUrlInSitemap(page) {
   return articleLastmod.has(page) && articleInSitemap(articleSeoPlan.get(id), id);
 }
 // The newest week and day are also served at /digest/ and /digest/daily/, and name those as canonical.
-const latestWeek = digestWeeks(Infinity)[0]?.week;
-const latestDay = dailyDigests()[0]?.day;
+const weeks = digestWeeks(Infinity);
+const latestWeek = weeks[0]?.week;
+const latestDay = latestDailyDigest(dailyDigests())?.day;
+// A dated URL may already have been shared. Send readers to the current
+// edition until a build can serve that date. Never cache a permanent move.
+const pending = new Map();
+const end = editionEnd(editionClock());
+for (const { published_at } of admitted) {
+  if (!(Date.parse(published_at) >= end)) continue;
+  const day = new Date(published_at).toISOString().slice(0, 10);
+  pending.set(`/digest/daily/${day}/`, "/digest/daily/");
+  pending.set(`/digest/daily/${day}.txt`, "/today.txt");
+  const week = weekKeyOf(day);
+  if (!weeks.some(digest => digest.week === week)) pending.set(`/digest/${week}/`, "/digest/");
+}
 // Years with only a handful of records are noindex and stay out of the sitemap.
 const thinYearUrls = new Set(yearReviews().filter((review) => !review.indexable).map((review) => `${SITE}/digest/${review.year}/`));
 const deferredDigestUrls = new Set([
+  ...Array.from(pending.keys(), path => SITE + path),
   latestWeek && `${SITE}/digest/${latestWeek}/`,
   latestDay && `${SITE}/digest/daily/${latestDay}/`,
 ].filter(Boolean));
@@ -81,7 +98,7 @@ for (const a of canonicalArticles) {
 for (const article of legacyArticles) {
   if (currentSourceIds.has(articleSourceIdentity(article.url))) continue;
   const date = new Date(article.published_at);
-  if (!Number.isNaN(date.getTime())) {
+  if (date.getTime() < end) {
     articleLastmod.set(`${SITE}/article/${article.id}/`, date.toISOString());
   }
 }
@@ -90,9 +107,15 @@ export default defineConfig({
   integrations: [
     react(),
     {
-      name: "unpublish-full-export",
+      name: "publish-edition-data",
       hooks: {
-        "astro:build:done": ({ dir }) => rm(new URL(`.${FULL_EXPORT}`, dir)),
+        "astro:build:done": async ({ dir }) => {
+          await rm(new URL(`.${FULL_EXPORT}`, dir));
+          const path = new URL("./data/source-health.json", dir);
+          const health = JSON.parse(readFileSync(path, "utf8"));
+          health.sources = publishedSourceItems(health.sources, canonicalArticles);
+          await writeFile(path, JSON.stringify(health, null, 2) + "\n");
+        },
       },
     },
     {
@@ -101,6 +124,9 @@ export default defineConfig({
         "astro:build:done": ({ dir }) => appendFile(new URL("_redirects", dir), (
           `${FULL_EXPORT} /data/provider-feed.json 301\n`
           + duplicateArticleRedirectRules()
+          + Array.from(pending, ([from, to]) => (
+            `${from} ${to} 302\n` + (from.endsWith("/") ? `${from.slice(0, -1)} ${to} 302\n` : "")
+          )).join("")
           + Object.entries(archiveRedirects).map(([from, to]) => permanentRedirectRules(from, to)).join("")
         )),
       },
