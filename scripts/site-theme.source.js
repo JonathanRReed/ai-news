@@ -1,7 +1,9 @@
 /* Theme boot. Runs before first paint so neither theme flashes. Stored choice wins, dark is the default. */
 (function () {
   var KEY = "theme";
+  var localChoice;
   function read() {
+    if (localChoice) return localChoice;
     try {
       var saved = localStorage.getItem(KEY);
       if (saved === "light" || saved === "dark") return saved;
@@ -36,19 +38,23 @@
     });
   }
   window.__ecoTheme = {
-    get: read,
+    get: function () { return document.documentElement.dataset.theme; },
     set: function (theme) {
       withoutTransitions(function () { apply(theme); });
       try {
         localStorage.setItem(KEY, theme);
+        localChoice = undefined;
       } catch {
-        // Storage can be blocked; the theme still applies for this page.
+        localChoice = theme;
       }
     },
     toggle: function () {
-      window.__ecoTheme.set(read() === "light" ? "dark" : "light");
+      window.__ecoTheme.set(window.__ecoTheme.get() === "light" ? "dark" : "light");
     },
   };
   apply(read());
+  window.addEventListener("pageshow", function (event) {
+    if (event.persisted) withoutTransitions(function () { apply(read()); });
+  });
   document.addEventListener("astro:after-swap", function () { apply(read()); });
 })();
