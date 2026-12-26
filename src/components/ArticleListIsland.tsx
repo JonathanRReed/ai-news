@@ -720,7 +720,7 @@ export default memo(function ArticleListIsland({
 
   const savedNotices = (
     <>
-      {removedFromSaved && (
+      {removedFromSaved && !removedFromSaved.some((id) => saved.has(id)) && (
         <p role="status" className="feed-notice">
           Removed from saved.
           <button
