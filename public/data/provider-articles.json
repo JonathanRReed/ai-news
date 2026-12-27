@@ -13,6 +13,58 @@
     "item_type": "other"
   },
   {
+    "id": "a0daac55-a810-500e-9b62-16b5dca074f4",
+    "company": "Codex CLI",
+    "title": "0.181.0-alpha.27",
+    "url": "https://github.com/openai/codex/releases/tag/rust-v0.181.0-alpha.27",
+    "published_at": "2026-12-27T06:28:26+00:00",
+    "source_type": "rss_official",
+    "summary": "Release 0.181.0-alpha.27",
+    "content": "Release 0.181.0-alpha.27",
+    "source_url": "https://github.com/openai/codex/releases.atom",
+    "source_key": "codex-cli-releases",
+    "item_type": "harness_release"
+  },
+  {
+    "id": "a38fb6be-8746-57c9-a8ae-e14fd053d14c",
+    "company": "Codex CLI",
+    "title": "0.181.0-alpha.26",
+    "url": "https://github.com/openai/codex/releases/tag/rust-v0.181.0-alpha.26",
+    "published_at": "2026-12-27T04:57:17+00:00",
+    "source_type": "rss_official",
+    "summary": "Release 0.181.0-alpha.26",
+    "content": "Release 0.181.0-alpha.26",
+    "source_url": "https://github.com/openai/codex/releases.atom",
+    "source_key": "codex-cli-releases",
+    "item_type": "harness_release"
+  },
+  {
+    "id": "3a203628-b8de-5ea6-83a8-7a3ab804d64e",
+    "company": "Codex CLI",
+    "title": "0.181.0-alpha.25",
+    "url": "https://github.com/openai/codex/releases/tag/rust-v0.181.0-alpha.25",
+    "published_at": "2026-12-27T03:01:15+00:00",
+    "source_type": "rss_official",
+    "summary": "Release 0.181.0-alpha.25",
+    "content": "Release 0.181.0-alpha.25",
+    "source_url": "https://github.com/openai/codex/releases.atom",
+    "source_key": "codex-cli-releases",
+    "item_type": "harness_release"
+  },
+  {
+    "id": "7b74ef98-c973-5abd-84e4-e921d2da23f8",
+    "company": "Moonshot AI",
+    "title": "Kimi Code Desktop 1.9.0-canary.20261227022320-5196b4b",
+    "url": "https://github.com/MoonshotAI/kimi-code/releases/tag/kimi-code-desktop%401.9.0-canary.20261227022320-5196b4b",
+    "published_at": "2026-12-27T02:43:20+00:00",
+    "source_type": "rss_official",
+    "summary": "目标版本：1.9.0；来源：main @ 5196b4b 。CDN 需手动发布。 Windows Bash 源码",
+    "content": "目标版本：1.9.0；来源：main @ 5196b4b 。CDN 需手动发布。 Windows Bash 源码",
+    "source_url": "https://github.com/MoonshotAI/kimi-code/releases.atom",
+    "source_key": "moonshot-kimi-code-releases",
+    "item_type": "harness_release"
+  },
+  {
     "id": "a6c33189-ad8d-558a-9d15-79e9a4be6083",
     "company": "Vercel AI SDK",
     "title": "@ai-sdk/vue@3.0.354",
