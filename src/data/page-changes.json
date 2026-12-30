@@ -1501,5 +1501,38 @@
       "gemini-3.5-flash | May 19, 2026 | N/A | gemini-3.6-flash (gemini-3.5-flash is no longer available in Google AI Studio; the endpoint is not shutting down and automatically routes API requests to gemini-3.6-flash)"
     ],
     "truncated": true
+  },
+  {
+    "key": "gemini-pricing",
+    "entity": "google-deepmind",
+    "publisher": "Google DeepMind",
+    "observer": "AI News",
+    "name": "Gemini API pricing",
+    "url": "https://aistudio.google.com/docs/pricing",
+    "detected_at": "2026-12-30T12:27:13.318Z",
+    "extractor_version": 2,
+    "previous_hash": "7133b575712954a5af4e4bf4768fede2e4dc4eed6b561e8a8e6848e4eb1043ed",
+    "new_hash": "397785716e7a8d52c1571e0e20d1bc41f308053fa3ff6ce75794c0586008e4ee",
+    "added": [
+      "Grounding with Google Search* | Not available | 5,000 free search queries per month (shared across all Gemini 3 and newer models), then $14 per 1,000 search queries (subject to a default daily cap <https://aistudio.google.com/docs/pricing#pricing-for-tools> of 1,500 grounded API requests per day).",
+      "A customer-submitted request to Gemini may result in one or more queries to Google Search. You will be charged for each individual search query performed. See Counting billed search queries <https://aistudio.google.com/docs/google-search#counting-billed-search-queries>.",
+      "Grounding with Google Search* | Not available | 5,000 free search queries per month (shared across all Gemini 3 and newer models), then $14 per 1,000 search queries (subject to a default daily cap <https://aistudio.google.com/docs/pricing#pricing-for-tools> of 1,500 grounded API requests per day).",
+      "A customer-submitted request to Gemini may result in one or more queries to Google Search. You will be charged for each individual search query performed. See Counting billed search queries <https://aistudio.google.com/docs/google-search#counting-billed-search-queries>.",
+      "Grounding with Google Search* | Not available | 5,000 free search queries per month (shared across all Gemini 3 and newer models), then $14 per 1,000 search queries (subject to a default daily cap <https://aistudio.google.com/docs/pricing#pricing-for-tools> of 1,500 grounded API requests per day).",
+      "A customer-submitted request to Gemini may result in one or more queries to Google Search. You will be charged for each individual search query performed. See Counting billed search queries <https://aistudio.google.com/docs/google-search#counting-billed-search-queries>.",
+      "Grounding with Google Search* | Not available | 5,000 free search queries per month (shared across all Gemini 3 and newer models), then $14 per 1,000 search queries (subject to a default daily cap <https://aistudio.google.com/docs/pricing#pricing-for-tools> of 1,500 grounded API requests per day).",
+      "A customer-submitted request to Gemini may result in one or more queries to Google Search. You will be charged for each individual search query performed. See Counting billed search queries <https://aistudio.google.com/docs/google-search#counting-billed-search-queries>."
+    ],
+    "removed": [
+      "Grounding with Google Search* | Not available | 5,000 free search requests per month (shared across all Gemini 3 and newer models), then $14 per 1,000 requests (subject to a daily cap <https://aistudio.google.com/docs/pricing#pricing-for-tools> of 1,500 requests per day).",
+      "A customer-submitted request to Gemini may result in one or more queries to Google Search. You will be charged for each individual search query performed.",
+      "Grounding with Google Search* | Not available | 5,000 free search requests per month (shared across all Gemini 3 and newer models), then $14 per 1,000 requests (subject to a daily cap <https://aistudio.google.com/docs/pricing#pricing-for-tools> of 1,500 requests per day).",
+      "A customer-submitted request to Gemini may result in one or more queries to Google Search. You will be charged for each individual search query performed.",
+      "Grounding with Google Search* | Not available | 5,000 free search requests per month (shared across all Gemini 3 and newer models), then $14 per 1,000 requests (subject to a daily cap <https://aistudio.google.com/docs/pricing#pricing-for-tools> of 1,500 requests per day).",
+      "A customer-submitted request to Gemini may result in one or more queries to Google Search. You will be charged for each individual search query performed.",
+      "Grounding with Google Search* | Not available | 5,000 free search requests per month (shared across all Gemini 3 and newer models), then $14 per 1,000 requests (subject to a daily cap <https://aistudio.google.com/docs/pricing#pricing-for-tools> of 1,500 requests per day).",
+      "A customer-submitted request to Gemini may result in one or more queries to Google Search. You will be charged for each individual search query performed."
+    ],
+    "truncated": true
   }
 ]
