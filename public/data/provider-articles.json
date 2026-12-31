@@ -1,5 +1,18 @@
 [
   {
+    "id": "bb987958-a5e0-539d-a920-8b1e3853692e",
+    "company": "OpenClaw",
+    "title": "release-publish/4ac7314c6636-1798687401",
+    "url": "https://github.com/openclaw/openclaw/releases/tag/release-publish%2F4ac7314c6636-1798687401",
+    "published_at": "2026-12-31T03:21:37+00:00",
+    "source_type": "rss_official",
+    "summary": "fix: show the model a spawned ACP child session really runs, not its …",
+    "content": "fix: show the model a spawned ACP child session really runs, not its …",
+    "source_url": "https://github.com/openclaw/openclaw/releases.atom",
+    "source_key": "openclaw-releases",
+    "item_type": "harness_release"
+  },
+  {
     "id": "ea98f55e-175d-553f-82b7-ad1cee4ff4c0",
     "company": "OpenClaw",
     "title": "release-publish/3d9fbd9ecf51-1798676228: fix: transcribe voice notes with the bound agent's login (#209783)",
