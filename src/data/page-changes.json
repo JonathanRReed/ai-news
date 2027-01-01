@@ -1534,5 +1534,62 @@
       "A customer-submitted request to Gemini may result in one or more queries to Google Search. You will be charged for each individual search query performed."
     ],
     "truncated": true
+  },
+  {
+    "key": "xai-models",
+    "entity": "xai",
+    "publisher": "xAI",
+    "observer": "AI News",
+    "name": "Grok API models",
+    "url": "https://docs.grok.com/developers/models",
+    "detected_at": "2027-01-01T15:01:16.125Z",
+    "extractor_version": 2,
+    "previous_hash": "52f88fce89aa5691e8b97d5df970371c3daf7c548b3b40541281f70e8897658a",
+    "new_hash": "0e9690facec3858db6bfb4e949257128b02f14ab1e8bedf8b235afa5401f0a86",
+    "added": [
+      "Grok 5",
+      "Beta50% off",
+      "grok-5-beta",
+      "SpaceX's frontier model for coding, agentic tasks, and knowledge work. Limited to selected enterprise teams during the beta.",
+      "576k tokens",
+      "List price $2.00, beta price $1.00 / 1M tokens",
+      "List price $6.00, beta price $3.00 / 1M tokens",
+      "Your choice depends on your use case. We have dedicated models and APIs for audio, image, and video capabilities. For text, reasoning, and code, use Grok 4.7 — or Grok 5 Beta if your team has beta access."
+    ],
+    "removed": [
+      "Grok 4.7",
+      "New",
+      "grok-4.7",
+      "Our flagship model for code and everything else: agentic tool calling, minimal hallucinations, configurable reasoning.",
+      "500k tokens",
+      "$2.00 / 1M tokens",
+      "$6.00 / 1M tokens",
+      "Your choice depends on your use case. We have dedicated models and APIs for audio, image, and video capabilities. For everything else, including code, use Grok 4.7. It is the most capable model we’ve built."
+    ],
+    "truncated": false
+  },
+  {
+    "key": "xai-pricing",
+    "entity": "xai",
+    "publisher": "xAI",
+    "observer": "AI News",
+    "name": "Grok API pricing",
+    "url": "https://docs.grok.com/developers/pricing",
+    "detected_at": "2027-01-01T15:01:16.125Z",
+    "extractor_version": 2,
+    "previous_hash": "9ca05abe992f160b84262e73fe1d8538a686e2e622b8fd55fe3f20391580a87e",
+    "new_hash": "b5669ca8ef284c0e6cde9f46ce0d13f5e0bae7c1a3c8cd7b33cb2a90c141be09",
+    "added": [
+      "grok-5-beta <https://docs.grok.com/developers/models/grok-5-beta>Beta50% off576k",
+      "Input",
+      "List price $2.00, beta price $1.00",
+      "Cached",
+      "List price $0.20, beta price $0.10",
+      "Output",
+      "List price $6.00, beta price $3.00",
+      "Long context ≥ 256k tokens"
+    ],
+    "removed": [],
+    "truncated": true
   }
 ]

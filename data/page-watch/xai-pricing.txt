@@ -3,6 +3,20 @@ Pricing <https://docs.grok.com/developers/pricing#pricing>
 All prices are in USD. For per-model details, see the models page <https://docs.grok.com/developers/models>.
 Text API
 Prices per 1M tokens
+grok-5-beta <https://docs.grok.com/developers/models/grok-5-beta>Beta50% off576k
+Input
+List price $2.00, beta price $1.00
+Cached
+List price $0.20, beta price $0.10
+Output
+List price $6.00, beta price $3.00
+Long context ≥ 256k tokens
+Input
+List price $4.00, beta price $2.00
+Cached
+List price $0.40, beta price $0.20
+Output
+List price $12.00, beta price $6.00
 grok-4.7 <https://docs.grok.com/developers/models/grok-4.7>500k
 Input
 $2.00
@@ -61,11 +75,13 @@ Output
 $5.00
 Model | Context | Short context | Long context
 Input | Cached | Output | Input | Cached | Output
+grok-5-beta <https://docs.grok.com/developers/models/grok-5-beta>Beta50% offLong context ≥ 256k tokens | 576k | List price $2.00, beta price $1.00 | List price $0.20, beta price $0.10 | List price $6.00, beta price $3.00 | List price $4.00, beta price $2.00 | List price $0.40, beta price $0.20 | List price $12.00, beta price $6.00
 grok-4.7 <https://docs.grok.com/developers/models/grok-4.7>Long context ≥ 200k tokens | 500k | $2.00 | $0.50 | $6.00 | $4.00 | $1.00 | $12.00
 grok-4.6 <https://docs.grok.com/developers/models/grok-4.6>Long context ≥ 200k tokens | 500k | $2.00 | $0.50 | $6.00 | $4.00 | $1.00 | $12.00
 grok-4.5 <https://docs.grok.com/developers/models/grok-4.5>Long context ≥ 200k tokens | 500k | $2.00 | $0.30 | $6.00 | $4.00 | $0.60 | $12.00
 grok-4.3 <https://docs.grok.com/developers/models/grok-4.3>Long context ≥ 200k tokens | 1M | $1.25 | $0.20 | $2.50 | $2.50 | $0.40 | $5.00
 Show hidden models
+Grok 5 Beta (Promotional pricing: 50% off list price during the beta; discounted rates shown.) API access is limited to selected enterprise teams during the beta. Teams without access won't see the model.
 Models with long context pricing bill the long context rates for all tokens in a request once its prompt reaches the model's long context threshold.
 Requests sent to the US regional endpoint <https://docs.grok.com/developers/advanced-api-usage/regions> run inference in the United States; their token usage is billed at 1.1x the global token rates, a 10% premium.
 Image & Video API

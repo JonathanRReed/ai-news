@@ -1,15 +1,15 @@
 # AI News watch extractor v2
 Models <https://docs.grok.com/developers/models#models>
-Grok 4.7
-New
-grok-4.7
-Our flagship model for code and everything else: agentic tool calling, minimal hallucinations, configurable reasoning.
+Grok 5
+Beta50% off
+grok-5-beta
+SpaceX's frontier model for coding, agentic tasks, and knowledge work. Limited to selected enterprise teams during the beta.
 Context
-500k tokens
+576k tokens
 Input
-$2.00 / 1M tokens
+List price $2.00, beta price $1.00 / 1M tokens
 Output
-$6.00 / 1M tokens
+List price $6.00, beta price $3.00 / 1M tokens
 Reasoning
 Configurable <https://docs.grok.com/developers/model-capabilities/text/reasoning#the-reasoning_effort-parameter>
 Voice API
@@ -33,7 +33,7 @@ Starting at $0.02 / image <https://docs.grok.com/developers/pricing#imagine-api-
 Video · 480p / 720p / 1080p
 Starting at $0.02 / sec <https://docs.grok.com/developers/pricing#imagine-video-pricing>
 Which model should I choose? <https://docs.grok.com/developers/models#which-model-should-i-choose>
-Your choice depends on your use case. We have dedicated models and APIs for audio, image, and video capabilities. For everything else, including code, use Grok 4.7. It is the most capable model we’ve built.
+Your choice depends on your use case. We have dedicated models and APIs for audio, image, and video capabilities. For text, reasoning, and code, use Grok 4.7 — or Grok 5 Beta if your team has beta access.
 Use case | Model
 Code | Grok 4.7 <https://docs.grok.com/developers/models/grok-4.7>
 Chat | Grok 4.7 <https://docs.grok.com/developers/models/grok-4.7>
