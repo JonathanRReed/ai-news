@@ -2,7 +2,7 @@ import { readdir, readFile, stat } from 'node:fs/promises';
 import { resolve, relative, sep, join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 
-export async function checkBuiltLinks(directory) {
+export async function checkBuiltLinks(directory, visitLink) {
   const root = resolve(directory);
   const files = new Set();
   async function walk(path) {
@@ -30,6 +30,7 @@ export async function checkBuiltLinks(directory) {
       let path;
       try { path = decodeURIComponent(url.pathname).replace(/^\//, '').replace(/\/$/, ''); }
       catch { failures.set(href, file); continue; }
+      visitLink?.(file, path);
       if (files.has(path) || files.has(path ? `${path}/index.html` : 'index.html')) continue;
       failures.set(url.pathname, file);
     }
