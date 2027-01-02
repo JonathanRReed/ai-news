@@ -1,5 +1,57 @@
 [
   {
+    "id": "1dbdb58f-1f2f-56dc-9561-fb12ab8fb9cc",
+    "company": "IBM Research",
+    "title": "Ponder This Challenge - January 2027 - The Busy Beaver Alarm Clock",
+    "url": "https://research.ibm.com/blog/ponder-this-january-2027",
+    "published_at": "2027-01-02T17:30:00+00:00",
+    "source_type": "rss_official",
+    "summary": "",
+    "content": "",
+    "source_url": "https://research.ibm.com/rss",
+    "source_key": "ibm-research",
+    "item_type": "research"
+  },
+  {
+    "id": "a0155aaf-8a99-5226-919b-4e31c4ee5920",
+    "company": "OpenClaw",
+    "title": "v2027.1.1-beta.2",
+    "url": "https://github.com/openclaw/openclaw/releases/tag/v2027.1.1-beta.2",
+    "published_at": "2027-01-02T11:38:10+00:00",
+    "source_type": "rss_official",
+    "summary": "OpenClaw 2027.1.1-beta.2",
+    "content": "OpenClaw 2027.1.1-beta.2",
+    "source_url": "https://github.com/openclaw/openclaw/releases.atom",
+    "source_key": "openclaw-releases",
+    "item_type": "harness_release"
+  },
+  {
+    "id": "c716a30e-ef49-56c3-a0ac-ed4c74342b3c",
+    "company": "OpenClaw",
+    "title": "release-publish/83e8eff94f09-1798889868",
+    "url": "https://github.com/openclaw/openclaw/releases/tag/release-publish%2F83e8eff94f09-1798889868",
+    "published_at": "2027-01-02T11:06:41+00:00",
+    "source_type": "rss_official",
+    "summary": "perf(gateway-client): reconnect nodes sooner after a planned Gateway …",
+    "content": "perf(gateway-client): reconnect nodes sooner after a planned Gateway …",
+    "source_url": "https://github.com/openclaw/openclaw/releases.atom",
+    "source_key": "openclaw-releases",
+    "item_type": "harness_release"
+  },
+  {
+    "id": "fafd6b2d-dd20-5790-9db9-123e307888e5",
+    "company": "Hermes Agent",
+    "title": "Hermes Agent canary canary.20270102T064450Z-v1.1.3",
+    "url": "https://github.com/NousResearch/hermes-agent/releases/tag/canary.20270102T064450Z-v1.1.3",
+    "published_at": "2027-01-02T07:20:11+00:00",
+    "source_type": "rss_official",
+    "summary": "Hermes Agent v1.1.3+canary.20270102T064450Z (canary.20270102T064450Z-v1.1.3) Release Date: January 02, 2027 Downloads Hermes Desktop OS Architecture Download macOS Apple Silicon (M-series) DMG Windows x86 (64-bit) MSIXBUNDLE (manual install and updates) Windows ARM (arm64 / aarch64) MSIXBUNDLE (manual install and updates) Native install/chat smoke Download availability is independent of smoke status. Each result covers all native legs in that format group. Diagnostic Linux AppImage...",
+    "content": "Hermes Agent v1.1.3+canary.20270102T064450Z (canary.20270102T064450Z-v1.1.3) Release Date: January 02, 2027 Downloads Hermes Desktop OS Architecture Download macOS Apple Silicon (M-series) DMG Windows x86 (64-bit) MSIXBUNDLE (manual install and updates) Windows ARM (arm64 / aarch64) MSIXBUNDLE (manual install and updates) Native install/chat smoke Download availability is independent of smoke status. Each result covers all native legs in that format group. Diagnostic Linux AppImage install/chat smokes run independently of the required table below; unsigned Store envelopes are not install-smoked. No-upload dry tags have no download handoff and are not smoke-qualified. Packages Smoke status macOS DMG + ZIP (arm64) Passed Windows MSIX (arm64) Passed Windows MSIX (x64) Passed ✨ Features Tell the gateway which chat a connector call belongs to ( 84040d6a ) — @alt-glitch 🔧 Improvements Desktop): move the macOS app swap into its own package ( ab5a2053 ) — @BearHuddleston 🐛 Bug Fixes Desktop): short CJK live-voice requests and their status questions ( #181942 ) ( #181942 ) — @ghgoodreau Desktop): forget compatibility answers when the borrowed build changes ( 616413e9 ) — @BearHuddleston Desktop): never fall back to a borrowed build that cannot read saved data ( 66a7c79a ) — @BearHuddleston Desktop): reuse an unpacked full Desktop app found through its CLI link ( 7cc306d8 ) — @BearHuddleston Cli): keep the login service when removing the added agent is refused late ( 9db931f5 ) — @BearHuddleston Desktop): keep a local last use and recognise a profile's remote on the failure screen ( 80118e1d ) — @BearHuddleston Desktop): keep the profile of an unsaved remote across that restart ( 85a10199 ) — @BearHuddleston Desktop): keep the removal question open across automatic boot retries ( c7147650 ) — @BearHuddleston Desktop): stay on an unsaved remote when the added agent is removed ( e0b4e54a ) — @BearHuddleston Desktop): drop the saved Light-only remote and report a failed move once ( 64ef5bdd ) — @BearHuddleston Desktop): keep the added agent's files and routing safe on errors ( 1dbf450a ) — @BearHuddleston Desktop): hold an app update while Hermes Light's first agent installs ( d81806c3 ) — @BearHuddleston Desktop): close tar's input when unpacking the agent fails midway ( 0c3ff1d9 ) — @BearHuddleston Desktop): don't fail unpacking the agent when tar exits first ( 9f073bd0 ) — @BearHuddleston Desktop): keep a pinned window on the profile it moved to ( 6f4b23e2 ) — @BearHuddleston Desktop): harden recovery and routing for the agent added to Hermes Light ( 27250f41 ) — @BearHuddleston Desktop): share one staging folder between both macOS app swappers ( 67e946dc ) — @BearHuddleston Desktop): clear the staging folder a killed swap left after installing ( bf4318cf ) — @BearHuddleston Desktop): stage macOS app updates under the app's real name ( b1fcd197 ) — @BearHuddleston Hand an event over at once when it arrives during a hand-over ( b4fd6a52 ) — @alt-glitch Webapp): find ffmpeg for the MP3 reply with the shared lookup ( 8abbe206 ) 🧪 Tests Hold back the last batch, and let an event arrive as a hand-over ends ( d62360a8 ) — @alt-glitch 👥 Contributors Thank you to everyone who contributed to this release! @BearHuddleston (19 commits) @alt-glitch (3 commits) @unsupportedpastels (2 commits) @AndresCarreonDiaz (2 commits) @ghgoodreau (1 commit) Full Changelog : canary.20270101T192859Z-v1.1.3...canary.20270102T064450Z-v1.1.3",
+    "source_url": "https://github.com/NousResearch/hermes-agent/releases.atom",
+    "source_key": "hermes-agent-releases",
+    "item_type": "harness_release"
+  },
+  {
     "id": "3771989b-e70b-5381-a46a-eb2ed9b76cb3",
     "company": "Moonshot AI",
     "title": "Kimi Code Desktop 1.10.0-canary.20270102022320-fb9d7e3",
