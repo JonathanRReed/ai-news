@@ -1,5 +1,31 @@
 [
   {
+    "id": "3771989b-e70b-5381-a46a-eb2ed9b76cb3",
+    "company": "Moonshot AI",
+    "title": "Kimi Code Desktop 1.10.0-canary.20270102022320-fb9d7e3",
+    "url": "https://github.com/MoonshotAI/kimi-code/releases/tag/kimi-code-desktop%401.10.0-canary.20270102022320-fb9d7e3",
+    "published_at": "2027-01-02T02:40:55+00:00",
+    "source_type": "rss_official",
+    "summary": "目标版本：1.10.0；来源：main @ fb9d7e3 。CDN 需手动发布。 Windows Bash 源码",
+    "content": "目标版本：1.10.0；来源：main @ fb9d7e3 。CDN 需手动发布。 Windows Bash 源码",
+    "source_url": "https://github.com/MoonshotAI/kimi-code/releases.atom",
+    "source_key": "moonshot-kimi-code-releases",
+    "item_type": "harness_release"
+  },
+  {
+    "id": "8d6954e3-525d-5df0-a0e2-0d1d43687dcd",
+    "company": "Gemini CLI",
+    "title": "Release v0.76.0-nightly.20270102.g4b0312ccb",
+    "url": "https://github.com/google-gemini/gemini-cli/releases/tag/v0.76.0-nightly.20270102.g4b0312ccb",
+    "published_at": "2027-01-02T01:34:34+00:00",
+    "source_type": "rss_official",
+    "summary": "Full Changelog : v0.76.0-nightly.20270101.g4b0312ccb...v0.76.0-nightly.20270102.g4b0312ccb",
+    "content": "Full Changelog : v0.76.0-nightly.20270101.g4b0312ccb...v0.76.0-nightly.20270102.g4b0312ccb",
+    "source_url": "https://github.com/google-gemini/gemini-cli/releases.atom",
+    "source_key": "gemini-cli-releases",
+    "item_type": "harness_release"
+  },
+  {
     "id": "ab7562a8-e169-5734-a7b6-a5e772ee88ea",
     "company": "Hermes Agent",
     "title": "Hermes Agent canary canary.20270101T192859Z-v1.1.3",
